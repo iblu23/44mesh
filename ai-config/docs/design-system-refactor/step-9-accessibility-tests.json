@@ -1,0 +1,75 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "AccessibilityTests": {
+        "automatedAudits": {
+            "standards": ["WCAG AAA target", "ARIA Authoring Practices"],
+            "checks": [
+                "role/name/value completeness",
+                "color contrast violations",
+                "focus-visible presence",
+                "landmark and heading order integrity",
+                "aria-* attribute validity"
+            ],
+            "recommendedTooling": [
+                "axe-core via Playwright or Testing Library integration",
+                "eslint-plugin-jsx-a11y required in lint gates"
+            ]
+        },
+        "keyboardNavigation": {
+            "requiredFlows": [
+                "consultation form end-to-end using keyboard only",
+                "modal open/trap/close with Escape and Tab sequence",
+                "tabs and radio-like controls with arrow key support",
+                "skip-to-content navigation at route start"
+            ],
+            "passCriteria": [
+                "No keyboard trap",
+                "Deterministic focus order",
+                "Visible focus indicator for all interactive elements",
+                "Action parity between keyboard and pointer interactions"
+            ]
+        },
+        "ariaMatrix": [
+            {
+                "component": "ModalDialog",
+                "roles": ["dialog", "alertdialog"],
+                "required": ["aria-modal", "aria-labelledby"]
+            },
+            {
+                "component": "Tabs",
+                "roles": ["tablist", "tab", "tabpanel"],
+                "required": ["aria-controls", "aria-selected"]
+            },
+            {
+                "component": "AlertBanner",
+                "roles": ["status", "alert"],
+                "required": ["announce priority by variant"]
+            },
+            {
+                "component": "FormField controls",
+                "roles": ["textbox", "checkbox", "switch", "combobox"],
+                "required": ["aria-invalid", "aria-describedby"]
+            }
+        ],
+        "sampleSuites": [
+            {
+                "name": "Keyboard-only consultation journey",
+                "suggestedPath": "tests/accessibility/consultation-keyboard.spec.ts",
+                "snippet": "import { test, expect } from '@playwright/test';\n\ntest('consultation flow is keyboard operable', async ({ page }) => {\n  await page.goto('/pl/konsultacja');\n  await page.keyboard.press('Tab');\n  await page.keyboard.type('+48123456789');\n  await page.keyboard.press('Tab');\n  await page.keyboard.press('Enter');\n  await expect(page.getByRole('heading', { name: /details/i })).toBeVisible();\n});"
+            },
+            {
+                "name": "Modal focus trap and escape",
+                "suggestedPath": "tests/accessibility/modal-focus.spec.ts",
+                "snippet": "import { test, expect } from '@playwright/test';\n\ntest('modal traps focus and closes on escape', async ({ page }) => {\n  await page.goto('/en');\n  await page.getByRole('button', { name: /open modal/i }).click();\n  await page.keyboard.press('Tab');\n  await page.keyboard.press('Escape');\n  await expect(page.getByRole('dialog')).toBeHidden();\n});"
+            }
+        ],
+        "thresholds": {
+            "newCriticalViolations": 0,
+            "newSeriousViolations": 0,
+            "keyboardFlowFailures": 0,
+            "contrastFailures": 0
+        }
+    }
+}

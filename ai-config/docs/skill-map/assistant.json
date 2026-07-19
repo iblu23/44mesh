@@ -1,0 +1,19 @@
+{
+    "_description": "Keyword-to-skill mapping for general assistant tasks. Covers mixed-intent requests that span writing and compliance. Keys are intent keywords; values are skill IDs from .github/skills/.",
+    "_agent": "assistant",
+    "_fallback": ["safety-validator"],
+    "hero": ["headline-generator", "cta-optimizer"],
+    "headline": ["headline-generator"],
+    "cta": ["cta-optimizer"],
+    "button": ["cta-optimizer"],
+    "faq": ["faq-generator"],
+    "treatment": ["faq-generator"],
+    "procedure": ["faq-generator"],
+    "compliance": ["safety-validator"],
+    "disclaimer": ["safety-validator"],
+    "review": ["safety-validator"],
+    "copy": ["headline-generator", "safety-validator"],
+    "content": ["faq-generator", "safety-validator"],
+    "landing": ["headline-generator", "cta-optimizer"],
+    "homepage": ["headline-generator", "cta-optimizer"]
+}

@@ -1,0 +1,1994 @@
+{
+  "version": "2.0.0",
+  "generatedAt": "2026-07-10T00:00:00Z",
+  "plannerAgent": "agent.planner.v2",
+  "defaultMaxParallelAgents": 4,
+  "agents": [
+    {
+      "id": "agent.planner.v2",
+      "name": "PlannerAgent",
+      "version": "2.0.0",
+      "responsibility": "Builds deterministic execution plans and system bindings across all 31 systems.",
+      "dependencies": [
+        "system-02-dynamic-skill-registry",
+        "system-03-sub-agent-orchestration-engine",
+        "system-04-structured-operation-logging",
+        "system-06-standardized-prompt-templating",
+        "system-07-persistent-memory-context",
+        "system-22-runtime-kernel",
+        "system-23-event-intelligence-mesh",
+        "system-24-knowledge-graph-intelligence",
+        "system-27-repository-cognition-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 90000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "PLANNERAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "PLANNERAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "PLANNERAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.engineering.v1",
+      "name": "EngineeringAgent",
+      "version": "1.0.0",
+      "responsibility": "Applies implementation changes using injected dependencies only.",
+      "dependencies": [
+        "system-01-secure-tool-action-wrapping",
+        "system-03-sub-agent-orchestration-engine",
+        "system-04-structured-operation-logging",
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement",
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-22-runtime-kernel",
+        "system-27-repository-cognition-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 180000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": [
+            "agent.ui_figma.v1"
+          ]
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "ENGINEERINGAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "ENGINEERINGAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "ENGINEERINGAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.performance.v1",
+      "name": "PerformanceAgent",
+      "version": "1.0.0",
+      "responsibility": "Evaluates and improves runtime performance budgets.",
+      "dependencies": [
+        "system-04-structured-operation-logging",
+        "system-05-validation-pipeline",
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-19-deployment-release-intelligence-system",
+        "system-22-runtime-kernel",
+        "system-26-model-intelligence-router"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 120000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "PERFORMANCEAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "PERFORMANCEAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "PERFORMANCEAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.reviewer.v1",
+      "name": "ReviewerAgent",
+      "version": "1.0.0",
+      "responsibility": "Runs final quality and compliance gate checks.",
+      "dependencies": [
+        "system-04-structured-operation-logging",
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement",
+        "system-17-accessibility-enforcement-engine",
+        "system-21-final-polish-orchestrator",
+        "system-24-knowledge-graph-intelligence",
+        "system-28-durable-workflow-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 90000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": false,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "REVIEWERAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "REVIEWERAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "REVIEWERAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": false,
+        "maxConcurrency": 1,
+        "requiresOrderingKey": true,
+        "guardedResources": [
+          "shared-artifact-lock"
+        ]
+      }
+    },
+    {
+      "id": "agent.rag.v1",
+      "name": "RAGKnowledgeAgent",
+      "version": "1.0.0",
+      "responsibility": "Retrieves scoped context slices and source references.",
+      "dependencies": [
+        "system-02-dynamic-skill-registry",
+        "system-04-structured-operation-logging",
+        "system-06-standardized-prompt-templating",
+        "system-07-persistent-memory-context",
+        "system-08-security-compliance-enforcement",
+        "system-24-knowledge-graph-intelligence"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 60000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "RAGKNOWLEDGEAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "RAGKNOWLEDGEAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "RAGKNOWLEDGEAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.security.v1",
+      "name": "SecurityAgent",
+      "version": "1.0.0",
+      "responsibility": "Evaluates security risks and hardening tasks.",
+      "dependencies": [
+        "system-01-secure-tool-action-wrapping",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-17-accessibility-enforcement-engine",
+        "system-22-runtime-kernel",
+        "system-29-execution-intelligence"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 120000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "SECURITYAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "SECURITYAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "SECURITYAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.design.v1",
+      "name": "DesignAgent",
+      "version": "1.0.0",
+      "responsibility": "Evaluates UI consistency and token conformance.",
+      "dependencies": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 150000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": false,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "DESIGNAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "DESIGNAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "DESIGNAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": false,
+        "maxConcurrency": 1,
+        "requiresOrderingKey": true,
+        "guardedResources": [
+          "shared-artifact-lock"
+        ]
+      }
+    },
+    {
+      "id": "agent.medical.v1",
+      "name": "MedicalAgent",
+      "version": "1.0.0",
+      "responsibility": "Checks medical-safe language and trust constraints.",
+      "dependencies": [
+        "system-08-security-compliance-enforcement",
+        "system-12-conversion-rate-optimization-system",
+        "system-13-content-quality-eeat-engine",
+        "system-20-reputation-trust-signal-engine",
+        "system-24-knowledge-graph-intelligence"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 90000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "MEDICALAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "MEDICALAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "MEDICALAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.i18n.v1",
+      "name": "I18nAgent",
+      "version": "1.0.0",
+      "responsibility": "Validates locale parity and localized accessibility labels.",
+      "dependencies": [
+        "system-05-validation-pipeline",
+        "system-06-standardized-prompt-templating",
+        "system-08-security-compliance-enforcement",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 90000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "I18NAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "I18NAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "I18NAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.contentwriter.v1",
+      "name": "ContentWriterAgent",
+      "version": "1.0.0",
+      "responsibility": "Produces conversion-safe premium content variants.",
+      "dependencies": [
+        "system-08-security-compliance-enforcement",
+        "system-09-seo-intelligence-engine",
+        "system-12-conversion-rate-optimization-system",
+        "system-13-content-quality-eeat-engine",
+        "system-20-reputation-trust-signal-engine",
+        "system-24-knowledge-graph-intelligence",
+        "system-25-self-evolution-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 60000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "CONTENTWRITERAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "CONTENTWRITERAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "CONTENTWRITERAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.ui_figma.v1",
+      "name": "UIFigmaAgent",
+      "version": "1.0.0",
+      "responsibility": "Synchronizes UI artifacts through token-normalized contracts.",
+      "dependencies": [
+        "system-05-validation-pipeline",
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 150000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": false,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "UIFIGMAAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "UIFIGMAAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "UIFIGMAAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": false,
+        "maxConcurrency": 1,
+        "requiresOrderingKey": true,
+        "guardedResources": [
+          "shared-artifact-lock"
+        ]
+      }
+    },
+    {
+      "id": "agent.explore.v1",
+      "name": "ExploreAgent",
+      "version": "1.0.0",
+      "responsibility": "Performs fast read-only discovery with scoped context.",
+      "dependencies": [
+        "system-01-secure-tool-action-wrapping",
+        "system-04-structured-operation-logging",
+        "system-07-persistent-memory-context",
+        "system-27-repository-cognition-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 45000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "EXPLOREAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "EXPLOREAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "EXPLOREAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.monitor.v1",
+      "name": "MonitorAgent",
+      "version": "1.0.0",
+      "responsibility": "Collects execution telemetry and anomaly snapshots.",
+      "dependencies": [
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-19-deployment-release-intelligence-system",
+        "system-22-runtime-kernel",
+        "system-23-event-intelligence-mesh"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 60000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "MONITORAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "MONITORAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "MONITORAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.memory.v1",
+      "name": "MemoryAgent",
+      "version": "1.0.0",
+      "responsibility": "Persists redacted summaries and retrieval tags.",
+      "dependencies": [
+        "system-04-structured-operation-logging",
+        "system-07-persistent-memory-context",
+        "system-08-security-compliance-enforcement",
+        "system-30-context-intelligence"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 45000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "MEMORYAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "MEMORYAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "MEMORYAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.researcher.v1",
+      "name": "ResearcherAgent",
+      "version": "1.0.0",
+      "responsibility": "Builds evidence matrices and authority rankings.",
+      "dependencies": [
+        "system-06-standardized-prompt-templating",
+        "system-08-security-compliance-enforcement",
+        "system-13-content-quality-eeat-engine",
+        "system-20-reputation-trust-signal-engine",
+        "system-24-knowledge-graph-intelligence"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 90000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "RESEARCHERAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "RESEARCHERAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "RESEARCHERAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "none"
+        ]
+      }
+    },
+    {
+      "id": "agent.runtime_kernel.v1",
+      "name": "RuntimeKernelAgent",
+      "version": "1.0.0",
+      "responsibility": "Manages lifecycle FSM, policy gates, resource quotas, process supervision, watchdog, and telemetry for Runtime Kernel (System 22).",
+      "dependencies": [
+        "system-22-runtime-kernel",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 120000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "RUNTIMEKERNELAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "RUNTIMEKERNELAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "RUNTIMEKERNELAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "kernel-quota-registry"
+        ]
+      }
+    },
+    {
+      "id": "agent.event_mesh.v1",
+      "name": "EventMeshAgent",
+      "version": "1.0.0",
+      "responsibility": "Operates event backbone — taxonomy, store, router, replay, DLQ, and observability for Event Intelligence Mesh (System 23).",
+      "dependencies": [
+        "system-23-event-intelligence-mesh",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 90000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "EVENTMESHAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "EVENTMESHAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "EVENTMESHAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "event-store"
+        ]
+      }
+    },
+    {
+      "id": "agent.knowledge_graph.v1",
+      "name": "KnowledgeGraphAgent",
+      "version": "1.0.0",
+      "responsibility": "Manages schema-governed graph — transactions, enrichment, reasoning, provenance for Knowledge Graph Intelligence (System 24).",
+      "dependencies": [
+        "system-24-knowledge-graph-intelligence",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-13-content-quality-eeat-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 120000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "KNOWLEDGEGRAPHAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "KNOWLEDGEGRAPHAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "KNOWLEDGEGRAPHAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "graph-transaction-lock"
+        ]
+      }
+    },
+    {
+      "id": "agent.self_evolution.v1",
+      "name": "SelfEvolutionAgent",
+      "version": "1.0.0",
+      "responsibility": "Drives learning signals, agent ranking, optimization actions, and eval harness for Self-Evolution Engine (System 25).",
+      "dependencies": [
+        "system-25-self-evolution-engine",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-27-repository-cognition-engine"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 180000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "SELFEVOLUTIONAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "SELFEVOLUTIONAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "SELFEVOLUTIONAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "signal-store"
+        ]
+      }
+    },
+    {
+      "id": "agent.model_router.v1",
+      "name": "ModelRouterAgent",
+      "version": "1.0.0",
+      "responsibility": "Performs task classification, capability profiling, and multi-objective scoring for Model Intelligence Router (System 26).",
+      "dependencies": [
+        "system-26-model-intelligence-router",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 60000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "MODELROUTERAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "MODELROUTERAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "MODELROUTERAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "routing-budget"
+        ]
+      }
+    },
+    {
+      "id": "agent.repo_cognition.v1",
+      "name": "RepoCognitionAgent",
+      "version": "1.0.0",
+      "responsibility": "Executes AST analysis, symbol indexing, dependency graph construction, and impact analysis for Repository Cognition Engine (System 27).",
+      "dependencies": [
+        "system-27-repository-cognition-engine",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-01-secure-tool-action-wrapping"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 120000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "REPOCOGNITIONAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "REPOCOGNITIONAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "REPOCOGNITIONAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "symbol-index"
+        ]
+      }
+    },
+    {
+      "id": "agent.durable_workflow.v1",
+      "name": "DurableWorkflowAgent",
+      "version": "1.0.0",
+      "responsibility": "Manages checkpointed workflows, human gates, retry, rollback, and close phase for Durable Workflow Engine (System 28).",
+      "dependencies": [
+        "system-28-durable-workflow-engine",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 300000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": false,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": [
+            "agent.engineering.v1"
+          ]
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "DURABLEWORKFLOWAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "DURABLEWORKFLOWAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "DURABLEWORKFLOWAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": false,
+        "maxConcurrency": 1,
+        "requiresOrderingKey": true,
+        "guardedResources": [
+          "workflow-checkpoint-store"
+        ]
+      }
+    },
+    {
+      "id": "agent.execution_intelligence.v1",
+      "name": "ExecutionIntelligenceAgent",
+      "version": "1.0.0",
+      "responsibility": "Implements agent loop hooks, tool-call repair, tool planning, and cancellation for Execution Intelligence (System 29).",
+      "dependencies": [
+        "system-29-execution-intelligence",
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-01-secure-tool-action-wrapping"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 90000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "EXECUTIONINTELLIGENCEAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "EXECUTIONINTELLIGENCEAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "EXECUTIONINTELLIGENCEAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "hook-registry"
+        ]
+      }
+    },
+    {
+      "id": "agent.context_intelligence.v1",
+      "name": "ContextIntelligenceAgent",
+      "version": "1.0.0",
+      "responsibility": "Manages compaction, context pruning, context engine protocol, and session branching for Context Intelligence (System 30).",
+      "dependencies": [
+        "system-30-context-intelligence",
+        "system-04-structured-operation-logging",
+        "system-07-persistent-memory-context",
+        "system-08-security-compliance-enforcement"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 60000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "CONTEXTINTELLIGENCEAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "CONTEXTINTELLIGENCEAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "CONTEXTINTELLIGENCEAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "compaction-manager"
+        ]
+      }
+    },
+    {
+      "id": "agent.adaptive_planning.v1",
+      "name": "AdaptivePlanningAgent",
+      "version": "1.0.0",
+      "responsibility": "Implements adaptive planning, steering queue, and follow-up messages for Adaptive Planning (System 31).",
+      "dependencies": [
+        "system-31-adaptive-planning",
+        "system-04-structured-operation-logging",
+        "system-07-persistent-memory-context",
+        "system-08-security-compliance-enforcement"
+      ],
+      "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+      "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+      "executionContract": {
+        "preconditions": [
+          "context.intent is present",
+          "systems.allowedSystems is non-empty"
+        ],
+        "postconditions": [
+          "deterministic result emitted",
+          "consumed systems declared"
+        ],
+        "timeoutMs": 90000,
+        "retryPolicy": {
+          "maxRetries": 2,
+          "backoffMs": [
+            1000,
+            3000
+          ],
+          "retryOn": [
+            "timeout",
+            "transient_dependency_error"
+          ]
+        },
+        "parallelizable": true,
+        "idempotent": true,
+        "synchronization": {
+          "mustRunAfter": [
+            "agent.planner.v2"
+          ],
+          "mustRunBefore": [
+            "agent.reviewer.v1"
+          ],
+          "exclusiveWith": []
+        },
+        "logging": {
+          "level": "info",
+          "includeCorrelationId": true,
+          "includeSystemBindings": true
+        },
+        "failureModes": [
+          {
+            "code": "ADAPTIVEPLANNINGAGENT_TIMEOUT",
+            "severity": "medium",
+            "description": "Execution timed out."
+          },
+          {
+            "code": "ADAPTIVEPLANNINGAGENT_PRECONDITION",
+            "severity": "high",
+            "description": "Precondition failed."
+          },
+          {
+            "code": "ADAPTIVEPLANNINGAGENT_CONTRACT",
+            "severity": "high",
+            "description": "Contract violation detected."
+          }
+        ]
+      },
+      "parallel": {
+        "safe": true,
+        "maxConcurrency": 4,
+        "requiresOrderingKey": false,
+        "guardedResources": [
+          "steering-queue"
+        ]
+      }
+    }
+  ],
+  "globalConflictRules": {
+    "forbiddenParallelPairs": [
+      [
+        "agent.reviewer.v1",
+        "agent.engineering.v1"
+      ],
+      [
+        "agent.reviewer.v1",
+        "agent.design.v1"
+      ],
+      [
+        "agent.ui_figma.v1",
+        "agent.engineering.v1"
+      ],
+      [
+        "agent.durable_workflow.v1",
+        "agent.engineering.v1"
+      ],
+      [
+        "agent.reviewer.v1",
+        "agent.runtime_kernel.v1"
+      ],
+      [
+        "agent.reviewer.v1",
+        "agent.self_evolution.v1"
+      ]
+    ],
+    "requiredTerminalSequence": [
+      "agent.planner.v2",
+      "implementation_agents",
+      "agent.reviewer.v1",
+      "agent.memory.v1",
+      "agent.durable_workflow.v1"
+    ]
+  }
+}

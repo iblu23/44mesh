@@ -1,0 +1,64 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "step-11-styleguide.schema.json",
+    "title": "StyleGuide",
+    "type": "object",
+    "required": ["metadata", "tokens", "components", "usageRules"],
+    "properties": {
+        "metadata": {
+            "type": "object",
+            "required": ["version", "authors", "date", "owner"],
+            "properties": {
+                "version": { "type": "string" },
+                "authors": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+                "date": { "type": "string", "format": "date" },
+                "owner": { "type": "string" }
+            },
+            "additionalProperties": false
+        },
+        "tokens": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["tokenId", "category", "value", "source"],
+                "properties": {
+                    "tokenId": { "type": "string" },
+                    "category": {
+                        "type": "string",
+                        "enum": ["color", "spacing", "typography", "motion", "radius", "shadow"]
+                    },
+                    "value": { "type": ["string", "number"] },
+                    "source": { "type": "string" }
+                },
+                "additionalProperties": false
+            }
+        },
+        "components": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["componentId", "tokenRefs", "status"],
+                "properties": {
+                    "componentId": { "type": "string" },
+                    "tokenRefs": { "type": "array", "items": { "type": "string" } },
+                    "status": { "type": "string", "enum": ["ready", "draft", "deprecated"] }
+                },
+                "additionalProperties": false
+            }
+        },
+        "usageRules": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["ruleId", "description", "severity"],
+                "properties": {
+                    "ruleId": { "type": "string" },
+                    "description": { "type": "string" },
+                    "severity": { "type": "string", "enum": ["info", "warning", "error"] }
+                },
+                "additionalProperties": false
+            }
+        }
+    },
+    "additionalProperties": false
+}

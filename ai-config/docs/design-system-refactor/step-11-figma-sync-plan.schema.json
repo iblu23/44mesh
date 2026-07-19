@@ -1,0 +1,60 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "step-11-figma-sync-plan.schema.json",
+    "title": "FigmaSyncPlan",
+    "type": "object",
+    "required": ["metadata", "mapping", "syncJobs", "conflictPolicy"],
+    "properties": {
+        "metadata": {
+            "type": "object",
+            "required": ["version", "owner", "tooling"],
+            "properties": {
+                "version": { "type": "string" },
+                "owner": { "type": "string" },
+                "tooling": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+            },
+            "additionalProperties": false
+        },
+        "mapping": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["tokenId", "figmaVariable", "codePath"],
+                "properties": {
+                    "tokenId": { "type": "string" },
+                    "figmaVariable": { "type": "string" },
+                    "codePath": { "type": "string" }
+                },
+                "additionalProperties": false
+            }
+        },
+        "syncJobs": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["jobId", "direction", "schedule", "validator"],
+                "properties": {
+                    "jobId": { "type": "string" },
+                    "direction": {
+                        "type": "string",
+                        "enum": ["code-to-figma", "figma-to-code", "bi-directional"]
+                    },
+                    "schedule": { "type": "string" },
+                    "validator": { "type": "string" }
+                },
+                "additionalProperties": false
+            }
+        },
+        "conflictPolicy": {
+            "type": "object",
+            "required": ["sourceOfTruth", "resolutionWindowHours", "escalationOwner"],
+            "properties": {
+                "sourceOfTruth": { "type": "string", "enum": ["code", "figma", "hybrid"] },
+                "resolutionWindowHours": { "type": "integer", "minimum": 1 },
+                "escalationOwner": { "type": "string" }
+            },
+            "additionalProperties": false
+        }
+    },
+    "additionalProperties": false
+}

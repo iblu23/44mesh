@@ -1,0 +1,160 @@
+version: 1
+updatedAt: 2026-04-07
+
+CICDPipelines:
+    quality-gates:
+        purpose: PR and push quality enforcement
+        triggers:
+            pull_request:
+                branches: [main, develop]
+            push:
+                branches: [main, develop]
+            workflow_dispatch: {}
+        stages:
+            - name: setup
+              steps:
+                  - uses: actions/checkout@v4
+                  - uses: actions/setup-node@v4
+                    with:
+                        node-version: 20
+                        cache: npm
+                  - run: npm ci
+            - name: static-analysis
+              steps:
+                  - run: npm run lint
+                  - run: npm run typecheck
+                  - run: npm run tokens:validate
+                  - run: npm run primitives:validate
+            - name: unit-integration
+              steps:
+                  - run: npm run test:coverage
+            - name: visual-regression
+              steps:
+                  - run: npx playwright test tests/desktop-visual-regression.spec.ts --reporter=line
+            - name: accessibility
+              steps:
+                  - run: npx playwright test tests/accessibility-smoke.spec.ts --reporter=line
+            - name: build
+              steps:
+                  - run: npm run build
+
+    performance-budgets:
+        purpose: Bundle and Core Web Vitals budget enforcement
+        triggers:
+            pull_request:
+                branches: [main, develop]
+            push:
+                branches: [main]
+        stages:
+            - name: bundle-budget
+              steps:
+                  - run: npm run check:bundle:ci
+            - name: lighthouse-budget
+              matrix:
+                  device: [desktop, mobile]
+                  route:
+                      - path: /
+                        lcp: 1400
+                      - path: /services
+                        lcp: 1800
+                      - path: /contact
+                        lcp: 1800
+                      - path: /konsultacja
+                        lcp: 1800
+              steps:
+                  - run: npm run build
+                  - run: npm run start -- --port 3001 &
+                  - run: |
+                        for i in {1..60}; do
+                          if curl -fsS "http://127.0.0.1:3001" >/dev/null; then
+                            break
+                          fi
+                          sleep 2
+                        done
+                  - run: npm install -g @lhci/cli@0.15.x
+                  - run: |
+                        PRESET=""
+                        if [ "${{ matrix.device }}" = "desktop" ]; then
+                          PRESET="--settings.preset=desktop"
+                        fi
+
+                        lhci collect \
+                          --url="http://127.0.0.1:3001${{ matrix.route.path }}" \
+                          --numberOfRuns=1 \
+                          --settings.chromeFlags="--no-sandbox --headless" \
+                          --settings.emulatedFormFactor="${{ matrix.device }}" \
+                          $PRESET
+                  - run: |
+                        node scripts/ci/assert-lighthouse-budgets.mjs \
+                          --dir .lighthouseci \
+                          --route "${{ matrix.route.path }}" \
+                          --formFactor "${{ matrix.device }}" \
+                          --lcp "${{ matrix.route.lcp }}" \
+                          --inp "150" \
+                          --cls "0.05" \
+                          --ttfb "800"
+
+    automated-release:
+        purpose: Versioning, changelog generation, package publishing, and deployment
+        triggers:
+            push:
+                branches: [main]
+            workflow_dispatch: {}
+        env:
+            NODE_AUTH_TOKEN: '${{ secrets.NPM_TOKEN }}'
+            GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}'
+            PUBLISH_NPM: 'false'
+            DEPLOY_ENABLED: 'false'
+        stages:
+            - name: verify-release-gates
+              steps:
+                  - run: node scripts/ci/step10-run-quality-gates.mjs --ci
+                  - run: node scripts/ci/step10-run-performance-gates.mjs --ci
+                  - run: npm run build
+                  - run: npm run start -- --port 3001 &
+                  - run: |
+                        for i in {1..60}; do
+                          if curl -fsS "http://127.0.0.1:3001" >/dev/null; then
+                            break
+                          fi
+                          sleep 2
+                        done
+                  - run: npm install -g @lhci/cli@0.15.x
+                  - run: |
+                        lhci collect \
+                          --url="http://127.0.0.1:3001/" \
+                          --numberOfRuns=1 \
+                          --settings.chromeFlags="--no-sandbox --headless" \
+                          --settings.emulatedFormFactor="desktop" \
+                          --settings.preset=desktop
+                  - run: |
+                        node scripts/ci/assert-lighthouse-budgets.mjs \
+                          --dir .lighthouseci \
+                          --route "/" \
+                          --formFactor "desktop" \
+                          --lcp "1400" \
+                          --inp "150" \
+                          --cls "0.05" \
+                          --ttfb "800"
+            - name: compute-version-and-notes
+              steps:
+                  - run: node scripts/ci/step10-release-automation.mjs --ci --write-changelog --apply-version --create-tag --github-env
+            - name: detect-publishability
+              steps:
+                  - run: |
+                        node -e "const p=require('./package.json'); console.log(p.private ? 'PACKAGE_PUBLISHABLE=false' : 'PACKAGE_PUBLISHABLE=true')" >> "$GITHUB_ENV"
+            - name: publish
+              if: ${{ env.PUBLISH_NPM == 'true' && env.PACKAGE_PUBLISHABLE == 'true' }}
+              steps:
+                  - run: npm publish --dry-run
+                  - run: npm publish --access public
+            - name: deploy
+              if: ${{ env.DEPLOY_ENABLED == 'true' }}
+              steps:
+                  - run: npm run deploy
+            - name: github-release
+              steps:
+                  - run: |
+                        gh release create "${RELEASE_TAG}" \
+                          --title "${RELEASE_TAG}" \
+                          --notes-file "release-notes/${RELEASE_VERSION}.md"

@@ -1,0 +1,58 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "step": 11,
+    "name": "Designer Handoff and Documentation",
+    "objective": "Generate production-ready handoff artifacts with deterministic structure, traceability, and design-dev interoperability.",
+    "inputs": [
+        "step-1-folder-structure.md",
+        "step-3-design-tokens-theming.md",
+        "step-4-primitive-catalog.json",
+        "step-5-core-component-specs.json",
+        "step-8-roadmap.json",
+        "step-9-test-plan.json",
+        "step-10-quality-gates.json"
+    ],
+    "stages": [
+        {
+            "id": "s11-1",
+            "name": "Artifact bootstrap",
+            "owner": "DesignSystemOwner",
+            "promptTemplate": "Create StyleGuide, HandoffDocs, FigmaSyncPlan, and CollaborationCadence payloads using step-11 schemas and interfaces.",
+            "outputs": ["step-11-artifacts.example.json"]
+        },
+        {
+            "id": "s11-2",
+            "name": "Schema validation",
+            "owner": "FrontendTechLead",
+            "promptTemplate": "Validate all Step 11 payloads against JSON Schema and report field-level failures.",
+            "outputs": ["validation-report.json"]
+        },
+        {
+            "id": "s11-3",
+            "name": "Cross-reference binding",
+            "owner": "DesignOps",
+            "promptTemplate": "Bind token references in StyleGuide to component and primitive IDs used in Step 5 and Step 4.",
+            "outputs": ["traceability-map.json"]
+        },
+        {
+            "id": "s11-4",
+            "name": "Handoff release",
+            "owner": "EngineeringManager",
+            "promptTemplate": "Publish artifacts, assign owners, and schedule cadence checkpoints.",
+            "outputs": ["handoff-release-note.md"]
+        }
+    ],
+    "acceptanceCriteria": [
+        "All four Step 11 artifacts validate successfully.",
+        "All token references resolve to known token IDs.",
+        "All component references resolve to Step 5 component IDs.",
+        "All handoff runbooks define owner, trigger, and fallback path."
+    ],
+    "errorHandling": {
+        "schemaFailure": "Reject artifact, return field path and expected type.",
+        "unresolvedReference": "Mark artifact status blocked and open owner-assigned remediation task.",
+        "cadenceConflict": "Escalate to EngineeringManager and update CollaborationCadence within 48h."
+    }
+}

@@ -1,0 +1,30 @@
+{
+  ".github": {
+    "files": 7,
+    "words": 5673
+  },
+  ".agents": {
+    "files": 7,
+    "words": 2005
+  },
+  ".kilocode": {
+    "files": 9,
+    "words": 3123
+  },
+  ".continue": {
+    "files": 1,
+    "words": 1133
+  },
+  "drizzle": {
+    "files": 0,
+    "words": 0
+  },
+  "scripts": {
+    "files": 54,
+    "words": 22776
+  },
+  "public": {
+    "files": 243,
+    "words": 1058178
+  }
+}

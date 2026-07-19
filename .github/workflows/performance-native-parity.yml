@@ -1,0 +1,136 @@
+name: Performance Native Parity
+
+on:
+    workflow_dispatch:
+        inputs:
+            run_edge_native:
+                description: 'Run native Edge parity lane'
+                required: true
+                default: true
+                type: boolean
+            run_samsung_native:
+                description: 'Run Samsung real-device parity lane'
+                required: true
+                default: false
+                type: boolean
+    pull_request:
+        branches: [main]
+
+permissions:
+    contents: read
+
+env:
+    NODE_VERSION: '20'
+    APP_PORT: '3011'
+
+jobs:
+    edge-native-parity:
+        if: |
+            (github.event_name == 'workflow_dispatch' && inputs.run_edge_native) ||
+            (github.event_name == 'pull_request' && vars.ENABLE_NATIVE_EDGE_PARITY == 'true')
+        runs-on: windows-latest
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Install Playwright browsers
+              run: npx playwright install --with-deps chromium
+
+            - name: Build
+              run: npm run build
+
+            - name: Start app server
+              shell: pwsh
+              run: |
+                  $process = Start-Process -FilePath "npm.cmd" -ArgumentList "run","start","--","--port",$env:APP_PORT -PassThru
+                  "EDGE_SERVER_PID=$($process.Id)" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+            - name: Wait for app
+              shell: pwsh
+              run: |
+                  for ($i = 0; $i -lt 60; $i++) {
+                    try {
+                      Invoke-WebRequest -Uri "http://127.0.0.1:$env:APP_PORT" -UseBasicParsing | Out-Null
+                      exit 0
+                    } catch {
+                      Start-Sleep -Seconds 2
+                    }
+                  }
+                  Write-Error "App server did not become ready in time"
+                  exit 1
+
+            - name: Run native Edge performance matrix
+              shell: pwsh
+              run: |
+                  $env:PLAYWRIGHT_BASE_URL = "http://127.0.0.1:$env:APP_PORT"
+                  npx playwright test tests/performance-matrix.spec.ts -c playwright.native.parity.config.ts --project=msedge-native
+
+            - name: Upload native Edge report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-native-edge
+                  path: playwright-report
+                  retention-days: 14
+
+            - name: Stop app server
+              if: always()
+              shell: pwsh
+              run: |
+                  if ($env:EDGE_SERVER_PID) {
+                    Stop-Process -Id $env:EDGE_SERVER_PID -Force -ErrorAction SilentlyContinue
+                  }
+
+    samsung-native-parity:
+        if: |
+            (github.event_name == 'workflow_dispatch' && inputs.run_samsung_native) ||
+            (github.event_name == 'pull_request' && vars.ENABLE_NATIVE_SAMSUNG_PARITY == 'true')
+        runs-on: [self-hosted, linux, x64, samsung-device]
+        env:
+            PLAYWRIGHT_BASE_URL: ${{ vars.NATIVE_PARITY_BASE_URL }}
+            PLAYWRIGHT_SAMSUNG_WS_ENDPOINT: ${{ secrets.PLAYWRIGHT_SAMSUNG_WS_ENDPOINT }}
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Validate Samsung parity env
+              run: |
+                  if [ -z "${PLAYWRIGHT_BASE_URL}" ]; then
+                    echo "NATIVE_PARITY_BASE_URL repository variable is required."
+                    exit 1
+                  fi
+                  if [ -z "${PLAYWRIGHT_SAMSUNG_WS_ENDPOINT}" ]; then
+                    echo "PLAYWRIGHT_SAMSUNG_WS_ENDPOINT secret is required."
+                    exit 1
+                  fi
+
+            - name: Run Samsung real-device performance matrix
+              run: |
+                  npx playwright test tests/performance-matrix.spec.ts -c playwright.native.parity.config.ts --project=samsung-real-device
+
+            - name: Upload Samsung native report
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: playwright-native-samsung
+                  path: playwright-report
+                  retention-days: 14

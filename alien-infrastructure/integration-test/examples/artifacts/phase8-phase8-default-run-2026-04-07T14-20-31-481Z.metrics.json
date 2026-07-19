@@ -1,0 +1,63 @@
+{
+  "test_id": "phase8-default-run",
+  "timestamp": "2026-04-07T14:20:31.481Z",
+  "metrics": [
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.479Z",
+      "task_type": "ui",
+      "count": 2,
+      "throughput_per_second": 7.52,
+      "latency": {
+        "min_ms": 251,
+        "p50_ms": 251,
+        "p95_ms": 266,
+        "p99_ms": 266,
+        "max_ms": 266,
+        "mean_ms": 259
+      },
+      "error_rate": 0.5,
+      "resource_utilization": {
+        "memory_peak_mb": 53,
+        "cpu_mean_percent": 35
+      }
+    },
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.480Z",
+      "task_type": "api",
+      "count": 3,
+      "throughput_per_second": 5.99,
+      "latency": {
+        "min_ms": 77,
+        "p50_ms": 132,
+        "p95_ms": 827.7383523443646,
+        "p99_ms": 827.7383523443646,
+        "max_ms": 827.7383523443646,
+        "mean_ms": 346
+      },
+      "error_rate": 0,
+      "resource_utilization": {
+        "memory_peak_mb": 102,
+        "cpu_mean_percent": 57
+      }
+    },
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.480Z",
+      "task_type": "seo",
+      "count": 2,
+      "throughput_per_second": 5.39,
+      "latency": {
+        "min_ms": 314,
+        "p50_ms": 314,
+        "p95_ms": 371,
+        "p99_ms": 371,
+        "max_ms": 371,
+        "mean_ms": 343
+      },
+      "error_rate": 0,
+      "resource_utilization": {
+        "memory_peak_mb": 139,
+        "cpu_mean_percent": 57
+      }
+    }
+  ]
+}

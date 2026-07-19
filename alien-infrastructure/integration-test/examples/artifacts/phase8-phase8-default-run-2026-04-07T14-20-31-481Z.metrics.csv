@@ -1,0 +1,4 @@
+timestamp,task_type,count,throughput_per_sec,latency_min_ms,latency_p50_ms,latency_p95_ms,latency_p99_ms,latency_max_ms,latency_mean_ms,error_rate,memory_peak_mb,cpu_mean_percent
+2026-04-07T14:20:31.479Z,ui,2,7.52,251,251,266,266,266,259,0.5000,53,35
+2026-04-07T14:20:31.480Z,api,3,5.99,77,132,827.7383523443646,827.7383523443646,827.7383523443646,346,0.0000,102,57
+2026-04-07T14:20:31.480Z,seo,2,5.39,314,314,371,371,371,343,0.0000,139,57

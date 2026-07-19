@@ -1,0 +1,180 @@
+{
+  "test_id": "phase8-default-run",
+  "timestamp": "2026-04-07T14:20:31.481Z",
+  "total_entries": 7,
+  "logs": [
+    {
+      "timestamp_iso": "2026-04-07T14:20:30.968Z",
+      "phase": "execute",
+      "task_id": "api-002",
+      "task_type": "api",
+      "status": "passed",
+      "duration_ms": 78,
+      "latency_ms": 77,
+      "resource_usage": {
+        "memory_mb": 63,
+        "cpu_percent": 56
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "PerformanceAgent",
+        "systems": [
+          "System 10",
+          "System 4",
+          "System 5"
+        ]
+      },
+      "trace_id": "trace-1775571630890-d1aigmx6a",
+      "correlation_id": "corr-1775571630890",
+      "event_id": "evt-1775571630890-w5scosx3l"
+    },
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.103Z",
+      "phase": "execute",
+      "task_id": "api-003",
+      "task_type": "api",
+      "status": "passed",
+      "duration_ms": 132,
+      "latency_ms": 132,
+      "resource_usage": {
+        "memory_mb": 102,
+        "cpu_percent": 50
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "PerformanceAgent",
+        "systems": [
+          "System 10",
+          "System 4",
+          "System 5"
+        ]
+      },
+      "trace_id": "trace-1775571630971-fagds5hnt",
+      "correlation_id": "corr-1775571630971",
+      "event_id": "evt-1775571630971-ewldqbj27"
+    },
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.142Z",
+      "phase": "execute",
+      "task_id": "ui-001",
+      "task_type": "ui",
+      "status": "passed",
+      "duration_ms": 252,
+      "latency_ms": 251,
+      "resource_usage": {
+        "memory_mb": 53,
+        "cpu_percent": 37
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "MicrointeractionOptimizer",
+        "systems": [
+          "System 11",
+          "System 18"
+        ]
+      },
+      "trace_id": "trace-1775571630889-b6hf3t7l4",
+      "correlation_id": "corr-1775571630889",
+      "event_id": "evt-1775571630889-y4jjps5r8"
+    },
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.156Z",
+      "phase": "execute",
+      "task_id": "ui-002",
+      "task_type": "ui",
+      "status": "failed",
+      "duration_ms": 266,
+      "latency_ms": 266,
+      "resource_usage": {
+        "memory_mb": 50,
+        "cpu_percent": 33
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "MicrointeractionOptimizer",
+        "systems": [
+          "System 11",
+          "System 18"
+        ]
+      },
+      "trace_id": "trace-1775571630890-n5lx4o4ts",
+      "correlation_id": "corr-1775571630890",
+      "event_id": "evt-1775571630890-3y4e79gu8"
+    },
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.391Z",
+      "phase": "execute",
+      "task_id": "api-001",
+      "task_type": "api",
+      "status": "passed",
+      "duration_ms": 501,
+      "latency_ms": 827.7383523443646,
+      "resource_usage": {
+        "memory_mb": 60,
+        "cpu_percent": 64
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "PerformanceAgent",
+        "systems": [
+          "System 10",
+          "System 4",
+          "System 5"
+        ]
+      },
+      "trace_id": "trace-1775571630890-4hi3048wj",
+      "correlation_id": "corr-1775571630890",
+      "event_id": "evt-1775571630890-6m7znflvt"
+    },
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.459Z",
+      "phase": "execute",
+      "task_id": "seo-002",
+      "task_type": "seo",
+      "status": "passed",
+      "duration_ms": 314,
+      "latency_ms": 314,
+      "resource_usage": {
+        "memory_mb": 139,
+        "cpu_percent": 56
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "KeywordStrategist",
+        "systems": [
+          "System 9",
+          "System 14",
+          "System 15"
+        ]
+      },
+      "trace_id": "trace-1775571631144-8nn8dcrta",
+      "correlation_id": "corr-1775571631144",
+      "event_id": "evt-1775571631144-4wef4mz8p"
+    },
+    {
+      "timestamp_iso": "2026-04-07T14:20:31.475Z",
+      "phase": "execute",
+      "task_id": "seo-001",
+      "task_type": "seo",
+      "status": "passed",
+      "duration_ms": 371,
+      "latency_ms": 371,
+      "resource_usage": {
+        "memory_mb": 126,
+        "cpu_percent": 58
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "KeywordStrategist",
+        "systems": [
+          "System 9",
+          "System 14",
+          "System 15"
+        ]
+      },
+      "trace_id": "trace-1775571631103-dnl7ujrm7",
+      "correlation_id": "corr-1775571631103",
+      "event_id": "evt-1775571631103-h68e6fptm"
+    }
+  ]
+}

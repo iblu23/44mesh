@@ -1,0 +1,310 @@
+{
+  "test_id": "hermes-cross-subsystem-v1",
+  "environment": "staging",
+  "deterministic_seed": 1337,
+  "concurrency_limit": 3,
+  "timeout_per_task_sec": 30,
+  "total_timeout_sec": 300,
+  "reviewer_mode": "full",
+  "archive_output_dir": "./alien-infrastructure/integration-test/examples/hermes-artifacts",
+  "tasks": [
+    {
+      "task_id": "hermes-plugin-skill-001",
+      "task_type": "plugin_skill",
+      "deterministic_seed": 1001,
+      "latency_mean_ms": 120,
+      "latency_stddev_ms": 40,
+      "failure_rate": 0.03,
+      "description": "PluginManager discovers curator plugin, fires preSkillCreate hook, skill created via SkillManageTool",
+      "payload": {
+        "plugin_source": "user",
+        "hook_type": "preSkillCreate",
+        "skill_name": "surgical-protocol-validator",
+        "approval_gate": "staged"
+      }
+    },
+    {
+      "task_id": "hermes-plugin-skill-002",
+      "task_type": "plugin_skill",
+      "deterministic_seed": 1002,
+      "latency_mean_ms": 130,
+      "latency_stddev_ms": 45,
+      "failure_rate": 0.04,
+      "description": "Plugin hook postSkillCreate modifies skill metadata after curation",
+      "payload": {
+        "plugin_source": "project",
+        "hook_type": "postSkillCreate",
+        "skill_name": "patient-intake-form",
+        "approval_gate": "auto"
+      }
+    },
+    {
+      "task_id": "hermes-plugin-skill-003",
+      "task_type": "plugin_skill",
+      "deterministic_seed": 1003,
+      "latency_mean_ms": 110,
+      "latency_stddev_ms": 35,
+      "failure_rate": 0.02,
+      "description": "Plugin from pip entry point registers medical-vocabulary tool",
+      "payload": {
+        "plugin_source": "pip",
+        "hook_type": "preToolCall",
+        "skill_name": "icd-10-lookup",
+        "approval_gate": "staged"
+      }
+    },
+    {
+      "task_id": "hermes-memory-context-001",
+      "task_type": "memory_context",
+      "deterministic_seed": 2001,
+      "latency_mean_ms": 100,
+      "latency_stddev_ms": 30,
+      "failure_rate": 0.02,
+      "description": "Inject frozen MEMORY.md + USER.md, FTS5 search retrieves 8 relevant entries, compressor reduces 40% tokens",
+      "payload": {
+        "snapshot_source": "MEMORY.md",
+        "tokenizer": "porter unicode61",
+        "fts5_query": "patient surgical protocol rhinoplasty",
+        "cache_strategy": "ephemeral"
+      }
+    },
+    {
+      "task_id": "hermes-memory-context-002",
+      "task_type": "memory_context",
+      "deterministic_seed": 2002,
+      "latency_mean_ms": 95,
+      "latency_stddev_ms": 28,
+      "failure_rate": 0.03,
+      "description": "MemoryTool add with PII scan, consolidation merges topic duplicates",
+      "payload": {
+        "operation": "add",
+        "pii_scan": true,
+        "consolidation_mode": "topic-aware",
+        "cache_strategy": "breakpoint"
+      }
+    },
+    {
+      "task_id": "hermes-memory-context-003",
+      "task_type": "memory_context",
+      "deterministic_seed": 2003,
+      "latency_mean_ms": 105,
+      "latency_stddev_ms": 32,
+      "failure_rate": 0.02,
+      "description": "SessionStore lineage tracking with gzip compression fallback to LRU",
+      "payload": {
+        "operation": "replace",
+        "compression": "gzip",
+        "fallback": "lru-memory",
+        "cache_strategy": "continuous"
+      }
+    },
+    {
+      "task_id": "hermes-mcp-routing-001",
+      "task_type": "mcp_routing",
+      "deterministic_seed": 3001,
+      "latency_mean_ms": 120,
+      "latency_stddev_ms": 40,
+      "failure_rate": 0.05,
+      "description": "Catalog resolves Trusted-tier server, provider router routes to Anthropic, mcp tool executes successfully",
+      "payload": {
+        "trust_tier": "Trusted",
+        "transport": "stdio",
+        "provider": "anthropic",
+        "tool_filter": "medical-safe"
+      }
+    },
+    {
+      "task_id": "hermes-mcp-routing-002",
+      "task_type": "mcp_routing",
+      "deterministic_seed": 3002,
+      "latency_mean_ms": 130,
+      "latency_stddev_ms": 45,
+      "failure_rate": 0.06,
+      "description": "MCP over HTTP transport with OAuth PKCE flow, credential pool round-robin",
+      "payload": {
+        "trust_tier": "Verified",
+        "transport": "http",
+        "provider": "openai",
+        "auth": "oauth-pkce",
+        "pool_strategy": "round-robin"
+      }
+    },
+    {
+      "task_id": "hermes-mcp-routing-003",
+      "task_type": "mcp_routing",
+      "deterministic_seed": 3003,
+      "latency_mean_ms": 125,
+      "latency_stddev_ms": 42,
+      "failure_rate": 0.07,
+      "description": "MCP server bidirectional: ALIEN MCP server exposes 10 tools to external clients",
+      "payload": {
+        "direction": "bidirectional",
+        "tools_exposed": 10,
+        "mtls": true,
+        "transport": "stdio"
+      }
+    },
+    {
+      "task_id": "hermes-cron-messaging-001",
+      "task_type": "cron_messaging",
+      "deterministic_seed": 4001,
+      "latency_mean_ms": 95,
+      "latency_stddev_ms": 30,
+      "failure_rate": 0.04,
+      "description": "Cron matches daily schedule, delivers summary via Telegram with HMAC-SHA256",
+      "payload": {
+        "cron_expr": "0 9 * * *",
+        "platform": "telegram",
+        "hmac": true,
+        "prompt_template": "daily-summary"
+      }
+    },
+    {
+      "task_id": "hermes-cron-messaging-002",
+      "task_type": "cron_messaging",
+      "deterministic_seed": 4002,
+      "latency_mean_ms": 100,
+      "latency_stddev_ms": 35,
+      "failure_rate": 0.05,
+      "description": "Webhook trigger with prompt interpolation, delivery to Slack",
+      "payload": {
+        "trigger": "webhook",
+        "platform": "slack",
+        "hmac": true,
+        "prompt_interpolation": true
+      }
+    },
+    {
+      "task_id": "hermes-cron-messaging-003",
+      "task_type": "cron_messaging",
+      "deterministic_seed": 4003,
+      "latency_mean_ms": 90,
+      "latency_stddev_ms": 28,
+      "failure_rate": 0.03,
+      "description": "SILENT pattern execution - job runs without notification, log only",
+      "payload": {
+        "cron_expr": "*/30 * * * *",
+        "platform": "local",
+        "silent_mode": true,
+        "script_injection": false
+      }
+    },
+    {
+      "task_id": "hermes-tool-discovery-001",
+      "task_type": "tool_discovery",
+      "deterministic_seed": 5001,
+      "latency_mean_ms": 105,
+      "latency_stddev_ms": 35,
+      "failure_rate": 0.03,
+      "description": "AutoDiscovery scans alien-agents/, finds 15 tools, all pass service gating",
+      "payload": {
+        "scan_dirs": [
+          "alien-agents/",
+          "alien-infrastructure/"
+        ],
+        "service_gate": true,
+        "rpc_bridge": true
+      }
+    },
+    {
+      "task_id": "hermes-tool-discovery-002",
+      "task_type": "tool_discovery",
+      "deterministic_seed": 5002,
+      "latency_mean_ms": 110,
+      "latency_stddev_ms": 38,
+      "failure_rate": 0.04,
+      "description": "ToolRegistry with manual registration, parallel execution via RPCToolBridge",
+      "payload": {
+        "registration_mode": "manual",
+        "parallel_calls": true,
+        "max_concurrent": 4
+      }
+    },
+    {
+      "task_id": "hermes-acp-tool-001",
+      "task_type": "acp_tool",
+      "deterministic_seed": 6001,
+      "latency_mean_ms": 75,
+      "latency_stddev_ms": 25,
+      "failure_rate": 0.03,
+      "description": "ACP server receives searchCode command via stdio, path guard passes, results returned",
+      "payload": {
+        "transport": "stdio",
+        "command": "searchCode",
+        "query": "MemoryInjector",
+        "path_guard": true
+      }
+    },
+    {
+      "task_id": "hermes-acp-tool-002",
+      "task_type": "acp_tool",
+      "deterministic_seed": 6002,
+      "latency_mean_ms": 80,
+      "latency_stddev_ms": 28,
+      "failure_rate": 0.02,
+      "description": "ACP diff command via WebSocket, SlashCompletion resolves /memory command",
+      "payload": {
+        "transport": "ws",
+        "command": "diff",
+        "slash_completion": "/memory",
+        "path_guard": true
+      }
+    },
+    {
+      "task_id": "hermes-full-lifecycle-001",
+      "task_type": "full_lifecycle",
+      "deterministic_seed": 7001,
+      "latency_mean_ms": 215,
+      "latency_stddev_ms": 70,
+      "failure_rate": 0.08,
+      "description": "End-to-end: Telegram input -> Router -> Context compress -> Memory retrieve -> Plugin hooks -> MCP tool -> Cron check -> Response",
+      "payload": {
+        "input_platform": "telegram",
+        "provider": "anthropic",
+        "context_strategy": "ephemeral",
+        "memory_op": "search",
+        "plugin_hooks": [
+          "preToolCall",
+          "postToolCall"
+        ],
+        "mcp_tool": "search-procedures",
+        "cron_check": true
+      }
+    },
+    {
+      "task_id": "hermes-full-lifecycle-002",
+      "task_type": "full_lifecycle",
+      "deterministic_seed": 7002,
+      "latency_mean_ms": 220,
+      "latency_stddev_ms": 75,
+      "failure_rate": 0.09,
+      "description": "Full lifecycle with Webhook trigger, OpenAI provider, breakpoint caching, tool discovery",
+      "payload": {
+        "input_platform": "webhook",
+        "provider": "openai",
+        "context_strategy": "breakpoint",
+        "memory_op": "add",
+        "plugin_hooks": [
+          "preResponse"
+        ],
+        "tool_discovery": true
+      }
+    },
+    {
+      "task_id": "hermes-full-lifecycle-003",
+      "task_type": "full_lifecycle",
+      "deterministic_seed": 7003,
+      "latency_mean_ms": 225,
+      "latency_stddev_ms": 78,
+      "failure_rate": 0.1,
+      "description": "Full lifecycle with Discord input, provider failover anthropic->openai, continuous caching",
+      "payload": {
+        "input_platform": "discord",
+        "provider": "failover",
+        "context_strategy": "continuous",
+        "memory_op": "replace",
+        "provider_failover": true
+      }
+    }
+  ]
+}

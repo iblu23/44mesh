@@ -1,0 +1,81 @@
+{
+  "id": "agent.engineering.v1",
+  "name": "EngineeringAgent",
+  "version": "1.0.0",
+  "responsibility": "Applies implementation changes using injected dependencies only.",
+  "dependencies": [
+    "system-01-secure-tool-action-wrapping",
+    "system-03-sub-agent-orchestration-engine",
+    "system-04-structured-operation-logging",
+    "system-05-validation-pipeline",
+    "system-08-security-compliance-enforcement",
+    "system-10-core-web-vitals-performance-optimizer"
+  ],
+  "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+  "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+  "executionContract": {
+    "preconditions": [
+      "context.intent is present",
+      "systems.allowedSystems is non-empty"
+    ],
+    "postconditions": [
+      "deterministic result emitted",
+      "consumed systems declared"
+    ],
+    "timeoutMs": 180000,
+    "retryPolicy": {
+      "maxRetries": 2,
+      "backoffMs": [
+        1000,
+        3000
+      ],
+      "retryOn": [
+        "timeout",
+        "transient_dependency_error"
+      ]
+    },
+    "parallelizable": true,
+    "idempotent": true,
+    "synchronization": {
+      "mustRunAfter": [
+        "agent.planner.v1"
+      ],
+      "mustRunBefore": [
+        "agent.reviewer.v1"
+      ],
+      "exclusiveWith": [
+        "agent.ui_figma.v1"
+      ]
+    },
+    "logging": {
+      "level": "info",
+      "includeCorrelationId": true,
+      "includeSystemBindings": true
+    },
+    "failureModes": [
+      {
+        "code": "ENGINEERINGAGENT_TIMEOUT",
+        "severity": "medium",
+        "description": "Execution timed out."
+      },
+      {
+        "code": "ENGINEERINGAGENT_PRECONDITION",
+        "severity": "high",
+        "description": "Precondition failed."
+      },
+      {
+        "code": "ENGINEERINGAGENT_CONTRACT",
+        "severity": "high",
+        "description": "Contract violation detected."
+      }
+    ]
+  },
+  "parallel": {
+    "safe": true,
+    "maxConcurrency": 4,
+    "requiresOrderingKey": false,
+    "guardedResources": [
+      "none"
+    ]
+  }
+}

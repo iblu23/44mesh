@@ -1,0 +1,43 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "ScriptLibrary": {
+        "localVerification": [
+            {
+                "name": "Step 10 quality gates",
+                "path": "scripts/ci/step10-run-quality-gates.mjs",
+                "command": "node scripts/ci/step10-run-quality-gates.mjs"
+            },
+            {
+                "name": "Step 10 release dry-run",
+                "path": "scripts/ci/step10-release-automation.mjs",
+                "command": "node scripts/ci/step10-release-automation.mjs"
+            },
+            {
+                "name": "Step 10 performance gates",
+                "path": "scripts/ci/step10-run-performance-gates.mjs",
+                "command": "node scripts/ci/step10-run-performance-gates.mjs"
+            }
+        ],
+        "ciIntegration": [
+            {
+                "name": "Quality gate check",
+                "command": "node scripts/ci/step10-run-quality-gates.mjs --ci"
+            },
+            {
+                "name": "Performance gate check",
+                "command": "node scripts/ci/step10-run-performance-gates.mjs --ci"
+            },
+            {
+                "name": "Release notes and changelog",
+                "command": "node scripts/ci/step10-release-automation.mjs --ci --write-changelog --apply-version --create-tag"
+            }
+        ],
+        "existingHelpersReferenced": [
+            "scripts/ci/assert-lighthouse-budgets.mjs",
+            "scripts/ci/guard-no-spinner-hotspots.mjs",
+            "scripts/check-bundle-size.ts"
+        ]
+    }
+}

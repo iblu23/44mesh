@@ -1,0 +1,65 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "step-11-collaboration-cadence.schema.json",
+    "title": "CollaborationCadence",
+    "type": "object",
+    "required": ["metadata", "rhythms", "artifactTimeline", "handoffRules"],
+    "properties": {
+        "metadata": {
+            "type": "object",
+            "required": ["version", "owner", "updatedAt"],
+            "properties": {
+                "version": { "type": "string" },
+                "owner": { "type": "string" },
+                "updatedAt": { "type": "string", "format": "date" }
+            },
+            "additionalProperties": false
+        },
+        "rhythms": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["meetingId", "frequency", "participants", "outcomes"],
+                "properties": {
+                    "meetingId": { "type": "string" },
+                    "frequency": { "type": "string" },
+                    "participants": {
+                        "type": "array",
+                        "items": { "type": "string" },
+                        "minItems": 1
+                    },
+                    "outcomes": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+                },
+                "additionalProperties": false
+            }
+        },
+        "artifactTimeline": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["artifact", "owner", "due", "handoffTo"],
+                "properties": {
+                    "artifact": { "type": "string" },
+                    "owner": { "type": "string" },
+                    "due": { "type": "string", "format": "date" },
+                    "handoffTo": { "type": "string" }
+                },
+                "additionalProperties": false
+            }
+        },
+        "handoffRules": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["ruleId", "condition", "action"],
+                "properties": {
+                    "ruleId": { "type": "string" },
+                    "condition": { "type": "string" },
+                    "action": { "type": "string" }
+                },
+                "additionalProperties": false
+            }
+        }
+    },
+    "additionalProperties": false
+}

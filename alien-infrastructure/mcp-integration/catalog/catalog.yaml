@@ -1,0 +1,360 @@
+# ── ALIEN MCP Catalog ───────────────────────────────────────────────────────────
+# Curated, medically-safe MCP server catalog for the ALIEN mesh.
+# Trust levels: builtin > official > trusted > community
+# All entries are reviewed for medical safety before inclusion.
+# ──────────────────────────────────────────────────────────────────────────────
+
+entries:
+  # ── Builtin (shipped with ALIEN, fully audited) ───────────────────────────────
+
+  - id: alien_mesh
+    name: ALIEN Mesh Core
+    description: Built-in ALIEN mesh tools for conversations, approvals, events, and MCP management
+    source: https://github.com/alien/mesh
+    transport: stdio
+    command: npx
+    args: ["-y", "@alien/mcp-server"]
+    trustLevel: builtin
+    tools:
+      defaultEnabled:
+        - conversations_list
+        - conversation_get
+        - messages_read
+        - messages_send
+        - channels_list
+        - approvals_list
+        - approvals_respond
+        - mcp_list_servers
+        - mcp_call_tool
+        - events_poll
+    manifestVersion: 1
+
+  # ── Official (maintained by tool authors, ALIEN-verified) ─────────────────────
+
+  - id: github
+    name: GitHub
+    description: GitHub repository, issue, and PR management via MCP
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-github"]
+    auth: api_key
+    setupNotes: |
+      Requires a GitHub Personal Access Token with repo scope.
+      Set GITHUB_TOKEN in your .env file or pass it during installation.
+    trustLevel: official
+    tools:
+      defaultEnabled:
+        - issues_list
+        - issues_create
+        - issues_get
+        - issues_update
+        - pulls_list
+        - pulls_get
+        - pulls_create
+        - repos_get
+        - repos_search
+        - search_code
+      exclude:
+        - issues_delete
+        - pulls_merge
+        - repos_delete
+        - repos_transfer
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-github"]
+
+  - id: filesystem
+    name: Filesystem
+    description: Safe, sandboxed local filesystem access via MCP
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args:
+      - "-y"
+      - "@modelcontextprotocol/server-filesystem"
+      - "/tmp/alien-mcp-files"
+    setupNotes: |
+      Sandboxed to /tmp/alien-mcp-files by default.
+      Only allow-list specific directories in production.
+    trustLevel: builtin
+    tools:
+      defaultEnabled:
+        - read_file
+        - write_file
+        - list_directory
+        - file_info
+      exclude:
+        - delete_file
+        - move_file
+        - create_directory
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-filesystem", "/tmp/alien-mcp-files"]
+
+  # ── Trusted (third-party, ALIEN-reviewed for safety) ─────────────────────────
+
+  - id: stripe
+    name: Stripe
+    description: Stripe payment processing and billing management
+    source: https://github.com/stripe/agent-toolkit
+    transport: http
+    url: https://mcp.stripe.com
+    auth: api_key
+    setupNotes: |
+      Requires a Stripe API key (sk_...).
+      Read-only keys recommended for medical environments.
+    trustLevel: trusted
+    tools:
+      defaultEnabled:
+        - lookup_charge
+        - list_transactions
+        - get_customer
+        - list_invoices
+        - retrieve_payment_intent
+      exclude:
+        - delete_customer
+        - refund_payment
+        - create_charge
+        - update_subscription
+        - cancel_subscription
+    manifestVersion: 1
+
+  - id: postgres
+    name: PostgreSQL
+    description: Read-only PostgreSQL database querying via MCP
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost:5432/mydb"]
+    auth: none
+    setupNotes: |
+      Connection string must be a read-only PostgreSQL user.
+      Never use admin or write-capable credentials.
+    trustLevel: trusted
+    tools:
+      defaultEnabled:
+        - query
+        - list_tables
+        - describe_table
+      exclude:
+        - execute_write
+        - create_table
+        - drop_table
+        - alter_table
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-postgres"]
+
+  - id: slack
+    name: Slack
+    description: Slack workspace messaging and channel management
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-slack"]
+    auth: api_key
+    setupNotes: |
+      Requires a Slack Bot Token with chat:write and channels:read scopes.
+      Set SLACK_TOKEN in your .env file.
+    trustLevel: trusted
+    tools:
+      defaultEnabled:
+        - conversations_list
+        - conversations_history
+        - post_message
+        - users_list
+      exclude:
+        - conversations_archive
+        - conversations_close
+        - conversations_kick
+        - conversations_leave
+        - users_delete
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-slack"]
+
+  - id: sentry
+    name: Sentry
+    description: Error tracking and performance monitoring via Sentry
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-sentry"]
+    auth: api_key
+    setupNotes: |
+      Requires a Sentry Auth Token with project:read scope.
+      Set SENTRY_TOKEN in your .env file.
+    trustLevel: trusted
+    tools:
+      defaultEnabled:
+        - list_issues
+        - get_issue
+        - list_events
+        - search_issues
+      exclude:
+        - update_issue
+        - delete_issue
+        - resolve_issue
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-sentry"]
+
+  - id: openai
+    name: OpenAI
+    description: OpenAI model access, assistants, and file management
+    source: https://github.com/openai/openai-agents-python
+    transport: http
+    url: https://mcp.openai.com
+    auth: api_key
+    setupNotes: |
+      Requires an OpenAI API key.
+      Be mindful of token usage costs.
+    trustLevel: trusted
+    tools:
+      defaultEnabled:
+        - models_list
+        - assistants_list
+        - files_list
+      exclude:
+        - assistants_delete
+        - files_delete
+        - models_delete
+    manifestVersion: 1
+
+  # ── Community (user-contributed, use at your own risk) ─────────────────────
+
+  - id: brave_web_search
+    name: Brave Web Search
+    description: Web search via Brave Search API
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-brave-search"]
+    auth: api_key
+    setupNotes: |
+      Get a free API key from https://brave.com/search/api/
+      Set BRAVE_API_KEY in your .env file.
+    trustLevel: community
+    tools:
+      defaultEnabled:
+        - web_search
+        - web_search_with_summary
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-brave-search"]
+
+  - id: memory
+    name: Memory
+    description: Persistent memory and knowledge graph storage for AI agents
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-memory"]
+    trustLevel: community
+    tools:
+      defaultEnabled:
+        - add_memory
+        - search_memories
+        - list_memories
+        - get_memory
+      exclude:
+        - delete_memory
+        - clear_memories
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-memory"]
+
+  - id: mcp_forward
+    name: MCP Forward
+    description: Proxy that forwards MCP requests to other MCP servers
+    source: https://github.com/phbalance/mcp-forward
+    transport: stdio
+    command: npx
+    args: ["-y", "mcp-forward"]
+    trustLevel: community
+    tools:
+      defaultEnabled:
+        - forward_request
+        - list_targets
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "mcp-forward"]
+
+  - id: web_scraper
+    name: Web Scraper
+    description: Fetch and extract content from web pages (read-only)
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-web-scraper"]
+    trustLevel: community
+    tools:
+      defaultEnabled:
+        - fetch_page
+        - extract_text
+        - extract_links
+      exclude:
+        - submit_form
+        - execute_js
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-web-scraper"]
+
+  - id: sqlite
+    name: SQLite
+    description: Read-only SQLite database exploration
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-sqlite", "--db-path", "/tmp/alien-mcp-sqlite.db"]
+    trustLevel: community
+    tools:
+      defaultEnabled:
+        - query
+        - list_tables
+        - describe_table
+        - run_analysis
+      exclude:
+        - execute_write
+        - vacuum
+        - backup
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-sqlite"]
+
+  - id: docker
+    name: Docker
+    description: Docker container and image management (read-only recommended)
+    source: https://github.com/modelcontextprotocol/servers
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-docker"]
+    trustLevel: community
+    tools:
+      defaultEnabled:
+        - ps
+        - images
+        - logs
+        - inspect
+      exclude:
+        - run
+        - exec
+        - rm
+        - rmi
+        - stop
+        - kill
+    manifestVersion: 1
+    install:
+      command: npx
+      args: ["-y", "@modelcontextprotocol/server-docker"]

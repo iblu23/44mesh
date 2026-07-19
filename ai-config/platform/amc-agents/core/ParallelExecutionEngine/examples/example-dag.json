@@ -1,0 +1,88 @@
+{
+    "metadata": {
+        "dagId": "phase4-example-graph",
+        "description": "Parallel graph with join and one non-deterministic flagged node"
+    },
+    "nodes": [
+        {
+            "id": "A",
+            "action": "load_config",
+            "args": [],
+            "kwargs": {},
+            "depends_on": [],
+            "resources": { "config": "read" },
+            "deterministic": true,
+            "timeout_ms": 1000
+        },
+        {
+            "id": "B",
+            "action": "fetch_data",
+            "args": [],
+            "kwargs": { "source": "db1" },
+            "depends_on": ["A"],
+            "resources": { "db": "read" },
+            "deterministic": true,
+            "timeout_ms": 2000
+        },
+        {
+            "id": "C",
+            "action": "transform",
+            "args": [],
+            "kwargs": { "method": "normalize" },
+            "depends_on": ["B"],
+            "resources": { "memory": "write" },
+            "deterministic": true,
+            "timeout_ms": 1500
+        },
+        {
+            "id": "D",
+            "action": "analyze",
+            "args": [],
+            "kwargs": {},
+            "depends_on": ["B"],
+            "resources": { "cpu": "write" },
+            "deterministic": true,
+            "timeout_ms": 1500
+        },
+        {
+            "id": "E",
+            "action": "aggregate",
+            "args": [],
+            "kwargs": {},
+            "depends_on": ["C", "D"],
+            "resources": { "memory": "write" },
+            "deterministic": true,
+            "timeout_ms": 2000
+        },
+        {
+            "id": "F",
+            "action": "report",
+            "args": [],
+            "kwargs": {},
+            "depends_on": ["E"],
+            "resources": {},
+            "deterministic": true,
+            "timeout_ms": 1000
+        },
+        {
+            "id": "G",
+            "action": "random_score",
+            "args": [],
+            "kwargs": { "seed": 42 },
+            "depends_on": ["E"],
+            "resources": { "cpu": "read" },
+            "deterministic": false,
+            "timeout_ms": 1200
+        },
+        {
+            "id": "H",
+            "action": "validate",
+            "args": [],
+            "kwargs": {},
+            "depends_on": ["F", "G"],
+            "resources": {},
+            "deterministic": true,
+            "timeout_ms": 800
+        }
+    ]
+}

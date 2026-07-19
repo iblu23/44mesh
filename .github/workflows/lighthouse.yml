@@ -1,0 +1,114 @@
+name: Lighthouse CI - Route Budgets
+
+on:
+    pull_request:
+        branches: [main, develop]
+    push:
+        branches: [main]
+
+env:
+    NODE_VERSION: '20'
+    APP_PORT: '3001'
+
+jobs:
+    lighthouse:
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                device: [desktop, mobile]
+                route:
+                    - path: '/'
+                      label: home
+                      lcpBudget: 1400
+                    - path: '/services'
+                      label: services
+                      lcpBudget: 1800
+                    - path: '/contact'
+                      label: contact
+                      lcpBudget: 1800
+                    - path: '/konsultacja'
+                      label: booking
+                      lcpBudget: 1800
+                    # Performance Orchestrator — /cennik (Polish locale).
+                    # Budgets match PERFORMANCE_ORCHESTRATOR_CENNIK_DOCUMENTATION.md
+                    # (LCP ≤ 2000ms, INP ≤ 150ms, CLS ≤ 0.05, TTFB ≤ 800ms).
+                    - path: '/pl/cennik'
+                      label: cennik-pl
+                      lcpBudget: 2000
+
+        steps:
+            - name: Checkout
+              uses: actions/checkout@v4
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Build
+              run: npm run build
+              env:
+                  NODE_ENV: production
+
+            - name: Start app server
+              run: |
+                  npm run start -- --port ${APP_PORT} &
+                  echo "SERVER_PID=$!" >> "$GITHUB_ENV"
+
+            - name: Wait for app
+              run: |
+                  for i in {1..60}; do
+                    if curl -fsS "http://127.0.0.1:${APP_PORT}" >/dev/null; then
+                      exit 0
+                    fi
+                    sleep 2
+                  done
+                  echo "App server did not become ready in time"
+                  exit 1
+
+            - name: Install Lighthouse CI
+              run: npm install -g @lhci/cli@0.15.x
+
+            - name: Collect Lighthouse metrics
+              run: |
+                  PRESET=""
+                  if [ "${{ matrix.device }}" = "desktop" ]; then
+                    PRESET="--settings.preset=desktop"
+                  fi
+
+                  lhci collect \
+                    --url="http://127.0.0.1:${APP_PORT}${{ matrix.route.path }}" \
+                    --numberOfRuns=1 \
+                    --settings.chromeFlags="--no-sandbox --headless" \
+                    --settings.emulatedFormFactor="${{ matrix.device }}" \
+                    $PRESET
+
+            - name: Assert route performance budgets
+              run: |
+                  node scripts/ci/assert-lighthouse-budgets.mjs \
+                    --dir .lighthouseci \
+                    --route "${{ matrix.route.path }}" \
+                    --formFactor "${{ matrix.device }}" \
+                    --lcp "${{ matrix.route.lcpBudget }}" \
+                    --inp "150" \
+                    --cls "0.05"
+
+            - name: Upload Lighthouse artifacts
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: lighthouse-${{ matrix.device }}-${{ matrix.route.label }}
+                  path: .lighthouseci
+                  retention-days: 14
+
+            - name: Stop app server
+              if: always()
+              run: |
+                  if [ -n "${SERVER_PID}" ]; then
+                    kill "${SERVER_PID}" || true
+                  fi

@@ -1,0 +1,22 @@
+{
+  "amc-agents": {
+    "files": 26,
+    "words": 5741
+  },
+  "amc-context": {
+    "files": 11,
+    "words": 2497
+  },
+  "amc-infrastructure": {
+    "files": 31,
+    "words": 15560
+  },
+  "amc-memory": {
+    "files": 14,
+    "words": 3338
+  },
+  "amc-systems": {
+    "files": 73,
+    "words": 6531
+  }
+}

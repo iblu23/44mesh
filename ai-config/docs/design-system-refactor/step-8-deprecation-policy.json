@@ -1,0 +1,102 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "DeprecationPolicy": {
+        "phases": [
+            {
+                "name": "Mark",
+                "duration": "1 week",
+                "actions": [
+                    "Add @deprecated annotation",
+                    "Reference canonical replacement path",
+                    "Assign migration owner and target milestone"
+                ],
+                "requiredArtifacts": [
+                    "deprecation note",
+                    "tracking issue",
+                    "replacement import guidance"
+                ]
+            },
+            {
+                "name": "Adapter",
+                "duration": "1-2 weeks",
+                "actions": [
+                    "Provide adapter export from legacy path to canonical implementation",
+                    "Add runtime warnings in non-production builds",
+                    "Ship codemod or documented replacement mapping"
+                ],
+                "requiredArtifacts": [
+                    "adapter export",
+                    "migration checklist",
+                    "PR template checklist update"
+                ]
+            },
+            {
+                "name": "Migrate",
+                "duration": "2-4 weeks",
+                "actions": [
+                    "Migrate consumers in priority order (high-risk surfaces first)",
+                    "Measure adoption percentage weekly",
+                    "Block new usages via lint/review gates"
+                ],
+                "requiredArtifacts": [
+                    "weekly adoption report",
+                    "risk gate results",
+                    "open blocker list"
+                ]
+            },
+            {
+                "name": "Remove",
+                "duration": "1 week",
+                "actions": [
+                    "Verify zero references with search and CI",
+                    "Remove deprecated implementation and adapters",
+                    "Publish change log and rollback tag"
+                ],
+                "requiredArtifacts": ["zero-reference proof", "release note", "rollback pointer"]
+            }
+        ],
+        "deprecationTimeline": [
+            {
+                "artifact": "src/components/FuturisticHeroPanel.tsx",
+                "replacement": "src/design-system/components/core/GlassPanel/GlassPanel.tsx",
+                "startMilestone": "M1",
+                "targetRemovalMilestone": "M4",
+                "owner": "DesignSystemOwner"
+            },
+            {
+                "artifact": "src/components/IntroGlassPanel.tsx",
+                "replacement": "src/design-system/components/core/SectionHeader/SectionHeader.tsx",
+                "startMilestone": "M1",
+                "targetRemovalMilestone": "M4",
+                "owner": "DesignSystemOwner"
+            },
+            {
+                "artifact": "src/components/shared/Modal.tsx",
+                "replacement": "src/design-system/components/core/ModalDialog/ModalDialog.tsx",
+                "startMilestone": "M1",
+                "targetRemovalMilestone": "M4",
+                "owner": "DesignSystemOwner"
+            },
+            {
+                "artifact": "src/data/themePresets.ts",
+                "replacement": "src/design-system/tokens/themes",
+                "startMilestone": "M2",
+                "targetRemovalMilestone": "M4",
+                "owner": "TokenOwner"
+            }
+        ],
+        "rollbackSteps": [
+            "Disable affected feature flag(s) immediately.",
+            "Re-enable adapter export fallback path.",
+            "Restore last known stable release tag.",
+            "Run focused smoke checks for consultation/auth/pricing flows.",
+            "Open incident report with root cause and remediation plan."
+        ],
+        "rollbackSLO": {
+            "timeToMitigate_minutes": 30,
+            "timeToRecover_hours": 4
+        }
+    }
+}

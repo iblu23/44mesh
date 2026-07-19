@@ -1,0 +1,78 @@
+{
+  "id": "agent.rag.v1",
+  "name": "RAGKnowledgeAgent",
+  "version": "1.0.0",
+  "responsibility": "Retrieves scoped context slices and source references.",
+  "dependencies": [
+    "system-02-dynamic-skill-registry",
+    "system-04-structured-operation-logging",
+    "system-06-standardized-prompt-templating",
+    "system-07-persistent-memory-context",
+    "system-08-security-compliance-enforcement"
+  ],
+  "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+  "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+  "executionContract": {
+    "preconditions": [
+      "context.intent is present",
+      "systems.allowedSystems is non-empty"
+    ],
+    "postconditions": [
+      "deterministic result emitted",
+      "consumed systems declared"
+    ],
+    "timeoutMs": 60000,
+    "retryPolicy": {
+      "maxRetries": 2,
+      "backoffMs": [
+        1000,
+        3000
+      ],
+      "retryOn": [
+        "timeout",
+        "transient_dependency_error"
+      ]
+    },
+    "parallelizable": true,
+    "idempotent": true,
+    "synchronization": {
+      "mustRunAfter": [
+        "agent.planner.v1"
+      ],
+      "mustRunBefore": [
+        "agent.reviewer.v1"
+      ],
+      "exclusiveWith": []
+    },
+    "logging": {
+      "level": "info",
+      "includeCorrelationId": true,
+      "includeSystemBindings": true
+    },
+    "failureModes": [
+      {
+        "code": "RAGKNOWLEDGEAGENT_TIMEOUT",
+        "severity": "medium",
+        "description": "Execution timed out."
+      },
+      {
+        "code": "RAGKNOWLEDGEAGENT_PRECONDITION",
+        "severity": "high",
+        "description": "Precondition failed."
+      },
+      {
+        "code": "RAGKNOWLEDGEAGENT_CONTRACT",
+        "severity": "high",
+        "description": "Contract violation detected."
+      }
+    ]
+  },
+  "parallel": {
+    "safe": true,
+    "maxConcurrency": 4,
+    "requiresOrderingKey": false,
+    "guardedResources": [
+      "none"
+    ]
+  }
+}

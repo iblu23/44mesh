@@ -1,0 +1,55 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "SampleTests": {
+        "unit": [
+            {
+                "name": "Button renders loading and aria-busy",
+                "suggestedPath": "src/design-system/primitives/Button/Button.test.tsx",
+                "snippet": "import { render, screen } from '@testing-library/react';\nimport { Button } from '@/design-system';\n\nit('sets aria-busy in loading state', () => {\n  render(<Button isLoading loadingLabel=\"Submitting\">Submit</Button>);\n  const button = screen.getByRole('button');\n  expect(button).toHaveAttribute('aria-busy', 'true');\n  expect(button).toHaveAttribute('aria-disabled', 'true');\n});"
+            },
+            {
+                "name": "GlassPanel applies elevation semantics",
+                "suggestedPath": "src/design-system/components/GlassPanel/GlassPanel.test.tsx",
+                "snippet": "import { render, screen } from '@testing-library/react';\nimport { GlassPanel } from '@/design-system';\n\nit('sets data-elevation to floating', () => {\n  render(<GlassPanel elevation=\"floating\" data-testid=\"panel\">Body</GlassPanel>);\n  expect(screen.getByTestId('panel')).toHaveAttribute('data-elevation', 'floating');\n});"
+            }
+        ],
+        "component": [
+            {
+                "name": "FormField links hint and error ids",
+                "suggestedPath": "src/design-system/components/core/FormField/FormField.test.tsx",
+                "snippet": "import { render, screen } from '@testing-library/react';\nimport { FormField } from '@/design-system/components/core/FormField';\n\nit('links accessible descriptions', () => {\n  render(\n    <FormField id=\"email\" label=\"Email\" hint=\"Use work email\" error=\"Required\">\n      <input id=\"email\" aria-describedby=\"email-hint email-error\" />\n    </FormField>\n  );\n  expect(screen.getByText('Use work email')).toHaveAttribute('id', 'email-hint');\n  expect(screen.getByText('Required')).toHaveAttribute('id', 'email-error');\n});"
+            }
+        ],
+        "integration": [
+            {
+                "name": "Consultation flow form progression",
+                "suggestedPath": "src/features/booking/__tests__/consultationFlow.integration.test.tsx",
+                "snippet": "import { render, screen } from '@testing-library/react';\nimport userEvent from '@testing-library/user-event';\n\nfunction ConsultationForm() {\n  return (\n    <form>\n      <label htmlFor=\"phone\">Phone</label>\n      <input id=\"phone\" />\n      <button type=\"button\" onClick={() => {\n        const heading = document.createElement('h2');\n        heading.textContent = 'Medical details';\n        document.body.appendChild(heading);\n      }}>Continue</button>\n    </form>\n  );\n}\n\nit('progresses from step 1 to step 2 after valid input', async () => {\n  render(<ConsultationForm />);\n  await userEvent.type(screen.getByLabelText(/phone/i), '+48123456789');\n  await userEvent.click(screen.getByRole('button', { name: /continue/i }));\n  expect(screen.getByRole('heading', { name: /medical details/i })).toBeInTheDocument();\n});"
+            },
+            {
+                "name": "Theme token fallback compatibility",
+                "suggestedPath": "src/design-system/tokens/__tests__/themeCompatibility.integration.test.ts",
+                "snippet": "function getThemeBundle(mode: 'light' | 'dark') {\n  return {\n    mode,\n    categories: {\n      colors: {\n        'text-primary': { value: mode === 'light' ? '#111111' : '#f5f5f5' }\n      }\n    }\n  };\n}\n\nit('maps missing legacy key to semantic fallback', () => {\n  const theme = getThemeBundle('light');\n  expect(theme.categories.colors['text-primary']?.value).toBeTruthy();\n});"
+            }
+        ],
+        "ciSuites": [
+            {
+                "name": "Smoke: auth + consultation + pricing",
+                "command": "npm run test -- src/app/api/auth/login/route.test.ts src/features/booking/** src/features/price-management/**",
+                "frequency": "every PR"
+            },
+            {
+                "name": "Design system regression",
+                "command": "npx vitest run src/design-system",
+                "frequency": "every PR"
+            },
+            {
+                "name": "Full suite",
+                "command": "npm run test && npm run build",
+                "frequency": "main branch and nightly"
+            }
+        ]
+    }
+}

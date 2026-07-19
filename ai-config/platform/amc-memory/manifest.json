@@ -1,0 +1,21 @@
+{
+    "name": "alien-memory",
+    "version": "0.1.0",
+    "schema_version": "1.0.0",
+    "layout": {
+        "records": "alien-memory/records",
+        "embeddings": "alien-memory/embeddings",
+        "metadata": "alien-memory/metadata",
+        "indexes": "alien-memory/indexes"
+    },
+    "dependencies": {
+        "runtime": ["node:fs", "node:path", "node:crypto"],
+        "validation": ["ajv"]
+    },
+    "deployment": {
+        "encryption_required_for_pii": true,
+        "transport_security": "tls-terminating upstream required",
+        "access_mode": "least-privilege",
+        "durability": "atomic write with append-only audit log"
+    }
+}

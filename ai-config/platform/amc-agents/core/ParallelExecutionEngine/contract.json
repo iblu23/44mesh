@@ -1,0 +1,67 @@
+{
+    "id": "agent.parallel_engine.v1",
+    "name": "ParallelExecutionEngine",
+    "version": "1.0.0",
+    "responsibility": "Execute dependency-aware DAG tasks in parallel with deterministic scheduling and lock-safe resource controls.",
+    "dependencies": [
+        "system-03-sub-agent-orchestration-engine",
+        "system-04-structured-operation-logging",
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement",
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-19-deployment-release-intelligence-system"
+    ],
+    "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+    "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+    "executionContract": {
+        "preconditions": [
+            "payload.dag exists and validates as an acyclic DAG",
+            "action descriptors are registered through injected dependencies"
+        ],
+        "postconditions": [
+            "execution results map returned for all nodes",
+            "trace and timing metrics emitted"
+        ],
+        "timeoutMs": 180000,
+        "retryPolicy": {
+            "maxRetries": 1,
+            "backoffMs": [1000],
+            "retryOn": ["transient_dependency_error", "timeout"]
+        },
+        "parallelizable": false,
+        "idempotent": true,
+        "synchronization": {
+            "mustRunAfter": ["agent.planner.v1"],
+            "mustRunBefore": ["agent.reviewer.v1"],
+            "exclusiveWith": []
+        },
+        "logging": {
+            "level": "info",
+            "includeCorrelationId": true,
+            "includeSystemBindings": true
+        },
+        "failureModes": [
+            {
+                "code": "PARALLEL_ENGINE_INVALID_DAG",
+                "severity": "high",
+                "description": "DAG fails schema or cycle validation."
+            },
+            {
+                "code": "PARALLEL_ENGINE_DEADLOCK",
+                "severity": "high",
+                "description": "Runtime blocked state detected with unfinished nodes."
+            },
+            {
+                "code": "PARALLEL_ENGINE_ACTION_ERROR",
+                "severity": "high",
+                "description": "Node action execution failed or timed out."
+            }
+        ]
+    },
+    "parallel": {
+        "safe": false,
+        "maxConcurrency": 1,
+        "requiresOrderingKey": true,
+        "guardedResources": ["engine-dag-runtime"]
+    }
+}

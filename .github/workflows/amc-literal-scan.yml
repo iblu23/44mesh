@@ -1,0 +1,66 @@
+# alien-literal-scan.yml
+# 1.7 Governance Enforcement: Scans codebase for hardcoded ALIEN-specific literals.
+# Fails if any ALIEN literals are detected in src/ source files.
+
+name: ALIEN Literal Scan
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - 'src/**'
+      - 'eslint-rules/**'
+      - 'eslint.config.js'
+      - 'scripts/ci/alien-literal-scan.mjs'
+      - '.github/workflows/alien-literal-scan.yml'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  alien-literal-scan:
+    name: ALIEN Literal Scanner
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run ALIEN literal scanner
+        id: literal-scan
+        run: node scripts/ci/alien-literal-scan.mjs
+
+      - name: Run ESLint no-alien-literals rule
+        id: eslint-alien-literals
+        run: npx eslint src/ --max-warnings 0 --format compact
+        continue-on-error: false
+
+      - name: Generate scan report
+        if: always()
+        run: |
+          echo "## ALIEN Literal Scan Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          if [[ "${{ steps.literal-scan.outcome }}" == "success" ]]; then
+            echo "- ✅ **Standalone Scanner**: No ALIEN literals detected" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ❌ **Standalone Scanner**: ALIEN literals found — see job logs for details" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          if [[ "${{ steps.eslint-alien-literals.outcome }}" == "success" ]]; then
+            echo "- ✅ **ESLint no-alien-literals**: No violations" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ❌ **ESLint no-alien-literals**: Violations detected — see job logs for details" >> $GITHUB_STEP_SUMMARY
+          fi

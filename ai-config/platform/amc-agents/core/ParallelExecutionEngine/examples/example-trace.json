@@ -1,0 +1,21 @@
+{
+    "events": [
+        { "type": "started", "nodeId": "A", "atMs": 0 },
+        { "type": "completed", "nodeId": "A", "atMs": 10 },
+        { "type": "started", "nodeId": "B", "atMs": 10 },
+        { "type": "completed", "nodeId": "B", "atMs": 30 },
+        { "type": "started", "nodeId": "C", "atMs": 31 },
+        { "type": "started", "nodeId": "D", "atMs": 31 },
+        { "type": "completed", "nodeId": "D", "atMs": 41 },
+        { "type": "completed", "nodeId": "C", "atMs": 45 },
+        { "type": "started", "nodeId": "E", "atMs": 46 },
+        { "type": "completed", "nodeId": "E", "atMs": 61 },
+        { "type": "started", "nodeId": "F", "atMs": 62 },
+        { "type": "started", "nodeId": "G", "atMs": 62 },
+        { "type": "completed", "nodeId": "F", "atMs": 69 },
+        { "type": "completed", "nodeId": "G", "atMs": 73 },
+        { "type": "started", "nodeId": "H", "atMs": 74 },
+        { "type": "completed", "nodeId": "H", "atMs": 80 }
+    ],
+    "note": "Nodes C and D run in parallel after B, and nodes F and G run in parallel after E."
+}

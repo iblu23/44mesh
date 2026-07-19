@@ -1,0 +1,76 @@
+{
+  "id": "agent.explore.v1",
+  "name": "ExploreAgent",
+  "version": "1.0.0",
+  "responsibility": "Performs fast read-only discovery with scoped context.",
+  "dependencies": [
+    "system-01-secure-tool-action-wrapping",
+    "system-04-structured-operation-logging",
+    "system-07-persistent-memory-context"
+  ],
+  "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+  "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+  "executionContract": {
+    "preconditions": [
+      "context.intent is present",
+      "systems.allowedSystems is non-empty"
+    ],
+    "postconditions": [
+      "deterministic result emitted",
+      "consumed systems declared"
+    ],
+    "timeoutMs": 45000,
+    "retryPolicy": {
+      "maxRetries": 2,
+      "backoffMs": [
+        1000,
+        3000
+      ],
+      "retryOn": [
+        "timeout",
+        "transient_dependency_error"
+      ]
+    },
+    "parallelizable": true,
+    "idempotent": true,
+    "synchronization": {
+      "mustRunAfter": [
+        "agent.planner.v1"
+      ],
+      "mustRunBefore": [
+        "agent.reviewer.v1"
+      ],
+      "exclusiveWith": []
+    },
+    "logging": {
+      "level": "info",
+      "includeCorrelationId": true,
+      "includeSystemBindings": true
+    },
+    "failureModes": [
+      {
+        "code": "EXPLOREAGENT_TIMEOUT",
+        "severity": "medium",
+        "description": "Execution timed out."
+      },
+      {
+        "code": "EXPLOREAGENT_PRECONDITION",
+        "severity": "high",
+        "description": "Precondition failed."
+      },
+      {
+        "code": "EXPLOREAGENT_CONTRACT",
+        "severity": "high",
+        "description": "Contract violation detected."
+      }
+    ]
+  },
+  "parallel": {
+    "safe": true,
+    "maxConcurrency": 4,
+    "requiresOrderingKey": false,
+    "guardedResources": [
+      "none"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+    "request": {
+        "correlationId": "123e4567-e89b-12d3-a456-426614174000",
+        "seoOverrideJustification": null,
+        "lastOrchestrationTopicFingerprint": null,
+        "currentTopicFingerprint": "a1b2c3d4",
+        "validation": {
+            "name": "Example procedure",
+            "slug": "example-procedure",
+            "seoTitle": "Example procedure — consultation-led care | ALIEN Szczecin",
+            "seoDescription": "Concise, medically accurate description of the procedure scope, consultation pathway, and recovery context for patients considering treatment at Art Medical Center in Szczecin.",
+            "seoKeywords": "example, procedure, szczecin",
+            "targetStatus": "draft",
+            "treatment": {
+                "about_procedure": "Long clinical narrative placeholder meeting documentation sample requirements for the procedure integration readiness contract. Repeated for volume: pacjent konsultacja przygotowanie rekonwalescencja bezpieczenstwo indywidualna ocena lekarza plan dalszych krokow bez obietnic co do wyniku. ",
+                "structured_sections": [],
+                "runtime_field_values": { "h1": "Example procedure" }
+            }
+        }
+    },
+    "response": {
+        "correlationId": "123e4567-e89b-12d3-a456-426614174000",
+        "generatedAt": "2026-04-16T12:00:00.000Z",
+        "endToEndReady": false,
+        "readinessFingerprint": "deadbeef",
+        "publishingBlockedReasons": [],
+        "modules": [
+            { "module": "editor", "status": "ok" },
+            { "module": "ai", "status": "skipped", "detail": "Orchestration not completed in this session" },
+            { "module": "validator", "status": "ok", "detail": "score=72" },
+            { "module": "publishing", "status": "ok", "detail": "Ready for target editorial status" }
+        ],
+        "seoReport": {
+            "score": 72,
+            "wordCount": 700,
+            "canPublish": true,
+            "criticalBlockers": [],
+            "issues": []
+        }
+    }
+}

@@ -1,0 +1,201 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "ALIEN Design System — Workspace & Tooling Config",
+    "version": "1.0.0",
+    "generatedAt": "2026-04-07",
+    "packageManager": {
+        "recommended": "npm",
+        "rationale": "Vercel's installCommand in vercel.json is `npm install --legacy-peer-deps`. Switching to pnpm requires Vercel project-level configuration change and lockfile migration. Defer until design system is extracted.",
+        "currentLockfile": "pnpm-lock.yaml",
+        "actionRequired": "Align: either commit to npm fully (delete pnpm-lock.yaml) or migrate Vercel to pnpm. Mixed-mode is a drift risk.",
+        "engines": {
+            "node": ">=20.0.0",
+            "npm": ">=10.0.0"
+        }
+    },
+    "versioningStrategy": {
+        "application": {
+            "strategy": "calver",
+            "format": "YYYY.MM.DD",
+            "example": "2026.04.07",
+            "tagPattern": "v{version}",
+            "breakingChangePolicy": "Semver major bump for any change that breaks public API contracts (route handler response shapes, DB schema)."
+        },
+        "designSystemPackage": {
+            "strategy": "semver",
+            "publishScope": "@alien",
+            "packageName": "@alien/design-system",
+            "initialVersion": "0.1.0",
+            "breakingChangePolicy": "Increment MAJOR on: removed token keys, renamed component props, changed variant value names. Document in CHANGELOG.md with migration path."
+        }
+    },
+    "workspaceTooling": {
+        "current": "single-app",
+        "recommendation": "No monorepo tooling required now. Internal module isolation is achieved through tsconfig path aliases and ESLint import rules.",
+        "futureMonorepoTrigger": "Extract design system or admin app as separate deployable → adopt pnpm workspaces + Turborepo at that point.",
+        "turborepoConfig": {
+            "note": "Pre-configured pipeline for when migration happens",
+            "pipeline": {
+                "build": {
+                    "dependsOn": ["^build"],
+                    "outputs": [".next/**", "!.next/cache/**", "dist/**"]
+                },
+                "typecheck": { "dependsOn": ["^typecheck"] },
+                "lint": {},
+                "test": { "dependsOn": ["^build"] },
+                "storybook:build": { "dependsOn": ["^build"], "outputs": ["storybook-static/**"] }
+            }
+        }
+    },
+    "tsconfigPaths": {
+        "description": "Add these to tsconfig.json paths after creating src/design-system/",
+        "paths": {
+            "@/design-system": ["./src/design-system/index.ts"],
+            "@/design-system/*": ["./src/design-system/*"],
+            "@/features/*": ["./src/features/*"],
+            "@/domains/*": ["./src/features/*"],
+            "@/lib/*": ["./src/lib/*"],
+            "@/hooks/*": ["./src/hooks/*"],
+            "@/contexts/*": ["./src/contexts/*"],
+            "@/stores/*": ["./src/stores/*"],
+            "@/*": ["./src/*"]
+        }
+    },
+    "eslintBoundaryRules": {
+        "plugin": "eslint-plugin-import",
+        "version": "^2.30.0",
+        "rules": {
+            "import/no-cycle": "warn",
+            "import/no-internal-modules": {
+                "allow": [
+                    "@/design-system/**",
+                    "@/features/**",
+                    "@/lib/**",
+                    "@/hooks/**",
+                    "@/contexts/**",
+                    "@/stores/**"
+                ]
+            },
+            "no-restricted-imports": {
+                "_description": "Prevent server-only code from leaking into client bundles",
+                "patterns": [
+                    {
+                        "group": ["@/server/**"],
+                        "message": "Server-only code must not be imported in client components. Use API routes instead."
+                    },
+                    {
+                        "group": ["@/features/*/services/server*"],
+                        "message": "Use the client service layer (services/client) in React components."
+                    }
+                ]
+            }
+        }
+    },
+    "ciPipeline": {
+        "command": "npm run ci:validate",
+        "stages": [
+            { "step": "lint", "command": "npm run lint", "failFast": true },
+            {
+                "step": "ci-guard",
+                "command": "npm run ci:guard:no-spinner-hotspots",
+                "failFast": true
+            },
+            { "step": "typecheck", "command": "npm run typecheck", "failFast": true },
+            {
+                "step": "token-validate",
+                "command": "npx tsx scripts/tokens/validate-tokens.ts",
+                "failFast": true
+            },
+            { "step": "unit-tests", "command": "npm run test", "failFast": false },
+            { "step": "build", "command": "npm run build", "failFast": true },
+            { "step": "bundle-check", "command": "npm run check:bundle:ci", "failFast": false }
+        ],
+        "optional": [
+            { "step": "storybook-build", "command": "npm run build:storybook" },
+            {
+                "step": "lighthouse-ci",
+                "command": "lhci autorun",
+                "configFile": "lighthouserc.json"
+            },
+            { "step": "a11y-audit", "command": "npx tsx scripts/ci/audit-a11y.mjs" }
+        ]
+    },
+    "designSystemPackageJson": {
+        "_note": "Use this when extracting to a standalone package",
+        "name": "@alien/design-system",
+        "version": "0.1.0",
+        "private": false,
+        "sideEffects": ["*.css"],
+        "exports": {
+            ".": {
+                "types": "./dist/index.d.ts",
+                "import": "./dist/index.js"
+            },
+            "./tokens": {
+                "types": "./dist/tokens/index.d.ts",
+                "import": "./dist/tokens/index.js"
+            },
+            "./tokens/css": "./dist/tokens.generated.css"
+        },
+        "peerDependencies": {
+            "react": ">=19.0.0",
+            "react-dom": ">=19.0.0"
+        },
+        "devDependencies": {
+            "typescript": "^5.9.3",
+            "tailwindcss": "^3.4.19",
+            "framer-motion": "^12.0.0",
+            "@storybook/react": "^10.0.0"
+        }
+    },
+    "storybook": {
+        "version": "^10.2.3",
+        "storiesGlob": [
+            "src/design-system/**/*.stories.tsx",
+            "src/features/**/__stories__/*.stories.tsx"
+        ],
+        "addons": [
+            "@storybook/addon-essentials",
+            "@storybook/addon-interactions",
+            "@chromatic-com/storybook"
+        ],
+        "visualRegressionCI": {
+            "provider": "Chromatic",
+            "runOnPR": true,
+            "failThreshold": "0.02"
+        },
+        "a11yAddon": {
+            "package": "@storybook/addon-a11y",
+            "version": "^8.5.0",
+            "configNote": "Wraps all stories with axe-core; failures block Storybook build in CI."
+        }
+    },
+    "tokenTooling": {
+        "validationScript": "scripts/tokens/validate-tokens.ts",
+        "generationScript": "scripts/tokens/generate-css-vars.ts",
+        "tokenSourceOfTruth": "src/design-system/tokens/*.tokens.json",
+        "outputFile": "src/styles/tokens.generated.css",
+        "styleDictionary": {
+            "recommended": false,
+            "note": "Not required now. Adopt Style Dictionary when design system is extracted to a package with multi-platform (web + native) output."
+        }
+    },
+    "semverBreakingChanges": {
+        "breakingTriggers": [
+            "Token key removed or renamed",
+            "Component prop removed or renamed",
+            "Variant value renamed",
+            "Default export changed",
+            "CSS variable name changed",
+            "Build output format changed"
+        ],
+        "nonBreakingTriggers": [
+            "New token key added",
+            "New optional prop added",
+            "New variant value added",
+            "Visual-only token value change (not key)",
+            "Internal implementation refactor"
+        ],
+        "migrationDocRequirement": "Every MAJOR bump must include a MIGRATION.md entry with before/after code examples."
+    }
+}

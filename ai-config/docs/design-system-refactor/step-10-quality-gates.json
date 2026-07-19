@@ -1,0 +1,70 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "QualityGates": {
+        "requiredChecks": {
+            "static": [
+                "npm run lint",
+                "npm run typecheck",
+                "npm run tokens:validate",
+                "npm run primitives:validate"
+            ],
+            "tests": [
+                "npm run test:coverage",
+                "npx playwright test tests/desktop-visual-regression.spec.ts --reporter=line",
+                "npx playwright test tests/accessibility-smoke.spec.ts --reporter=line"
+            ],
+            "build": ["npm run build"],
+            "performance": ["npm run check:bundle:ci", "lighthouse route matrix"]
+        },
+        "coverageThresholds": {
+            "global": {
+                "lines": 0.7,
+                "branches": 0.65,
+                "functions": 0.7,
+                "statements": 0.7
+            },
+            "designSystem": {
+                "lines": 0.85,
+                "branches": 0.8,
+                "functions": 0.85,
+                "statements": 0.85
+            }
+        },
+        "visualRegression": {
+            "pixelDiffPercent": 0.2,
+            "maxMismatchedPixels": 1500,
+            "precedenceRule": "Fail when either threshold is exceeded"
+        },
+        "accessibility": {
+            "landmarkFailures": 0,
+            "headingPresenceFailures": 0,
+            "smokeSpecFailures": 0,
+            "phaseNote": "Use smoke-level gate in Step 10; upgrade to axe severity gates when automated scanner is introduced."
+        },
+        "bundleBudgets": {
+            "entrypointMaxKB": 220,
+            "sharedChunkMaxKB": 280,
+            "criticalRouteMaxKB": 350
+        },
+        "cwvBudgets": {
+            "lcpMS": {
+                "home": 1400,
+                "services": 1800,
+                "contact": 1800,
+                "booking": 1800
+            },
+            "inpMS": 150,
+            "cls": 0.05,
+            "ttfbMS": 800
+        },
+        "gatingRules": [
+            "Block merge on any failing required check.",
+            "Block merge on coverage regression below thresholds.",
+            "Block merge when visual or accessibility budgets regress.",
+            "Require manual approval for baseline re-capture and budget changes.",
+            "Block release if quality or performance workflows fail."
+        ]
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "environment": "staging",
+  "run": {
+    "globalTimeoutMs": 90000,
+    "continueOnFailure": true,
+    "maxParallelChecks": 2,
+    "dryRun": true
+  },
+  "retry": {
+    "maxAttempts": 2,
+    "backoffMs": 50
+  },
+  "reviewer": {
+    "required": true,
+    "reviewerAgentName": "ReviewerAgent",
+    "executionAgentName": "EngineeringAgent",
+    "signingSecret": "staging-signing-secret"
+  }
+}

@@ -1,0 +1,2235 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-04-07T13:29:13Z",
+  "format": {
+    "encoding": "UTF-8",
+    "newline": "LF",
+    "ordering": "lexicographic",
+    "style": "pretty-2-space"
+  },
+  "constraints": {
+    "maxSystemsPerRequest": 3,
+    "fallbackSystems": [
+      "system-02-dynamic-skill-registry",
+      "system-06-standardized-prompt-templating",
+      "system-08-security-compliance-enforcement"
+    ]
+  },
+  "catalogFragment": {
+    "systems": [
+      "system-01-secure-tool-action-wrapping",
+      "system-02-dynamic-skill-registry",
+      "system-03-sub-agent-orchestration-engine",
+      "system-04-structured-operation-logging",
+      "system-05-validation-pipeline",
+      "system-06-standardized-prompt-templating",
+      "system-07-persistent-memory-context",
+      "system-08-security-compliance-enforcement",
+      "system-09-seo-intelligence-engine",
+      "system-10-core-web-vitals-performance-optimizer",
+      "system-11-ux-polish-microinteraction-engine",
+      "system-12-conversion-rate-optimization-system",
+      "system-13-content-quality-eeat-engine",
+      "system-14-structured-data-rich-snippet-engine",
+      "system-15-internal-linking-graph-optimizer",
+      "system-16-visual-brand-consistency-engine",
+      "system-17-accessibility-enforcement-engine",
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-19-deployment-release-intelligence-system",
+      "system-20-reputation-trust-signal-engine",
+      "system-21-final-polish-orchestrator"
+    ]
+  },
+  "mappings": {
+    "_meta": [
+      "system-06-standardized-prompt-templating"
+    ],
+    "accessibility_enforcement": [
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "alien_design": [
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "alien_engineering": [
+      "system-05-validation-pipeline"
+    ],
+    "alien_medical": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "alien_performance": [
+      "system-10-core-web-vitals-performance-optimizer"
+    ],
+    "alien_security": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "analytics_feedback_intelligence": [
+      "system-18-analytics-feedback-intelligence-layer"
+    ],
+    "antigravity_orchestrator": [
+      "system-03-sub-agent-orchestration-engine"
+    ],
+    "brand_consistency_engine": [
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "code_analysis": [
+      "system-06-standardized-prompt-templating"
+    ],
+    "cro_system": [
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "cta_optimizer": [
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "database_management": [
+      "system-05-validation-pipeline"
+    ],
+    "deployment_release_intelligence": [
+      "system-19-deployment-release-intelligence-system"
+    ],
+    "design_system": [
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "eeat_engine": [
+      "system-13-content-quality-eeat-engine"
+    ],
+    "faq_generator": [
+      "system-13-content-quality-eeat-engine"
+    ],
+    "file_editing": [
+      "system-01-secure-tool-action-wrapping"
+    ],
+    "final_polish_orchestration": [
+      "system-21-final-polish-orchestrator"
+    ],
+    "headline_generator": [
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "i18n_management": [
+      "system-13-content-quality-eeat-engine"
+    ],
+    "internal_linking_optimizer": [
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "performance_optimization": [
+      "system-10-core-web-vitals-performance-optimizer"
+    ],
+    "reputation_trust_signal": [
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "safety_validator": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "security_audit": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "seo_optimization": [
+      "system-09-seo-intelligence-engine"
+    ],
+    "structured_data_engine": [
+      "system-14-structured-data-rich-snippet-engine"
+    ],
+    "task_management": [
+      "system-03-sub-agent-orchestration-engine"
+    ],
+    "terminal_execution": [
+      "system-01-secure-tool-action-wrapping"
+    ],
+    "testing": [
+      "system-05-validation-pipeline"
+    ],
+    "ui_figma_pipeline": [
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "ux_polish": [
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "tenant-stripe-integration": [
+      "system-05-validation-pipeline",
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-usage-metering": [
+      "system-05-validation-pipeline",
+      "system-10-core-web-vitals-performance-optimizer"
+    ],
+    "tenant-invoice-generation": [
+      "system-05-validation-pipeline"
+    ],
+    "tenant-dunning-management": [
+      "system-05-validation-pipeline",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "tenant-plan-lifecycle": [
+      "system-05-validation-pipeline",
+      "system-02-dynamic-skill-registry"
+    ],
+    "tenant-provisioning-automation": [
+      "system-05-validation-pipeline",
+      "system-03-sub-agent-orchestration-engine"
+    ],
+    "tenant-suspension-management": [
+      "system-05-validation-pipeline",
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-offboarding-deletion": [
+      "system-08-security-compliance-enforcement",
+      "system-05-validation-pipeline"
+    ],
+    "tenant-cloning-templating": [
+      "system-05-validation-pipeline",
+      "system-03-sub-agent-orchestration-engine"
+    ],
+    "cross-tenant-leak-prevention": [
+      "system-08-security-compliance-enforcement",
+      "system-05-validation-pipeline"
+    ],
+    "tenant-gdpr-data-export": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-gdpr-data-erasure": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-data-residency": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-audit-trail-isolation": [
+      "system-08-security-compliance-enforcement",
+      "system-04-structured-operation-logging"
+    ],
+    "tenant-medical-record-isolation": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-consent-management": [
+      "system-08-security-compliance-enforcement",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "cross-tenant-anonymized-analytics": [
+      "system-18-analytics-feedback-intelligence-layer"
+    ],
+    "tenant-medical-compliance-audit": [
+      "system-08-security-compliance-enforcement",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "tenant-rate-limiting-strategy": [
+      "system-10-core-web-vitals-performance-optimizer",
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-cache-isolation": [
+      "system-10-core-web-vitals-performance-optimizer"
+    ],
+    "tenant-storage-isolation-strategy": [
+      "system-05-validation-pipeline",
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-dns-domain-verification": [
+      "system-19-deployment-release-intelligence-system"
+    ],
+    "tenant-cdn-edge-config": [
+      "system-10-core-web-vitals-performance-optimizer",
+      "system-19-deployment-release-intelligence-system"
+    ],
+    "platform-tenant-health-monitoring": [
+      "system-18-analytics-feedback-intelligence-layer"
+    ],
+    "platform-migration-orchestration": [
+      "system-19-deployment-release-intelligence-system",
+      "system-05-validation-pipeline"
+    ],
+    "platform-update-propagation": [
+      "system-19-deployment-release-intelligence-system"
+    ],
+    "tenant-backup-restore": [
+      "system-19-deployment-release-intelligence-system",
+      "system-05-validation-pipeline"
+    ],
+    "platform-incident-response": [
+      "system-19-deployment-release-intelligence-system",
+      "system-18-analytics-feedback-intelligence-layer"
+    ],
+    "tenant-i18n-configuration": [
+      "system-13-content-quality-eeat-engine",
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "tenant-page-composer": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "tenant-navigation-builder": [
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "white-label-ui-strategy": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "tenant-webhook-management": [
+      "system-05-validation-pipeline"
+    ],
+    "tenant-api-key-management": [
+      "system-08-security-compliance-enforcement"
+    ],
+    "tenant-third-party-integration": [
+      "system-05-validation-pipeline"
+    ],
+    "tenant-openapi-spec": [
+      "system-05-validation-pipeline",
+      "system-06-standardized-prompt-templating"
+    ]
+  },
+  "details": {
+    "_meta": {
+      "requiredSystems": [
+        "system-06-standardized-prompt-templating"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-06-standardized-prompt-templating"
+      ],
+      "dependencies": [],
+      "compositionEnabled": false
+    },
+    "accessibility_enforcement": {
+      "requiredSystems": [
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "optionalSystems": [
+        "system-08-security-compliance-enforcement",
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "composedSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "dependencies": [
+        "code_analysis",
+        "design_system",
+        "safety_validator"
+      ],
+      "compositionEnabled": true
+    },
+    "alien_design": {
+      "requiredSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "optionalSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-11-ux-polish-microinteraction-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "composedSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "dependencies": [
+        "design_system"
+      ],
+      "compositionEnabled": true
+    },
+    "alien_engineering": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-01-secure-tool-action-wrapping",
+        "system-03-sub-agent-orchestration-engine",
+        "system-08-security-compliance-enforcement",
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "composedSystems": [
+        "system-01-secure-tool-action-wrapping",
+        "system-03-sub-agent-orchestration-engine",
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "alien_medical": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-13-content-quality-eeat-engine",
+        "system-17-accessibility-enforcement-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement",
+        "system-13-content-quality-eeat-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "dependencies": [
+        "safety_validator"
+      ],
+      "compositionEnabled": true
+    },
+    "alien_performance": {
+      "requiredSystems": [
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "optionalSystems": [
+        "system-05-validation-pipeline",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "dependencies": [
+        "performance_optimization"
+      ],
+      "compositionEnabled": true
+    },
+    "alien_security": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-04-structured-operation-logging",
+        "system-05-validation-pipeline",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-04-structured-operation-logging",
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [
+        "security_audit"
+      ],
+      "compositionEnabled": true
+    },
+    "analytics_feedback_intelligence": {
+      "requiredSystems": [
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "optionalSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-12-conversion-rate-optimization-system",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-12-conversion-rate-optimization-system",
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "dependencies": [
+        "code_analysis",
+        "performance_optimization",
+        "task_management"
+      ],
+      "compositionEnabled": true
+    },
+    "antigravity_orchestrator": {
+      "requiredSystems": [
+        "system-03-sub-agent-orchestration-engine"
+      ],
+      "optionalSystems": [
+        "system-04-structured-operation-logging",
+        "system-07-persistent-memory-context",
+        "system-21-final-polish-orchestrator"
+      ],
+      "composedSystems": [
+        "system-03-sub-agent-orchestration-engine",
+        "system-07-persistent-memory-context",
+        "system-21-final-polish-orchestrator"
+      ],
+      "dependencies": [
+        "code_analysis",
+        "task_management"
+      ],
+      "compositionEnabled": true
+    },
+    "brand_consistency_engine": {
+      "requiredSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "optionalSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-11-ux-polish-microinteraction-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "composedSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "dependencies": [
+        "alien_design",
+        "code_analysis",
+        "design_system"
+      ],
+      "compositionEnabled": true
+    },
+    "code_analysis": {
+      "requiredSystems": [
+        "system-06-standardized-prompt-templating"
+      ],
+      "optionalSystems": [
+        "system-02-dynamic-skill-registry",
+        "system-04-structured-operation-logging",
+        "system-07-persistent-memory-context"
+      ],
+      "composedSystems": [
+        "system-06-standardized-prompt-templating",
+        "system-07-persistent-memory-context"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "cro_system": {
+      "requiredSystems": [
+        "system-12-conversion-rate-optimization-system"
+      ],
+      "optionalSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-12-conversion-rate-optimization-system",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "cta_optimizer": {
+      "requiredSystems": [
+        "system-12-conversion-rate-optimization-system"
+      ],
+      "optionalSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-13-content-quality-eeat-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-12-conversion-rate-optimization-system",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "database_management": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-04-structured-operation-logging",
+        "system-08-security-compliance-enforcement",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "deployment_release_intelligence": {
+      "requiredSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "optionalSystems": [
+        "system-05-validation-pipeline",
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "dependencies": [
+        "performance_optimization",
+        "terminal_execution",
+        "testing"
+      ],
+      "compositionEnabled": true
+    },
+    "design_system": {
+      "requiredSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "optionalSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-11-ux-polish-microinteraction-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "composedSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "eeat_engine": {
+      "requiredSystems": [
+        "system-13-content-quality-eeat-engine"
+      ],
+      "optionalSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-14-structured-data-rich-snippet-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-13-content-quality-eeat-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "dependencies": [
+        "code_analysis",
+        "seo_optimization"
+      ],
+      "compositionEnabled": true
+    },
+    "faq_generator": {
+      "requiredSystems": [
+        "system-13-content-quality-eeat-engine"
+      ],
+      "optionalSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-14-structured-data-rich-snippet-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-13-content-quality-eeat-engine",
+        "system-14-structured-data-rich-snippet-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "file_editing": {
+      "requiredSystems": [
+        "system-01-secure-tool-action-wrapping"
+      ],
+      "optionalSystems": [
+        "system-04-structured-operation-logging",
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement"
+      ],
+      "composedSystems": [
+        "system-01-secure-tool-action-wrapping",
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "final_polish_orchestration": {
+      "requiredSystems": [
+        "system-21-final-polish-orchestrator"
+      ],
+      "optionalSystems": [
+        "system-14-structured-data-rich-snippet-engine",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-11-ux-polish-microinteraction-engine",
+        "system-12-conversion-rate-optimization-system",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine",
+        "system-20-reputation-trust-signal-engine",
+        "system-21-final-polish-orchestrator"
+      ],
+      "dependencies": [
+        "accessibility_enforcement",
+        "brand_consistency_engine",
+        "cro_system",
+        "reputation_trust_signal",
+        "seo_optimization",
+        "ux_polish"
+      ],
+      "compositionEnabled": true
+    },
+    "headline_generator": {
+      "requiredSystems": [
+        "system-12-conversion-rate-optimization-system"
+      ],
+      "optionalSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-13-content-quality-eeat-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-12-conversion-rate-optimization-system",
+        "system-13-content-quality-eeat-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "i18n_management": {
+      "requiredSystems": [
+        "system-13-content-quality-eeat-engine"
+      ],
+      "optionalSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-17-accessibility-enforcement-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-13-content-quality-eeat-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "internal_linking_optimizer": {
+      "requiredSystems": [
+        "system-15-internal-linking-graph-optimizer"
+      ],
+      "optionalSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-12-conversion-rate-optimization-system",
+        "system-13-content-quality-eeat-engine"
+      ],
+      "composedSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-15-internal-linking-graph-optimizer"
+      ],
+      "dependencies": [
+        "code_analysis",
+        "seo_optimization"
+      ],
+      "compositionEnabled": true
+    },
+    "performance_optimization": {
+      "requiredSystems": [
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "optionalSystems": [
+        "system-05-validation-pipeline",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "reputation_trust_signal": {
+      "requiredSystems": [
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "optionalSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-13-content-quality-eeat-engine",
+        "system-14-structured-data-rich-snippet-engine"
+      ],
+      "composedSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-13-content-quality-eeat-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "dependencies": [
+        "eeat_engine",
+        "safety_validator",
+        "seo_optimization"
+      ],
+      "compositionEnabled": true
+    },
+    "safety_validator": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-13-content-quality-eeat-engine",
+        "system-17-accessibility-enforcement-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement",
+        "system-13-content-quality-eeat-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "security_audit": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-04-structured-operation-logging",
+        "system-05-validation-pipeline",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "seo_optimization": {
+      "requiredSystems": [
+        "system-09-seo-intelligence-engine"
+      ],
+      "optionalSystems": [
+        "system-13-content-quality-eeat-engine",
+        "system-14-structured-data-rich-snippet-engine",
+        "system-15-internal-linking-graph-optimizer"
+      ],
+      "composedSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-14-structured-data-rich-snippet-engine",
+        "system-15-internal-linking-graph-optimizer"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "structured_data_engine": {
+      "requiredSystems": [
+        "system-14-structured-data-rich-snippet-engine"
+      ],
+      "optionalSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-13-content-quality-eeat-engine",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-09-seo-intelligence-engine",
+        "system-13-content-quality-eeat-engine",
+        "system-14-structured-data-rich-snippet-engine"
+      ],
+      "dependencies": [
+        "code_analysis",
+        "seo_optimization"
+      ],
+      "compositionEnabled": true
+    },
+    "task_management": {
+      "requiredSystems": [
+        "system-03-sub-agent-orchestration-engine"
+      ],
+      "optionalSystems": [
+        "system-04-structured-operation-logging",
+        "system-07-persistent-memory-context",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-03-sub-agent-orchestration-engine",
+        "system-04-structured-operation-logging",
+        "system-07-persistent-memory-context"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "terminal_execution": {
+      "requiredSystems": [
+        "system-01-secure-tool-action-wrapping"
+      ],
+      "optionalSystems": [
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-01-secure-tool-action-wrapping",
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "testing": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-04-structured-operation-logging",
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "dependencies": [
+        "code_analysis"
+      ],
+      "compositionEnabled": true
+    },
+    "ui_figma_pipeline": {
+      "requiredSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "optionalSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-11-ux-polish-microinteraction-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "composedSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "dependencies": [
+        "design_system"
+      ],
+      "compositionEnabled": true
+    },
+    "ux_polish": {
+      "requiredSystems": [
+        "system-11-ux-polish-microinteraction-engine"
+      ],
+      "optionalSystems": [
+        "system-12-conversion-rate-optimization-system",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "composedSystems": [
+        "system-11-ux-polish-microinteraction-engine",
+        "system-16-visual-brand-consistency-engine",
+        "system-17-accessibility-enforcement-engine"
+      ],
+      "dependencies": [
+        "code_analysis",
+        "design_system"
+      ],
+      "compositionEnabled": true
+    },
+    "tenant-stripe-integration": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-usage-metering": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-invoice-generation": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-dunning-management": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-12-conversion-rate-optimization-system"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-12-conversion-rate-optimization-system"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-plan-lifecycle": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-02-dynamic-skill-registry"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-02-dynamic-skill-registry"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-provisioning-automation": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-03-sub-agent-orchestration-engine"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-03-sub-agent-orchestration-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-suspension-management": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-offboarding-deletion": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement",
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-cloning-templating": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-03-sub-agent-orchestration-engine"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-03-sub-agent-orchestration-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "cross-tenant-leak-prevention": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement",
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-gdpr-data-export": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-gdpr-data-erasure": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-data-residency": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-audit-trail-isolation": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-04-structured-operation-logging"
+      ],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement",
+        "system-04-structured-operation-logging"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-medical-record-isolation": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-consent-management": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-13-content-quality-eeat-engine"
+      ],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement",
+        "system-13-content-quality-eeat-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "cross-tenant-anonymized-analytics": {
+      "requiredSystems": [
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-medical-compliance-audit": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [
+        "system-13-content-quality-eeat-engine"
+      ],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement",
+        "system-13-content-quality-eeat-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-rate-limiting-strategy": {
+      "requiredSystems": [
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "optionalSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "composedSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-cache-isolation": {
+      "requiredSystems": [
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-storage-isolation-strategy": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-dns-domain-verification": {
+      "requiredSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-cdn-edge-config": {
+      "requiredSystems": [
+        "system-10-core-web-vitals-performance-optimizer"
+      ],
+      "optionalSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "composedSystems": [
+        "system-10-core-web-vitals-performance-optimizer",
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "platform-tenant-health-monitoring": {
+      "requiredSystems": [
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "platform-migration-orchestration": {
+      "requiredSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "optionalSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "composedSystems": [
+        "system-19-deployment-release-intelligence-system",
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "platform-update-propagation": {
+      "requiredSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-backup-restore": {
+      "requiredSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "optionalSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "composedSystems": [
+        "system-19-deployment-release-intelligence-system",
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "platform-incident-response": {
+      "requiredSystems": [
+        "system-19-deployment-release-intelligence-system"
+      ],
+      "optionalSystems": [
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "composedSystems": [
+        "system-19-deployment-release-intelligence-system",
+        "system-18-analytics-feedback-intelligence-layer"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-i18n-configuration": {
+      "requiredSystems": [
+        "system-13-content-quality-eeat-engine"
+      ],
+      "optionalSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "composedSystems": [
+        "system-13-content-quality-eeat-engine",
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-page-composer": {
+      "requiredSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "optionalSystems": [
+        "system-11-ux-polish-microinteraction-engine"
+      ],
+      "composedSystems": [
+        "system-16-visual-brand-consistency-engine",
+        "system-11-ux-polish-microinteraction-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-navigation-builder": {
+      "requiredSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "white-label-ui-strategy": {
+      "requiredSystems": [
+        "system-16-visual-brand-consistency-engine"
+      ],
+      "optionalSystems": [
+        "system-11-ux-polish-microinteraction-engine"
+      ],
+      "composedSystems": [
+        "system-16-visual-brand-consistency-engine",
+        "system-11-ux-polish-microinteraction-engine"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-webhook-management": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-api-key-management": {
+      "requiredSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-08-security-compliance-enforcement"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-third-party-integration": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [],
+      "composedSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    },
+    "tenant-openapi-spec": {
+      "requiredSystems": [
+        "system-05-validation-pipeline"
+      ],
+      "optionalSystems": [
+        "system-06-standardized-prompt-templating"
+      ],
+      "composedSystems": [
+        "system-05-validation-pipeline",
+        "system-06-standardized-prompt-templating"
+      ],
+      "dependencies": [],
+      "compositionEnabled": true
+    }
+  },
+  "dependencyGraph": {
+    "_meta": [],
+    "accessibility_enforcement": [
+      "code_analysis",
+      "design_system",
+      "safety_validator"
+    ],
+    "alien_design": [
+      "design_system"
+    ],
+    "alien_engineering": [
+      "code_analysis"
+    ],
+    "alien_medical": [
+      "safety_validator"
+    ],
+    "alien_performance": [
+      "performance_optimization"
+    ],
+    "alien_security": [
+      "security_audit"
+    ],
+    "analytics_feedback_intelligence": [
+      "code_analysis",
+      "performance_optimization",
+      "task_management"
+    ],
+    "antigravity_orchestrator": [
+      "code_analysis",
+      "task_management"
+    ],
+    "brand_consistency_engine": [
+      "alien_design",
+      "code_analysis",
+      "design_system"
+    ],
+    "code_analysis": [],
+    "cro_system": [
+      "code_analysis"
+    ],
+    "cta_optimizer": [],
+    "database_management": [
+      "code_analysis"
+    ],
+    "deployment_release_intelligence": [
+      "performance_optimization",
+      "terminal_execution",
+      "testing"
+    ],
+    "design_system": [
+      "code_analysis"
+    ],
+    "eeat_engine": [
+      "code_analysis",
+      "seo_optimization"
+    ],
+    "faq_generator": [],
+    "file_editing": [
+      "code_analysis"
+    ],
+    "final_polish_orchestration": [
+      "accessibility_enforcement",
+      "brand_consistency_engine",
+      "cro_system",
+      "reputation_trust_signal",
+      "seo_optimization",
+      "ux_polish"
+    ],
+    "headline_generator": [],
+    "i18n_management": [
+      "code_analysis"
+    ],
+    "internal_linking_optimizer": [
+      "code_analysis",
+      "seo_optimization"
+    ],
+    "performance_optimization": [
+      "code_analysis"
+    ],
+    "reputation_trust_signal": [
+      "eeat_engine",
+      "safety_validator",
+      "seo_optimization"
+    ],
+    "safety_validator": [],
+    "security_audit": [
+      "code_analysis"
+    ],
+    "seo_optimization": [
+      "code_analysis"
+    ],
+    "structured_data_engine": [
+      "code_analysis",
+      "seo_optimization"
+    ],
+    "task_management": [],
+    "terminal_execution": [],
+    "testing": [
+      "code_analysis"
+    ],
+    "ui_figma_pipeline": [
+      "design_system"
+    ],
+    "ux_polish": [
+      "code_analysis",
+      "design_system"
+    ],
+    "tenant-stripe-integration": [],
+    "tenant-usage-metering": [],
+    "tenant-invoice-generation": [],
+    "tenant-dunning-management": [],
+    "tenant-plan-lifecycle": [],
+    "tenant-provisioning-automation": [],
+    "tenant-suspension-management": [],
+    "tenant-offboarding-deletion": [],
+    "tenant-cloning-templating": [],
+    "cross-tenant-leak-prevention": [],
+    "tenant-gdpr-data-export": [],
+    "tenant-gdpr-data-erasure": [],
+    "tenant-data-residency": [],
+    "tenant-audit-trail-isolation": [],
+    "tenant-medical-record-isolation": [],
+    "tenant-consent-management": [],
+    "cross-tenant-anonymized-analytics": [],
+    "tenant-medical-compliance-audit": [],
+    "tenant-rate-limiting-strategy": [],
+    "tenant-cache-isolation": [],
+    "tenant-storage-isolation-strategy": [],
+    "tenant-dns-domain-verification": [],
+    "tenant-cdn-edge-config": [],
+    "platform-tenant-health-monitoring": [],
+    "platform-migration-orchestration": [],
+    "platform-update-propagation": [],
+    "tenant-backup-restore": [],
+    "platform-incident-response": [],
+    "tenant-i18n-configuration": [],
+    "tenant-page-composer": [],
+    "tenant-navigation-builder": [],
+    "white-label-ui-strategy": [],
+    "tenant-webhook-management": [],
+    "tenant-api-key-management": [],
+    "tenant-third-party-integration": [],
+    "tenant-openapi-spec": []
+  },
+  "intentHints": {
+    "_meta": [
+      " meta"
+    ],
+    "accessibility_enforcement": [
+      "aaa",
+      "accessibility",
+      "accessibility enforcement",
+      "aria",
+      "contrast",
+      "focus",
+      "keyboard",
+      "screen-reader",
+      "semantics",
+      "wcag"
+    ],
+    "alien_design": [
+      "3d",
+      "alien design",
+      "animation",
+      "blur",
+      "figma",
+      "glass",
+      "glassmorphism",
+      "gradient",
+      "gsap",
+      "layer",
+      "panel",
+      "theme",
+      "three",
+      "token"
+    ],
+    "alien_engineering": [
+      "alien engineering",
+      "api",
+      "architecture",
+      "drizzle",
+      "endpoint",
+      "handler",
+      "isr",
+      "middleware",
+      "migration",
+      "route",
+      "schema",
+      "server",
+      "ssr"
+    ],
+    "alien_medical": [
+      "aesthetic",
+      "alien medical",
+      "booking",
+      "clinic",
+      "consultation",
+      "doctor",
+      "health",
+      "medical",
+      "patient",
+      "procedure",
+      "surgery",
+      "treatment"
+    ],
+    "alien_performance": [
+      "alien performance",
+      "bundle",
+      "cache",
+      "cdn",
+      "cls",
+      "fps",
+      "inp",
+      "lazy",
+      "lcp",
+      "lighthouse",
+      "preload",
+      "redis",
+      "ttfb",
+      "upstash"
+    ],
+    "alien_security": [
+      "alien security",
+      "argon2",
+      "audit",
+      "auth",
+      "compliance",
+      "encryption",
+      "gdpr",
+      "jwt",
+      "login",
+      "password",
+      "pii",
+      "rbac",
+      "session",
+      "token",
+      "totp",
+      "waf",
+      "webauthn"
+    ],
+    "analytics_feedback_intelligence": [
+      "analytics",
+      "analytics feedback intelligence",
+      "behavior",
+      "dropoff",
+      "feedback",
+      "heatmap",
+      "insight",
+      "scroll",
+      "session-replay"
+    ],
+    "antigravity_orchestrator": [
+      "antigravity orchestrator",
+      "browser",
+      "complex",
+      "coordinate",
+      "multi-step",
+      "orchestrate",
+      "pipeline",
+      "research",
+      "visual"
+    ],
+    "brand_consistency_engine": [
+      "animation",
+      "brand consistency engine",
+      "brand-consistency",
+      "contrast",
+      "design-md",
+      "design-token",
+      "futuristicheropanel",
+      "gradient",
+      "hero-ease",
+      "icon",
+      "introglasspanel",
+      "shimmer",
+      "spacing",
+      "token-registry",
+      "typography"
+    ],
+    "code_analysis": [
+      "analysis",
+      "architecture",
+      "code",
+      "code analysis",
+      "component",
+      "function",
+      "review",
+      "search"
+    ],
+    "cro_system": [
+      "ab-test",
+      "booking",
+      "consultation",
+      "conversion",
+      "copy",
+      "cro",
+      "cro system",
+      "cta",
+      "discretion",
+      "dropoff",
+      "experiment",
+      "funnel",
+      "multivariate",
+      "optimize",
+      "private-consultation",
+      "surgeon"
+    ],
+    "cta_optimizer": [
+      "booking",
+      "button",
+      "call-to-action",
+      "conversion",
+      "cta",
+      "cta optimizer",
+      "prompt"
+    ],
+    "database_management": [
+      "database",
+      "database management",
+      "drizzle",
+      "migration",
+      "query",
+      "schema",
+      "sql",
+      "table"
+    ],
+    "deployment_release_intelligence": [
+      "canary",
+      "deployment",
+      "deployment release intelligence",
+      "feature-flag",
+      "launch",
+      "regression",
+      "release",
+      "rollback",
+      "shipping"
+    ],
+    "design_system": [
+      "animation",
+      "component",
+      "design",
+      "design system",
+      "glassmorphism",
+      "tailwind",
+      "theme",
+      "ui"
+    ],
+    "eeat_engine": [
+      "aftercare",
+      "author",
+      "authority",
+      "content-quality",
+      "duplicate",
+      "eeat",
+      "eeat engine",
+      "experience",
+      "expertise",
+      "recovery",
+      "surgeon",
+      "thin-content",
+      "topical",
+      "trust",
+      "trustworthiness",
+      "ymyl"
+    ],
+    "faq_generator": [
+      "answer",
+      "faq",
+      "faq generator",
+      "patient",
+      "procedure",
+      "question",
+      "recovery",
+      "treatment"
+    ],
+    "file_editing": [
+      "edit",
+      "file",
+      "file editing",
+      "fix",
+      "modify",
+      "patch",
+      "refactor",
+      "update"
+    ],
+    "final_polish_orchestration": [
+      "brand",
+      "cro",
+      "final",
+      "final polish orchestration",
+      "finish",
+      "orchestrator",
+      "polish",
+      "premium",
+      "seo",
+      "ux"
+    ],
+    "headline_generator": [
+      "banner",
+      "campaign",
+      "copy",
+      "headline",
+      "headline generator",
+      "hero",
+      "landing",
+      "title"
+    ],
+    "i18n_management": [
+      "english",
+      "german",
+      "i18n",
+      "i18n management",
+      "intl",
+      "language",
+      "locale",
+      "locale-routing",
+      "localized",
+      "translate",
+      "translated",
+      "translation",
+      "translations"
+    ],
+    "internal_linking_optimizer": [
+      "anchor-text",
+      "consultation",
+      "internal linking optimizer",
+      "internal-linking",
+      "link-equity",
+      "location",
+      "orphan-page",
+      "pagerank",
+      "physician",
+      "pricing",
+      "procedure",
+      "recovery",
+      "topic-cluster"
+    ],
+    "performance_optimization": [
+      "bundle",
+      "cache",
+      "fps",
+      "lcp",
+      "lighthouse",
+      "optimize",
+      "performance",
+      "performance optimization",
+      "speed"
+    ],
+    "reputation_trust_signal": [
+      "badge",
+      "credibility",
+      "reputation",
+      "reputation trust signal",
+      "review",
+      "schema",
+      "social-proof",
+      "testimonial",
+      "trust"
+    ],
+    "safety_validator": [
+      "compliance",
+      "disclaimer",
+      "medical",
+      "review",
+      "risk",
+      "safety",
+      "safety validator",
+      "validate"
+    ],
+    "security_audit": [
+      "audit",
+      "auth",
+      "jwt",
+      "login",
+      "pii",
+      "security",
+      "security audit",
+      "session",
+      "sqli",
+      "token",
+      "vulnerability",
+      "waf",
+      "xss"
+    ],
+    "seo_optimization": [
+      "location",
+      "meta",
+      "ranking",
+      "schema",
+      "search",
+      "seo",
+      "seo optimization",
+      "sitemap"
+    ],
+    "structured_data_engine": [
+      "breadcrumb",
+      "faq",
+      "json-ld",
+      "medicalclinic",
+      "medicalprocedure",
+      "opengraph",
+      "physician",
+      "schema",
+      "schema.org",
+      "speakable",
+      "structured data engine",
+      "structured-data",
+      "twitter-card"
+    ],
+    "task_management": [
+      "coordinate",
+      "plan",
+      "step",
+      "task",
+      "task management",
+      "todo",
+      "track",
+      "workflow"
+    ],
+    "terminal_execution": [
+      "build",
+      "command",
+      "deploy",
+      "lint",
+      "migrate",
+      "npm",
+      "terminal",
+      "terminal execution",
+      "test"
+    ],
+    "testing": [
+      "coverage",
+      "e2e",
+      "integration",
+      "playwright",
+      "test",
+      "testing",
+      "unit",
+      "vitest"
+    ],
+    "ui_figma_pipeline": [
+      "auto-layout",
+      "component",
+      "extract",
+      "figma",
+      "normalize",
+      "snapshot",
+      "stitch",
+      "sync",
+      "token",
+      "ui figma pipeline",
+      "variant"
+    ],
+    "ux_polish": [
+      "accessibility",
+      "cta",
+      "focus",
+      "hierarchy",
+      "hover",
+      "microinteraction",
+      "polish",
+      "spacing",
+      "transition",
+      "typography",
+      "ux",
+      "ux polish",
+      "wcag"
+    ],
+    "tenant-stripe-integration": [
+      "tenant",
+      "stripe",
+      "integration",
+      "tenant stripe integration",
+      "tenant_stripe_integration"
+    ],
+    "tenant-usage-metering": [
+      "tenant",
+      "usage",
+      "metering",
+      "tenant usage metering",
+      "tenant_usage_metering"
+    ],
+    "tenant-invoice-generation": [
+      "tenant",
+      "invoice",
+      "generation",
+      "tenant invoice generation",
+      "tenant_invoice_generation"
+    ],
+    "tenant-dunning-management": [
+      "tenant",
+      "dunning",
+      "management",
+      "tenant dunning management",
+      "tenant_dunning_management"
+    ],
+    "tenant-plan-lifecycle": [
+      "tenant",
+      "plan",
+      "lifecycle",
+      "tenant plan lifecycle",
+      "tenant_plan_lifecycle"
+    ],
+    "tenant-provisioning-automation": [
+      "tenant",
+      "provisioning",
+      "automation",
+      "tenant provisioning automation",
+      "tenant_provisioning_automation"
+    ],
+    "tenant-suspension-management": [
+      "tenant",
+      "suspension",
+      "management",
+      "tenant suspension management",
+      "tenant_suspension_management"
+    ],
+    "tenant-offboarding-deletion": [
+      "tenant",
+      "offboarding",
+      "deletion",
+      "tenant offboarding deletion",
+      "tenant_offboarding_deletion"
+    ],
+    "tenant-cloning-templating": [
+      "tenant",
+      "cloning",
+      "templating",
+      "tenant cloning templating",
+      "tenant_cloning_templating"
+    ],
+    "cross-tenant-leak-prevention": [
+      "cross",
+      "tenant",
+      "leak",
+      "prevention",
+      "cross tenant leak prevention",
+      "cross_tenant_leak_prevention"
+    ],
+    "tenant-gdpr-data-export": [
+      "tenant",
+      "gdpr",
+      "data",
+      "export",
+      "tenant gdpr data export",
+      "tenant_gdpr_data_export"
+    ],
+    "tenant-gdpr-data-erasure": [
+      "tenant",
+      "gdpr",
+      "data",
+      "erasure",
+      "tenant gdpr data erasure",
+      "tenant_gdpr_data_erasure"
+    ],
+    "tenant-data-residency": [
+      "tenant",
+      "data",
+      "residency",
+      "tenant data residency",
+      "tenant_data_residency"
+    ],
+    "tenant-audit-trail-isolation": [
+      "tenant",
+      "audit",
+      "trail",
+      "isolation",
+      "tenant audit trail isolation",
+      "tenant_audit_trail_isolation"
+    ],
+    "tenant-medical-record-isolation": [
+      "tenant",
+      "medical",
+      "record",
+      "isolation",
+      "tenant medical record isolation",
+      "tenant_medical_record_isolation"
+    ],
+    "tenant-consent-management": [
+      "tenant",
+      "consent",
+      "management",
+      "tenant consent management",
+      "tenant_consent_management"
+    ],
+    "cross-tenant-anonymized-analytics": [
+      "cross",
+      "tenant",
+      "anonymized",
+      "analytics",
+      "cross tenant anonymized analytics",
+      "cross_tenant_anonymized_analytics"
+    ],
+    "tenant-medical-compliance-audit": [
+      "tenant",
+      "medical",
+      "compliance",
+      "audit",
+      "tenant medical compliance audit",
+      "tenant_medical_compliance_audit"
+    ],
+    "tenant-rate-limiting-strategy": [
+      "tenant",
+      "rate",
+      "limiting",
+      "strategy",
+      "tenant rate limiting strategy",
+      "tenant_rate_limiting_strategy"
+    ],
+    "tenant-cache-isolation": [
+      "tenant",
+      "cache",
+      "isolation",
+      "tenant cache isolation",
+      "tenant_cache_isolation"
+    ],
+    "tenant-storage-isolation-strategy": [
+      "tenant",
+      "storage",
+      "isolation",
+      "strategy",
+      "tenant storage isolation strategy",
+      "tenant_storage_isolation_strategy"
+    ],
+    "tenant-dns-domain-verification": [
+      "tenant",
+      "dns",
+      "domain",
+      "verification",
+      "tenant dns domain verification",
+      "tenant_dns_domain_verification"
+    ],
+    "tenant-cdn-edge-config": [
+      "tenant",
+      "cdn",
+      "edge",
+      "config",
+      "tenant cdn edge config",
+      "tenant_cdn_edge_config"
+    ],
+    "platform-tenant-health-monitoring": [
+      "platform",
+      "tenant",
+      "health",
+      "monitoring",
+      "platform tenant health monitoring",
+      "platform_tenant_health_monitoring"
+    ],
+    "platform-migration-orchestration": [
+      "platform",
+      "migration",
+      "orchestration",
+      "platform migration orchestration",
+      "platform_migration_orchestration"
+    ],
+    "platform-update-propagation": [
+      "platform",
+      "update",
+      "propagation",
+      "platform update propagation",
+      "platform_update_propagation"
+    ],
+    "tenant-backup-restore": [
+      "tenant",
+      "backup",
+      "restore",
+      "tenant backup restore",
+      "tenant_backup_restore"
+    ],
+    "platform-incident-response": [
+      "platform",
+      "incident",
+      "response",
+      "platform incident response",
+      "platform_incident_response"
+    ],
+    "tenant-i18n-configuration": [
+      "tenant",
+      "i18n",
+      "configuration",
+      "tenant i18n configuration",
+      "tenant_i18n_configuration"
+    ],
+    "tenant-page-composer": [
+      "tenant",
+      "page",
+      "composer",
+      "tenant page composer",
+      "tenant_page_composer"
+    ],
+    "tenant-navigation-builder": [
+      "tenant",
+      "navigation",
+      "builder",
+      "tenant navigation builder",
+      "tenant_navigation_builder"
+    ],
+    "white-label-ui-strategy": [
+      "white",
+      "label",
+      "ui",
+      "strategy",
+      "white label ui strategy",
+      "white_label_ui_strategy"
+    ],
+    "tenant-webhook-management": [
+      "tenant",
+      "webhook",
+      "management",
+      "tenant webhook management",
+      "tenant_webhook_management"
+    ],
+    "tenant-api-key-management": [
+      "tenant",
+      "api",
+      "key",
+      "management",
+      "tenant api key management",
+      "tenant_api_key_management"
+    ],
+    "tenant-third-party-integration": [
+      "tenant",
+      "third",
+      "party",
+      "integration",
+      "tenant third party integration",
+      "tenant_third_party_integration"
+    ],
+    "tenant-openapi-spec": [
+      "tenant",
+      "openapi",
+      "spec",
+      "tenant openapi spec",
+      "tenant_openapi_spec"
+    ]
+  },
+  "exampleMappings": {
+    "api": {
+      "skill": "alien_engineering",
+      "systems": [
+        "system-05-validation-pipeline"
+      ]
+    },
+    "ui": {
+      "skill": "alien_design",
+      "systems": [
+        "system-16-visual-brand-consistency-engine"
+      ]
+    },
+    "seo": {
+      "skill": "seo_optimization",
+      "systems": [
+        "system-09-seo-intelligence-engine"
+      ]
+    }
+  }
+}

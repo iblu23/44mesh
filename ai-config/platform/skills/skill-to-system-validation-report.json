@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "generatedAt": "2026-04-07T13:46:42.670Z",
+  "summary": {
+    "skillsChecked": 34,
+    "systemsInCatalog": 21,
+    "issues": 0,
+    "pass": true
+  },
+  "issues": [],
+  "reproduce": [
+    "node skills/validate-skill-system-map.mjs",
+    "node -e \"import { SystemSelector } from './skills/system-selector.js'; console.log(SystemSelector('api route validation'));\""
+  ]
+}

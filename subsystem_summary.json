@@ -1,0 +1,646 @@
+{}
+{
+  "subsystem_10_cwv_performance": {
+    "analyzers_instantiated": true,
+    "available": true,
+    "budget_configured": true,
+    "max_cls": 0.1,
+    "max_lcp_ms": 2500,
+    "max_total_js_kb": 300,
+    "max_ttfb_ms": 800
+  },
+  "subsystem_11_ux_polish": {
+    "available": true,
+    "easing_functions": 5,
+    "has_fast_timing": true,
+    "has_standard_easing": true,
+    "timing_standards": 5
+  },
+  "subsystem_12_cro": {
+    "actionability_score": 35,
+    "available": true,
+    "clarity_score": 30,
+    "issues_found": 4,
+    "overall_score": 45,
+    "urgency_score": 70
+  },
+  "subsystem_13_eeat_content": {
+    "available": true,
+    "has_author_signals": true,
+    "has_content_pruning": true,
+    "has_trust_recommendations": true,
+    "schema_present": true,
+    "sub_agents": [
+      "ExpertiseValidator",
+      "ExperienceAuditor",
+      "AuthorityMapper",
+      "TrustworthinessChecker"
+    ],
+    "sub_agents_count": 4
+  },
+  "subsystem_14_structured_data": {
+    "available": true,
+    "generation_ok": true,
+    "has_context": true,
+    "has_type": true,
+    "validator_instantiated": true
+  },
+  "subsystem_15_internal_linking": {
+    "available": true,
+    "equity_computed": true,
+    "link_suggestions": 0,
+    "orphaned_pages": 0,
+    "pillar_pages": 4,
+    "total_pages": 5
+  },
+  "subsystem_16_brand_consistency": {
+    "available": true,
+    "contrast_computed": true,
+    "contrast_ratio": 16.03,
+    "meets_aaa_normal": true,
+    "module_loaded": true
+  },
+  "subsystem_17_accessibility": {
+    "available": true,
+    "checked_files": 1,
+    "interactive_elements": 1,
+    "passed": true,
+    "violations": 0,
+    "warnings": 0
+  },
+  "subsystem_18_analytics_intelligence": {
+    "available": true,
+    "engine_instantiated": true,
+    "sub_agents_defined": 0
+  },
+  "subsystem_19_deployment_release": {
+    "available": true,
+    "canary_started": true,
+    "config_error_threshold": 1.0,
+    "initial_percentage": 5.0,
+    "stage": "init"
+  },
+  "subsystem_1_secure_tools": {
+    "all_passed": true,
+    "name": "Secure Tool Action Wrapping",
+    "subsystem": 1,
+    "tools": {
+      "safe_delegate": {
+        "agent": "ContentWriter",
+        "outcome": "Delegated probe_secure_7acdde67d798 to ContentWriter",
+        "status": "ok",
+        "task_id": "probe_secure_7acdde67d798"
+      },
+      "safe_file_edit": {
+        "outcome": "OK: probe_test.md",
+        "path": "probe_test.md",
+        "status": "ok"
+      },
+      "safe_terminal": {
+        "command": "ls",
+        "output_length": 14,
+        "status": "ok"
+      }
+    }
+  },
+  "subsystem_20_reputation_trust": {
+    "available": true,
+    "description_present": true,
+    "has_review_schema_manager": true,
+    "has_testimonial_formatter": true,
+    "sub_agents": [
+      "TestimonialFormatter",
+      "TrustBadgeStrategist",
+      "SocialProofOptimizer",
+      "ReviewSchemaManager"
+    ],
+    "sub_agents_count": 4
+  },
+  "subsystem_21_final_polish": {
+    "accessibility_ready": true,
+    "all_subsystems_available": true,
+    "available": true,
+    "brand_consistency_ready": true,
+    "systems_coordinated": [
+      11,
+      16,
+      17,
+      20
+    ],
+    "trust_signal_ready": true,
+    "ux_polish_ready": true
+  },
+  "subsystem_22_runtime_kernel": {
+    "available": true,
+    "kernel_state": "ready",
+    "lifecycle_fsm": {
+      "is_terminal": true,
+      "terminal_state": "completed",
+      "transitions": [
+        "queued",
+        "running",
+        "completed"
+      ]
+    },
+    "modules": [
+      "runtime/kernel/kernel.py",
+      "runtime/kernel/policy.py",
+      "runtime/kernel/supervisor.py",
+      "runtime/kernel/quota.py",
+      "runtime/kernel/telemetry.py"
+    ],
+    "policy": {
+      "decisions": [
+        {
+          "action": "allow",
+          "rule_id": "allow-safe-reads",
+          "tool": "read_file"
+        },
+        {
+          "action": "allow",
+          "rule_id": "allow-safe-writes",
+          "tool": "write_to_file"
+        },
+        {
+          "action": "deny",
+          "rule_id": "deny-destructive",
+          "tool": "rm -rf /"
+        },
+        {
+          "action": "allow",
+          "rule_id": "allow-safe-reads",
+          "tool": "grep_search"
+        }
+      ],
+      "denials": 1
+    },
+    "quota": {
+      "agents_tracked": 2,
+      "systems_configured": 1,
+      "violations": 0
+    },
+    "supervisor": {
+      "events": 0,
+      "strategy": "log_only"
+    },
+    "telemetry": {
+      "avg_latency_ms": 20.0,
+      "error_rate": 0.0,
+      "failed": 0,
+      "successful": 2,
+      "total_executions": 2
+    }
+  },
+  "subsystem_23_mesh_health": {
+    "active_subscriptions": 0,
+    "available": true,
+    "dlq_depth": 0,
+    "error_rate": 0.0,
+    "event_types_tracked": [
+      "skill.selected",
+      "agent.assigned"
+    ],
+    "events_dispatched": 4,
+    "events_failed": 0,
+    "events_published": 4,
+    "healthy": true,
+    "store_position": 0
+  },
+  "subsystem_24_graph_stats": {
+    "active_entities": 5,
+    "available": true,
+    "contradictions_detected": 0,
+    "deprecated_entities": 0,
+    "entity_types_present": [
+      "concept",
+      "system"
+    ],
+    "query_results": 2,
+    "total_entities": 5,
+    "total_relations": 6
+  },
+  "subsystem_25_evolution_stats": {
+    "agents_tracked": 2,
+    "applied_actions": 0,
+    "available": true,
+    "optimization_actions_generated": 0,
+    "pending_actions": 0,
+    "top_ranked_agent": null,
+    "top_ranked_score": null,
+    "total_actions": 0,
+    "total_signals": 8
+  },
+  "subsystem_26_router_stats": {
+    "available": true,
+    "available_models": 16,
+    "bandit_arms": 16,
+    "cache_stats": {
+      "hit_rate": 0.0,
+      "hits": 0,
+      "max_size": 10000,
+      "misses": 3,
+      "size": 1
+    },
+    "complexity": "low",
+    "fallover_stats": {
+      "max_attempts": 20,
+      "total_fallovers": 0,
+      "wall_clock_ms": 30000
+    },
+    "fastest_strategy_ok": true,
+    "input_token_estimate": 8,
+    "medical_content": false,
+    "output_token_estimate": 1000,
+    "pii_risk": false,
+    "quality_floor": 0.5,
+    "registry_models": 16,
+    "route_error": null,
+    "routing_decision": {
+      "alternatives": [
+        "local-embeddings",
+        "llama-4-maverick",
+        "gpt-4o-mini",
+        "deepseek-chat",
+        "gemini-2.5-flash",
+        "glm-4.7-flash",
+        "qwen3-235b",
+        "gpt-4o",
+        "kimi-k2",
+        "gpt-oss-20b",
+        "mistral-large-3",
+        "qwen3.5-397b",
+        "claude-sonnet-4",
+        "command-r-plus",
+        "premium-llm"
+      ],
+      "decision_id": "6b091067-c673-4242-a990-8df1b3a922e2",
+      "estimated_cost_usd": 0.01524,
+      "estimated_latency_ms": 4000,
+      "medical_content": false,
+      "pii_risk": false,
+      "requires_pii_scrubbing": true,
+      "selected_model": "claude-sonnet-4",
+      "selected_provider": "anthropic"
+    },
+    "smartest_strategy_ok": true,
+    "sticky_stats": {
+      "active_conversations": 1,
+      "active_sessions": 1,
+      "default_ttl_seconds": 1800.0
+    },
+    "task_type": "reasoning",
+    "total_decisions": 3,
+    "total_models": 16,
+    "version": "26.2.0"
+  },
+  "subsystem_27_cognition_stats": {
+    "analyze_error": null,
+    "available": true,
+    "snapshot": {
+      "architecture_health": {
+        "cohesion": 0.7,
+        "complexity": 0.132,
+        "coupling": 1.0,
+        "overall": 1.0,
+        "testability": 0.8
+      },
+      "relations_added": 0,
+      "relations_removed": 0,
+      "snapshot_id": "0f88a85d-39da-4075-997c-140f32a1a3f9",
+      "symbols_added": 0,
+      "symbols_removed": 0,
+      "version": 1
+    },
+    "total_cycles": 0,
+    "total_files": 6,
+    "total_relations": 0,
+    "total_snapshots": 1,
+    "total_symbols": 66
+  },
+  "subsystem_28_workflow_stats": {
+    "available": true,
+    "completed_instances": 1,
+    "failed_instances": 0,
+    "instances": [
+      {
+        "current_step_index": 2,
+        "instance_id": "74c2d4cb-e731-4212-a036-f8104314f8ac",
+        "state": "completed",
+        "step_results": {
+          "close": {
+            "duration_ms": 0,
+            "success": true
+          },
+          "goal-intake": {
+            "duration_ms": 0,
+            "success": true
+          },
+          "validate": {
+            "duration_ms": 0,
+            "success": true
+          }
+        }
+      }
+    ],
+    "pending_gates": 0,
+    "running_instances": 0,
+    "total_checkpoints": 2,
+    "total_instances": 1
+  },
+  "subsystem_29_execution_intelligence": {
+    "available": true,
+    "cancellation": {
+      "callback_invoked": true,
+      "cancel_reason": "probe_test",
+      "cancellations": 1,
+      "is_cancelled": true,
+      "linked_cancellation": true,
+      "task_cancelled_error_raised": true
+    },
+    "hooks": {
+      "after_tool_call_invoked": 1,
+      "before_tool_call_invoked": 1,
+      "follow_up_messages_generated": 1,
+      "hooks_registered": 6,
+      "prepare_next_turn_invoked": 1,
+      "should_stop_invoked": 1,
+      "steering_messages_generated": 1
+    },
+    "tool_planner": {
+      "hidden": 1,
+      "hidden_tool_names": [
+        "NetworkRequest"
+      ],
+      "total_descriptors": 3,
+      "visible": 2
+    },
+    "tool_repair": {
+      "over_cap_scrubbed": true,
+      "parsed_blocks": 1,
+      "repaired_message_has_tool_calls": true,
+      "tool_calls_repaired": 1
+    }
+  },
+  "subsystem_2_skills": [
+    {
+      "id": "task_management",
+      "score": 0.2
+    },
+    {
+      "id": "code_analysis",
+      "score": 0.2
+    }
+  ],
+  "subsystem_30_context_intelligence": {
+    "available": true,
+    "compaction": {
+      "compacted": true,
+      "history_count": 1,
+      "modified_files_tracked": 0,
+      "read_files_tracked": 1,
+      "should_compact": true,
+      "summary_chars": 736,
+      "tokens_after": 5197,
+      "tokens_before": 10056
+    },
+    "context_engine_protocol": {
+      "assembled_estimated_tokens": 66,
+      "assembled_messages": 4,
+      "bootstrapped": true,
+      "engine_compacted": true,
+      "engine_id": "default",
+      "engine_name": "Default Context Engine",
+      "engine_tokens_after": 68,
+      "engine_tokens_before": 66,
+      "imported_messages": 0,
+      "ingested_count": 4,
+      "maintain_changed": false,
+      "registry_engines": 1
+    },
+    "context_pruning": {
+      "items_pruned": 2,
+      "messages_after": 6,
+      "messages_before": 6,
+      "pruned_count": 2,
+      "tokens_saved": 250
+    },
+    "session_branching": {
+      "branched": true,
+      "child_agent_states": 1,
+      "child_session_id": "stm-dc869edffcef",
+      "child_tokens_consumed": 2000,
+      "child_tokens_remaining": 18000,
+      "parent_agent_states": 1,
+      "parent_session_id": "stm-bf75cb4e52a3",
+      "parent_tokens_consumed": 5000,
+      "parent_tokens_remaining": 45000
+    }
+  },
+  "subsystem_31_adaptive_planning": {
+    "available": true,
+    "enqueued": true,
+    "leased_items": 1,
+    "prompt_length": 136,
+    "steering_prompt_built": true
+  },
+  "subsystem_32_skill_evolution": {
+    "approval_gate": true,
+    "available": true,
+    "curator_engine": true,
+    "python_module": "runtime/hermes/skill_evolution.py",
+    "implementation": "Python (Hermes)",
+    "note": "Python-native implementation — no TS-only file checks",
+    "skills_indexed": 0,
+    "wired_to_systems": [
+      "S2",
+      "S4",
+      "S5",
+      "S7",
+      "S8"
+    ]
+  },
+  "subsystem_33_persistent_memory_v2": {
+    "available": true,
+    "python_module": "runtime/hermes/persistent_memory.py",
+    "implementation": "Python (Hermes)",
+    "fts5_available": true,
+    "injection_available": true,
+    "memory_limit": 2200,
+    "note": "Python-native implementation — no TS-only file checks",
+    "user_limit": 1375,
+    "wired_to_systems": [
+      "S24",
+      "S30",
+      "S4",
+      "S8",
+      "S27"
+    ]
+  },
+  "subsystem_34_plugin_system": {
+    "available": true,
+    "python_module": "runtime/hermes/plugin_system.py",
+    "implementation": "Python (Hermes)",
+    "note": "Python-native implementation — no TS-only file checks",
+    "wired_to_systems": [
+      "S4",
+      "S8",
+      "S22",
+      "S23"
+    ]
+  },
+  "subsystem_35_mcp_integration": {
+    "available": true,
+    "python_module": "runtime/hermes/mcp_integration.py",
+    "implementation": "Python (Hermes)",
+    "bidirectional": true,
+    "mtls_supported": true,
+    "note": "Python-native implementation — no TS-only file checks",
+    "oauth_supported": true,
+    "tool_filtering": true,
+    "wired_to_systems": [
+      "S22",
+      "S4",
+      "S8",
+      "S26"
+    ]
+  },
+  "subsystem_36_cron_scheduler": {
+    "available": true,
+    "python_module": "runtime/hermes/cron_scheduler.py",
+    "implementation": "Python (Hermes)",
+    "delivery_platforms": 7,
+    "natural_language_scheduling": true,
+    "note": "Python-native implementation — no TS-only file checks",
+    "silent_pattern": true,
+    "wired_to_systems": [
+      "S28",
+      "S4",
+      "S8",
+      "S22",
+      "S23"
+    ]
+  },
+  "subsystem_37_messaging_gateway": {
+    "available": true,
+    "python_module": "runtime/hermes/messaging_gateway.py",
+    "implementation": "Python (Hermes)",
+    "components": {
+      "acp-adapter": {
+        "available": true,
+        "implementation": "Python (Hermes)"
+      },
+      "context-compression": {
+        "available": true,
+        "implementation": "Python (Hermes)"
+      },
+      "messaging-gateway": {
+        "available": true,
+        "implementation": "Python (Hermes)"
+      },
+      "provider-router": {
+        "available": true,
+        "implementation": "Python (Hermes)"
+      },
+      "tool-system": {
+        "available": true,
+        "implementation": "Python (Hermes)"
+      }
+    },
+    "note": "Python-native implementation — no TS-only file checks",
+    "wired_to_systems": [
+      "S1",
+      "S4",
+      "S5",
+      "S8",
+      "S22",
+      "S23",
+      "S28"
+    ]
+  },
+  "subsystem_3_agent_details": [
+    {
+      "active_tasks": 0,
+      "available_slots": 8,
+      "max_concurrent": 8,
+      "name": "ContentWriter",
+      "skill_ids": [
+        "task_management"
+      ],
+      "task_id": "task_management_fae26de6"
+    },
+    {
+      "active_tasks": 0,
+      "available_slots": 8,
+      "max_concurrent": 8,
+      "name": "ALIEN",
+      "skill_ids": [
+        "code_analysis"
+      ],
+      "task_id": "code_analysis_9793bea5"
+    }
+  ],
+  "subsystem_3_assignments": [
+    "ContentWriter:task_management_fae26de6",
+    "ALIEN:code_analysis_9793bea5"
+  ],
+  "subsystem_4_operation_logging": {
+    "available": true,
+    "has_correlation_id": true,
+    "schema_version": "2.0",
+    "skills_recorded": 2,
+    "tool_calls_recorded": 1
+  },
+  "subsystem_5_validation_pipeline": {
+    "available": true,
+    "overall_passed": true,
+    "step_names": [
+      "probe-check"
+    ],
+    "steps_executed": 1,
+    "total_elapsed_seconds": 0.007
+  },
+  "subsystem_6_prompt_templating": {
+    "available": true,
+    "constraints_count": 2,
+    "has_cot_markers": true,
+    "intent_captured": true,
+    "rendered_length": 797,
+    "tool_count": 1
+  },
+  "subsystem_7_persistent_memory": {
+    "all_passed": false,
+    "name": "Secure Tool Action Wrapping",
+    "subsystem": 1,
+    "tools": {
+      "safe_delegate": {
+        "error": "tuple index out of range",
+        "status": "error"
+      },
+      "safe_file_edit": {
+        "outcome": "OK: probe_test.md",
+        "path": "probe_test.md",
+        "status": "ok"
+      },
+      "safe_terminal": {
+        "command": "ls",
+        "output_length": 14,
+        "status": "ok"
+      }
+    }
+  },
+  "subsystem_8_security_compliance": {
+    "available": true,
+    "email_redacted": true,
+    "no_raw_pii": true,
+    "patterns_count": 6,
+    "phone_redacted": true,
+    "ssn_redacted": true
+  },
+  "subsystem_9_seo_intelligence": {
+    "available": true,
+    "checks_run": 20,
+    "failed_checks": 1,
+    "overall_score": 74,
+    "warnings": 11
+  }
+}

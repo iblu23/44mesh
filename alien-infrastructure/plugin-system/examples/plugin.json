@@ -1,0 +1,12 @@
+{
+  "id": "alien-example-plugin",
+  "name": "ALIEN Example Plugin",
+  "version": "1.0.0",
+  "description": "Example plugin demonstrating the ALIEN Plugin System API",
+  "author": "ALIEN Platform Team",
+  "license": "MIT",
+  "entryPoint": "./example-plugin.ts",
+  "hooks": ["preToolCall", "onSessionStart", "onContextBuild"],
+  "tools": ["example_greet", "example_echo"],
+  "priority": 100
+}

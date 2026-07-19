@@ -1,0 +1,66 @@
+{
+  "src/core": {
+    "files": 0,
+    "words": 0
+  },
+  "src/db": {
+    "files": 8,
+    "words": 11980
+  },
+  "src/docs": {
+    "files": 0,
+    "words": 0
+  },
+  "src/drizzle": {
+    "files": 0,
+    "words": 0
+  },
+  "src/env": {
+    "files": 0,
+    "words": 0
+  },
+  "src/growth": {
+    "files": 0,
+    "words": 0
+  },
+  "src/infrastructure": {
+    "files": 0,
+    "words": 0
+  },
+  "src/lib": {
+    "files": 154,
+    "words": 73787
+  },
+  "src/manifest": {
+    "files": 0,
+    "words": 0
+  },
+  "src/observability": {
+    "files": 0,
+    "words": 0
+  },
+  "src/performance": {
+    "files": 0,
+    "words": 0
+  },
+  "src/plans": {
+    "files": 0,
+    "words": 0
+  },
+  "src/polish": {
+    "files": 0,
+    "words": 0
+  },
+  "src/public": {
+    "files": 0,
+    "words": 0
+  },
+  "src/scripts": {
+    "files": 2,
+    "words": 1531
+  },
+  "src/skills": {
+    "files": 0,
+    "words": 0
+  }
+}

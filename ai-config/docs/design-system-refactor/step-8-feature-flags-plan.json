@@ -1,0 +1,85 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "FeatureFlagsPlan": {
+        "namingConvention": {
+            "systemFlags": "system_{1-21}_{feature_slug}",
+            "surfaceFlags": "surface_{area}_{version}",
+            "experimentFlags": "experiment_{domain}_{variant}",
+            "expiryPolicy": "default 90 days, required at creation"
+        },
+        "flags": [
+            {
+                "name": "surface_glass_consolidation_v1",
+                "clusterId": "COMP-GLASS-001",
+                "owner": "DesignSystemOwner",
+                "defaultState": false,
+                "rollout": ["5% canary", "25% cohort", "100% stable"],
+                "compatibility": "Legacy adapters enabled while flag is partially rolled out",
+                "rollbackTriggers": [
+                    "visual regression breach",
+                    "contrast/focus regressions",
+                    "LCP regression > 150ms"
+                ]
+            },
+            {
+                "name": "surface_modal_consolidation_v1",
+                "clusterId": "COMP-MODAL-002",
+                "owner": "DesignSystemOwner",
+                "defaultState": false,
+                "rollout": ["staff-only 5%", "25%", "100%"],
+                "compatibility": "Legacy modal wrappers remain available until full migration",
+                "rollbackTriggers": [
+                    "keyboard trap/focus failures",
+                    "new serious accessibility violations",
+                    "error-rate spike > 1%"
+                ]
+            },
+            {
+                "name": "system_16_theme_deprecation_v1",
+                "clusterId": "TOKEN-THEME-003",
+                "owner": "TokenOwner",
+                "defaultState": false,
+                "rollout": ["10% internal", "50%", "100%"],
+                "compatibility": "themePresets alias layer enabled until no remaining references",
+                "rollbackTriggers": [
+                    "theme resolution errors",
+                    "locale-specific palette mismatch",
+                    "high-contrast regression"
+                ]
+            },
+            {
+                "name": "system_11_validator_unification_v1",
+                "clusterId": "GOV-VALIDATION-004",
+                "owner": "GovernanceOwner",
+                "defaultState": false,
+                "rollout": ["CI optional", "CI required"],
+                "compatibility": "Legacy validation commands continue in parallel while confidence is built",
+                "rollbackTriggers": [
+                    "false-positive surge",
+                    "blocking critical releases due to noisy gates"
+                ]
+            },
+            {
+                "name": "surface_form_primitives_adoption_v1",
+                "clusterId": "COMP-FORM-006",
+                "owner": "FeatureOwner",
+                "defaultState": false,
+                "rollout": ["consultation flow only", "contact flow", "all priority forms"],
+                "compatibility": "Feature-level fallback controls retained until parity confirmed",
+                "rollbackTriggers": [
+                    "conversion drop >= 5%",
+                    "validation error-rate increase",
+                    "TTC degradation > 10%"
+                ]
+            }
+        ],
+        "operationalRules": [
+            "Maximum 5 active migration flags at once.",
+            "Each flag requires owner, expiry, and rollback triggers.",
+            "No flag reaches 100% without accessibility and CWV gate pass.",
+            "Retire flag within 2 weeks after full adoption."
+        ]
+    }
+}

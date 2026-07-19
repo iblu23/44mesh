@@ -1,0 +1,94 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "RiskAssessment": {
+        "matrix": [
+            {
+                "id": "R1",
+                "risk": "Glass component consolidation causes visual inconsistency on premium surfaces",
+                "probability": "medium",
+                "impact": "high",
+                "affectedClusters": ["COMP-GLASS-001"],
+                "mitigations": [
+                    "Canary rollout with visual regression checks",
+                    "Keep adapter fallback active until 100% parity",
+                    "Track contrast and focus-visible deltas"
+                ],
+                "fallbackOptions": [
+                    "Disable surface_glass_consolidation_v1",
+                    "Route users to legacy adapter implementation"
+                ]
+            },
+            {
+                "id": "R2",
+                "risk": "Modal unification introduces keyboard/focus regressions",
+                "probability": "high",
+                "impact": "high",
+                "affectedClusters": ["COMP-MODAL-002"],
+                "mitigations": [
+                    "Mandatory focus trap and escape-key integration tests",
+                    "A11y regression gate blocks expansion beyond 5%",
+                    "Manual keyboard smoke pass in canary stage"
+                ],
+                "fallbackOptions": [
+                    "Disable surface_modal_consolidation_v1",
+                    "Keep legacy modal wrappers for high-risk routes"
+                ]
+            },
+            {
+                "id": "R3",
+                "risk": "Theme migration breaks locale-specific or high-contrast rendering",
+                "probability": "medium",
+                "impact": "high",
+                "affectedClusters": ["TOKEN-THEME-003"],
+                "mitigations": [
+                    "Token alias layer between legacy and canonical theme systems",
+                    "Automated token parity validation in CI",
+                    "High-contrast visual snapshots per locale"
+                ],
+                "fallbackOptions": [
+                    "Disable system_16_theme_deprecation_v1",
+                    "Rollback to themePresets runtime path"
+                ]
+            },
+            {
+                "id": "R4",
+                "risk": "Validator consolidation introduces CI noise and slows delivery",
+                "probability": "medium",
+                "impact": "medium",
+                "affectedClusters": ["GOV-VALIDATION-004"],
+                "mitigations": [
+                    "Run unified validator in shadow mode first",
+                    "Calibrate thresholds on historical PR data",
+                    "Publish clear precedence and troubleshooting guide"
+                ],
+                "fallbackOptions": [
+                    "Revert to previous validator chain",
+                    "Temporarily demote noisy checks to warnings"
+                ]
+            },
+            {
+                "id": "R5",
+                "risk": "Migration timeline slips due to cross-team dependency bottlenecks",
+                "probability": "medium",
+                "impact": "medium",
+                "affectedClusters": ["DOC-STRATEGY-005", "COMP-GLASS-001", "COMP-MODAL-002"],
+                "mitigations": [
+                    "Weekly dependency review and blocker escalation",
+                    "Strict owner accountability per milestone",
+                    "Keep scope frozen per milestone"
+                ],
+                "fallbackOptions": [
+                    "Split milestone into smaller releases",
+                    "Extend adapters and defer destructive removals"
+                ]
+            }
+        ],
+        "globalFallbackPrinciples": [
+            "Accessibility and medical safety override conversion and visual polish in rollback decisions.",
+            "Use feature flags as first-line rollback before code revert when feasible.",
+            "Preserve backward-compatible adapters until post-stabilization window closes."
+        ]
+    }
+}

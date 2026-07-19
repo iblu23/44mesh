@@ -1,0 +1,96 @@
+name: Theme Quality
+on:
+  pull_request:
+    paths:
+      - 'src/modules/theme/**'
+      - 'src/config/themeCache.ts'
+      - 'src/design-system/tokens/**'
+      - 'src/design-system/theme/**'
+      - 'src/app/api/admin/theme/**'
+      - 'src/app/api/theme/**'
+      - 'src/app/api/branding/**'
+      - 'tests/theme-*.spec.ts'
+      - 'tests/axe-theme.config.ts'
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install deps
+        run: npm ci
+      - name: Run theme unit tests with coverage
+        run: npx vitest run --coverage src/modules/theme/ src/config/themeCache.ts src/design-system/tokens/themeFactory.ts src/design-system/theme/template-composer.ts
+      - name: Check coverage thresholds
+        run: |
+          npx vitest run --coverage src/modules/theme/ --coverage.thresholds.lines=90 --coverage.thresholds.branches=85 --coverage.thresholds.functions=95
+
+  integration-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install deps
+        run: npm ci
+      - name: Run integration tests
+        run: npx vitest run src/app/api/admin/theme/__tests__/route.test.ts src/app/api/theme/__tests__/route.test.ts src/app/api/branding/__tests__/route.test.ts
+
+  snapshot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install deps
+        run: npm ci
+      - name: Run snapshot tests
+        run: npx vitest run src/modules/theme/__tests__/css-snapshots.test.ts src/modules/theme/__tests__/config-snapshots.test.ts src/app/api/theme/__tests__/api-snapshots.test.ts
+
+  a11y-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install deps
+        run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+      - name: Run axe-core scans
+        run: npx playwright test --grep="Theme accessibility"
+      - name: Upload a11y report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: theme-a11y-report
+          path: playwright-report/
+
+  theme-switching:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - name: Install deps
+        run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Build
+        run: npm run build
+      - name: Run theme switching tests
+        run: npx playwright test --grep="Runtime theme switching"

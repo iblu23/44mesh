@@ -1,0 +1,478 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "CoreComponentSpecs": [
+        {
+            "name": "GlassPanel",
+            "purpose": "Premium glass surface container for cards and section blocks.",
+            "API": {
+                "props": [
+                    "elevation",
+                    "padding",
+                    "animate",
+                    "showDecorations",
+                    "role",
+                    "aria-label",
+                    "aria-labelledby",
+                    "tabIndex",
+                    "children"
+                ],
+                "slots": ["default"],
+                "composition": "Composes content regions and optional decorative glass layers."
+            },
+            "variants": ["flat", "soft", "raised", "floating"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["region", "article", "group"],
+                "keyboard": ["Tab focus on container when tabIndex is set"],
+                "focusManagement": ["Visible focus ring when keyboard-focused"]
+            },
+            "performance": [
+                "Use reduced-motion path",
+                "Avoid nested animated panels",
+                "Use animation only at section boundaries"
+            ],
+            "i18nRtl": ["No directional CSS assumptions", "Aria labels sourced from translations"],
+            "skeletonCode": [
+                "src/design-system/components/core/GlassPanel/GlassPanel.tsx",
+                "src/design-system/components/core/GlassPanel/GlassPanel.module.css"
+            ],
+            "tests": [
+                "renders content",
+                "elevation variant classes",
+                "focus-visible behavior",
+                "reduced-motion compatibility",
+                "RTL render"
+            ]
+        },
+        {
+            "name": "SectionHeader",
+            "purpose": "Consistent title/subtitle block for section hierarchy.",
+            "API": {
+                "props": ["title", "subtitle", "as", "align", "showDivider"],
+                "slots": ["actions"],
+                "composition": "Pair with GlassPanel or plain section wrappers."
+            },
+            "variants": ["left", "center"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["heading"],
+                "keyboard": ["N/A (static)"],
+                "focusManagement": ["Action slot controls inherit native focus behavior"]
+            },
+            "performance": ["Static component, no animation by default"],
+            "i18nRtl": ["Text sourced from i18n", "Alignment uses logical styles where possible"],
+            "skeletonCode": [
+                "src/design-system/components/core/SectionHeader/SectionHeader.tsx",
+                "src/design-system/components/core/SectionHeader/SectionHeader.module.css"
+            ],
+            "tests": [
+                "heading level output",
+                "divider toggle",
+                "alignment variant",
+                "RTL text flow"
+            ]
+        },
+        {
+            "name": "FormField",
+            "purpose": "Field wrapper with label, hint, and error message.",
+            "API": {
+                "props": ["id", "label", "hint", "error", "required", "children"],
+                "slots": ["control", "hint", "error"],
+                "composition": "Wrap input/select/textarea controls with consistent semantics."
+            },
+            "variants": ["default", "compact"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["group"],
+                "keyboard": ["Delegated to slotted control"],
+                "focusManagement": ["Links label and describedBy ids to controls"]
+            },
+            "performance": ["Memoize generated ids for stable aria refs"],
+            "i18nRtl": [
+                "Labels and errors are translation-driven",
+                "RTL-safe spacing via logical properties"
+            ],
+            "skeletonCode": [
+                "src/design-system/components/core/FormField/FormField.tsx",
+                "src/design-system/components/core/FormField/FormField.module.css"
+            ],
+            "tests": ["aria wiring", "required marker", "error rendering", "hint rendering"]
+        },
+        {
+            "name": "TextInput",
+            "purpose": "Tokenized text input for short-form fields.",
+            "API": {
+                "props": [
+                    "value",
+                    "onChange",
+                    "placeholder",
+                    "disabled",
+                    "invalid",
+                    "startIcon",
+                    "endIcon"
+                ],
+                "slots": ["startIcon", "endIcon"],
+                "composition": "Use inside FormField for labels/errors."
+            },
+            "variants": ["default", "filled", "quiet"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["textbox"],
+                "keyboard": ["Native input keyboard behavior"],
+                "focusManagement": ["Visible focus ring and aria-invalid when invalid"]
+            },
+            "performance": [
+                "Avoid inline icon object recreation",
+                "Debounce optional heavy onChange consumers"
+            ],
+            "i18nRtl": ["Placeholder and value from locale", "RTL text direction supported"],
+            "skeletonCode": [
+                "src/design-system/components/core/TextInput/TextInput.tsx",
+                "src/design-system/components/core/TextInput/TextInput.module.css"
+            ],
+            "tests": ["value updates", "disabled state", "aria-invalid", "icon slot render"]
+        },
+        {
+            "name": "TextAreaField",
+            "purpose": "Multiline text entry control with tokenized styling.",
+            "API": {
+                "props": ["value", "onChange", "rows", "maxLength", "disabled", "invalid"],
+                "slots": ["none"],
+                "composition": "Wrap with FormField to expose help/error text."
+            },
+            "variants": ["default", "compact"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["textbox"],
+                "keyboard": ["Native multiline behavior"],
+                "focusManagement": ["Maintains focus ring and aria-invalid wiring"]
+            },
+            "performance": ["Use uncontrolled mode for very large forms when possible"],
+            "i18nRtl": ["RTL typing and locale placeholders supported"],
+            "skeletonCode": [
+                "src/design-system/components/core/TextAreaField/TextAreaField.tsx",
+                "src/design-system/components/core/TextAreaField/TextAreaField.module.css"
+            ],
+            "tests": ["rows and maxLength", "invalid state", "disabled state", "RTL render"]
+        },
+        {
+            "name": "SelectField",
+            "purpose": "Accessible select/dropdown field with token variants.",
+            "API": {
+                "props": ["value", "onChange", "options", "placeholder", "disabled", "invalid"],
+                "slots": ["triggerIcon"],
+                "composition": "Use FormField for labels and validation messaging."
+            },
+            "variants": ["default", "quiet"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["combobox"],
+                "keyboard": ["Arrow keys, Home/End, Enter/Space to open/select"],
+                "focusManagement": ["Trap focus only when popup list is open"]
+            },
+            "performance": ["Virtualize options list when option count > 100"],
+            "i18nRtl": ["Localized option labels", "RTL dropdown alignment"],
+            "skeletonCode": [
+                "src/design-system/components/core/SelectField/SelectField.tsx",
+                "src/design-system/components/core/SelectField/SelectField.module.css"
+            ],
+            "tests": ["option selection", "keyboard navigation", "aria-expanded", "invalid state"]
+        },
+        {
+            "name": "CheckboxField",
+            "purpose": "Checkbox control for consent/preferences and boolean choices.",
+            "API": {
+                "props": ["checked", "onCheckedChange", "disabled", "indeterminate", "label"],
+                "slots": ["label", "description"],
+                "composition": "Pair with legal consent copy for GDPR/HIPAA-sensitive flows."
+            },
+            "variants": ["default"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["checkbox"],
+                "keyboard": ["Space toggles checkbox"],
+                "focusManagement": ["Visible focus state on box and label click target"]
+            },
+            "performance": ["Use controlled state only where parent needs immediate sync"],
+            "i18nRtl": ["RTL label placement via flex-direction logical handling"],
+            "skeletonCode": [
+                "src/design-system/components/core/CheckboxField/CheckboxField.tsx",
+                "src/design-system/components/core/CheckboxField/CheckboxField.module.css"
+            ],
+            "tests": ["toggle behavior", "keyboard space", "disabled guard", "aria-checked state"]
+        },
+        {
+            "name": "RadioGroupField",
+            "purpose": "Single-choice selection group for mutually exclusive options.",
+            "API": {
+                "props": ["value", "onValueChange", "options", "disabled", "orientation"],
+                "slots": ["optionLabel"],
+                "composition": "Use with FormField and ValidationMessage for guided forms."
+            },
+            "variants": ["horizontal", "vertical"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["radiogroup", "radio"],
+                "keyboard": ["Arrow keys move between radios", "Space selects"],
+                "focusManagement": ["Roving tabindex pattern for options"]
+            },
+            "performance": ["Memoize normalized options array"],
+            "i18nRtl": ["RTL order and label flow supported"],
+            "skeletonCode": [
+                "src/design-system/components/core/RadioGroupField/RadioGroupField.tsx",
+                "src/design-system/components/core/RadioGroupField/RadioGroupField.module.css"
+            ],
+            "tests": ["roving tabindex", "arrow navigation", "value update", "disabled options"]
+        },
+        {
+            "name": "SwitchField",
+            "purpose": "Binary setting toggle for preference and consent style controls.",
+            "API": {
+                "props": ["checked", "onCheckedChange", "disabled", "label"],
+                "slots": ["label", "description"],
+                "composition": "Use in settings panels and cookie/privacy modules."
+            },
+            "variants": ["default", "compact"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["switch"],
+                "keyboard": ["Space and Enter toggle switch"],
+                "focusManagement": ["Visible focus ring and aria-checked"]
+            },
+            "performance": ["Prefer CSS transforms for knob movement"],
+            "i18nRtl": ["RTL knob translation direction support"],
+            "skeletonCode": [
+                "src/design-system/components/core/SwitchField/SwitchField.tsx",
+                "src/design-system/components/core/SwitchField/SwitchField.module.css"
+            ],
+            "tests": ["toggle behavior", "keyboard enter/space", "aria-checked", "disabled guard"]
+        },
+        {
+            "name": "AlertBanner",
+            "purpose": "System message strip for info, warning, success, and error states.",
+            "API": {
+                "props": ["variant", "title", "description", "dismissible", "onDismiss"],
+                "slots": ["icon", "actions"],
+                "composition": "Place near content affected by the alert condition."
+            },
+            "variants": ["info", "success", "warning", "error"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["status", "alert"],
+                "keyboard": ["Dismiss button accessible via Tab and Enter/Space"],
+                "focusManagement": ["Do not steal focus unless critical error"]
+            },
+            "performance": ["Render static icon assets, avoid heavy animation"],
+            "i18nRtl": ["Locale content and icon alignment adapt to RTL"],
+            "skeletonCode": [
+                "src/design-system/components/core/AlertBanner/AlertBanner.tsx",
+                "src/design-system/components/core/AlertBanner/AlertBanner.module.css"
+            ],
+            "tests": [
+                "role assignment",
+                "dismiss callback",
+                "variant class",
+                "announcement behavior"
+            ]
+        },
+        {
+            "name": "ValidationMessage",
+            "purpose": "Inline field-level status and error helper text.",
+            "API": {
+                "props": ["variant", "message", "id"],
+                "slots": ["icon"],
+                "composition": "Used by FormField and form controls for feedback."
+            },
+            "variants": ["info", "success", "warning", "error"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["status", "alert"],
+                "keyboard": ["N/A"],
+                "focusManagement": ["Linked via aria-describedby from form control"]
+            },
+            "performance": ["Avoid repeated icon recomputation"],
+            "i18nRtl": ["Message strings localized; RTL-safe layout"],
+            "skeletonCode": [
+                "src/design-system/components/core/ValidationMessage/ValidationMessage.tsx",
+                "src/design-system/components/core/ValidationMessage/ValidationMessage.module.css"
+            ],
+            "tests": ["variant role behavior", "id propagation", "aria-describedby linkage"]
+        },
+        {
+            "name": "DisclosurePanel",
+            "purpose": "Expandable/collapsible content for FAQs and detail blocks.",
+            "API": {
+                "props": ["title", "defaultOpen", "open", "onOpenChange", "disabled"],
+                "slots": ["trigger", "content"],
+                "composition": "Use in FAQ and recovery timeline sections."
+            },
+            "variants": ["default", "minimal"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["button", "region"],
+                "keyboard": ["Enter/Space toggles", "Arrow keys optional for grouped panels"],
+                "focusManagement": ["Focus remains on trigger when toggling"]
+            },
+            "performance": ["Unmount hidden content optionally for large trees"],
+            "i18nRtl": ["Chevron direction adapts for RTL"],
+            "skeletonCode": [
+                "src/design-system/components/core/DisclosurePanel/DisclosurePanel.tsx",
+                "src/design-system/components/core/DisclosurePanel/DisclosurePanel.module.css"
+            ],
+            "tests": ["toggle open/close", "aria-expanded", "keyboard behavior", "disabled mode"]
+        },
+        {
+            "name": "ModalDialog",
+            "purpose": "Focused dialog surface for critical interactions and confirmations.",
+            "API": {
+                "props": [
+                    "open",
+                    "onOpenChange",
+                    "title",
+                    "description",
+                    "size",
+                    "closeOnBackdrop"
+                ],
+                "slots": ["header", "body", "footer"],
+                "composition": "Use FocusTrap and portal; avoid nested modals."
+            },
+            "variants": ["sm", "md", "lg", "xl"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["dialog", "alertdialog"],
+                "keyboard": ["Escape closes", "Tab loops within dialog"],
+                "focusManagement": [
+                    "Initial focus on first actionable element",
+                    "Return focus on close"
+                ]
+            },
+            "performance": ["Lazy mount heavy dialog content", "Prevent background reflow on open"],
+            "i18nRtl": ["RTL support for close icon and header alignment"],
+            "skeletonCode": [
+                "src/design-system/components/core/ModalDialog/ModalDialog.tsx",
+                "src/design-system/components/core/ModalDialog/ModalDialog.module.css"
+            ],
+            "tests": ["escape close", "focus trap", "role and aria-modal", "return focus on close"]
+        },
+        {
+            "name": "Toast",
+            "purpose": "Transient feedback message stack for non-blocking notifications.",
+            "API": {
+                "props": ["open", "onOpenChange", "variant", "title", "description", "duration"],
+                "slots": ["action", "close"],
+                "composition": "Use as managed stack with max visible count guard."
+            },
+            "variants": ["info", "success", "warning", "error"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["status", "alert"],
+                "keyboard": ["Tab to close/action buttons"],
+                "focusManagement": ["No auto-focus by default", "Pause timer on hover/focus"]
+            },
+            "performance": ["Batch state updates for toast stacks", "Auto-dismiss timer cleanup"],
+            "i18nRtl": ["RTL placement and icon/text order support"],
+            "skeletonCode": [
+                "src/design-system/components/core/Toast/Toast.tsx",
+                "src/design-system/components/core/Toast/Toast.module.css"
+            ],
+            "tests": ["auto-dismiss", "pause on hover", "role by variant", "close action"]
+        },
+        {
+            "name": "Tabs",
+            "purpose": "Segmented content navigation for procedure details and profile views.",
+            "API": {
+                "props": ["value", "onValueChange", "items", "orientation", "activationMode"],
+                "slots": ["tab", "panel"],
+                "composition": "Use for in-page grouped content with persistent context."
+            },
+            "variants": ["underline", "pill"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["tablist", "tab", "tabpanel"],
+                "keyboard": ["Arrow keys navigate tabs", "Home/End jump", "Enter/Space activate"],
+                "focusManagement": ["Roving tabindex across tabs"]
+            },
+            "performance": ["Defer non-active panel rendering for heavy panels"],
+            "i18nRtl": ["Arrow key behavior mirrors in RTL where applicable"],
+            "skeletonCode": [
+                "src/design-system/components/core/Tabs/Tabs.tsx",
+                "src/design-system/components/core/Tabs/Tabs.module.css"
+            ],
+            "tests": [
+                "keyboard navigation",
+                "aria-controls linkage",
+                "activation mode",
+                "disabled tabs"
+            ]
+        },
+        {
+            "name": "Pagination",
+            "purpose": "Page navigation control for list/grid views.",
+            "API": {
+                "props": [
+                    "page",
+                    "totalPages",
+                    "onPageChange",
+                    "siblingCount",
+                    "boundaryCount",
+                    "disabled"
+                ],
+                "slots": ["previous", "next", "item"],
+                "composition": "Use with list metadata and announce page changes."
+            },
+            "variants": ["default", "compact"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["navigation"],
+                "keyboard": ["Tab through controls", "Enter/Space activate buttons"],
+                "focusManagement": ["Keep active page button discernible"]
+            },
+            "performance": ["Memoize visible page range calculation"],
+            "i18nRtl": ["Prev/Next icon direction and labels localized"],
+            "skeletonCode": [
+                "src/design-system/components/core/Pagination/Pagination.tsx",
+                "src/design-system/components/core/Pagination/Pagination.module.css"
+            ],
+            "tests": [
+                "range generation",
+                "prev/next disable logic",
+                "onPageChange callbacks",
+                "aria-current"
+            ]
+        },
+        {
+            "name": "DataTable",
+            "purpose": "Structured tabular display with sortable columns and empty/loading states.",
+            "API": {
+                "props": ["columns", "rows", "rowKey", "loading", "emptyState", "onSort"],
+                "slots": ["headerCell", "cell", "empty"],
+                "composition": "Use with server-side pagination and virtualization for large sets."
+            },
+            "variants": ["default", "compact", "striped"],
+            "states": ["default", "hover", "focus", "active", "disabled", "loading", "error"],
+            "accessibility": {
+                "roles": ["table", "row", "columnheader", "cell"],
+                "keyboard": ["Tab to interactive cells", "Enter/Space on sortable headers"],
+                "focusManagement": ["Visible focus indicators on interactive header controls"]
+            },
+            "performance": [
+                "Virtualize rows when count is high",
+                "Memoize cell renderers",
+                "Stable row keys required"
+            ],
+            "i18nRtl": ["Locale-aware number/date formatting", "RTL-safe cell alignment for text"],
+            "skeletonCode": [
+                "src/design-system/components/core/DataTable/DataTable.tsx",
+                "src/design-system/components/core/DataTable/DataTable.module.css"
+            ],
+            "tests": [
+                "sort callback behavior",
+                "loading/empty states",
+                "aria-sort",
+                "virtualized rendering hooks"
+            ]
+        }
+    ]
+}

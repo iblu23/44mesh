@@ -1,0 +1,23 @@
+{
+    "_description": "Keyword-to-skill mapping for medical content tasks. Keys are intent keywords; values are skill IDs from .github/skills/.",
+    "_agent": "medical",
+    "_fallback": ["faq-generator"],
+    "treatment": ["faq-generator"],
+    "procedure": ["faq-generator"],
+    "faq": ["faq-generator"],
+    "question": ["faq-generator"],
+    "patient": ["faq-generator"],
+    "recovery": ["faq-generator"],
+    "safety": ["faq-generator", "safety-validator"],
+    "results": ["faq-generator", "safety-validator"],
+    "information": ["faq-generator"],
+    "education": ["faq-generator"],
+    "concern": ["faq-generator"],
+    "compliance": ["safety-validator"],
+    "disclaimer": ["safety-validator"],
+    "claim": ["safety-validator"],
+    "guarantee": ["safety-validator"],
+    "review": ["safety-validator"],
+    "validate": ["safety-validator"],
+    "audit": ["safety-validator"]
+}

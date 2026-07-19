@@ -1,0 +1,87 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "TestPlan": {
+        "testPyramid": {
+            "unit": 0.55,
+            "component": 0.25,
+            "integration": 0.12,
+            "e2e": 0.08,
+            "notes": "Bias toward fast deterministic tests while preserving user-journey confidence on critical surfaces."
+        },
+        "coverageTargets": {
+            "global": {
+                "lines": 0.7,
+                "branches": 0.65,
+                "functions": 0.7,
+                "statements": 0.7
+            },
+            "designSystem": {
+                "lines": 0.85,
+                "branches": 0.8,
+                "functions": 0.85,
+                "statements": 0.85
+            },
+            "highRiskSurfaces": {
+                "consultation": {
+                    "lines": 0.9,
+                    "branches": 0.85
+                },
+                "auth": {
+                    "lines": 0.9,
+                    "branches": 0.85
+                },
+                "pricing": {
+                    "lines": 0.85,
+                    "branches": 0.8
+                }
+            }
+        },
+        "toolchain": {
+            "unit_component_integration": {
+                "framework": "Vitest + Testing Library",
+                "config": "vitest.config.js",
+                "environment": "jsdom",
+                "reporters": ["text", "json", "html"]
+            },
+            "e2e_visual": {
+                "framework": "Playwright",
+                "config": "playwright.config.ts",
+                "targets": ["chromium", "firefox", "webkit", "mobile emulation"]
+            },
+            "performance": {
+                "framework": "Lighthouse CI + Playwright regression workflow",
+                "configs": [
+                    "lighthouserc.json",
+                    ".github/workflows/lighthouse.yml",
+                    ".github/workflows/performance-regression.yml"
+                ]
+            },
+            "quality": {
+                "lint": "eslint.config.js",
+                "types": "tsc --noEmit",
+                "governance": [
+                    "scripts/tokens/validate-tokens.ts",
+                    "scripts/tokens/validate-primitives-catalog.ts"
+                ]
+            }
+        },
+        "ciIntegrationPoints": {
+            "requiredOrder": [
+                "npm run lint",
+                "npm run typecheck",
+                "npm run tokens:validate",
+                "npm run primitives:validate",
+                "npm run test",
+                "playwright smoke, visual, and accessibility suites",
+                "lighthouse/performance regression"
+            ],
+            "gatePolicies": [
+                "Block merge on high-risk surface test failures.",
+                "Block merge on coverage threshold regressions.",
+                "Block merge on accessibility and visual regression threshold breaches."
+            ]
+        }
+    }
+}

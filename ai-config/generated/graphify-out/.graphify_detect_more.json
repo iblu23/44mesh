@@ -1,0 +1,54 @@
+{
+  "src/app": {
+    "files": 461,
+    "words": 143847
+  },
+  "src/config": {
+    "files": 2,
+    "words": 295
+  },
+  "src/constants": {
+    "files": 2,
+    "words": 769
+  },
+  "src/contexts": {
+    "files": 5,
+    "words": 3422
+  },
+  "src/data": {
+    "files": 6,
+    "words": 17243
+  },
+  "src/design-system": {
+    "files": 60,
+    "words": 8838
+  },
+  "src/fonts": {
+    "files": 0,
+    "words": 0
+  },
+  "src/i18n": {
+    "files": 1,
+    "words": 86
+  },
+  "src/motion": {
+    "files": 0,
+    "words": 0
+  },
+  "src/services": {
+    "files": 13,
+    "words": 17292
+  },
+  "src/test": {
+    "files": 1,
+    "words": 152
+  },
+  "src/utils": {
+    "files": 37,
+    "words": 23287
+  },
+  "src/workers": {
+    "files": 2,
+    "words": 792
+  }
+}

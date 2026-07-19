@@ -1,0 +1,46 @@
+{
+  "id": "mem.2f7f0d6c4a77",
+  "content": "Patient intake workflow updated with stricter consent validation and trace logging.",
+  "content_preview": "Patient intake workflow updated with stricter consent validation...",
+  "content_type": "summary",
+  "created_at": "2026-04-07T14:30:00.000Z",
+  "expires_at": "2026-10-07T14:30:00.000Z",
+  "source": "phase7-persistent-memory",
+  "author": "EngineeringAgent",
+  "version": "v1",
+  "context_window": 4096,
+  "pii_flag": false,
+  "sensitivity_level": "internal",
+  "retention_policy": {
+    "ttl_seconds": 15811200,
+    "mode": "ttl",
+    "delete_after_expiry": true
+  },
+  "embedding_id": "emb.5b5f1e4f9cf0",
+  "access_level": "internal",
+  "access_controls": {
+    "roles": ["engineering", "reviewer"],
+    "approval_required": false
+  },
+  "tags": ["memory", "validation", "consent"],
+  "metadata": {
+    "provenance": {
+      "trace_id": "trace-0f9c3",
+      "source_revision": "rev-14"
+    },
+    "embedding_reference": {
+      "model": "local-hash-embed-v1",
+      "dimension": 256,
+      "cache_key": "emb-cache-5b5f1e4f9cf0"
+    },
+    "privacy": {
+      "redaction_applied": false,
+      "pii_types": []
+    },
+    "audit": {
+      "created_by": "EngineeringAgent",
+      "created_at": "2026-04-07T14:30:00.000Z",
+      "updated_at": null
+    }
+  }
+}

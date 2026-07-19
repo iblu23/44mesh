@@ -1,0 +1,22 @@
+{
+  "src/lib": {
+    "files": 154,
+    "words": 73787
+  },
+  "src/server": {
+    "files": 175,
+    "words": 129456
+  },
+  "src/db": {
+    "files": 8,
+    "words": 11980
+  },
+  "src/scripts": {
+    "files": 2,
+    "words": 1531
+  },
+  "src/features": {
+    "files": 123,
+    "words": 50574
+  }
+}

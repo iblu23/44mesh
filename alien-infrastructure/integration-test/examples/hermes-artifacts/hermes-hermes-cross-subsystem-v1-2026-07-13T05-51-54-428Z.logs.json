@@ -1,0 +1,475 @@
+{
+  "test_id": "hermes-cross-subsystem-v1",
+  "timestamp": "2026-07-13T05:51:54.428Z",
+  "total_entries": 19,
+  "logs": [
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.352Z",
+      "phase": "execute",
+      "task_id": "hermes-plugin-skill-001",
+      "task_type": "plugin_skill",
+      "status": "passed",
+      "duration_ms": 102,
+      "latency_ms": 120,
+      "resource_usage": {
+        "memory_mb": 91,
+        "cpu_percent": 21
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "SkillEvolutionAgent",
+        "systems": [
+          "S34",
+          "S32"
+        ]
+      },
+      "trace_id": "trace-1783921913250-usvi1ajrj",
+      "correlation_id": "corr-1783921913250",
+      "event_id": "evt-1783921913250-dv6z5cyj6"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.369Z",
+      "phase": "execute",
+      "task_id": "hermes-plugin-skill-003",
+      "task_type": "plugin_skill",
+      "status": "passed",
+      "duration_ms": 119,
+      "latency_ms": 120,
+      "resource_usage": {
+        "memory_mb": 83,
+        "cpu_percent": 23
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "SkillEvolutionAgent",
+        "systems": [
+          "S34",
+          "S32"
+        ]
+      },
+      "trace_id": "trace-1783921913250-40t9qz1bd",
+      "correlation_id": "corr-1783921913250",
+      "event_id": "evt-1783921913250-x9kef92ca"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.437Z",
+      "phase": "execute",
+      "task_id": "hermes-memory-context-001",
+      "task_type": "memory_context",
+      "status": "passed",
+      "duration_ms": 84,
+      "latency_ms": 100,
+      "resource_usage": {
+        "memory_mb": 182,
+        "cpu_percent": 33
+      },
+      "routing_decisions": {
+        "decision_type": "circuit_break",
+        "agent": "MemoryAgent",
+        "systems": [
+          "S33",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913352-wef5t3r7e",
+      "correlation_id": "corr-1783921913352",
+      "event_id": "evt-1783921913352-iqbszvoi0"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.516Z",
+      "phase": "execute",
+      "task_id": "hermes-plugin-skill-002",
+      "task_type": "plugin_skill",
+      "status": "passed",
+      "duration_ms": 266,
+      "latency_ms": 120,
+      "resource_usage": {
+        "memory_mb": 85,
+        "cpu_percent": 48
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "SkillEvolutionAgent",
+        "systems": [
+          "S34",
+          "S32"
+        ]
+      },
+      "trace_id": "trace-1783921913250-8wd9lhut3",
+      "correlation_id": "corr-1783921913250",
+      "event_id": "evt-1783921913250-gwfnzvo3m"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.552Z",
+      "phase": "execute",
+      "task_id": "hermes-memory-context-003",
+      "task_type": "memory_context",
+      "status": "passed",
+      "duration_ms": 107,
+      "latency_ms": 100,
+      "resource_usage": {
+        "memory_mb": 144,
+        "cpu_percent": 43
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "MemoryAgent",
+        "systems": [
+          "S33",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913445-lmalw0nzo",
+      "correlation_id": "corr-1783921913445",
+      "event_id": "evt-1783921913445-dgu017r61"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.632Z",
+      "phase": "execute",
+      "task_id": "hermes-mcp-routing-001",
+      "task_type": "mcp_routing",
+      "status": "failed",
+      "duration_ms": 116,
+      "latency_ms": 120,
+      "resource_usage": {
+        "memory_mb": 109,
+        "cpu_percent": 26
+      },
+      "routing_decisions": {
+        "decision_type": "retry",
+        "agent": "MCPAgent",
+        "systems": [
+          "S35",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913516-63hdeqa2i",
+      "correlation_id": "corr-1783921913516",
+      "event_id": "evt-1783921913516-2wim915ns"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.678Z",
+      "phase": "execute",
+      "task_id": "hermes-mcp-routing-002",
+      "task_type": "mcp_routing",
+      "status": "failed",
+      "duration_ms": 120,
+      "latency_ms": 120,
+      "resource_usage": {
+        "memory_mb": 116,
+        "cpu_percent": 32
+      },
+      "routing_decisions": {
+        "decision_type": "retry",
+        "agent": "MCPAgent",
+        "systems": [
+          "S35",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913557-rdviohf2s",
+      "correlation_id": "corr-1783921913557",
+      "event_id": "evt-1783921913557-zs82nylym"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.747Z",
+      "phase": "execute",
+      "task_id": "hermes-mcp-routing-003",
+      "task_type": "mcp_routing",
+      "status": "passed",
+      "duration_ms": 109,
+      "latency_ms": 120,
+      "resource_usage": {
+        "memory_mb": 139,
+        "cpu_percent": 37
+      },
+      "routing_decisions": {
+        "decision_type": "retry",
+        "agent": "MCPAgent",
+        "systems": [
+          "S35",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913638-nnv2iaz1o",
+      "correlation_id": "corr-1783921913638",
+      "event_id": "evt-1783921913638-qkhsx2ngi"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.768Z",
+      "phase": "execute",
+      "task_id": "hermes-cron-messaging-001",
+      "task_type": "cron_messaging",
+      "status": "passed",
+      "duration_ms": 90,
+      "latency_ms": 95,
+      "resource_usage": {
+        "memory_mb": 87,
+        "cpu_percent": 23
+      },
+      "routing_decisions": {
+        "decision_type": "queue",
+        "agent": "CronSchedulerAgent",
+        "systems": [
+          "S36",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913678-jit08gfsx",
+      "correlation_id": "corr-1783921913678",
+      "event_id": "evt-1783921913678-x4ixbl6fa"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.773Z",
+      "phase": "execute",
+      "task_id": "hermes-memory-context-002",
+      "task_type": "memory_context",
+      "status": "passed",
+      "duration_ms": 400,
+      "latency_ms": 100,
+      "resource_usage": {
+        "memory_mb": 142,
+        "cpu_percent": 65
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "MemoryAgent",
+        "systems": [
+          "S33",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913373-rvsa6vggp",
+      "correlation_id": "corr-1783921913373",
+      "event_id": "evt-1783921913373-gdodsh8jj"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.849Z",
+      "phase": "execute",
+      "task_id": "hermes-cron-messaging-002",
+      "task_type": "cron_messaging",
+      "status": "passed",
+      "duration_ms": 100,
+      "latency_ms": 95,
+      "resource_usage": {
+        "memory_mb": 82,
+        "cpu_percent": 33
+      },
+      "routing_decisions": {
+        "decision_type": "queue",
+        "agent": "CronSchedulerAgent",
+        "systems": [
+          "S36",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913748-q6524hu1o",
+      "correlation_id": "corr-1783921913748",
+      "event_id": "evt-1783921913748-xgjmv5oj7"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.872Z",
+      "phase": "execute",
+      "task_id": "hermes-cron-messaging-003",
+      "task_type": "cron_messaging",
+      "status": "passed",
+      "duration_ms": 103,
+      "latency_ms": 95,
+      "resource_usage": {
+        "memory_mb": 76,
+        "cpu_percent": 32
+      },
+      "routing_decisions": {
+        "decision_type": "queue",
+        "agent": "CronSchedulerAgent",
+        "systems": [
+          "S36",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913769-f36f0yee1",
+      "correlation_id": "corr-1783921913769",
+      "event_id": "evt-1783921913769-upkxj5sma"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.892Z",
+      "phase": "execute",
+      "task_id": "hermes-tool-discovery-001",
+      "task_type": "tool_discovery",
+      "status": "passed",
+      "duration_ms": 113,
+      "latency_ms": 105,
+      "resource_usage": {
+        "memory_mb": 131,
+        "cpu_percent": 47
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "ProviderRouterAgent",
+        "systems": [
+          "S37",
+          "S34"
+        ]
+      },
+      "trace_id": "trace-1783921913779-yygzegdfl",
+      "correlation_id": "corr-1783921913779",
+      "event_id": "evt-1783921913779-6dvk89gt1"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.968Z",
+      "phase": "execute",
+      "task_id": "hermes-acp-tool-001",
+      "task_type": "acp_tool",
+      "status": "passed",
+      "duration_ms": 89,
+      "latency_ms": 75,
+      "resource_usage": {
+        "memory_mb": 85,
+        "cpu_percent": 24
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "ACPAdapterAgent",
+        "systems": [
+          "S37",
+          "S35"
+        ]
+      },
+      "trace_id": "trace-1783921913879-tfk7ehqza",
+      "correlation_id": "corr-1783921913879",
+      "event_id": "evt-1783921913879-9qk1vfutc"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:53.989Z",
+      "phase": "execute",
+      "task_id": "hermes-acp-tool-002",
+      "task_type": "acp_tool",
+      "status": "failed",
+      "duration_ms": 89,
+      "latency_ms": 75,
+      "resource_usage": {
+        "memory_mb": 111,
+        "cpu_percent": 27
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "ACPAdapterAgent",
+        "systems": [
+          "S37",
+          "S35"
+        ]
+      },
+      "trace_id": "trace-1783921913900-vc8bmj5yq",
+      "correlation_id": "corr-1783921913900",
+      "event_id": "evt-1783921913900-gl467glmi"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:54.191Z",
+      "phase": "execute",
+      "task_id": "hermes-full-lifecycle-001",
+      "task_type": "full_lifecycle",
+      "status": "passed",
+      "duration_ms": 219,
+      "latency_ms": 215,
+      "resource_usage": {
+        "memory_mb": 206,
+        "cpu_percent": 73
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "SubagentDelegationAgent",
+        "systems": [
+          "S32",
+          "S33",
+          "S34",
+          "S35",
+          "S36",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913971-xjqw93jkc",
+      "correlation_id": "corr-1783921913971",
+      "event_id": "evt-1783921913971-qoo42gsgl"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:54.222Z",
+      "phase": "execute",
+      "task_id": "hermes-full-lifecycle-002",
+      "task_type": "full_lifecycle",
+      "status": "passed",
+      "duration_ms": 230,
+      "latency_ms": 215,
+      "resource_usage": {
+        "memory_mb": 226,
+        "cpu_percent": 54
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "SubagentDelegationAgent",
+        "systems": [
+          "S32",
+          "S33",
+          "S34",
+          "S35",
+          "S36",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921913992-gaobl3d9p",
+      "correlation_id": "corr-1783921913992",
+      "event_id": "evt-1783921913992-r1kkiamvo"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:54.350Z",
+      "phase": "execute",
+      "task_id": "hermes-tool-discovery-002",
+      "task_type": "tool_discovery",
+      "status": "passed",
+      "duration_ms": 501,
+      "latency_ms": 105,
+      "resource_usage": {
+        "memory_mb": 123,
+        "cpu_percent": 50
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "ProviderRouterAgent",
+        "systems": [
+          "S37",
+          "S34"
+        ]
+      },
+      "trace_id": "trace-1783921913849-258m9v0oo",
+      "correlation_id": "corr-1783921913849",
+      "event_id": "evt-1783921913849-tefqqkaek"
+    },
+    {
+      "timestamp_iso": "2026-07-13T05:51:54.419Z",
+      "phase": "execute",
+      "task_id": "hermes-full-lifecycle-003",
+      "task_type": "full_lifecycle",
+      "status": "passed",
+      "duration_ms": 225,
+      "latency_ms": 215,
+      "resource_usage": {
+        "memory_mb": 211,
+        "cpu_percent": 57
+      },
+      "routing_decisions": {
+        "decision_type": "direct",
+        "agent": "SubagentDelegationAgent",
+        "systems": [
+          "S32",
+          "S33",
+          "S34",
+          "S35",
+          "S36",
+          "S37"
+        ]
+      },
+      "trace_id": "trace-1783921914194-etv9xx07m",
+      "correlation_id": "corr-1783921914194",
+      "event_id": "evt-1783921914194-kh1llpl3m"
+    }
+  ]
+}

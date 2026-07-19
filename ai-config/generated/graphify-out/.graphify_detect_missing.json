@@ -1,0 +1,26 @@
+{
+  "src/app/api": {
+    "files": 305,
+    "words": 108448
+  },
+  "src/components": {
+    "files": 409,
+    "words": 340595
+  },
+  "src/hooks": {
+    "files": 48,
+    "words": 21171
+  },
+  "src/stores": {
+    "files": 7,
+    "words": 2845
+  },
+  "src/middleware": {
+    "files": 3,
+    "words": 2669
+  },
+  "src/types": {
+    "files": 3,
+    "words": 1189
+  }
+}

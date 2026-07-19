@@ -1,0 +1,51 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "step-11-handoff-docs.schema.json",
+    "title": "HandoffDocs",
+    "type": "object",
+    "required": ["metadata", "checklists", "runbooks"],
+    "properties": {
+        "metadata": {
+            "type": "object",
+            "required": ["version", "owner", "updatedAt"],
+            "properties": {
+                "version": { "type": "string" },
+                "owner": { "type": "string" },
+                "updatedAt": { "type": "string", "format": "date" }
+            },
+            "additionalProperties": false
+        },
+        "checklists": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["checklistId", "phase", "items"],
+                "properties": {
+                    "checklistId": { "type": "string" },
+                    "phase": {
+                        "type": "string",
+                        "enum": ["design-ready", "dev-ready", "qa-ready", "release-ready"]
+                    },
+                    "items": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+                },
+                "additionalProperties": false
+            }
+        },
+        "runbooks": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["runbookId", "trigger", "owner", "steps", "fallback"],
+                "properties": {
+                    "runbookId": { "type": "string" },
+                    "trigger": { "type": "string" },
+                    "owner": { "type": "string" },
+                    "steps": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+                    "fallback": { "type": "string" }
+                },
+                "additionalProperties": false
+            }
+        }
+    },
+    "additionalProperties": false
+}

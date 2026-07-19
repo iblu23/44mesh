@@ -1,0 +1,206 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "ALIEN Design System — Naming Schema",
+    "version": "1.0.0",
+    "generatedAt": "2026-04-07",
+    "namingRules": [
+        {
+            "category": "React component file",
+            "pattern": "PascalCase.tsx",
+            "example": "GlassPanel.tsx",
+            "rationale": "React component convention; ensures file name matches default export and auto-discovery tooling.",
+            "migrationNotes": "Rename any kebab-case or camelCase component files. Each component lives in its own folder with an index.ts barrel."
+        },
+        {
+            "category": "Component variants module",
+            "pattern": "PascalCase.variants.ts",
+            "example": "GlassPanel.variants.ts",
+            "rationale": "Separates cva() or class-variance-authority logic from JSX; keeps component files lean.",
+            "migrationNotes": "Extract all variant/style logic from existing component files into *.variants.ts during Phase 2 migration."
+        },
+        {
+            "category": "Component test",
+            "pattern": "PascalCase.test.tsx",
+            "example": "GlassPanel.test.tsx",
+            "rationale": "Co-located with source; Vitest auto-discovers via glob `**/*.test.{ts,tsx}` — no separate test folder for design-system atoms.",
+            "migrationNotes": "Move any test files currently in src/components/__tests__/ to co-location beside the component."
+        },
+        {
+            "category": "Component story",
+            "pattern": "PascalCase.stories.tsx",
+            "example": "GlassPanel.stories.tsx",
+            "rationale": "Storybook CSF3 format; co-located for discoverability.",
+            "migrationNotes": "Create *.stories.tsx beside each design-system component. Feature-level stories live in src/features/{name}/__stories__/."
+        },
+        {
+            "category": "Utility / helper",
+            "pattern": "camelCase.ts",
+            "example": "formatPrice.ts",
+            "rationale": "No JSX, no default export — pure functions.",
+            "migrationNotes": "Ensure no React imports in utilities; move any mixed files to appropriate component or hook."
+        },
+        {
+            "category": "React hook",
+            "pattern": "useCamelCase.ts",
+            "example": "useGlassPanel.ts",
+            "rationale": "Prefix `use` required by React hooks linting rules.",
+            "migrationNotes": "Move domain hooks to src/features/{name}/hooks/; shared hooks stay in src/hooks/."
+        },
+        {
+            "category": "React context",
+            "pattern": "PascalCaseContext.tsx",
+            "example": "ThemeConfigContext.tsx",
+            "rationale": "Context suffix prevents naming collision with components.",
+            "migrationNotes": "No change required for existing contexts; apply pattern to new contexts."
+        },
+        {
+            "category": "Zustand store",
+            "pattern": "camelCaseStore.ts",
+            "example": "financialStore.ts",
+            "rationale": "Store suffix differentiates from plain objects and services.",
+            "migrationNotes": "No change — existing stores already follow this convention."
+        },
+        {
+            "category": "Type-only module",
+            "pattern": "camelCase.types.ts",
+            "example": "booking.types.ts",
+            "rationale": "Signals that the module exports only TypeScript types/interfaces; enables `import type` only.",
+            "migrationNotes": "Co-locate inside feature types/ folder. Use `export type` keyword at declaration site."
+        },
+        {
+            "category": "Zod validation schema",
+            "pattern": "camelCase.schema.ts",
+            "example": "booking.schema.ts",
+            "rationale": "Distinguishes validation schemas from type definitions.",
+            "migrationNotes": "Keep inside feature validation/ folder."
+        },
+        {
+            "category": "API route handler",
+            "pattern": "route.ts",
+            "example": "src/app/api/bookings/route.ts",
+            "rationale": "Next.js App Router convention — do not deviate.",
+            "migrationNotes": null
+        },
+        {
+            "category": "Design token JSON",
+            "pattern": "kebab-case.tokens.json",
+            "example": "brand.tokens.json",
+            "rationale": "Design token community standard (Style Dictionary compatible).",
+            "migrationNotes": "Extract from DESIGN.md Canonical Token Registry and themePresets.ts — see scripts/tokens/."
+        },
+        {
+            "category": "Index barrel",
+            "pattern": "index.ts",
+            "example": "src/design-system/components/GlassPanel/index.ts",
+            "rationale": "Single public surface per folder; allows path alias (`@/design-system/components/GlassPanel`) to resolve correctly.",
+            "migrationNotes": "Every component folder must have index.ts. Barrel must only re-export the public API — do NOT re-export internal helpers."
+        }
+    ],
+    "componentNamingConventions": [
+        {
+            "category": "Atom",
+            "pattern": "PascalCase",
+            "examples": ["Button", "Input", "Badge", "Spinner"],
+            "placement": "src/design-system/primitives/ or src/design-system/components/"
+        },
+        {
+            "category": "Molecule",
+            "pattern": "PascalCaseGroup or PascalCaseField",
+            "examples": ["InputGroup", "ButtonGroup", "SearchField"],
+            "placement": "src/design-system/components/"
+        },
+        {
+            "category": "Organism / page section",
+            "pattern": "PascalCaseSection or PascalCaseCard",
+            "examples": ["HeroSection", "SurgeonCard", "TestimonialCard"],
+            "placement": "src/design-system/patterns/ or src/features/{name}/components/"
+        },
+        {
+            "category": "Layout wrapper",
+            "pattern": "PascalCaseLayout",
+            "examples": ["AdminLayout", "PublicLayout", "MarketingLayout"],
+            "placement": "src/app/[locale]/(group)/layout.tsx or src/components/PascalCaseLayout.tsx"
+        },
+        {
+            "category": "3D / WebGL component",
+            "pattern": "PascalCase3D or PascalCaseBackground",
+            "examples": ["PremiumBackground", "Gallery3D", "PrismWebGLBackground"],
+            "placement": "src/components/3d/"
+        },
+        {
+            "category": "Error boundary",
+            "pattern": "PascalCaseBoundary",
+            "examples": ["WebGLErrorBoundary", "ErrorBoundary"],
+            "placement": "src/design-system/components/ or co-located"
+        }
+    ],
+    "tokenNamingConventions": [
+        {
+            "layer": "Raw brand colour",
+            "pattern": "brand-{name}-{shade}",
+            "examples": ["brand-plum-deep", "brand-plum-dark", "brand-champagne"],
+            "cssVar": "--brand-plum-deep",
+            "tailwindKey": "colors.brandPlumDeep"
+        },
+        {
+            "layer": "Semantic colour",
+            "pattern": "{role}-{modifier?}",
+            "examples": ["text-primary", "border-glass", "panel-bg-start"],
+            "cssVar": "--text-primary",
+            "tailwindKey": "colors.textPrimary"
+        },
+        {
+            "layer": "Glass surface",
+            "pattern": "glass-{opacity-or-role}",
+            "examples": ["glass-white-10", "glass-white-42", "border-glass"],
+            "cssVar": "--glass-white-10",
+            "tailwindKey": null
+        },
+        {
+            "layer": "Spacing",
+            "pattern": "{scale}",
+            "examples": ["0.5rem (4px)", "1rem (8px)", "2rem (16px)"],
+            "cssVar": null,
+            "tailwindKey": "spacing.{n}"
+        },
+        {
+            "layer": "Animation easing",
+            "pattern": "{name}-ease or {name}-duration",
+            "examples": ["hero-ease", "motion-micro", "motion-reveal"],
+            "cssVar": "--motion-ease-standard",
+            "tailwindKey": "transitionTimingFunction.motion-standard"
+        },
+        {
+            "layer": "Layout geometry",
+            "pattern": "panel-{property}",
+            "examples": ["panel-border-radius (2rem)", "panel-backdrop-filter"],
+            "cssVar": "--panel-border-radius",
+            "tailwindKey": "borderRadius.4xl"
+        }
+    ],
+    "variantConventions": {
+        "variantKeyNaming": "camelCase",
+        "variantValueNaming": "kebab-case",
+        "examples": [
+            {
+                "componentVariant": "GlassPanel elevation",
+                "key": "elevation",
+                "values": ["flat", "soft", "raised", "floating"]
+            },
+            {
+                "componentVariant": "Button intent",
+                "key": "intent",
+                "values": ["primary", "secondary", "ghost", "glass"]
+            },
+            {
+                "componentVariant": "Button size",
+                "key": "size",
+                "values": ["sm", "md", "lg"]
+            }
+        ],
+        "slotPattern": "{Component}.{SlotName}",
+        "slotExamples": ["Modal.Title", "Modal.Body", "Modal.Footer", "ConsultationCTA.Badge"],
+        "dataAttributePattern": "data-{slot}",
+        "dataAttributeExamples": ["data-slot=\"trigger\"", "data-slot=\"content\""]
+    }
+}

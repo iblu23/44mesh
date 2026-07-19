@@ -1,0 +1,77 @@
+{
+  "id": "agent.monitor.v1",
+  "name": "MonitorAgent",
+  "version": "1.0.0",
+  "responsibility": "Collects execution telemetry and anomaly snapshots.",
+  "dependencies": [
+    "system-04-structured-operation-logging",
+    "system-08-security-compliance-enforcement",
+    "system-18-analytics-feedback-intelligence-layer",
+    "system-19-deployment-release-intelligence-system"
+  ],
+  "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+  "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+  "executionContract": {
+    "preconditions": [
+      "context.intent is present",
+      "systems.allowedSystems is non-empty"
+    ],
+    "postconditions": [
+      "deterministic result emitted",
+      "consumed systems declared"
+    ],
+    "timeoutMs": 60000,
+    "retryPolicy": {
+      "maxRetries": 2,
+      "backoffMs": [
+        1000,
+        3000
+      ],
+      "retryOn": [
+        "timeout",
+        "transient_dependency_error"
+      ]
+    },
+    "parallelizable": true,
+    "idempotent": true,
+    "synchronization": {
+      "mustRunAfter": [
+        "agent.planner.v1"
+      ],
+      "mustRunBefore": [
+        "agent.reviewer.v1"
+      ],
+      "exclusiveWith": []
+    },
+    "logging": {
+      "level": "info",
+      "includeCorrelationId": true,
+      "includeSystemBindings": true
+    },
+    "failureModes": [
+      {
+        "code": "MONITORAGENT_TIMEOUT",
+        "severity": "medium",
+        "description": "Execution timed out."
+      },
+      {
+        "code": "MONITORAGENT_PRECONDITION",
+        "severity": "high",
+        "description": "Precondition failed."
+      },
+      {
+        "code": "MONITORAGENT_CONTRACT",
+        "severity": "high",
+        "description": "Contract violation detected."
+      }
+    ]
+  },
+  "parallel": {
+    "safe": true,
+    "maxConcurrency": 4,
+    "requiresOrderingKey": false,
+    "guardedResources": [
+      "none"
+    ]
+  }
+}

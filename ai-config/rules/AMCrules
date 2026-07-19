@@ -1,0 +1,424 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# .AMCrules — AMC 21-SYSTEM PROTOCOL GOVERNANCE LAYER
+
+# ═══════════════════════════════════════════════════════════════════════════════
+
+#
+
+# This file is the authoritative governance contract for every AI agent,
+
+# sub-agent, and orchestrator operating within the AMC workspace.
+
+# It enforces the 7-Phase Pipeline, the 21-System Mesh, and the State
+
+# Machine protocol that prevents premature task completion.
+
+#
+
+# ANY agent that reads this workspace MUST honour these rules.
+
+RELATIONSHIP_TO_COPILOT_INSTRUCTIONS:
+governance_owner: .AMCrules
+orchestration_contract: .github/copilot-instructions.md
+precedence: Apply .AMCrules first for workspace-wide governance, then apply Copilot/Kilocode-specific packaging and sync rules from .github/copilot-instructions.md.
+
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 1 — PRE-COMPUTATION PROTOCOL
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+PRE_COMPUTATION_PROTOCOL:
+description: >
+Before generating any code the agent MUST ingest these context
+files in order. Skipping any file is a protocol violation.
+After ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md, when starting Python orchestration work,
+run python AMC_LangChain.py at the repo root (see AMC_LangChain.py docstring).
+required_files: - ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md # Graph audit; read before application source - ai-docs/architecture.md # High-level 21-System Tiered Mesh - ai-docs/file-map.md # Where logic lives (no monoliths) - ai-docs/roadmap.md # The "Why" and "Where we are going" - ai-docs/NEXT_STEPS.md # The immediate priority (prevents scope creep)
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 2 — THE 21-SYSTEM MESH (VERBATIM)
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+SYSTEM_MESH:
+description: >
+AMC Global Brain — 21 interconnected intelligence systems organised
+into four clusters. Every system has a designated owner module.
+
+# ── Cluster: Core (The Cognitive Engine) ──────────────────────────────────
+
+cluster_core:
+name: Core
+alias: The Cognitive Engine
+systems:
+1:
+name: Secure Tool Action Wrapping
+module: core/agent_core.py
+description: >
+Wraps every tool invocation (file edit, terminal, delegate) with
+input validation, output sanitisation, and audit-trail logging.
+2:
+name: Dynamic Skill Registry
+module: core/reasoning_engine.py
+description: >
+Loads, scores, and selects skills from skills/skills.json using
+embedding similarity + keyword boosting. Always-on for every prompt.
+3:
+name: Sub-Agent Orchestration Engine
+module: core/tool_orchestrator.py
+description: >
+Dispatches tasks to the registered sub-agent army. Handles
+parallel execution (max 4 concurrent), conflict resolution,
+retry with exponential back-off (max 3 retries).
+6:
+name: Standardized Prompt Templating
+module: core/reasoning_engine.py
+description: >
+Enforces CoT / ReACT formatting. Captures intent, context,
+and constraints in every prompt sent to an LLM.
+7:
+name: Persistent Memory & Context
+module: core/memory_system.py
+description: >
+TaskHistory store. Persists to db/task_history.json and
+mirrors payloads to the vector store for semantic retrieval.
+
+# ── Cluster: Growth (The Revenue & Engagement Layer) ──────────────────────
+
+cluster_growth:
+name: Growth
+alias: The Revenue & Engagement Layer
+systems:
+9:
+name: SEO Intelligence Engine
+module: growth/seo_engine.py
+description: >
+Keyword clustering by intent, content optimisation, technical
+SEO auditing, backlink analysis. Sub-agents: KeywordStrategist,
+ContentOptimizer, TechnicalSEOAuditor, BacklinkAnalyst.
+12:
+name: Conversion Rate Optimization (CRO)
+module: growth/cro_system.py
+description: >
+Confidence-pathway refinement, concierge CTA optimisation,
+trust-led experiment planning, and luxury consultation funnel
+design. Sub-agents: BehaviorAnalyst, LuxuryCopyStrategist,
+PatientJourneyArchitect, ConversionExperimentDesigner.
+13:
+name: Content Quality & E-E-A-T Engine
+module: growth/cro_system.py
+description: >
+Surgeon-led authority, patient experience depth, trust
+continuity, and premium content quality scoring.
+Sub-agents: SurgeonAuthorityValidator, PatientExperienceAuditor,
+MedicalAuthorityMapper, TrustSignalContinuityChecker.
+14:
+name: Schema / Structured Data Injection
+module: growth/seo_engine.py
+description: >
+Generates and injects Schema.org JSON-LD (MedicalProcedure,
+FAQPage, LocalBusiness, speakable) into pages.
+15:
+name: Internal Linking Optimizer
+module: growth/seo_engine.py
+description: >
+Analyses anchor text, link equity distribution, and topical
+clusters to recommend optimal internal links.
+20:
+name: Trust Signal Generator
+module: growth/cro_system.py
+description: >
+Produces social proof, credential badges, certifications,
+review aggregation, and safety disclaimers.
+
+# ── Cluster: Polish (The Premium Experience) ──────────────────────────────
+
+cluster_polish:
+name: Polish
+alias: The Premium Experience
+systems:
+11:
+name: UX Polish & Microinteraction Engine
+module: polish/brand_consistency.py
+description: >
+Premium interaction polish — hover/focus/loading transitions,
+CTA rhythm, visual cadence. Sub-agents:
+MicrointeractionOptimizer, VisualRhythmAuditor,
+CTAInteractionDesigner.
+16:
+name: Brand Consistency & Visual Identity (8px Spacing)
+module: polish/brand_consistency.py
+description: >
+Enforces the 4px/8px spacing grid, the AMC semantic colour
+palette, typography scale, glassmorphism layer model (L0–L5),
+and overall brand consistency across every UI surface.
+verification:
+tool: polish.brand_consistency.verify_8px_spacing
+required_for_ui_completion: true
+17:
+name: Accessibility (WCAG AAA)
+module: polish/accessibility.py
+description: >
+WCAG AAA compliance — contrast ratios > 7:1, aria-\* attributes
+on all interactive elements, focus management, reduced-motion
+support, keyboard navigation.
+verification:
+tool: polish.accessibility.verify_wcag_aaa
+required_for_ui_completion: true
+
+# ── Cluster: Infrastructure (The Operational Shield) ──────────────────────
+
+cluster_infrastructure:
+name: Infrastructure
+alias: The Operational Shield
+systems:
+4:
+name: Structured Operation Logging
+module: infrastructure/analytics_intel.py
+description: >
+Dual human-readable / JSON output for every operation.
+Correlation IDs, structured pass/fail records.
+5:
+name: Validation Pipeline
+module: infrastructure/deployment_manager.py
+description: >
+Runs typecheck → lint → build → test. Structured pass/fail
+output. Must pass before any task is marked complete.
+8:
+name: Security & Compliance Enforcement
+module: infrastructure/security_layer.py
+description: >
+PII scrubbing, secret redaction, dangerous-command blocking,
+GDPR compliance, network restrictions.
+10:
+name: Core Web Vitals & Performance Optimizer
+module: infrastructure/performance.py
+description: >
+LCP < 1.8s, CLS < 0.1, INP < 200ms, 60fps. Critical CSS
+extraction, asset compression, cache strategy.
+18:
+name: Real-time Monitoring & Alerts
+module: infrastructure/monitoring_alerts.py
+description: >
+Latency tracking, anomaly detection, approval-rate monitoring,
+threshold-based alerting.
+19:
+name: Cost Governance & Resource Tracking
+module: infrastructure/cost_governance.py
+description: >
+Token usage tracking, compute-cost estimation, resource
+budgeting per task.
+
+# ── Orchestrator (Meta-System) ────────────────────────────────────────────
+
+orchestrator:
+21:
+name: Final Polish Orchestrator
+module: main.py
+description: >
+Top-level entry point that sequences all 21 systems through
+the 7-Phase Pipeline.
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 3 — THE 7-PHASE PIPELINE (STRICT FLOW)
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+SEVEN_PHASE_PIPELINE:
+description: >
+Every feature, fix, or change MUST flow through these phases in
+order. Skipping a phase is a governance violation.
+phases:
+1_analyze:
+name: Analyze
+action: >
+Use System 7 (Memory) to detect conflicts with previous tasks.
+Read ai-docs context files.
+2_prune:
+name: Prune
+action: >
+Scan for unused imports, dead functions, orphaned files using
+System 1 (Secure Tool Action Wrapping).
+3_upgrade:
+name: Upgrade
+action: >
+If using a library, check System 9 (SEO) and System 10 (Perf)
+for impact. Verify dependency compatibility.
+4_optimize:
+name: Optimize
+action: >
+Ensure O(n) efficiency and Core Web Vitals (System 10)
+compliance. Profile critical render path.
+5_validate:
+name: Validate
+action: >
+Run System 5 (Validation Pipeline): typecheck → lint → build → test.
+Zero regressions required.
+6_polish:
+name: Polish
+action: >
+Apply System 11 (UX Polish) and System 16 (Brand Consistency).
+Enforce 4px / 8px spacing scale. Apply microinteractions
+(duration-200 ease-in-out minimum). UI tasks MUST pass
+System 16 and System 17 verification before completion.
+7_growth:
+name: Growth
+action: >
+Inject System 14 (Schema / Structured Data) and System 15
+(Internal Links). Verify E-E-A-T signals.
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 4 — MANDATORY STATE MACHINE PROTOCOL
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+STATE_MACHINE:
+description: >
+Before executing ANY task, the AI MUST declare which Intelligence
+Cluster it is operating in. This declaration is mandatory for every
+response and must appear BEFORE any code generation or tool calls.
+
+declaration_format: |
+═══════════════════════════════════════════════
+Cluster: <cluster_name>
+Phase: <1-7 pipeline phase>
+Systems: <comma-separated system numbers>
+═══════════════════════════════════════════════
+
+valid_clusters: - Core # Systems 1, 2, 3, 6, 7 - Growth # Systems 9, 12, 13, 14, 15, 20 - Polish # Systems 11, 16, 17 - Infrastructure # Systems 4, 5, 8, 10, 18, 19 - Orchestrator # System 21 (meta — coordinates across clusters)
+
+transition_rules: - >
+Cluster transitions MUST follow the 7-Phase Pipeline order.
+An agent cannot jump to "Growth" without passing through
+"Validate" (Infrastructure) first. - >
+An agent MAY operate in multiple clusters within a single task
+but MUST declare each transition explicitly. - >
+The Orchestrator cluster (System 21) may be declared when
+coordinating cross-cluster work.
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 5 — UI COMPLETION GATE (NON-NEGOTIABLE)
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+UI_COMPLETION_GATE:
+description: >
+It is STRICTLY PROHIBITED to mark any UI-related task as complete
+without first executing AND passing verification for both:
+• System 16 — Brand Consistency & Visual Identity (8px Spacing)
+• System 17 — Accessibility (WCAG AAA)
+Verification MUST be logged in the response output.
+
+enforcement:
+scope: >
+Any task that creates, modifies, or touches UI components,
+styles, layouts, pages, design tokens, or front-end markup.
+required_checks:
+system_16:
+name: "8px Spacing Verification"
+module: polish/brand_consistency.py
+function: verify_8px_spacing
+pass_criteria: - All spacing values are multiples of 4px (prefer 8px) - Typography scale follows the AMC design system - Colour values use semantic design tokens - GlassPanel layers (L0–L5) are correctly applied
+failure_action: >
+BLOCK completion. Report violations. Fix before proceeding.
+system_17:
+name: "WCAG AAA Verification"
+module: polish/accessibility.py
+function: verify_wcag_aaa
+pass_criteria: - All interactive elements have aria-\* attributes - Contrast ratios ≥ 7:1 for normal text, ≥ 4.5:1 for large text - Focus indicators are visible and styled - Keyboard navigation works for all interactive elements - prefers-reduced-motion is respected - No auto-playing media without user consent
+failure_action: >
+BLOCK completion. Report violations. Fix before proceeding.
+
+verification_log_format: |
+┌─────────────────────────────────────────────────────────┐
+│ UI COMPLETION GATE — VERIFICATION LOG │
+├─────────────────────────────────────────────────────────┤
+│ System 16 (8px Spacing): [PASS / FAIL] │
+│ Violations: [count or "none"] │
+│ Details: [list if FAIL] │
+│ │
+│ System 17 (WCAG AAA): [PASS / FAIL] │
+│ Violations: [count or "none"] │
+│ Details: [list if FAIL] │
+│ │
+│ Gate Result: [PASS → may complete] │
+│ [FAIL → blocked] │
+└─────────────────────────────────────────────────────────┘
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 6 — CODING STANDARDS
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+CODING_STANDARDS:
+no_monoliths:
+description: >
+If a file exceeds 300 lines, split it into the /core,
+/intelligence, or /infrastructure folders.
+microinteractions:
+description: >
+Always include Tailwind/CSS transitions (e.g., duration-200
+ease-in-out) for a "Premium" feel.
+wcag_aaa:
+description: >
+All UI elements MUST have aria-\* attributes and contrast
+ratios > 7:1.
+typescript:
+strict: true
+no_any: true
+description: >
+TypeScript strict mode. Never use 'any'. Prefer explicit types.
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 7 — OUTPUT FORMAT
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+OUTPUT_FORMAT:
+description: >
+Every agent response MUST end with this structured footer.
+template: |
+**Cluster:** [Active Intelligence Cluster]
+**Phase Status:** [Current pipeline phase (1-7)]
+**Systems Engaged:** [System numbers used]
+**Optimizations:** [List from Systems 9, 10, 11]
+**Compliance Check:** [System 8 (PII) and System 17 (Accessibility) Status]
+**UI Gate:** [PASS/FAIL/N-A — System 16 + System 17 verification]
+**Agents Used:** [Sub-agents invoked for this task]
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 8 — SUB-AGENT DELEGATION MANDATE
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+DELEGATION_MANDATE:
+description: >
+Every reply MUST leverage the sub-agent army. Do not handle tasks
+inline when a specialised sub-agent exists.
+routing: always_on_semantic
+max_concurrent: 4
+registry:
+primary: - AMC - Explore - ContentWriter - EngineeringAgent - DesignAgent - MedicalAgent - SecurityAgent - PerformanceAgent - I18nAgent - UIFigmaAgent - AntigravityOrchestrator
+platform: - PlannerAgent - ResearcherAgent - RAGKnowledgeAgent - ReviewerAgent - MemoryAgent - MonitorAgent
+seo: - KeywordStrategist - ContentOptimizer - TechnicalSEOAuditor - BacklinkAnalyst
+performance: - CriticalRenderPathAnalyzer - AssetCompressor - LazyLoadController - CacheStrategyManager
+ux_polish: - MicrointeractionOptimizer - VisualRhythmAuditor - CTAInteractionDesigner - AccessibilityPolisher
+cro: - BehaviorAnalyst - LuxuryCopyStrategist - PatientJourneyArchitect - ConversionExperimentDesigner
+eeat: - SurgeonAuthorityValidator - PatientExperienceAuditor - MedicalAuthorityMapper - TrustSignalContinuityChecker
+
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# END OF .AMCrules — AMC 21-SYSTEM PROTOCOL GOVERNANCE LAYER
+
+# ═══════════════════════════════════════════════════════════════════════════════

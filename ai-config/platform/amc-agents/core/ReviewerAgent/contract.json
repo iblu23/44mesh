@@ -1,0 +1,76 @@
+{
+  "id": "agent.reviewer.v1",
+  "name": "ReviewerAgent",
+  "version": "1.0.0",
+  "responsibility": "Runs final quality and compliance gate checks.",
+  "dependencies": [
+    "system-04-structured-operation-logging",
+    "system-05-validation-pipeline",
+    "system-08-security-compliance-enforcement",
+    "system-17-accessibility-enforcement-engine",
+    "system-21-final-polish-orchestrator"
+  ],
+  "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+  "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+  "executionContract": {
+    "preconditions": [
+      "context.intent is present",
+      "systems.allowedSystems is non-empty"
+    ],
+    "postconditions": [
+      "deterministic result emitted",
+      "consumed systems declared"
+    ],
+    "timeoutMs": 90000,
+    "retryPolicy": {
+      "maxRetries": 2,
+      "backoffMs": [
+        1000,
+        3000
+      ],
+      "retryOn": [
+        "timeout",
+        "transient_dependency_error"
+      ]
+    },
+    "parallelizable": false,
+    "idempotent": true,
+    "synchronization": {
+      "mustRunAfter": [
+        "agent.planner.v1"
+      ],
+      "mustRunBefore": [],
+      "exclusiveWith": []
+    },
+    "logging": {
+      "level": "info",
+      "includeCorrelationId": true,
+      "includeSystemBindings": true
+    },
+    "failureModes": [
+      {
+        "code": "REVIEWERAGENT_TIMEOUT",
+        "severity": "medium",
+        "description": "Execution timed out."
+      },
+      {
+        "code": "REVIEWERAGENT_PRECONDITION",
+        "severity": "high",
+        "description": "Precondition failed."
+      },
+      {
+        "code": "REVIEWERAGENT_CONTRACT",
+        "severity": "high",
+        "description": "Contract violation detected."
+      }
+    ]
+  },
+  "parallel": {
+    "safe": false,
+    "maxConcurrency": 1,
+    "requiresOrderingKey": true,
+    "guardedResources": [
+      "shared-artifact-lock"
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "@31mesh/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "31 Mesh universal software generation system core runtime",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./types": "./src/types/index.ts"
+  },
+  "bin": {
+    "mesh": "./bin/mesh.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.3.1",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

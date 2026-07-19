@@ -1,0 +1,236 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "PerformanceStrategy": {
+        "targets": {
+            "TTFCP_ms": {
+                "desktop": 1200,
+                "mobile": 1800,
+                "description": "Time to first contentful paint marker from perceived timing marks"
+            },
+            "TTC_ms": {
+                "consultation_form_complete": 90000,
+                "description": "Time to complete consultation journey from first interaction"
+            },
+            "LCP_ms": {
+                "home_desktop": 1400,
+                "core_routes": 1800
+            },
+            "INP_ms": 150,
+            "CLS": 0.05,
+            "TTFB_ms": 800,
+            "LighthouseScore": {
+                "performance": 0.9,
+                "accessibility": 0.9,
+                "bestPractices": 0.9,
+                "seo": 0.9
+            }
+        },
+        "routeBudgets": [
+            { "path": "/", "lcp_ms": 1400, "priority": "critical" },
+            { "path": "/services", "lcp_ms": 1800, "priority": "high" },
+            { "path": "/contact", "lcp_ms": 1800, "priority": "high" },
+            { "path": "/konsultacja", "lcp_ms": 1800, "priority": "critical" }
+        ],
+        "experienceObjectives": [
+            "Perceived loading uses skeleton-first rendering before heavy sections.",
+            "Consultation funnel preserves responsiveness under slow network and mid-tier mobile hardware.",
+            "All motion has reduced-motion parity with no loss of core information."
+        ]
+    },
+    "UXPatterns": {
+        "skeletonScreens": [
+            {
+                "pattern": "Section skeleton placeholder",
+                "when": "Deferred section content fetched or lazy-loaded",
+                "implementation": [
+                    "src/components/SkeletonLoader.tsx",
+                    "src/components/BookingWidget.tsx"
+                ]
+            },
+            {
+                "pattern": "Card/grid shimmer",
+                "when": "Lists with unknown latency",
+                "guardrail": "Shimmer disabled or simplified under prefers-reduced-motion"
+            }
+        ],
+        "suspenseBoundaries": [
+            {
+                "pattern": "Top-level marketing section suspense",
+                "implementation": "src/components/DeferredHomeSections.tsx",
+                "fallback": "SectionFallback",
+                "rule": "Boundary per major section, not per tiny child"
+            },
+            {
+                "pattern": "Dialog content suspense",
+                "rule": "Lazy-load non-critical tab panes in modal flows"
+            }
+        ],
+        "progressiveRendering": [
+            "Render textual trust and CTA content before decorative/3D layers.",
+            "Load above-the-fold physician/procedure intent blocks first.",
+            "Defer testimonial/news/media-heavy panels behind viewport boundaries."
+        ],
+        "lazyLoading": [
+            "Use intersection observer for below-fold media and heavy widgets.",
+            "Dynamic import admin-only and rarely used component trees.",
+            "Virtualize long tables and large select option lists."
+        ],
+        "prefetching": [
+            "DNS prefetch and preconnect for critical domains only.",
+            "Avoid broad route prefetching that increases edge amplification.",
+            "Prefetch only likely next actions in consultation flow."
+        ]
+    },
+    "InstrumentationPlan": {
+        "events": [
+            {
+                "name": "perf_ttfcp",
+                "source": "src/lib/performance/perceivedTimingMarks.ts",
+                "payload": ["route", "deviceTier", "networkType", "ttfcp_ms"],
+                "sampling": "100%"
+            },
+            {
+                "name": "perf_ttc_consultation",
+                "source": "consultation form workflow",
+                "payload": ["locale", "steps", "ttc_ms", "completion"],
+                "sampling": "100%"
+            },
+            {
+                "name": "perf_web_vitals",
+                "source": "WebVitalsMonitor",
+                "payload": ["lcp_ms", "inp_ms", "cls", "ttfb_ms", "route"],
+                "sampling": "100%"
+            },
+            {
+                "name": "ux_skeleton_reveal",
+                "source": "component-level timing markers",
+                "payload": ["component", "skeleton_visible_ms", "revealed"],
+                "sampling": "50%"
+            },
+            {
+                "name": "ux_error_boundary_fallback",
+                "source": "client error boundaries",
+                "payload": ["boundary", "route", "errorType"],
+                "sampling": "100%"
+            }
+        ],
+        "telemetry": {
+            "sentry": {
+                "clientConfig": "src/instrumentation-client.ts",
+                "serverConfig": "src/instrumentation.node.ts",
+                "tunnel": "/_sentry-tunnel",
+                "traceSampleRateProd": 0.25,
+                "replaySessionRateProd": 0.02,
+                "replayOnErrorRateProd": 1.0
+            },
+            "analyticsEndpoints": ["GET /api/dashboard/analytics", "POST /api/visits"],
+            "dashboards": [
+                {
+                    "name": "Core Web Vitals Dashboard",
+                    "panels": ["LCP by route", "INP p75", "CLS p75", "TTFB p75", "TTFCP p75"]
+                },
+                {
+                    "name": "Consultation Funnel UX",
+                    "panels": [
+                        "TTC median",
+                        "step dropoff",
+                        "error fallback rate",
+                        "skeleton visible duration"
+                    ]
+                },
+                {
+                    "name": "Accessibility Regression Watch",
+                    "panels": ["contrast violations", "focus-visible failures", "aria violations"]
+                }
+            ]
+        }
+    },
+    "BudgetRules": {
+        "bundleBudgets": {
+            "routeInitialJs_kb": {
+                "home": 260,
+                "marketingInner": 300,
+                "consultation": 320,
+                "admin": 450
+            },
+            "vendorChunk_kb": {
+                "react": 90,
+                "three": 180,
+                "analytics": 130
+            },
+            "css_kb": {
+                "global": 70,
+                "componentAverage": 6
+            }
+        },
+        "assetBudgets": {
+            "singleImageUncompressed_kb": 500,
+            "heroImagePreferredFormat": ["avif", "webp"],
+            "customFontTotal_kb": 120
+        },
+        "colorUsageRules": {
+            "forbidRawHexInFeatures": true,
+            "requireSemanticTokenConsumption": true,
+            "allowRawHexOnlyInTokenFiles": true,
+            "contrastMinimum": {
+                "normalText": 7,
+                "largeText": 4.5,
+                "focusIndicators": 3
+            }
+        },
+        "accessibilityRegressionThresholds": {
+            "newCriticalA11yViolationsAllowed": 0,
+            "newSeriousA11yViolationsAllowed": 0,
+            "focusVisibleRegressionAllowed": 0,
+            "keyboardNavigationFailuresAllowed": 0,
+            "colorContrastViolationsAllowed": 0
+        }
+    },
+    "CIGuardrails": {
+        "lintTypeRules": {
+            "requiredCommands": [
+                "npm run lint",
+                "npm run typecheck",
+                "npm run tokens:validate",
+                "npm run primitives:validate"
+            ],
+            "enforcedBoundaries": [
+                "No deep imports from design-system internals in app/features",
+                "No primitive forks outside src/design-system",
+                "No direct token bypass in feature layer"
+            ]
+        },
+        "performanceChecks": {
+            "lighthouseWorkflow": ".github/workflows/lighthouse.yml",
+            "performanceRegressionWorkflow": ".github/workflows/performance-regression.yml",
+            "lighthouseRunsPerRoute": 3,
+            "blockOnBudgetBreaches": true,
+            "blockOnCwvRegressions": true
+        },
+        "visualRegression": {
+            "tooling": ["Playwright snapshots", "Storybook visual diffs"],
+            "thresholds": {
+                "pixelDiffPercent": 0.2,
+                "structuralShiftAllowed": 0,
+                "majorLayoutRegressionAllowed": 0
+            }
+        },
+        "accessibilityChecks": {
+            "required": true,
+            "minimumStandard": "WCAG AAA",
+            "automated": ["axe checks", "focus order checks", "contrast checks"],
+            "manualGates": ["keyboard-only smoke pass for consultation flow"]
+        },
+        "releasePolicy": {
+            "highRiskSurfaces": ["consultation forms", "pricing", "auth", "modal workflows"],
+            "requireCanary": true,
+            "rollbackOn": [
+                "LCP or INP regression beyond budget",
+                "new accessibility violations",
+                "consultation completion rate drop"
+            ]
+        }
+    }
+}

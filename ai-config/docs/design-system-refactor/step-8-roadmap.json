@@ -1,0 +1,92 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "Roadmap": {
+        "title": "Step 8 Refactor and Migration Plan",
+        "objective": "Safely migrate duplicated UI and theme implementations to centralized design-system primitives with measurable quality, accessibility, and performance gates.",
+        "milestones": [
+            {
+                "id": "M0",
+                "name": "Freeze and Baseline",
+                "duration": "Week 1",
+                "owners": ["GovernanceOwner", "DesignSystemOwner", "TokenOwner"],
+                "deliverables": [
+                    "Declare canonical roots: src/design-system/tokens, src/design-system/primitives, src/design-system/components/core",
+                    "Activate no-net-new-duplicates policy",
+                    "Open migration tracker for COMP-GLASS-001, COMP-MODAL-002, TOKEN-THEME-003, GOV-VALIDATION-004, DOC-STRATEGY-005"
+                ],
+                "successCriteria": [
+                    "All duplicate clusters have owner and status",
+                    "No new duplicate component PRs merged",
+                    "Baseline metrics captured for LCP, INP, CLS, TTC, accessibility"
+                ]
+            },
+            {
+                "id": "M1",
+                "name": "High-Risk Surface Canary",
+                "duration": "Week 2-3",
+                "owners": ["DesignSystemOwner", "ReviewerAgent"],
+                "deliverables": [
+                    "Canary rollout for GlassPanel and ModalDialog consolidations",
+                    "Adapter exports for legacy components",
+                    "Accessibility parity test suite on canary cohorts"
+                ],
+                "successCriteria": [
+                    "Canary error rate <= 1%",
+                    "No new critical/serious accessibility violations",
+                    "No regression beyond LCP +150ms or INP +30ms budgets"
+                ]
+            },
+            {
+                "id": "M2",
+                "name": "Form and Theme Migration",
+                "duration": "Week 4-6",
+                "owners": ["FeatureOwner", "TokenOwner", "DesignSystemOwner"],
+                "deliverables": [
+                    "Migrate consultation/contact forms to centralized primitives",
+                    "Migrate theme lookups from themePresets.ts to token bundles",
+                    "Ship compatibility aliases for remaining consumers"
+                ],
+                "successCriteria": [
+                    "At least 60% form usage on canonical primitives",
+                    "No runtime token lookup failures",
+                    "High-contrast and reduced-motion parity preserved"
+                ]
+            },
+            {
+                "id": "M3",
+                "name": "Validator and Governance Harmonization",
+                "duration": "Week 7-8",
+                "owners": ["GovernanceOwner"],
+                "deliverables": [
+                    "Unify design validation command chain",
+                    "Define explicit validator precedence",
+                    "Enable weekly duplication KPI reports"
+                ],
+                "successCriteria": [
+                    "Single documented validation order in CI",
+                    "False-positive validator rate trending down week-over-week",
+                    "All Step 3-8 contracts cross-referenced"
+                ]
+            },
+            {
+                "id": "M4",
+                "name": "Deprecation Completion and Cleanup",
+                "duration": "Week 9-12",
+                "owners": ["DesignSystemOwner", "DocumentationOwner"],
+                "deliverables": [
+                    "Remove deprecated components with zero references",
+                    "Archive superseded step docs and keep contract JSON as operational source",
+                    "Publish migration completion report"
+                ],
+                "successCriteria": [
+                    "No high-severity duplicate clusters remain",
+                    "Design-system adoption >= 90% on targeted surfaces",
+                    "Rollback drills pass with no data-loss or UX regressions"
+                ]
+            }
+        ],
+        "dependencyOrder": ["M0", "M1", "M2", "M3", "M4"]
+    }
+}

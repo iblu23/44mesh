@@ -1,0 +1,11 @@
+{
+  "session_id": "test-session-1",
+  "recent_selections": [
+    "skill1",
+    "skill2"
+  ],
+  "domain_hints": [
+    "test"
+  ],
+  "user_corrections": {}
+}

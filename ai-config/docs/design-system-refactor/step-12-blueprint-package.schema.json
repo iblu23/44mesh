@@ -1,0 +1,68 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "step-12-blueprint-package.schema.json",
+    "title": "BlueprintPackage",
+    "type": "object",
+    "required": [
+        "metadata",
+        "FolderTree",
+        "TokensJSON",
+        "TokensTS",
+        "ThemeBundles",
+        "CoreComponentSpecs",
+        "PrimitiveCatalog",
+        "MigrationPlan",
+        "Roadmap",
+        "TestPlan",
+        "SampleTestSuites",
+        "CICDConfig",
+        "ReleaseProcess",
+        "StyleGuide",
+        "DesignerHandoffDocs",
+        "RiskAndMitigationTables",
+        "ValidationChecklist"
+    ],
+    "properties": {
+        "metadata": {
+            "type": "object",
+            "required": ["version", "authors", "date", "owners"],
+            "properties": {
+                "version": { "type": "string" },
+                "authors": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+                "date": { "type": "string", "format": "date" },
+                "owners": {
+                    "type": "object",
+                    "required": ["design", "engineering", "release"],
+                    "properties": {
+                        "design": { "type": "string" },
+                        "engineering": { "type": "string" },
+                        "release": { "type": "string" }
+                    },
+                    "additionalProperties": false
+                }
+            },
+            "additionalProperties": false
+        },
+        "FolderTree": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "TokensJSON": { "type": "object" },
+        "TokensTS": { "type": "string" },
+        "ThemeBundles": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+        "CoreComponentSpecs": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+        "PrimitiveCatalog": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+        "MigrationPlan": { "type": "object" },
+        "Roadmap": { "type": "object" },
+        "TestPlan": { "type": "object" },
+        "SampleTestSuites": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+        "CICDConfig": { "type": "object" },
+        "ReleaseProcess": { "type": "object" },
+        "StyleGuide": { "type": "object" },
+        "DesignerHandoffDocs": { "type": "object" },
+        "RiskAndMitigationTables": {
+            "type": "array",
+            "items": { "type": "object" },
+            "minItems": 1
+        },
+        "ValidationChecklist": { "type": "object" }
+    },
+    "additionalProperties": false
+}

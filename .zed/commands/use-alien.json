@@ -1,0 +1,21 @@
+{
+  "name": "use-alien",
+  "description": "Engage the 37-system mesh for the current task. Shows real-time agent/skill assignment.",
+  "icon": "✨",
+  "command": "python3",
+  "args": [
+    "ALIEN.py",
+    "/home/iblu/ALIEN PROJECT",
+    "--task",
+    "${prompt:Please describe your task}"
+  ],
+  "cwd": "/home/iblu/ALIEN PROJECT",
+  "use_terminal": false,
+  "env": {
+    "PYTHONUNBUFFERED": "1",
+    "ALIEN_QUIET_MODE": "1"
+  },
+  "after_run": {
+    "message": "✨ 37-system mesh engaged. Check terminal output for full results."
+  }
+}

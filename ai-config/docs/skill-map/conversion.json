@@ -1,0 +1,21 @@
+{
+    "_description": "Keyword-to-skill mapping for conversion-focused tasks. Keys are intent keywords extracted from the task description; values are skill IDs from .github/skills/.",
+    "_agent": "conversion",
+    "_fallback": ["headline-generator"],
+    "hero": ["headline-generator", "cta-optimizer"],
+    "headline": ["headline-generator"],
+    "heading": ["headline-generator"],
+    "title": ["headline-generator"],
+    "cta": ["cta-optimizer"],
+    "button": ["cta-optimizer"],
+    "booking": ["cta-optimizer"],
+    "consultation": ["cta-optimizer"],
+    "prompt": ["cta-optimizer"],
+    "banner": ["cta-optimizer"],
+    "landing": ["headline-generator", "cta-optimizer"],
+    "homepage": ["headline-generator", "cta-optimizer"],
+    "copy": ["headline-generator"],
+    "campaign": ["headline-generator", "cta-optimizer"],
+    "optimization": ["headline-generator", "cta-optimizer"],
+    "conversion": ["headline-generator", "cta-optimizer"]
+}

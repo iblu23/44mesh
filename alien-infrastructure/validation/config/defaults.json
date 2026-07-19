@@ -1,0 +1,36 @@
+{
+    "schemaVersion": "1.0.0",
+    "pipelineVersion": "0.1.0",
+    "environment": "development",
+    "run": {
+        "globalTimeoutMs": 120000,
+        "continueOnFailure": true,
+        "maxParallelChecks": 2,
+        "maxParallelStages": 2,
+        "dryRun": false
+    },
+    "retry": {
+        "maxAttempts": 2,
+        "backoffMs": 100
+    },
+    "stageOrder": ["performance", "accessibility", "compliance"],
+    "stageDependencies": {
+        "performance": [],
+        "accessibility": [],
+        "compliance": ["performance", "accessibility"]
+    },
+    "stages": {
+        "performance": { "timeoutMs": 30000, "enabled": true },
+        "accessibility": { "timeoutMs": 30000, "enabled": true },
+        "compliance": { "timeoutMs": 30000, "enabled": true }
+    },
+    "persistence": {
+        "baseDir": "db/validation-runs"
+    },
+    "reviewer": {
+        "required": true,
+        "reviewerAgentName": "ReviewerAgent",
+        "executionAgentName": "EngineeringAgent",
+        "signingSecret": "local-dev-signing-secret"
+    }
+}

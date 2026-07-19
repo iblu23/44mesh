@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "pipelineVersion",
+    "environment",
+    "run",
+    "retry",
+    "stageOrder",
+    "stageDependencies",
+    "stages",
+    "persistence",
+    "reviewer"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "pipelineVersion": { "type": "string" },
+    "environment": { "type": "string", "enum": ["development", "staging", "production"] },
+    "run": {
+      "type": "object",
+      "required": ["globalTimeoutMs", "continueOnFailure", "maxParallelChecks", "maxParallelStages", "dryRun"],
+      "properties": {
+        "globalTimeoutMs": { "type": "integer", "minimum": 1000 },
+        "continueOnFailure": { "type": "boolean" },
+        "maxParallelChecks": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "maxParallelStages": { "type": "integer", "minimum": 1, "maximum": 8 },
+        "dryRun": { "type": "boolean" }
+      }
+    },
+    "retry": {
+      "type": "object",
+      "required": ["maxAttempts", "backoffMs"],
+      "properties": {
+        "maxAttempts": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "backoffMs": { "type": "integer", "minimum": 10 }
+      }
+    },
+    "stageOrder": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["performance", "accessibility", "compliance"] },
+      "minItems": 3,
+      "maxItems": 3,
+      "uniqueItems": true
+    },
+    "stageDependencies": {
+      "type": "object",
+      "required": ["performance", "accessibility", "compliance"],
+      "properties": {
+        "performance": { "type": "array", "items": { "type": "string" } },
+        "accessibility": { "type": "array", "items": { "type": "string" } },
+        "compliance": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "stages": {
+      "type": "object",
+      "required": ["performance", "accessibility", "compliance"],
+      "properties": {
+        "performance": { "$ref": "#/definitions/stageConfig" },
+        "accessibility": { "$ref": "#/definitions/stageConfig" },
+        "compliance": { "$ref": "#/definitions/stageConfig" }
+      }
+    },
+    "persistence": {
+      "type": "object",
+      "required": ["baseDir"],
+      "properties": {
+        "baseDir": { "type": "string", "minLength": 1 }
+      }
+    },
+    "reviewer": {
+      "type": "object",
+      "required": ["required", "reviewerAgentName", "executionAgentName", "signingSecret"],
+      "properties": {
+        "required": { "type": "boolean" },
+        "reviewerAgentName": { "type": "string", "minLength": 1 },
+        "executionAgentName": { "type": "string", "minLength": 1 },
+        "signingSecret": { "type": "string", "minimum": 8 }
+      }
+    }
+  },
+  "definitions": {
+    "stageConfig": {
+      "type": "object",
+      "required": ["timeoutMs", "enabled"],
+      "properties": {
+        "timeoutMs": { "type": "integer", "minimum": 100 },
+        "enabled": { "type": "boolean" }
+      }
+    }
+  }
+}

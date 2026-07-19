@@ -1,0 +1,64 @@
+{
+  "src/app/admin": {
+    "files": {
+      "code": [
+        "/home/iblu/AMC/src/app/admin/page.tsx",
+        "/home/iblu/AMC/src/app/admin/observability/budgets/page.tsx",
+        "/home/iblu/AMC/src/app/admin/observability/overview/page.tsx",
+        "/home/iblu/AMC/src/app/admin/observability/gpu/page.tsx",
+        "/home/iblu/AMC/src/app/admin/observability/react/page.tsx",
+        "/home/iblu/AMC/src/app/admin/observability/vitals/page.tsx",
+        "/home/iblu/AMC/src/app/admin/observability/assets/page.tsx",
+        "/home/iblu/AMC/src/app/admin/observability/traces/page.tsx",
+        "/home/iblu/AMC/src/app/admin/login/page.tsx"
+      ],
+      "document": [],
+      "paper": [],
+      "image": [],
+      "video": []
+    },
+    "total_files": 9,
+    "total_words": 117,
+    "needs_graph": false,
+    "warning": "Corpus is ~117 words - fits in a single context window. You may not need a graph.",
+    "skipped_sensitive": [],
+    "graphifyignore_patterns": 0
+  },
+  "src/app/[locale]/(admin)": {
+    "files": {
+      "code": [
+        "/home/iblu/AMC/src/app/[locale]/(admin)/layout.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/login/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/loading.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/layout.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/budgets/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/overview/loading.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/overview/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/gpu/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/react/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/vitals/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/assets/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/observability/traces/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/no-access/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/news/create/imageFallback.ts",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/news/create/imageFallback.test.ts",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/news/create/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/news/[id]/edit/layout.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/news/[id]/edit/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/admin/analytics/page.tsx",
+        "/home/iblu/AMC/src/app/[locale]/(admin)/dashboard/page.tsx"
+      ],
+      "document": [],
+      "paper": [],
+      "image": [],
+      "video": []
+    },
+    "total_files": 21,
+    "total_words": 8078,
+    "needs_graph": false,
+    "warning": "Corpus is ~8,078 words - fits in a single context window. You may not need a graph.",
+    "skipped_sensitive": [],
+    "graphifyignore_patterns": 0
+  }
+}

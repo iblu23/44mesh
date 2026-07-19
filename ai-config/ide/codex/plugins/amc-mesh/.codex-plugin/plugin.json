@@ -1,0 +1,20 @@
+{
+  "name": "alien-mesh",
+  "version": "0.1.0",
+  "description": "Codex command for engaging the ALIEN 31-system agent mesh.",
+  "author": {
+    "name": "Piotr Sliwinski"
+  },
+  "interface": {
+    "displayName": "ALIEN Mesh",
+    "shortDescription": "Engage the ALIEN 31-system mesh.",
+    "longDescription": "Adds the /use-alien command for probing, routing, and executing work through the ALIEN 31-system AI operating kernel.",
+    "developerName": "31 Mesh",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": "Use the ALIEN 31-system mesh for this task."
+  }
+}

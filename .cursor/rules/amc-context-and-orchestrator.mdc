@@ -1,0 +1,18 @@
+---
+description: >-
+  Supplemental orchestrator notes; full 21-mesh contract lives in
+  000-amc-cursor-orchestrator-contract.mdc (loads first by filename).
+alwaysApply: true
+---
+
+# Context And Orchestrator (Supplement)
+
+**Primary editor contracts:** The full **31-System Mesh**, pre-computation order, delegation registry, subsystems **6–21**, **7-phase pipeline**, and delivery footer live in **`.github/copilot-instructions.md`** (Copilot, Kilocode, Windsurf) and in **`000-amc-cursor-orchestrator-contract.mdc`** (Cursor-native: Task tool, repo-relative paths). The `000-` prefix sorts that block **first** among `.cursor/rules/*.mdc` when Cursor merges `alwaysApply` rules.
+
+**Default reading:** `ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md` is mandatory in the mesh pre-computation stack (after optional `ECC-AMC-MASTER-DOCS.md` when present); read it before extensive `src/` exploration. In chat, `@ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md` attaches the same file.
+
+**Parity:** Keep `.github/copilot-instructions.md` and `000-amc-cursor-orchestrator-contract.mdc` aligned when policy changes. Follow `.AMCrules` first, then those contracts, then `AGENTS.md` (`amc-governance.mdc`).
+
+**Registry sync when editing orchestration:** `.github/copilot-instructions.md`, `000-amc-cursor-orchestrator-contract.mdc`, `AGENTS.md`, `.github/agents/AMC.agent.md`, `AMC.py`, `main.py`, `skills/skills.json`, `ai-docs/skill-routing.md` — then `npm run rules:materialize` / `npm run rules:check` as documented.
+
+**Python vs in-editor agents:** `main.py` / `AMC.py` are the optional repo Python orchestrator. **Cursor, GitHub Copilot, Kilocode, and Windsurf** each apply the same mesh policy through their own rule surfaces and **editor-configured** models (no repo `OPENAI_API_KEY` required for normal in-IDE chat). In **Cursor** only, `beforeSubmitPrompt` runs `python AMC.py <root> --task "<prompt>"` for a deterministic subsystem **2–3** mesh probe (no external LLM API); other IDEs may run that command manually. The probe complements — does not replace — the active IDE agent.

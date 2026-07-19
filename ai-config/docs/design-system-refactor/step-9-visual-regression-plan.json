@@ -1,0 +1,45 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "VisualRegressionPlan": {
+        "tooling": {
+            "primary": "Playwright screenshot assertions",
+            "secondary": "Storybook visual baselines (optional Chromatic/Percy)",
+            "existingReferences": [
+                "tests/desktop-visual-regression.spec.ts",
+                "playwright.config.ts",
+                "playwright.native.parity.config.ts"
+            ]
+        },
+        "baselineStrategy": {
+            "baselineBranch": "main",
+            "devices": ["desktop-1440", "tablet-768", "mobile-390"],
+            "themes": ["light", "dark", "high-contrast"],
+            "locales": ["pl", "en", "de"],
+            "surfaces": [
+                "home hero",
+                "consultation form",
+                "pricing cards",
+                "modal flows",
+                "glass panels"
+            ]
+        },
+        "thresholds": {
+            "pixelDiffPercent": 0.2,
+            "maxMismatchedPixels": 1500,
+            "layoutShiftAllowance": 0,
+            "precedenceRule": "Fail when either pixelDiffPercent or maxMismatchedPixels threshold is exceeded.",
+            "ignoreDynamicRegions": ["timestamps", "animated cursors", "non-deterministic media"]
+        },
+        "gates": [
+            "Block merge when diff exceeds threshold on high-risk surfaces.",
+            "Require manual review for diffs in accessibility modes or modal focus states.",
+            "Re-baseline only with DesignSystemOwner approval and changelog note."
+        ],
+        "sampleSuite": {
+            "suggestedPath": "tests/visual/step9-design-system.spec.ts",
+            "snippet": "import { test, expect } from '@playwright/test';\n\n['pl','en','de'].forEach((locale) => {\n  test(`home hero visual ${locale}`, async ({ page }) => {\n    await page.goto(`/${locale}`);\n    await expect(page.locator('[data-slot=\\\"glass-panel\\\"]').first()).toHaveScreenshot(`hero-${locale}.png`, { maxDiffPixelRatio: 0.002 });\n  });\n});"
+        }
+    }
+}

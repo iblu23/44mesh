@@ -1,0 +1,58 @@
+{
+  "summary": {
+    "status": "pass",
+    "totalChecks": 3,
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "errored": 0,
+    "startedAt": "2026-04-07T12:00:00.000Z",
+    "endedAt": "2026-04-07T12:00:01.000Z",
+    "durationMs": 1000
+  },
+  "provenance": {
+    "runId": "validation-20260407120000",
+    "pipelineVersion": "0.1.0",
+    "executionAgent": "EngineeringAgent",
+    "reviewerAgent": "ReviewerAgent",
+    "configDigest": "e6f4b7...",
+    "stageOrder": ["performance", "accessibility", "compliance"],
+    "environment": "staging",
+    "startedAt": "2026-04-07T12:00:00.000Z",
+    "endedAt": "2026-04-07T12:00:01.000Z",
+    "chainHash": "8ab9aa...",
+    "manifestHash": "910ec2...",
+    "signature": "bb157f..."
+  },
+  "reviewerCertificate": {
+    "reviewer": "ReviewerAgent",
+    "accepted": true,
+    "reason": "Reviewer independence constraint satisfied",
+    "artifactDigest": "95f6a2...",
+    "signature": "9b0f34...",
+    "issuedAt": "2026-04-07T12:00:01.100Z"
+  },
+  "stages": [
+    {
+      "stage": "performance",
+      "status": "pass",
+      "durationMs": 200,
+      "checks": [
+        {
+          "check_name": "performance_lcp_budget",
+          "domain": "performance",
+          "version": "1.0.0",
+          "status": "pass",
+          "details": "LCP 1650ms is within threshold 1800ms",
+          "metrics": {
+            "lcp_ms": 1650,
+            "threshold_ms": 1800
+          },
+          "duration_ms": 40,
+          "artifacts": ["performance/lcp-trace.json"],
+          "timestamp": "2026-04-07T12:00:00.120Z"
+        }
+      ]
+    }
+  ]
+}

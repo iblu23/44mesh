@@ -1,0 +1,166 @@
+{
+    "_meta": {
+        "description": "Allowlist of terminal commands permitted by the ALIEN agent sandbox. Each entry defines the command prefix and optional constraints.",
+        "version": "1.0.0"
+    },
+    "commands": {
+        "npm run typecheck": {
+            "description": "TypeScript type checking",
+            "risk_level": "low",
+            "timeout_seconds": 120,
+            "max_output_bytes": 65536
+        },
+        "npm run lint": {
+            "description": "ESLint linting",
+            "risk_level": "low",
+            "timeout_seconds": 120,
+            "max_output_bytes": 65536
+        },
+        "npm run build": {
+            "description": "Production build",
+            "risk_level": "low",
+            "timeout_seconds": 300,
+            "max_output_bytes": 131072
+        },
+        "npm run dev": {
+            "description": "Development server",
+            "risk_level": "low",
+            "timeout_seconds": 0,
+            "max_output_bytes": 65536
+        },
+        "npm test": {
+            "description": "Run test suite",
+            "risk_level": "low",
+            "timeout_seconds": 180,
+            "max_output_bytes": 131072
+        },
+        "npm run storybook": {
+            "description": "Launch Storybook dev server",
+            "risk_level": "low",
+            "timeout_seconds": 0,
+            "max_output_bytes": 65536
+        },
+        "npx vitest": {
+            "description": "Run Vitest tests directly",
+            "risk_level": "low",
+            "timeout_seconds": 180,
+            "max_output_bytes": 131072
+        },
+        "npx playwright test": {
+            "description": "Run Playwright E2E tests",
+            "risk_level": "low",
+            "timeout_seconds": 300,
+            "max_output_bytes": 131072
+        },
+        "npm run db:migrate": {
+            "description": "Run database migrations",
+            "risk_level": "high",
+            "timeout_seconds": 60,
+            "max_output_bytes": 32768
+        },
+        "npm run db:push": {
+            "description": "Push database schema",
+            "risk_level": "high",
+            "timeout_seconds": 60,
+            "max_output_bytes": 32768
+        },
+        "npm run db:generate": {
+            "description": "Generate database migrations",
+            "risk_level": "medium",
+            "timeout_seconds": 60,
+            "max_output_bytes": 32768
+        },
+        "npm run rules:sync": {
+            "description": "Sync agent rules",
+            "risk_level": "low",
+            "timeout_seconds": 30,
+            "max_output_bytes": 16384
+        },
+        "npm run rules:check": {
+            "description": "Check rules drift",
+            "risk_level": "low",
+            "timeout_seconds": 30,
+            "max_output_bytes": 16384
+        },
+        "npm run test": {
+            "description": "Run test suite (alternative)",
+            "risk_level": "low",
+            "timeout_seconds": 180,
+            "max_output_bytes": 131072
+        },
+        "npm install": {
+            "description": "Install dependencies",
+            "risk_level": "medium",
+            "timeout_seconds": 180,
+            "max_output_bytes": 65536
+        },
+        "npm ci": {
+            "description": "Clean install dependencies",
+            "risk_level": "medium",
+            "timeout_seconds": 180,
+            "max_output_bytes": 65536
+        },
+        "npx tsx": {
+            "description": "Execute TypeScript scripts via tsx",
+            "risk_level": "medium",
+            "timeout_seconds": 120,
+            "max_output_bytes": 65536
+        },
+        "cat": {
+            "description": "Display file contents",
+            "risk_level": "low",
+            "timeout_seconds": 10,
+            "max_output_bytes": 65536
+        },
+        "ls": {
+            "description": "List directory contents",
+            "risk_level": "low",
+            "timeout_seconds": 10,
+            "max_output_bytes": 32768
+        },
+        "grep": {
+            "description": "Search file contents",
+            "risk_level": "low",
+            "timeout_seconds": 30,
+            "max_output_bytes": 65536
+        },
+        "find": {
+            "description": "Find files by pattern",
+            "risk_level": "low",
+            "timeout_seconds": 30,
+            "max_output_bytes": 65536
+        },
+        "wc": {
+            "description": "Word/line count",
+            "risk_level": "low",
+            "timeout_seconds": 10,
+            "max_output_bytes": 8192
+        },
+        "head": {
+            "description": "Display first lines of file",
+            "risk_level": "low",
+            "timeout_seconds": 10,
+            "max_output_bytes": 32768
+        },
+        "tail": {
+            "description": "Display last lines of file",
+            "risk_level": "low",
+            "timeout_seconds": 10,
+            "max_output_bytes": 32768
+        }
+    },
+    "denied_patterns": [
+        "rm -rf",
+        "rm -r /",
+        "sudo",
+        "chmod 777",
+        "curl.*|.*sh",
+        "wget.*|.*sh",
+        "eval",
+        "exec",
+        "> /dev/",
+        "mkfs",
+        "dd if=",
+        ":(){ :|:& };:"
+    ]
+}

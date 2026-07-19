@@ -1,0 +1,30 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    ".opencode/plugins/graphify.js"
+  ],
+  "provider": {
+    "nvidia": {
+      "options": {
+        "apiKey": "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"
+      }
+    },
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "deepseek-r1-abliterated:8b": {
+          "name": "DeepSeek R1 Abliterated 8B",
+          "tool_call": true,
+          "reasoning": true,
+          "interleaved": {
+            "field": "reasoning_content"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+    "metadata": {
+        "version": "1.0.0",
+        "authors": ["BlueprintOwner", "DesignSystemOwner", "FrontendTechLead"],
+        "date": "2026-04-07",
+        "owners": {
+            "design": "DesignSystemOwner",
+            "engineering": "FrontendTechLead",
+            "release": "ReleaseManager"
+        }
+    },
+    "FolderTree": [
+        "src/design-system/tokens",
+        "src/design-system/primitives",
+        "src/design-system/components/core",
+        "ai-docs/design-system-refactor",
+        "scripts/ci"
+    ],
+    "TokensJSON": {
+        "color": {
+            "text": {
+                "primary": {
+                    "value": "#111111",
+                    "ref": "step-11-artifacts.example.json#/StyleGuide/tokens/0"
+                }
+            }
+        }
+    },
+    "TokensTS": "export const tokens = { color: { text: { primary: '#111111' } } } as const;",
+    "ThemeBundles": [
+        { "id": "light", "source": "src/design-system/tokens/themes/light.json" },
+        { "id": "dark", "source": "src/design-system/tokens/themes/dark.json" },
+        { "id": "high-contrast", "source": "src/design-system/tokens/themes/high-contrast.json" }
+    ],
+    "CoreComponentSpecs": [
+        {
+            "componentId": "core.button",
+            "api": {
+                "props": ["variant", "size", "isLoading"],
+                "events": ["onClick"]
+            },
+            "skeletonPath": "src/design-system/components/core/Button/Button.tsx",
+            "tokenRefs": ["color.text.primary", "spacing.4"]
+        }
+    ],
+    "PrimitiveCatalog": [
+        {
+            "primitiveId": "primitive.button",
+            "source": "step-4-primitive-catalog.json",
+            "linkedComponents": ["core.button"]
+        }
+    ],
+    "MigrationPlan": {
+        "milestones": [
+            { "id": "m1", "name": "token parity", "mapsTo": "step-8-roadmap.json#/phases/0" },
+            { "id": "m2", "name": "component adoption", "mapsTo": "step-8-roadmap.json#/phases/1" }
+        ],
+        "dependencies": ["Step 8", "Step 10", "Step 11"]
+    },
+    "Roadmap": {
+        "source": "step-8-roadmap.json",
+        "targets": ["stabilize", "adopt", "deprecate"]
+    },
+    "TestPlan": {
+        "source": "step-9-test-plan.json",
+        "requiredSuites": ["unit", "component", "integration", "visual", "accessibility"]
+    },
+    "SampleTestSuites": [
+        {
+            "suiteId": "ds-button-unit",
+            "command": "npx vitest run src/design-system",
+            "source": "step-9-sample-tests.json"
+        }
+    ],
+    "CICDConfig": {
+        "source": "step-10-cicd-pipelines.yml",
+        "qualityGateCommand": "npm run ci:step10:quality:ci",
+        "performanceGateCommand": "npm run ci:step10:performance:ci"
+    },
+    "ReleaseProcess": {
+        "source": "step-10-release-automation.json",
+        "planCommand": "npm run ci:step10:release:plan",
+        "applyCommand": "npm run ci:step10:release:apply"
+    },
+    "StyleGuide": {
+        "source": "step-11-artifacts.example.json#/StyleGuide"
+    },
+    "DesignerHandoffDocs": {
+        "source": "step-11-artifacts.example.json#/HandoffDocs"
+    },
+    "RiskAndMitigationTables": [
+        {
+            "riskId": "risk-001",
+            "area": "token drift",
+            "impact": "high",
+            "mitigation": "Nightly sync and schema validation",
+            "owner": "DesignOps",
+            "trigger": "Figma variable mismatch"
+        },
+        {
+            "riskId": "risk-002",
+            "area": "migration regression",
+            "impact": "critical",
+            "mitigation": "Feature flags and rollback rehearsals",
+            "owner": "ReleaseManager",
+            "trigger": "CI quality gate failure"
+        }
+    ],
+    "ValidationChecklist": {
+        "acceptanceCriteria": [
+            "All required sections present",
+            "All source references resolvable",
+            "All commands executable in CI"
+        ],
+        "signOffCriteria": ["DesignSystemOwner", "FrontendTechLead", "QAOwner", "ReleaseManager"],
+        "readyForReleaseSeal": {
+            "status": "pending",
+            "issuedBy": "ReleaseManager",
+            "issuedAt": null,
+            "evidence": []
+        }
+    }
+}

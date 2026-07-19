@@ -1,0 +1,128 @@
+{
+    "test_id": "phase8-default-run",
+    "environment": "staging",
+    "deterministic_seed": 42,
+    "concurrency_limit": 4,
+    "timeout_per_task_sec": 30,
+    "total_timeout_sec": 300,
+    "reviewer_mode": "full",
+    "archive_output_dir": "./alien-infrastructure/integration-test/examples/artifacts",
+    "tasks": [
+        {
+            "task_id": "ui-001",
+            "task_type": "ui",
+            "deterministic_seed": 101,
+            "latency_mean_ms": 150,
+            "latency_stddev_ms": 50,
+            "failure_rate": 0.02,
+            "description": "Render complex component with animations",
+            "payload": {
+                "page_path": "/procedures/rhinoplasty",
+                "component_count": 12,
+                "animation_complexity": "moderate",
+                "viewport_width": 1920,
+                "viewport_height": 1080,
+                "locale": "en"
+            }
+        },
+        {
+            "task_id": "ui-002",
+            "task_type": "ui",
+            "deterministic_seed": 102,
+            "latency_mean_ms": 180,
+            "latency_stddev_ms": 60,
+            "failure_rate": 0.03,
+            "description": "Render glassmorphism hero panel",
+            "payload": {
+                "page_path": "/",
+                "component_count": 5,
+                "animation_complexity": "complex",
+                "viewport_width": 768,
+                "viewport_height": 1024,
+                "locale": "pl"
+            }
+        },
+        {
+            "task_id": "api-001",
+            "task_type": "api",
+            "deterministic_seed": 201,
+            "latency_mean_ms": 100,
+            "latency_stddev_ms": 30,
+            "failure_rate": 0.01,
+            "description": "Authenticate user with JWT",
+            "payload": {
+                "endpoint_path": "/api/auth/login",
+                "method": "POST",
+                "auth_required": false,
+                "content_type": "application/json",
+                "expected_status": 200
+            }
+        },
+        {
+            "task_id": "api-002",
+            "task_type": "api",
+            "deterministic_seed": 202,
+            "latency_mean_ms": 80,
+            "latency_stddev_ms": 25,
+            "failure_rate": 0.01,
+            "description": "Fetch procedure catalog",
+            "payload": {
+                "endpoint_path": "/api/procedures",
+                "method": "GET",
+                "auth_required": true,
+                "content_type": "application/json",
+                "expected_status": 200
+            }
+        },
+        {
+            "task_id": "api-003",
+            "task_type": "api",
+            "deterministic_seed": 203,
+            "latency_mean_ms": 120,
+            "latency_stddev_ms": 40,
+            "failure_rate": 0.02,
+            "description": "Create booking request",
+            "payload": {
+                "endpoint_path": "/api/bookings",
+                "method": "POST",
+                "auth_required": true,
+                "content_type": "application/json",
+                "expected_status": 201
+            }
+        },
+        {
+            "task_id": "seo-001",
+            "task_type": "seo",
+            "deterministic_seed": 301,
+            "latency_mean_ms": 300,
+            "latency_stddev_ms": 100,
+            "failure_rate": 0.02,
+            "description": "Crawl procedure-location landing page",
+            "payload": {
+                "url": "https://alien.example.com/zabiegi/rhinoplasty/szczecin",
+                "crawl_depth": 2,
+                "follow_redirects": true,
+                "respect_robots_txt": true,
+                "extract_structured_data": true,
+                "check_image_alt_text": true
+            }
+        },
+        {
+            "task_id": "seo-002",
+            "task_type": "seo",
+            "deterministic_seed": 302,
+            "latency_mean_ms": 350,
+            "latency_stddev_ms": 120,
+            "failure_rate": 0.03,
+            "description": "Index international patient page",
+            "payload": {
+                "url": "https://alien.example.com/plastic-surgery-usa-patients",
+                "crawl_depth": 3,
+                "follow_redirects": true,
+                "respect_robots_txt": true,
+                "extract_structured_data": true,
+                "check_image_alt_text": true
+            }
+        }
+    ]
+}

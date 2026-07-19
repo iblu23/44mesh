@@ -1,0 +1,163 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "sourceOfTruth": [
+        "DESIGN.md",
+        "src/design-system/tokens/themes/lightTheme.tokens.json",
+        "src/design-system/tokens/themes/darkTheme.tokens.json",
+        "src/design-system/tokens/themes/highContrastTheme.tokens.json"
+    ],
+    "catalog": {
+        "layoutPrimitives": [
+            {
+                "name": "GlassPanel",
+                "status": "stable",
+                "import": "@/design-system",
+                "source": "src/design-system/components/GlassPanel/GlassPanel.tsx",
+                "usageConstraints": [
+                    "Use for premium section surfaces and cards; avoid deep nested GlassPanel stacks.",
+                    "Pass role and accessible labels when panel is a named landmark.",
+                    "Disable decorations for nested usage via showDecorations=false."
+                ],
+                "defaultTokens": {
+                    "colors": ["panel-bg-start", "panel-bg-mid", "panel-bg-end", "border-glass"],
+                    "spacing": ["space-4", "space-6"],
+                    "shadows": ["elevation-1", "elevation-2"],
+                    "motion": ["duration-base", "ease-standard"]
+                },
+                "exampleRecipe": {
+                    "name": "FeatureCard",
+                    "snippet": "<GlassPanel elevation=\"raised\" role=\"article\" aria-label={title}>{children}</GlassPanel>"
+                }
+            }
+        ],
+        "typographyPrimitives": [
+            {
+                "name": "TypeScaleTokens",
+                "status": "stable",
+                "import": "@/design-system",
+                "source": "src/design-system/tokens/themes/*.tokens.json",
+                "usageConstraints": [
+                    "Use semantic type tokens (font-size-base, line-height-body) instead of raw px values.",
+                    "Hero typography may use clamp(), but base text must remain tokenized.",
+                    "Maintain minimum readable contrast and line-height in high-contrast theme."
+                ],
+                "defaultTokens": {
+                    "typography": [
+                        "font-size-sm",
+                        "font-size-base",
+                        "font-size-lg",
+                        "line-height-body"
+                    ],
+                    "colors": ["text-primary", "text-secondary"]
+                },
+                "exampleRecipe": {
+                    "name": "BodyCopy",
+                    "snippet": "className=\"text-[var(--color-text-primary)] text-[var(--type-font-size-base)] leading-[var(--type-line-height-body)]\""
+                }
+            }
+        ],
+        "colorPrimitives": [
+            {
+                "name": "SemanticColorTokens",
+                "status": "stable",
+                "import": "@/design-system",
+                "source": "src/design-system/tokens/themes/*.tokens.json",
+                "usageConstraints": [
+                    "Use semantic tokens (bg-canvas, text-primary, border-default) instead of direct brand hex values.",
+                    "Brand accents are allowed for emphasis only; body text must use text-primary/text-secondary.",
+                    "High-contrast theme must override low-alpha color usage."
+                ],
+                "defaultTokens": {
+                    "colors": [
+                        "bg-canvas",
+                        "bg-surface",
+                        "text-primary",
+                        "text-secondary",
+                        "focus-ring",
+                        "border-default"
+                    ]
+                },
+                "exampleRecipe": {
+                    "name": "SectionShell",
+                    "snippet": "style={{ background: 'var(--color-bg-canvas)', color: 'var(--color-text-primary)' }}"
+                }
+            }
+        ],
+        "semanticPrimitives": [
+            {
+                "name": "Button",
+                "status": "stable",
+                "import": "@/design-system",
+                "source": "src/design-system/primitives/Button/Button.tsx",
+                "usageConstraints": [
+                    "Primary variant is reserved for consultation intent CTAs.",
+                    "Danger variant only for destructive actions.",
+                    "Icon-only buttons must always include aria-label."
+                ],
+                "defaultTokens": {
+                    "colors": ["brand-primary", "brand-accent", "focus-ring"],
+                    "spacing": ["space-2", "space-4"],
+                    "motion": ["duration-fast", "ease-standard"],
+                    "zIndex": ["z-base"]
+                },
+                "exampleRecipe": {
+                    "name": "ConsultationCTA",
+                    "snippet": "<Button variant=\"primary\" aria-label={t('cta.bookAria')}>{t('cta.book')}</Button>"
+                }
+            },
+            {
+                "name": "ScrollReveal",
+                "status": "stable",
+                "import": "@/design-system",
+                "source": "src/design-system/motion/ScrollReveal.tsx",
+                "usageConstraints": [
+                    "Do not wrap every nested child; apply at section/card boundaries.",
+                    "Animation must degrade to static when prefers-reduced-motion is enabled.",
+                    "Do not stack multiple delayed wrappers in the same branch."
+                ],
+                "defaultTokens": {
+                    "motion": ["duration-base", "duration-slow", "ease-standard"],
+                    "spacing": ["space-4"]
+                },
+                "exampleRecipe": {
+                    "name": "StaggeredCards",
+                    "snippet": "<ScrollReveal custom={index}><GlassPanel>{content}</GlassPanel></ScrollReveal>"
+                }
+            },
+            {
+                "name": "SkipToContent",
+                "status": "stable",
+                "import": "@/design-system",
+                "source": "src/design-system/a11y/SkipToContent.tsx",
+                "usageConstraints": [
+                    "Must be rendered before header navigation.",
+                    "Target id must map to the page's main landmark.",
+                    "Label must come from i18n namespace."
+                ],
+                "defaultTokens": {
+                    "colors": ["focus-ring", "text-primary", "brand-primary"],
+                    "zIndex": ["z-overlay"],
+                    "motion": ["duration-fast", "ease-standard"]
+                },
+                "exampleRecipe": {
+                    "name": "PageA11yShell",
+                    "snippet": "<SkipToContent targetId=\"main-content\" label={t('a11y.skipToContent')} />"
+                }
+            }
+        ]
+    },
+    "compositionRules": {
+        "layeringOrder": ["tokens -> primitives -> components -> features -> routes"],
+        "allowedImports": [
+            "Use '@/design-system' barrel for features and pages.",
+            "Design-system internals may import tokens via relative path only inside src/design-system."
+        ],
+        "forbiddenPatterns": [
+            "Direct hex color values in feature component style definitions.",
+            "Feature-level clones of design-system primitives.",
+            "Deep imports into design-system internals from features/pages."
+        ]
+    }
+}

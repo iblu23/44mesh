@@ -1,0 +1,340 @@
+# test.yml
+# Test execution workflow with coverage reporting and Codecov integration.
+
+name: Test
+
+on:
+  workflow_call:
+    inputs:
+      test-type:
+        description: 'Type of tests to run (unit/integration/coverage/all)'
+        required: true
+        type: string
+        default: 'unit'
+      python-version:
+        description: 'Python version to use'
+        required: false
+        type: string
+        default: '3.11'
+      os:
+        description: 'Operating system'
+        required: false
+        type: string
+        default: 'ubuntu-latest'
+
+  workflow_dispatch:
+    inputs:
+      test-type:
+        description: 'Type of tests to run'
+        required: true
+        type: choice
+        options:
+          - unit
+          - integration
+          - e2e
+          - coverage
+          - all
+        default: 'unit'
+      python-version:
+        description: 'Python version'
+        required: true
+        type: choice
+        options:
+          - '3.11'
+          - '3.12'
+        default: '3.11'
+
+env:
+  PYTHONUNBUFFERED: "1"
+  FORCE_COLOR: "1"
+  PYTEST_CURRENT_TEST: "1"
+
+jobs:
+  # Unit Tests
+  test-unit:
+    name: Unit Tests
+    runs-on: ${{ inputs.os || 'ubuntu-latest' }}
+    if: inputs.test-type == 'unit' || inputs.test-type == 'all'
+    
+    strategy:
+      matrix:
+        python-version: ['3.11', '3.12']
+      fail-fast: false
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-asyncio pytest-cov pytest-xdist
+          pip install -e ".[test]"
+
+      - name: Run unit tests
+        run: |
+          pytest tests/unit/ \
+            -v \
+            --tb=short \
+            --strict-markers \
+            -m "unit and not slow" \
+            --cov=core \
+            --cov=growth \
+            --cov=infrastructure \
+            --cov=runtime \
+            --cov-report=xml:unit-coverage.xml \
+            --cov-report=html:unit-coverage-html \
+            --cov-fail-under=80 \
+            --junitxml=unit-test-results.xml \
+            -n auto
+
+      - name: Upload unit test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results-${{ matrix.python-version }}
+          path: |
+            unit-test-results.xml
+            unit-coverage.xml
+            unit-coverage-html/
+          retention-days: 7
+
+      - name: Upload coverage to Codecov
+        if: matrix.python-version == '3.11'
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./unit-coverage.xml
+          flags: unit
+          name: unit-tests
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  # Integration Tests
+  test-integration:
+    name: Integration Tests
+    runs-on: ${{ inputs.os || 'ubuntu-latest' }}
+    if: inputs.test-type == 'integration' || inputs.test-type == 'all'
+    timeout-minutes: 30
+
+    strategy:
+      matrix:
+        python-version: ['3.11']
+      fail-fast: false
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-asyncio pytest-cov
+          pip install -e ".[test]"
+
+      - name: Run integration tests
+        run: |
+          pytest tests/integration/ \
+            -v \
+            --tb=short \
+            --strict-markers \
+            -m "integration" \
+            --cov=core \
+            --cov=growth \
+            --cov=infrastructure \
+            --cov=runtime \
+            --cov-report=xml:integration-coverage.xml \
+            --cov-report=html:integration-coverage-html \
+            --cov-fail-under=80 \
+            --junitxml=integration-test-results.xml
+
+      - name: Upload integration test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-test-results
+          path: |
+            integration-test-results.xml
+            integration-coverage.xml
+            integration-coverage-html/
+          retention-days: 7
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./integration-coverage.xml
+          flags: integration
+          name: integration-tests
+          fail_ci_if_error: false
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  # E2E Tests
+  test-e2e:
+    name: End-to-End Tests
+    runs-on: ${{ inputs.os || 'ubuntu-latest' }}
+    if: inputs.test-type == 'e2e' || inputs.test-type == 'all'
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-asyncio pytest-cov
+          pip install -e ".[test]"
+
+      - name: Run E2E tests
+        run: |
+          pytest tests/e2e/ \
+            -v \
+            --tb=short \
+            --strict-markers \
+            -m "e2e" \
+            --cov=core \
+            --cov=growth \
+            --cov=infrastructure \
+            --cov=runtime \
+            --cov-report=xml:e2e-coverage.xml \
+            --junitxml=e2e-test-results.xml
+
+      - name: Upload E2E test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-test-results
+          path: |
+            e2e-test-results.xml
+            e2e-coverage.xml
+          retention-days: 7
+
+  # Coverage Report
+  coverage:
+    name: Coverage Report
+    runs-on: ubuntu-latest
+    if: inputs.test-type == 'coverage' || inputs.test-type == 'all'
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest pytest-asyncio pytest-cov coverage
+          pip install -e ".[test]"
+
+      - name: Run all tests with coverage
+        run: |
+          pytest tests/ \
+            -v \
+            --tb=short \
+            --strict-markers \
+            --cov=core \
+            --cov=growth \
+            --cov=infrastructure \
+            --cov=runtime \
+            --cov-report=xml:coverage.xml \
+            --cov-report=html:coverage-html \
+            --cov-report=term-missing \
+            --cov-fail-under=80
+
+      - name: Generate coverage report
+        if: always()
+        run: |
+          echo "## Coverage Report" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          # Extract coverage percentage
+          COVERAGE=$(python -c "import xml.etree.ElementTree as ET; tree = ET.parse('coverage.xml'); root = tree.getroot(); print(f\"{float(root.get('line-rate')) * 100:.1f}\")")
+          echo "**Overall Coverage**: ${COVERAGE}%" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          # Coverage badge
+          if (( $(echo "$COVERAGE >= 80" | bc -l) )); then
+            echo "- ✅ **PASS**: Coverage meets minimum threshold (80%)" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "- ❌ **FAIL**: Coverage below minimum threshold (80%)" >> $GITHUB_STEP_SUMMARY
+          fi
+
+      - name: Upload coverage artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: |
+            coverage.xml
+            coverage-html/
+          retention-days: 14
+
+      - name: Upload to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage.xml
+          flags: total
+          name: full-coverage
+          fail_ci_if_error: true
+          token: ${{ secrets.CODECOV_TOKEN }}
+
+  # Test Summary
+  test-summary:
+    name: Test Summary
+    needs: [test-unit, test-integration, test-e2e, coverage]
+    runs-on: ubuntu-latest
+    if: always()
+    
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Generate summary
+        run: |
+          echo "## Test Results Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          
+          # Unit tests
+          if [[ -f "artifacts/unit-test-results-3.11/unit-test-results.xml" ]]; then
+            echo "### Unit Tests" >> $GITHUB_STEP_SUMMARY
+            echo "- Python 3.11: See artifacts" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          # Integration tests
+          if [[ -f "artifacts/integration-test-results/integration-test-results.xml" ]]; then
+            echo "### Integration Tests" >> $GITHUB_STEP_SUMMARY
+            echo "- Results available in artifacts" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          # E2E tests
+          if [[ -f "artifacts/e2e-test-results/e2e-test-results.xml" ]]; then
+            echo "### E2E Tests" >> $GITHUB_STEP_SUMMARY
+            echo "- Results available in artifacts" >> $GITHUB_STEP_SUMMARY
+          fi
+          
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "All test reports available as workflow artifacts." >> $GITHUB_STEP_SUMMARY

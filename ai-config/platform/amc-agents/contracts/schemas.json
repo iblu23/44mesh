@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ALIEN Agent Interface Suite",
+  "version": "1.0.0",
+  "definitions": {
+    "InputContext": {
+      "type": "object",
+      "required": [
+        "taskId",
+        "stepId",
+        "intent",
+        "correlationId",
+        "timestampIso",
+        "payload"
+      ],
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stepId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "intent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "userId": {
+          "type": "string"
+        },
+        "correlationId": {
+          "type": "string",
+          "minLength": 6
+        },
+        "timestampIso": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "metadata": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": true
+        },
+        "dependencies": {
+          "type": "object",
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "SystemsBinding": {
+      "type": "object",
+      "required": [
+        "allowedSystems",
+        "capabilityTags"
+      ],
+      "properties": {
+        "allowedSystems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "version",
+              "capabilities"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "enum": [
+                  "system-01-secure-tool-action-wrapping",
+                  "system-02-dynamic-skill-registry",
+                  "system-03-sub-agent-orchestration-engine",
+                  "system-04-structured-operation-logging",
+                  "system-05-validation-pipeline",
+                  "system-06-standardized-prompt-templating",
+                  "system-07-persistent-memory-context",
+                  "system-08-security-compliance-enforcement",
+                  "system-09-seo-intelligence-engine",
+                  "system-10-core-web-vitals-performance-optimizer",
+                  "system-11-ux-polish-microinteraction-engine",
+                  "system-12-conversion-rate-optimization-system",
+                  "system-13-content-quality-eeat-engine",
+                  "system-14-structured-data-rich-snippet-engine",
+                  "system-15-internal-linking-graph-optimizer",
+                  "system-16-visual-brand-consistency-engine",
+                  "system-17-accessibility-enforcement-engine",
+                  "system-18-analytics-feedback-intelligence-layer",
+                  "system-19-deployment-release-intelligence-system",
+                  "system-20-reputation-trust-signal-engine",
+                  "system-21-final-polish-orchestrator"
+                ]
+              },
+              "version": {
+                "type": "string"
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "capabilityTags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "denyExternalNetwork": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "ExecutionContract": {
+      "type": "object",
+      "required": [
+        "preconditions",
+        "postconditions",
+        "timeoutMs",
+        "retryPolicy",
+        "parallelizable",
+        "idempotent",
+        "synchronization",
+        "logging",
+        "failureModes"
+      ],
+      "properties": {
+        "preconditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "postconditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 300000
+        },
+        "retryPolicy": {
+          "type": "object",
+          "required": [
+            "maxRetries",
+            "backoffMs",
+            "retryOn"
+          ],
+          "properties": {
+            "maxRetries": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "backoffMs": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 100
+              }
+            },
+            "retryOn": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "parallelizable": {
+          "type": "boolean"
+        },
+        "idempotent": {
+          "type": "boolean"
+        },
+        "synchronization": {
+          "type": "object",
+          "required": [
+            "mustRunAfter",
+            "mustRunBefore",
+            "exclusiveWith"
+          ],
+          "properties": {
+            "mustRunAfter": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "mustRunBefore": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "exclusiveWith": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "logging": {
+          "type": "object",
+          "required": [
+            "level",
+            "includeCorrelationId",
+            "includeSystemBindings"
+          ],
+          "properties": {
+            "level": {
+              "type": "string",
+              "enum": [
+                "info",
+                "warn",
+                "error"
+              ]
+            },
+            "includeCorrelationId": {
+              "type": "boolean"
+            },
+            "includeSystemBindings": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        },
+        "failureModes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "code",
+              "severity",
+              "description"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ]
+              },
+              "description": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

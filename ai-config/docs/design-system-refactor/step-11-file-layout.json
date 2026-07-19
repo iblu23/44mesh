@@ -1,0 +1,17 @@
+{
+    "root": "ai-docs/design-system-refactor",
+    "artifacts": [
+        "step-11-designer-handoff-documentation.md",
+        "step-11-prompt-workflow.json",
+        "step-11-styleguide.schema.json",
+        "step-11-handoff-docs.schema.json",
+        "step-11-figma-sync-plan.schema.json",
+        "step-11-collaboration-cadence.schema.json",
+        "step-11-interfaces.ts",
+        "step-11-artifacts.example.json"
+    ],
+    "consumers": {
+        "design": ["FigmaOps", "DesignSystemOwner", "DesignOps"],
+        "engineering": ["FrontendTechLead", "QAOwner", "ReleaseManager"]
+    }
+}

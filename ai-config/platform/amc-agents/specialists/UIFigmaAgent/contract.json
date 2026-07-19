@@ -1,0 +1,78 @@
+{
+  "id": "agent.ui_figma.v1",
+  "name": "UIFigmaAgent",
+  "version": "1.0.0",
+  "responsibility": "Synchronizes UI artifacts through token-normalized contracts.",
+  "dependencies": [
+    "system-05-validation-pipeline",
+    "system-10-core-web-vitals-performance-optimizer",
+    "system-11-ux-polish-microinteraction-engine",
+    "system-16-visual-brand-consistency-engine",
+    "system-17-accessibility-enforcement-engine"
+  ],
+  "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+  "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+  "executionContract": {
+    "preconditions": [
+      "context.intent is present",
+      "systems.allowedSystems is non-empty"
+    ],
+    "postconditions": [
+      "deterministic result emitted",
+      "consumed systems declared"
+    ],
+    "timeoutMs": 150000,
+    "retryPolicy": {
+      "maxRetries": 2,
+      "backoffMs": [
+        1000,
+        3000
+      ],
+      "retryOn": [
+        "timeout",
+        "transient_dependency_error"
+      ]
+    },
+    "parallelizable": false,
+    "idempotent": true,
+    "synchronization": {
+      "mustRunAfter": [
+        "agent.planner.v1"
+      ],
+      "mustRunBefore": [
+        "agent.reviewer.v1"
+      ],
+      "exclusiveWith": []
+    },
+    "logging": {
+      "level": "info",
+      "includeCorrelationId": true,
+      "includeSystemBindings": true
+    },
+    "failureModes": [
+      {
+        "code": "UIFIGMAAGENT_TIMEOUT",
+        "severity": "medium",
+        "description": "Execution timed out."
+      },
+      {
+        "code": "UIFIGMAAGENT_PRECONDITION",
+        "severity": "high",
+        "description": "Precondition failed."
+      },
+      {
+        "code": "UIFIGMAAGENT_CONTRACT",
+        "severity": "high",
+        "description": "Contract violation detected."
+      }
+    ]
+  },
+  "parallel": {
+    "safe": false,
+    "maxConcurrency": 1,
+    "requiresOrderingKey": true,
+    "guardedResources": [
+      "shared-artifact-lock"
+    ]
+  }
+}

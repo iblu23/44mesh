@@ -1,0 +1,650 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# .AMCrules — AMC 37-SYSTEM PROTOCOL GOVERNANCE LAYER (31 Original + 6 Hermes Enhancement)
+
+# ═══════════════════════════════════════════════════════════════════════════════
+
+#
+
+# This file is the authoritative governance contract for every AI agent,
+
+# sub-agent, and orchestrator operating within the AMC workspace.
+
+# It enforces the 7-Phase Pipeline, the 37-System Mesh, and the State
+
+# Machine protocol that prevents premature task completion.
+
+#
+
+# ANY agent that reads this workspace MUST honour these rules.
+
+# Updates: 2026-07-15 — Expanded from 21-system to 37-system coverage
+
+RELATIONSHIP_TO_COPILOT_INSTRUCTIONS:
+governance_owner: .AMCrules
+orchestration_contract: AGENTS.md
+precedence: Apply .AMCrules first for workspace-wide governance, then apply AGENTS.md for agent-specific configuration and context loading protocol.
+
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 1 — PRE-COMPUTATION PROTOCOL
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+PRE_COMPUTATION_PROTOCOL:
+description: >
+Before generating any code the agent MUST ingest these context
+files in order. Skipping any file is a protocol violation.
+After ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md, when starting Python orchestration work,
+run python AMC.py at the repo root (see AMC.py docstring).
+required_files:
+  - ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md   # Graph audit; read before application source
+  - ai-docs/architecture.md              # High-level 37-System Tiered Mesh
+  - ai-docs/file-map.md                  # Where logic lives (no monoliths)
+  - ai-docs/roadmap.md                   # The "Why" and "Where we are going"
+  - ai-docs/NEXT_STEPS.md                # The immediate priority (prevents scope creep)
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 2 — THE 37-SYSTEM MESH (31 Original + 6 Hermes Enhancement)
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+SYSTEM_MESH:
+description: >
+AMC Global Brain — 37 interconnected intelligence systems organised
+into six clusters. Every system has a designated owner module.
+
+# ── Cluster: Core (The Cognitive Engine) — Systems 1,2,3,6,7,24,26,27,29,30,31 ────
+
+cluster_core:
+name: Core
+alias: The Cognitive Engine
+systems:
+  1:
+    name: Secure Tool Action Wrapping
+    module: amc-systems/system-01-secure-tool-action-wrapping
+    description: >
+      Wraps every tool invocation (file edit, terminal, delegate) with
+      input validation, output sanitisation, and audit-trail logging.
+  2:
+    name: Dynamic Skill Registry
+    module: amc-systems/system-02-dynamic-skill-registry
+    description: >
+      Loads, scores, and selects skills from skills/skills.json using
+      embedding similarity + keyword boosting. Always-on for every prompt.
+  3:
+    name: Sub-Agent Orchestration Engine
+    module: amc-systems/system-03-sub-agent-orchestration-engine
+    description: >
+      Dispatches tasks to the registered sub-agent army. Handles
+      parallel execution (max 8 concurrent), conflict resolution,
+      retry with exponential back-off (max 3 retries).
+  6:
+    name: Standardized Prompt Templating
+    module: amc-systems/system-06-standardized-prompt-templating
+    description: >
+      Enforces CoT / ReACT formatting. Captures intent, context,
+      and constraints in every prompt sent to an LLM.
+  7:
+    name: Persistent Memory and Context
+    module: amc-systems/system-07-persistent-memory-context
+    description: >
+      TaskHistory store. Persists to db/task_history.json and
+      mirrors payloads to the vector store for semantic retrieval.
+  24:
+    name: Knowledge Graph Intelligence
+    module: runtime/agents/core/knowledge_graph.py
+    description: >
+      Builds and queries a dynamic knowledge graph from code,
+      documentation, and conversation history. Enables cross-system
+      relationship discovery.
+  26:
+    name: Model Router Intelligence
+    module: runtime/agents/core/model_router.py
+    description: >
+      Routes requests to optimal LLM providers/models based on cost,
+      latency, capability requirements, and fallback chains.
+  27:
+    name: Repository Cognition Engine
+    module: runtime/agents/core/repo_cognition.py
+    description: >
+      Deep codebase understanding — reads and indexes all source
+      files to answer questions about architecture, patterns, and
+      code relationships.
+  29:
+    name: Execution Intelligence
+    module: runtime/agents/core/execution_intel.py
+    description: >
+      Monitors execution patterns, predicts failures, and adjusts
+      resource allocation dynamically across the mesh.
+  30:
+    name: Context Intelligence
+    module: runtime/agents/core/context_intel.py
+    description: >
+      Manages context window budgets, compresses histories, and
+      injects relevant shards on demand to prevent context overflow.
+  31:
+    name: Adaptive Planning Intelligence
+    module: runtime/agents/core/adaptive_planner.py
+    description: >
+      Dynamically adjusts task plans based on intermediate results,
+      resource availability, and changing requirements.
+
+# ── Cluster: Growth (The Revenue & Engagement Layer) — Systems 9,12,13,14,15,20 ──
+
+cluster_growth:
+name: Growth
+alias: The Revenue & Engagement Layer
+systems:
+  9:
+    name: SEO Intelligence Engine
+    module: amc-systems/system-09-seo-intelligence-engine
+    description: >
+      Keyword clustering by intent, content optimisation, technical
+      SEO auditing, backlink analysis.
+  12:
+    name: Conversion Rate Optimization (CRO)
+    module: amc-systems/system-12-conversion-rate-optimization-system
+    description: >
+      Confidence-pathway refinement, concierge CTA optimisation,
+      trust-led experiment planning, and luxury consultation funnel
+      design.
+  13:
+    name: Content Quality and E-E-A-T Engine
+    module: amc-systems/system-13-content-quality-eeat-engine
+    description: >
+      Surgeon-led authority, patient experience depth, trust
+      continuity, and premium content quality scoring.
+      Validates medical-safe copy, authority signals, and E-E-A-T compliance.
+  14:
+    name: Schema and Structured Data Injection
+    module: amc-systems/system-14-structured-data-rich-snippet-engine
+    description: >
+      Generates and injects Schema.org JSON-LD (MedicalProcedure,
+      FAQPage, LocalBusiness, speakable) into pages.
+  15:
+    name: Internal Linking Optimizer
+    module: amc-systems/system-15-internal-linking-graph-optimizer
+    description: >
+      Analyses anchor text, link equity distribution, and topical
+      clusters to recommend optimal internal links.
+  20:
+    name: Trust Signal Generator
+    module: amc-systems/system-20-reputation-trust-signal-engine
+    description: >
+      Produces social proof, credential badges, certifications,
+      review aggregation, and safety disclaimers.
+      Validates claim safety and trust signal coherence.
+
+# ── Cluster: Polish (The Premium Experience) — Systems 11,16,17 ──────────────
+
+cluster_polish:
+name: Polish
+alias: The Premium Experience
+systems:
+  11:
+    name: UX Polish and Microinteraction Engine
+    module: amc-systems/system-11-ux-polish-microinteraction-engine
+    description: >
+      Premium interaction polish — hover/focus/loading transitions,
+      CTA rhythm, visual cadence.
+  16:
+    name: Brand Consistency and Visual Identity (8px Spacing)
+    module: amc-systems/system-16-visual-brand-consistency-engine
+    description: >
+      Enforces the 4px/8px spacing grid, the AMC semantic colour
+      palette, typography scale, glassmorphism layer model (L0–L5),
+      and overall brand consistency across every UI surface.
+      Validates DESIGN.md token usage and spacing grid compliance.
+    verification:
+      tool: system-16.validators.validateTokenUsage
+      required_for_ui_completion: true
+  17:
+    name: Accessibility (WCAG AAA)
+    module: amc-systems/system-17-accessibility-enforcement-engine
+    description: >
+      WCAG AAA compliance — contrast ratios > 7:1, aria-* attributes
+      on all interactive elements, focus management, reduced-motion
+      support, keyboard navigation.
+    verification:
+      tool: system-17.validators.validateContrastAAA
+      required_for_ui_completion: true
+
+# ── Cluster: Infrastructure (The Operational Shield) — Systems 4,5,8,10,18,19,22,23,25 ──
+
+cluster_infrastructure:
+name: Infrastructure
+alias: The Operational Shield
+systems:
+  4:
+    name: Structured Operation Logging
+    module: amc-systems/system-04-structured-operation-logging
+    description: >
+      Dual human-readable / JSON output for every operation.
+      Correlation IDs, structured pass/fail records.
+  5:
+    name: Validation Pipeline
+    module: amc-systems/system-05-validation-pipeline
+    description: >
+      Runs typecheck → lint → build → test. Structured pass/fail
+      output. Must pass before any task is marked complete.
+  8:
+    name: Security and Compliance Enforcement
+    module: amc-systems/system-08-security-compliance-enforcement
+    description: >
+      PII scrubbing, secret redaction, dangerous-command blocking,
+      GDPR/HIPAA compliance, network restrictions.
+    verification:
+      tool: system-08.validators.validateComplianceEnvelope
+  10:
+    name: Core Web Vitals and Performance Optimizer
+    module: amc-systems/system-10-core-web-vitals-performance-optimizer
+    description: >
+      LCP < 1.8s, CLS < 0.1, INP < 200ms, 60fps. Critical CSS
+      extraction, asset compression, cache strategy.
+  18:
+    name: Real-time Monitoring and Alerts
+    module: amc-systems/system-18-analytics-feedback-intelligence-layer
+    description: >
+      Latency tracking, anomaly detection, approval-rate monitoring,
+      threshold-based alerting.
+  19:
+    name: Cost Governance and Resource Tracking
+    module: amc-systems/system-19-deployment-release-intelligence-system
+    description: >
+      Token usage tracking, compute-cost estimation, resource
+      budgeting per task.
+  22:
+    name: Runtime Kernel
+    module: amc-infrastructure/runtime-kernel
+    description: >
+      Core runtime daemon managing agent lifecycle, process isolation,
+      resource quotas, and system health checks across all subsystems.
+  23:
+    name: Event Intelligence Mesh
+    module: amc-infrastructure/event-mesh
+    description: >
+      Event-driven communication backbone — pub/sub event routing,
+      event sourcing, cross-system notifications, and webhook dispatch.
+  25:
+    name: Self-Evolution Engine
+    module: amc-infrastructure/self-evolution
+    description: >
+      Autonomous system improvement — monitors performance metrics,
+      identifies optimization opportunities, and self-modifies
+      configuration and routing rules within safety bounds.
+
+# ── Orchestrator (Meta-System) — System 21, 28 ────────────────────────────
+
+orchestrator:
+  21:
+    name: Final Polish Orchestrator
+    module: amc-systems/system-21-final-polish-orchestrator
+    description: >
+      Top-level entry point that sequences all systems through
+      the 7-Phase Pipeline. Final safety-first synthesis.
+  28:
+    name: Durable Workflow Engine
+    module: runtime/agents/core/durable_workflow.py
+    description: >
+      Long-running workflow management with state persistence,
+      checkpoint/restore, retry policies, and compensation
+      transactions for multi-step operations.
+
+# ── Hermes Enhancement Cluster (Self-Improving AI Layer) — Systems 32-37 ──
+
+cluster_hermes_enhancements:
+  name: Hermes Enhancements
+  alias: The Self-Improving AI Layer
+  systems:
+    32:
+      name: Autonomous Skill Evolution
+      module: amc-agents/core/SkillEvolutionAgent
+      description: >
+        Self-improving skills — agent autonomously creates, patches,
+        and evolves SKILL.md files. Includes curator background review
+        and write-approval gating. Inspired by Hermes Agent.
+    33:
+      name: Persistent Memory v2
+      module: amc-agents/core/MemoryAgent
+      description: >
+        Enhanced memory with FTS5 full-text session search, frozen
+        snapshot MEMORY.md/USER.md injection, capacity-managed memory
+        tool (2,200 / 1,375 char limits), and background consolidation.
+        Inspired by Hermes Agent.
+    34:
+      name: Plugin System
+      module: amc-agents/core/PluginSystemAgent
+      description: >
+        Plugin discovery from user/project/pip/npm sources, 13 lifecycle
+        hooks (pre/post tool call, LLM call, session start/end, etc.),
+        ABC-based extension points. Inspired by Hermes Agent.
+    35:
+      name: MCP Integration
+      module: amc-agents/core/MCPAgent
+      description: >
+        Bidirectional MCP — client connects to stdio/HTTP MCP servers
+        with OAuth/mTLS; server exposes AMC as an MCP server. Curated
+        catalog with medical-safe tool filtering. Inspired by Hermes Agent.
+    36:
+      name: Cron Scheduler and Automation
+      module: amc-agents/core/CronSchedulerAgent
+      description: >
+        Native cron scheduler with natural language scheduling, multi-
+        platform delivery (7 platforms), script injection, skill chaining,
+        webhook subscriptions, and [SILENT] pattern. Inspired by Hermes Agent.
+    37:
+      name: Messaging Gateway
+      module: amc-agents/core/MessagingGatewayAgent
+      description: >
+        Long-running gateway process with platform adapters (Telegram,
+        Discord, Slack, Webhook, API), session routing, DM pairing
+        authorization, and cross-platform delivery. Inspired by Hermes Agent.
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 3 — THE 7-PHASE PIPELINE (STRICT FLOW)
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+SEVEN_PHASE_PIPELINE:
+description: >
+Every feature, fix, or change MUST flow through these phases in
+order. Skipping a phase is a governance violation.
+phases:
+  1_analyze:
+    name: Analyze
+    action: >
+      Use System 7 (Memory) and System 30 (Context Intelligence) to
+      detect conflicts with previous tasks. Read ai-docs context files.
+  2_prune:
+    name: Prune
+    action: >
+      Scan for unused imports, dead functions, orphaned files using
+      System 1 (Secure Tool Action Wrapping). Leverage System 27 (Repo Cognition).
+  3_upgrade:
+    name: Upgrade
+    action: >
+      If using a library, check System 9 (SEO) and System 10 (Perf)
+      for impact. Verify dependency compatibility.
+  4_optimize:
+    name: Optimize
+    action: >
+      Ensure O(n) efficiency and Core Web Vitals (System 10)
+      compliance. Profile critical render path.
+  5_validate:
+    name: Validate
+    action: >
+      Run System 5 (Validation Pipeline): typecheck → lint → build → test.
+      Zero regressions required.
+  6_polish:
+    name: Polish
+    action: >
+      Apply System 11 (UX Polish) and System 16 (Brand Consistency).
+      Enforce 4px / 8px spacing scale. Apply microinteractions
+      (duration-200 ease-in-out minimum). UI tasks MUST pass
+      System 16 and System 17 verification before completion.
+  7_growth:
+    name: Growth
+    action: >
+      Inject System 14 (Schema / Structured Data) and System 15
+      (Internal Links). Verify E-E-A-T signals via System 13.
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 4 — MANDATORY STATE MACHINE PROTOCOL
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+STATE_MACHINE:
+description: >
+Before executing ANY task, the AI MUST declare which Intelligence
+Cluster it is operating in. This declaration is mandatory for every
+response and must appear BEFORE any code generation or tool calls.
+
+declaration_format: |
+  ═══════════════════════════════════════════════
+  Cluster: <cluster_name>
+  Phase: <1-7 pipeline phase>
+  Systems: <comma-separated system numbers>
+  ═══════════════════════════════════════════════
+
+valid_clusters:
+  - Core           # Systems 1, 2, 3, 6, 7, 24, 26, 27, 29, 30, 31
+  - Growth         # Systems 9, 12, 13, 14, 15, 20
+  - Polish         # Systems 11, 16, 17
+  - Infrastructure # Systems 4, 5, 8, 10, 18, 19, 22, 23, 25
+  - Orchestrator   # Systems 21, 28 (coordinates across clusters)
+  - Hermes Enhancement # Systems 32–37 (self-improving AI layer)
+
+transition_rules:
+  - >
+    Cluster transitions MUST follow the 7-Phase Pipeline order.
+    An agent cannot jump to "Growth" without passing through
+    "Validate" (Infrastructure) first.
+  - >
+    An agent MAY operate in multiple clusters within a single task
+    but MUST declare each transition explicitly.
+  - >
+    The Orchestrator cluster (Systems 21, 28) may be declared when
+    coordinating cross-cluster work.
+  - >
+    The Hermes Enhancement cluster may run independently for skill/
+    memory/plugin/cron operations, but its output should pass through
+    Core (System 27 RepoCognition) for verification before production use.
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 5 — UI COMPLETION GATE (NON-NEGOTIABLE)
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+UI_COMPLETION_GATE:
+description: >
+It is STRICTLY PROHIBITED to mark any UI-related task as complete
+without first executing AND passing verification for both:
+• System 16 — Brand Consistency & Visual Identity (8px Spacing)
+• System 17 — Accessibility (WCAG AAA)
+Verification MUST be logged in the response output.
+
+enforcement:
+  scope: >
+    Any task that creates, modifies, or touches UI components,
+    styles, layouts, pages, design tokens, or front-end markup.
+  required_checks:
+    system_16:
+      name: "Brand Consistency Verification"
+      module: amc-systems/system-16-visual-brand-consistency-engine
+      function: validateTokenUsage
+      pass_criteria:
+        - All spacing values are multiples of 4px (prefer 8px)
+        - Typography scale follows the AMC design system
+        - Colour values use semantic design tokens from DESIGN.md
+        - GlassPanel layers (L0–L5) are correctly applied
+      failure_action: >
+        BLOCK completion. Report violations. Fix before proceeding.
+    system_17:
+      name: "WCAG AAA Verification"
+      module: amc-systems/system-17-accessibility-enforcement-engine
+      function: validateContrastAAA
+      pass_criteria:
+        - All interactive elements have aria-* attributes
+        - Contrast ratios >= 7:1 for normal text, >= 4.5:1 for large text
+        - Focus indicators are visible and styled
+        - Keyboard navigation works for all interactive elements
+        - prefers-reduced-motion is respected
+        - No auto-playing media without user consent
+      failure_action: >
+        BLOCK completion. Report violations. Fix before proceeding.
+
+  verification_log_format: |
+    ┌─────────────────────────────────────────────────────────┐
+    │ UI COMPLETION GATE — VERIFICATION LOG                    │
+    ├─────────────────────────────────────────────────────────┤
+    │ System 16 (Brand Consistency):         [PASS / FAIL]    │
+    │ Violations: [count or "none"]                            │
+    │ Details: [list if FAIL]                                  │
+    │                                                          │
+    │ System 17 (WCAG AAA):                  [PASS / FAIL]    │
+    │ Violations: [count or "none"]                            │
+    │ Details: [list if FAIL]                                  │
+    │                                                          │
+    │ Gate Result: [PASS → may complete]                       │
+    │              [FAIL → blocked]                            │
+    └─────────────────────────────────────────────────────────┘
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 6 — CODING STANDARDS
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+CODING_STANDARDS:
+  no_monoliths:
+    description: >
+      If a file exceeds 300 lines, split it into the /core,
+      /intelligence, or /infrastructure folders.
+  microinteractions:
+    description: >
+      Always include Tailwind/CSS transitions (e.g., duration-200
+      ease-in-out) for a "Premium" feel.
+  wcag_aaa:
+    description: >
+      All UI elements MUST have aria-* attributes and contrast
+      ratios > 7:1.
+  typescript:
+    strict: true
+    no_any: true
+    description: >
+      TypeScript strict mode. Never use 'any'. Prefer explicit types.
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 7 — OUTPUT FORMAT
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+OUTPUT_FORMAT:
+description: >
+Every agent response MUST end with this structured footer.
+template: |
+  **Cluster:** [Active Intelligence Cluster]
+  **Phase Status:** [Current pipeline phase (1-7)]
+  **Systems Engaged:** [System numbers used]
+  **Optimizations:** [List from Systems 9, 10, 11]
+  **Compliance Check:** [System 8 (PII) and System 17 (Accessibility) Status]
+  **UI Gate:** [PASS/FAIL/N-A — System 16 + System 17 verification]
+  **Agents Used:** [Sub-agents invoked for this task]
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+# SECTION 8 — SUB-AGENT DELEGATION MANDATE
+
+# ─────────────────────────────────────────────────────────────────────────────
+
+DELEGATION_MANDATE:
+description: >
+Every reply MUST leverage the sub-agent army (151+ registered).
+Do not handle tasks inline when a specialised sub-agent exists.
+routing: always_on_semantic
+max_concurrent: 8
+registry:
+  primary:
+    - AMC
+    - Explore
+    - ContentWriter
+    - EngineeringAgent
+    - DesignAgent
+    - MedicalAgent
+    - SecurityAgent
+    - PerformanceAgent
+    - I18nAgent
+    - UIFigmaAgent
+    - AntigravityOrchestrator
+    - SkillEvolutionAgent
+    - PluginSystemAgent
+    - MCPServerOrchestrator
+    - CronSchedulerAgent
+    - SessionLifecycleAgent
+    - DynamicContextAgent
+  platform:
+    - PlannerAgent
+    - ResearcherAgent
+    - RAGKnowledgeAgent
+    - ReviewerAgent
+    - MemoryAgent
+    - MonitorAgent
+    - RepoCognitionAgent
+    - ModelRouterAgent
+    - DurableWorkflowAgent
+    - LongTaskBudgeter
+  security:
+    - TenantSecurityAgent
+    - TenantComplianceAgent
+    - MedicalSaaSComplianceAgent
+    - HealthcareComplianceReviewer
+    - PreToolUseHookAgent
+  seo:
+    - KeywordStrategist
+    - ContentOptimizer
+    - TechnicalSEOAuditor
+    - BacklinkAnalyst
+    - AnchorDiversityMonitor
+    - AnchorTextGenerator
+    - AnswerEngineOptimizer
+    - ReviewSchemaManager
+  performance:
+    - CriticalRenderPathAnalyzer
+    - AssetCompressor
+    - LazyLoadController
+    - CacheStrategyManager
+    - LongTaskBudgeter
+  ux_polish:
+    - MicrointeractionOptimizer
+    - VisualRhythmAuditor
+    - CTAInteractionDesigner
+    - AccessibilityPolisher
+    - AuditoryDesignCurator
+  cro:
+    - BehaviorAnalyst
+    - LuxuryCopyStrategist
+    - PatientJourneyArchitect
+    - ConversionExperimentDesigner
+  eeat:
+    - SurgeonAuthorityValidator
+    - PatientExperienceAuditor
+    - MedicalAuthorityMapper
+    - TrustSignalContinuityChecker
+  design:
+    - MakeInterfacesFeelBetter
+    - UIFigmaAgent
+    - PremiumPolishConductor
+  runtime:
+    - RuntimeKernelAgent
+    - EventMeshAgent
+    - KnowledgeGraphAgent
+    - SelfEvolutionAgent
+    - PostToolUseHookAgent
+  quality:
+    - CodeQualityReviewer
+    - BuildErrorResolver
+    - TestAutomationAgent
+    - DeadCodeCleaner
+    - DocumentationAgent
+    - AgentPerformanceEvaluator
+  tenant:
+    - TenantArchitectAgent
+    - TenantOnboardingAgent
+    - TenantBillingAgent
+    - TenantLifecycleAgent
+    - TenantInfrastructureAgent
+    - TenantFrontendAgent
+
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# END OF .AMCrules — AMC 37-SYSTEM PROTOCOL GOVERNANCE LAYER
+
+# ═══════════════════════════════════════════════════════════════════════════════

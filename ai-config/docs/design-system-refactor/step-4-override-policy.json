@@ -1,0 +1,61 @@
+{
+    "version": "1.0.0",
+    "scope": "design-system-overrides",
+    "principles": [
+        "Prefer token extension over per-component style overrides.",
+        "Override at the narrowest possible scope.",
+        "Accessibility and safety constraints override visual preference."
+    ],
+    "levels": {
+        "tokenLevel": {
+            "allowed": true,
+            "description": "Preferred override level. Add/adjust semantic tokens in all theme bundles.",
+            "requirements": [
+                "Changes applied to light, dark, and high-contrast bundles.",
+                "Update token docs and validation if adding required keys.",
+                "No breaking rename without migration alias plan."
+            ]
+        },
+        "primitiveLevel": {
+            "allowed": true,
+            "description": "Allowed via exposed variant props and className merge points.",
+            "requirements": [
+                "No direct style mutations that bypass primitive token usage.",
+                "Must preserve aria and keyboard behavior contracts.",
+                "Variant APIs are preferred over ad-hoc class overrides."
+            ],
+            "forbidden": [
+                "Monkey-patching primitive internals from feature code.",
+                "Copy-pasting primitive source into feature modules."
+            ]
+        },
+        "componentLevel": {
+            "allowed": true,
+            "description": "Design-system component wrappers may compose primitives with constrained variants.",
+            "requirements": [
+                "Must consume primitives from '@/design-system'.",
+                "Must not redefine token constants locally.",
+                "Must include Storybook examples for new recipes."
+            ]
+        },
+        "pageLevel": {
+            "allowed": "limited",
+            "description": "Page-level overrides only for layout composition and one-off campaign context.",
+            "requirements": [
+                "Use semantic utility classes and token vars only.",
+                "No raw hex/rgb values when token exists.",
+                "One-off overrides must include sunset/migration note in PR."
+            ],
+            "forbidden": [
+                "Global CSS overrides that alter primitive defaults across app.",
+                "Disabling focus rings or reduced-motion behavior."
+            ]
+        }
+    },
+    "approvalMatrix": {
+        "tokenLevel": ["DesignSystemOwner", "ReviewerAgent"],
+        "primitiveLevel": ["DesignSystemOwner", "AccessibilityPolisher"],
+        "componentLevel": ["DesignAgent", "ReviewerAgent"],
+        "pageLevel": ["FeatureOwner", "ReviewerAgent"]
+    }
+}

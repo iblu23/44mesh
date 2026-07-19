@@ -1,0 +1,51 @@
+{
+  "store_input": {
+    "content": "Patient Anna Kowalska email anna.k@example.com requested follow-up in 2 weeks.",
+    "content_type": "note",
+    "source": "consultation-followup",
+    "author": "SecurityAgent",
+    "pii_flag": true,
+    "ttl": 604800,
+    "tags": ["followup", "patient", "pii"],
+    "access_level": "restricted",
+    "access_controls": {
+      "roles": ["security", "compliance"],
+      "approval_required": true
+    }
+  },
+  "store_output": {
+    "record_id": "mem.2f5d046682fbc9c4"
+  },
+  "retrieve_input_without_approval": {
+    "query": "patient follow-up request",
+    "top_k": 3,
+    "optional_filters": {
+      "source": "consultation-followup"
+    },
+    "actor_roles": ["engineering"],
+    "include_restricted_content": false
+  },
+  "retrieve_output_without_approval": [],
+  "retrieve_input_with_approval": {
+    "query": "patient follow-up request",
+    "top_k": 3,
+    "optional_filters": {
+      "source": "consultation-followup"
+    },
+    "actor_roles": ["security"],
+    "include_restricted_content": true
+  },
+  "retrieve_output_with_approval": [
+    {
+      "record_id": "mem.2f5d046682fbc9c4",
+      "content_preview": "Patient Anna Kowalska email [REDACTED_EMAIL] requested follow-up in 2 weeks.",
+      "similarity_score": 0.812441,
+      "metadata": {
+        "privacy": {
+          "redaction_applied": true,
+          "pii_types": ["email"]
+        }
+      }
+    }
+  ]
+}

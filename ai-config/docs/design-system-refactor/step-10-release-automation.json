@@ -1,0 +1,48 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "ReleaseAutomation": {
+        "strategy": "Conventional commits + semantic versioning",
+        "branchPolicy": {
+            "releaseSource": "main",
+            "preReleaseSource": "develop",
+            "tagFormat": "v{major}.{minor}.{patch}"
+        },
+        "versionBumpRules": {
+            "major": ["BREAKING CHANGE", "feat!", "fix!"],
+            "minor": ["feat"],
+            "patch": ["fix", "perf", "refactor", "docs", "test", "chore"]
+        },
+        "changelog": {
+            "source": "git commits since last tag",
+            "outputFile": "CHANGELOG.md",
+            "releaseNotesDir": "release-notes/",
+            "sections": ["Features", "Fixes", "Performance", "Refactor", "Docs", "Tests", "Chore"]
+        },
+        "publishing": {
+            "prePublishChecks": [
+                "node scripts/ci/step10-run-quality-gates.mjs --ci",
+                "node scripts/ci/step10-run-performance-gates.mjs --ci",
+                "lhci collect + node scripts/ci/assert-lighthouse-budgets.mjs --route / --formFactor desktop --lcp 1400 --inp 150 --cls 0.05 --ttfb 800",
+                "node scripts/ci/step10-release-automation.mjs --ci --write-changelog --apply-version --create-tag --github-env"
+            ],
+            "npm": {
+                "enabledWhen": "npm publish --dry-run succeeds and env PUBLISH_NPM=true",
+                "command": "npm publish --access public"
+            },
+            "githubRelease": {
+                "command": "gh release create <tag> --title <tag> --notes-file release-notes/<version>.md"
+            }
+        },
+        "rollback": {
+            "trigger": "failed post-release verification or critical regression",
+            "steps": [
+                "revert release commit",
+                "publish patch hotfix",
+                "restore previous deployment",
+                "log incident in release notes"
+            ]
+        }
+    }
+}

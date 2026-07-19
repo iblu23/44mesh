@@ -1,0 +1,2240 @@
+{
+    "top_overall": [
+        {
+            "path": "src/components/admin/PriceManagerUnified.tsx",
+            "lines": 3240,
+            "chars": 165008,
+            "imports": 8,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "../../services/adminApi",
+                "../../lib/currency",
+                "./ProcedurePricingConfigEditor",
+                "./AIFormFillButton",
+                "./pricingDisplay",
+                "lucide-react"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/LocalSeoManager.tsx",
+            "lines": 2972,
+            "chars": 156090,
+            "imports": 8,
+            "deps": [
+                "react",
+                "../../services/adminApi",
+                "lucide-react",
+                "./SeoSentinel",
+                "../../lib/seoSentinel",
+                "../../lib/procedureSeo",
+                "../../lib/staffSeo",
+                "../../lib/seoConfig"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/services/adminApi.ts",
+            "lines": 3992,
+            "chars": 124620,
+            "imports": 3,
+            "deps": ["../config/fonts", "../lib/buildRequestHeaders", "../lib/runtimeEnv"],
+            "inbound": 59
+        },
+        {
+            "path": "src/app/[locale]/(admin)/admin/news/create/page.tsx",
+            "lines": 2518,
+            "chars": 123050,
+            "imports": 14,
+            "deps": [
+                "react",
+                "next/dynamic",
+                "next/image",
+                "lucide-react",
+                "framer-motion",
+                "next/navigation",
+                "@dnd-kit/core",
+                "@dnd-kit/sortable",
+                "@dnd-kit/utilities",
+                "@/services/adminApi",
+                "@/lib/client-logger",
+                "./imageFallback",
+                "@/domains/news/seo-utils",
+                "@/domains/news/types",
+                "react-hot-toast"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/ProcedurePricingConfigEditor.tsx",
+            "lines": 1702,
+            "chars": 94931,
+            "imports": 2,
+            "deps": ["lucide-react", "../../services/adminApi"],
+            "inbound": 2
+        },
+        {
+            "path": "src/db/schema.ts",
+            "lines": 2285,
+            "chars": 94106,
+            "imports": 2,
+            "deps": ["drizzle-orm/pg-core", "drizzle-orm"],
+            "inbound": 5
+        },
+        {
+            "path": "src/components/admin/ProceduresManager.tsx",
+            "lines": 1611,
+            "chars": 86771,
+            "imports": 12,
+            "deps": [
+                "../../lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "lucide-react",
+                "./ProcedureEditor",
+                "../../components/admin/TranslationTabs",
+                "../../components/admin/AIFormFillButton",
+                "../../components/admin/SaveStatusBar",
+                "../../components/admin/CategoryEditor",
+                "../../components/admin/ProcedureSeoFields",
+                "../../lib/procedureSeo"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/data/themePresets.ts",
+            "lines": 2036,
+            "chars": 78375,
+            "imports": 1,
+            "deps": ["@/types/theme"],
+            "inbound": 1
+        },
+        {
+            "path": "src/server/services/authService.ts",
+            "lines": 2389,
+            "chars": 74344,
+            "imports": 18,
+            "deps": [
+                "node:crypto",
+                "jsonwebtoken",
+                "nodemailer",
+                "@/server/security/jwtSecret",
+                "next/server",
+                "@simplewebauthn/server",
+                "@/server/repositories/user.repository",
+                "@/server/repositories/authSecurity.repository",
+                "@/server/repositories/authWebauthn.repository",
+                "@/server/security/encryption",
+                "@/server/security/emailValidation",
+                "@/server/security/passwordHasher",
+                "@/server/security/authEnv",
+                "@/server/security/totp",
+                "@/server/security/passwordPolicy",
+                "@/server/security/auditSanitizer",
+                "@/server/utils/rateLimit",
+                "@/server/validators/auth"
+            ],
+            "inbound": 7
+        },
+        {
+            "path": "src/components/admin/news-editor/NewsArticleEditor.tsx",
+            "lines": 1518,
+            "chars": 70817,
+            "imports": 19,
+            "deps": [
+                "react",
+                "react-hook-form",
+                "@hookform/resolvers/standard-schema",
+                "@tanstack/react-query",
+                "next/link",
+                "next/navigation",
+                "lucide-react",
+                "@/domains/news/validation",
+                "@/domains/news/types",
+                "@/domains/news/seo-utils",
+                "@/components/admin/news-editor/SerpPreview",
+                "@/components/admin/news-editor/SocialPreview",
+                "@/components/admin/news-editor/SeoScorePanel",
+                "@/components/admin/SeoSentinel",
+                "@/components/admin/news-editor/block-editor",
+                "@/components/admin/news-editor/HeadingPlanner",
+                "@/components/admin/news-editor/ImageOptimizer",
+                "@/components/admin/news-editor/NewsTranslationPanel",
+                "@/lib/seoSentinel"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/PatientsManager.tsx",
+            "lines": 1270,
+            "chars": 68226,
+            "imports": 7,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "../../services/adminApi",
+                "lucide-react",
+                "../../components/admin/SaveStatusBar",
+                "react-i18next",
+                "../../components/SkeletonLoader"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/ConsultationPage.tsx",
+            "lines": 1022,
+            "chars": 66533,
+            "imports": 11,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/dynamic",
+                "framer-motion",
+                "lucide-react",
+                "react-i18next",
+                "next/link",
+                "next/image",
+                "../services/adminApi",
+                "@/lib/visitTracking",
+                "../components/PageIntroBackground"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/WebAnalyticsDashboard.tsx",
+            "lines": 1453,
+            "chars": 65153,
+            "imports": 4,
+            "deps": ["react", "lucide-react", "react-i18next", "@/services/adminApi"],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/Pricing.tsx",
+            "lines": 999,
+            "chars": 62602,
+            "imports": 11,
+            "deps": [
+                "react",
+                "react-i18next",
+                "framer-motion",
+                "next/image",
+                "@tanstack/react-virtual",
+                "../hooks/useApi",
+                "@/services/api",
+                "@/lib/client-logger",
+                "./SectionIntroBackground",
+                "./PriceDetailModal",
+                "@/lib/currency"
+            ],
+            "inbound": 2
+        },
+        {
+            "path": "src/components/admin/StaffManager.tsx",
+            "lines": 1219,
+            "chars": 59465,
+            "imports": 17,
+            "deps": [
+                "../../lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "lucide-react",
+                "../../components/admin/StaffCalendarModal",
+                "../../components/admin/TranslationTabs",
+                "../../components/admin/AIFormFillButton",
+                "../../components/admin/ProfilesMediaUploader",
+                "../../components/admin/StaffCertificationsManager",
+                "../../components/admin/StaffSeoFields",
+                "../../components/admin/staffFormData",
+                "../../lib/staffSeo",
+                "@dnd-kit/core",
+                "@dnd-kit/sortable",
+                "@dnd-kit/utilities",
+                "@/lib/objectSerialization"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/StaffModal.tsx",
+            "lines": 928,
+            "chars": 58783,
+            "imports": 9,
+            "deps": [
+                "react",
+                "react-dom",
+                "framer-motion",
+                "lucide-react",
+                "react-i18next",
+                "next/image",
+                "./RotatingImages",
+                "./CertificationsModal",
+                "./motion/SharedElement"
+            ],
+            "inbound": 3
+        },
+        {
+            "path": "src/components/admin/PatientContentManager.tsx",
+            "lines": 1103,
+            "chars": 55372,
+            "imports": 8,
+            "deps": [
+                "react",
+                "../../services/adminApi",
+                "@tanstack/react-virtual",
+                "lucide-react",
+                "./AIFormFillButton",
+                "./TranslationTabs",
+                "./SeoSentinel",
+                "../../lib/seoSentinel"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/server/controllers/procedures.ts",
+            "lines": 1377,
+            "chars": 55312,
+            "imports": 15,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/app/api/procedures/auth",
+                "@/server/services/authService",
+                "@/server/services/imageUploadProcessing",
+                "@/db/drizzle",
+                "@/server/services/proceduresService",
+                "@/server/validators/procedures",
+                "@/lib/cache/invalidation",
+                "@/lib/cache/distributed",
+                "@/lib/currency",
+                "@/server/services/exchangeRatesService",
+                "@/domains/procedures/services/pricing",
+                "@/domains/procedures/validation/pricing",
+                "@/server/services/procedureDoctorPricesService"
+            ],
+            "inbound": 15
+        },
+        {
+            "path": "src/instrumentation.node.ts",
+            "lines": 1280,
+            "chars": 49078,
+            "imports": 13,
+            "deps": [
+                "@opentelemetry/sdk-node",
+                "@opentelemetry/sdk-trace-node",
+                "@opentelemetry/sdk-trace-base",
+                "@opentelemetry/core",
+                "@opentelemetry/auto-instrumentations-node",
+                "@opentelemetry/api",
+                "module",
+                "path",
+                "fs",
+                "util",
+                "ws",
+                "express"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/LandingHeader.tsx",
+            "lines": 804,
+            "chars": 48841,
+            "imports": 10,
+            "deps": [
+                "react",
+                "next/image",
+                "next/navigation",
+                "lucide-react",
+                "react-i18next",
+                "framer-motion",
+                "../hooks/useOptimizedScroll",
+                "../hooks/useNavigationScroll",
+                "./TransitionLink",
+                "./motion/SharedElement"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/server/repositories/procedures.repository.ts",
+            "lines": 1327,
+            "chars": 46304,
+            "imports": 4,
+            "deps": [
+                "pg",
+                "@/db/drizzle",
+                "@/lib/logger",
+                "@/server/repositories/priceCatalog.repository"
+            ],
+            "inbound": 2
+        },
+        {
+            "path": "src/components/admin/ProcedureEditor.tsx",
+            "lines": 924,
+            "chars": 45802,
+            "imports": 6,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "../../lib/procedureSeo",
+                "lucide-react"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/lib/geoAuthority.ts",
+            "lines": 941,
+            "chars": 44459,
+            "imports": 2,
+            "deps": ["next", "@/lib/seoConfig"],
+            "inbound": 27
+        },
+        {
+            "path": "src/app/[locale]/(marketing)/zabiegi/[slug]/[location]/page.tsx",
+            "lines": 1022,
+            "chars": 43766,
+            "imports": 12,
+            "deps": [
+                "next",
+                "next/headers",
+                "next/navigation",
+                "@/db/drizzle",
+                "@/lib/generatePageMetadata",
+                "@/lib/localSeoOg",
+                "@/lib/medicalSchema",
+                "@/lib/logger",
+                "@/lib/schemaMarkup",
+                "@/lib/security/html",
+                "@/lib/seoConfig",
+                "@/lib/staffSeo"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/ChatbotManager.tsx",
+            "lines": 797,
+            "chars": 41602,
+            "imports": 5,
+            "deps": [
+                "../../lib/client-logger",
+                "react",
+                "next/navigation",
+                "../../services/adminApi",
+                "lucide-react"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/PriceDetailModal.tsx",
+            "lines": 723,
+            "chars": 41456,
+            "imports": 7,
+            "deps": [
+                "react",
+                "react-i18next",
+                "framer-motion",
+                "lucide-react",
+                "react-dom",
+                "@/services/api",
+                "@/lib/currency"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/app/api/dashboard/analytics/route.ts",
+            "lines": 1104,
+            "chars": 41267,
+            "imports": 6,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/lib/cache/distributed",
+                "@/lib/logger",
+                "@/app/api/_lib/adminAuth",
+                "../../_lib/methodNotAllowed"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/ClientMessagesManager.tsx",
+            "lines": 830,
+            "chars": 41078,
+            "imports": 4,
+            "deps": ["react", "react-i18next", "../../services/adminApi", "lucide-react"],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/BookingManager.tsx",
+            "lines": 842,
+            "chars": 39797,
+            "imports": 8,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "framer-motion",
+                "react-i18next",
+                "@tanstack/react-virtual",
+                "../../services/adminApi",
+                "lucide-react",
+                "../../components/admin/SaveStatusBar"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/booking/BookingCalendar.tsx",
+            "lines": 708,
+            "chars": 39705,
+            "imports": 3,
+            "deps": ["react", "framer-motion", "lucide-react"],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/GallerySectionsManager.tsx",
+            "lines": 883,
+            "chars": 37954,
+            "imports": 13,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "@dnd-kit/core",
+                "@dnd-kit/sortable",
+                "@dnd-kit/utilities",
+                "lucide-react",
+                "./SectionBackgroundsManager",
+                "../../components/admin/SaveStatusBar",
+                "../../utils/mediaUrl",
+                "./BatchUploadProgressPanel",
+                "./useBatchUpload"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/lib/medicalSchema.ts",
+            "lines": 1112,
+            "chars": 36473,
+            "imports": 2,
+            "deps": ["./seoConfig", "./jsonLd"],
+            "inbound": 22
+        },
+        {
+            "path": "src/components/ForPatients.tsx",
+            "lines": 670,
+            "chars": 36439,
+            "imports": 7,
+            "deps": [
+                "react",
+                "framer-motion",
+                "next/image",
+                "lucide-react",
+                "react-i18next",
+                "./SectionIntroBackground",
+                "./motion/SharedElement"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/server/services/priceManagementService.ts",
+            "lines": 1030,
+            "chars": 35238,
+            "imports": 12,
+            "deps": [
+                "@/db/drizzle",
+                "@/domains/price-management/types",
+                "@/domains/price-management",
+                "@/lib/currency",
+                "@/lib/objectSerialization",
+                "@/server/services/exchangeRatesService",
+                "@/server/services/priceAuditService",
+                "@/server/services/procedurePricingSyncService",
+                "@/server/services/proceduresService",
+                "@/server/services/authService",
+                "@/lib/procedureSeo",
+                "@/server/repositories/priceCatalog.repository"
+            ],
+            "inbound": 8
+        },
+        {
+            "path": "src/components/Testimonials.tsx",
+            "lines": 614,
+            "chars": 35200,
+            "imports": 6,
+            "deps": [
+                "react",
+                "framer-motion",
+                "react-i18next",
+                "lucide-react",
+                "../hooks/useReducedMotion",
+                "../hooks/useTranslatedContent"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/Gallery.tsx",
+            "lines": 610,
+            "chars": 34950,
+            "imports": 12,
+            "deps": [
+                "react",
+                "next/dynamic",
+                "framer-motion",
+                "next/image",
+                "react-i18next",
+                "lucide-react",
+                "./shared/BackgroundDecoration",
+                "./PhotoEffects",
+                "../hooks/useGallerySections",
+                "./SectionIntroBackground",
+                "../utils/mediaUrl",
+                "./motion/SharedElement"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/DoctorPriceOverridesManager.tsx",
+            "lines": 709,
+            "chars": 33937,
+            "imports": 7,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "@/services/adminApi",
+                "@/lib/currency",
+                "@/components/admin/ProcedurePricingConfigEditor",
+                "@/components/admin/pricingDisplay",
+                "lucide-react"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/AdminUsersManager.tsx",
+            "lines": 698,
+            "chars": 33886,
+            "imports": 5,
+            "deps": [
+                "react",
+                "../../services/adminApi",
+                "../../lib/webauthnClient",
+                "@simplewebauthn/browser",
+                "lucide-react"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/AccountSettings.tsx",
+            "lines": 741,
+            "chars": 32808,
+            "imports": 6,
+            "deps": [
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "lucide-react",
+                "../../lib/webauthnClient",
+                "@simplewebauthn/browser"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/server/services/localSeoGenerationService.ts",
+            "lines": 1178,
+            "chars": 32548,
+            "imports": 2,
+            "deps": ["@/db/drizzle", "@/lib/logger"],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/AdminDashboard.tsx",
+            "lines": 822,
+            "chars": 32253,
+            "imports": 10,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/dynamic",
+                "next/image",
+                "next/navigation",
+                "../../services/adminApi",
+                "react-i18next",
+                "../../../icons/logo.png",
+                "lucide-react",
+                "../../components/AdminLayout"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/TestimonialsManager.tsx",
+            "lines": 680,
+            "chars": 32121,
+            "imports": 4,
+            "deps": ["@/lib/client-logger", "react", "../../services/adminApi", "lucide-react"],
+            "inbound": 0
+        },
+        {
+            "path": "src/server/controllers/auth.ts",
+            "lines": 1007,
+            "chars": 32101,
+            "imports": 7,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/lib/logger",
+                "@/server/services/authService",
+                "@/server/validators/auth",
+                "@/server/utils/rateLimit",
+                "@/server/security/authEnv"
+            ],
+            "inbound": 27
+        },
+        {
+            "path": "src/components/FeaturedProcedures.tsx",
+            "lines": 596,
+            "chars": 30811,
+            "imports": 9,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "framer-motion",
+                "lucide-react",
+                "react-i18next",
+                "./OptimizedImage",
+                "../services/adminApi",
+                "../utils/fetchWithRetry",
+                "./TransitionLink"
+            ],
+            "inbound": 2
+        },
+        {
+            "path": "src/components/DetailedProcedures.tsx",
+            "lines": 635,
+            "chars": 30586,
+            "imports": 11,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/dynamic",
+                "next/navigation",
+                "framer-motion",
+                "react-i18next",
+                "next/image",
+                "../hooks/useProcedureFiltering",
+                "./ProcedureFilters",
+                "../services/adminApi",
+                "./SectionIntroBackground"
+            ],
+            "inbound": 3
+        },
+        {
+            "path": "src/components/admin/PriceManager.tsx",
+            "lines": 630,
+            "chars": 30560,
+            "imports": 7,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "./DoctorPriceOverridesManager",
+                "./pricingDisplay",
+                "lucide-react"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/news-editor/block-editor/BlockRenderer.tsx",
+            "lines": 796,
+            "chars": 30243,
+            "imports": 5,
+            "deps": ["react", "next/image", "lucide-react", "./EditableContent", "./types"],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/Dashboard.tsx",
+            "lines": 589,
+            "chars": 30138,
+            "imports": 3,
+            "deps": ["next/navigation", "react-i18next", "lucide-react"],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/Hero.tsx",
+            "lines": 509,
+            "chars": 29255,
+            "imports": 12,
+            "deps": [
+                "framer-motion",
+                "react",
+                "react-i18next",
+                "next/link",
+                "next/navigation",
+                "next/image",
+                "next/dynamic",
+                "lucide-react",
+                "../hooks/useReducedMotion",
+                "../hooks/useGallerySections",
+                "./FacialSilhouette",
+                "../utils/responsiveImageUrl"
+            ],
+            "inbound": 1
+        }
+    ],
+    "src/components": [
+        {
+            "path": "src/components/admin/PriceManagerUnified.tsx",
+            "lines": 3240,
+            "chars": 165008,
+            "imports": 8,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "../../services/adminApi",
+                "../../lib/currency",
+                "./ProcedurePricingConfigEditor",
+                "./AIFormFillButton",
+                "./pricingDisplay",
+                "lucide-react"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/LocalSeoManager.tsx",
+            "lines": 2972,
+            "chars": 156090,
+            "imports": 8,
+            "deps": [
+                "react",
+                "../../services/adminApi",
+                "lucide-react",
+                "./SeoSentinel",
+                "../../lib/seoSentinel",
+                "../../lib/procedureSeo",
+                "../../lib/staffSeo",
+                "../../lib/seoConfig"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/ProcedurePricingConfigEditor.tsx",
+            "lines": 1702,
+            "chars": 94931,
+            "imports": 2,
+            "deps": ["lucide-react", "../../services/adminApi"],
+            "inbound": 2
+        },
+        {
+            "path": "src/components/admin/ProceduresManager.tsx",
+            "lines": 1611,
+            "chars": 86771,
+            "imports": 12,
+            "deps": [
+                "../../lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "lucide-react",
+                "./ProcedureEditor",
+                "../../components/admin/TranslationTabs",
+                "../../components/admin/AIFormFillButton",
+                "../../components/admin/SaveStatusBar",
+                "../../components/admin/CategoryEditor",
+                "../../components/admin/ProcedureSeoFields",
+                "../../lib/procedureSeo"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/news-editor/NewsArticleEditor.tsx",
+            "lines": 1518,
+            "chars": 70817,
+            "imports": 19,
+            "deps": [
+                "react",
+                "react-hook-form",
+                "@hookform/resolvers/standard-schema",
+                "@tanstack/react-query",
+                "next/link",
+                "next/navigation",
+                "lucide-react",
+                "@/domains/news/validation",
+                "@/domains/news/types",
+                "@/domains/news/seo-utils",
+                "@/components/admin/news-editor/SerpPreview",
+                "@/components/admin/news-editor/SocialPreview",
+                "@/components/admin/news-editor/SeoScorePanel",
+                "@/components/admin/SeoSentinel",
+                "@/components/admin/news-editor/block-editor",
+                "@/components/admin/news-editor/HeadingPlanner",
+                "@/components/admin/news-editor/ImageOptimizer",
+                "@/components/admin/news-editor/NewsTranslationPanel",
+                "@/lib/seoSentinel"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/PatientsManager.tsx",
+            "lines": 1270,
+            "chars": 68226,
+            "imports": 7,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "../../services/adminApi",
+                "lucide-react",
+                "../../components/admin/SaveStatusBar",
+                "react-i18next",
+                "../../components/SkeletonLoader"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/ConsultationPage.tsx",
+            "lines": 1022,
+            "chars": 66533,
+            "imports": 11,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/dynamic",
+                "framer-motion",
+                "lucide-react",
+                "react-i18next",
+                "next/link",
+                "next/image",
+                "../services/adminApi",
+                "@/lib/visitTracking",
+                "../components/PageIntroBackground"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/WebAnalyticsDashboard.tsx",
+            "lines": 1453,
+            "chars": 65153,
+            "imports": 4,
+            "deps": ["react", "lucide-react", "react-i18next", "@/services/adminApi"],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/Pricing.tsx",
+            "lines": 999,
+            "chars": 62602,
+            "imports": 11,
+            "deps": [
+                "react",
+                "react-i18next",
+                "framer-motion",
+                "next/image",
+                "@tanstack/react-virtual",
+                "../hooks/useApi",
+                "@/services/api",
+                "@/lib/client-logger",
+                "./SectionIntroBackground",
+                "./PriceDetailModal",
+                "@/lib/currency"
+            ],
+            "inbound": 2
+        },
+        {
+            "path": "src/components/admin/StaffManager.tsx",
+            "lines": 1219,
+            "chars": 59465,
+            "imports": 17,
+            "deps": [
+                "../../lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "lucide-react",
+                "../../components/admin/StaffCalendarModal",
+                "../../components/admin/TranslationTabs",
+                "../../components/admin/AIFormFillButton",
+                "../../components/admin/ProfilesMediaUploader",
+                "../../components/admin/StaffCertificationsManager",
+                "../../components/admin/StaffSeoFields",
+                "../../components/admin/staffFormData",
+                "../../lib/staffSeo",
+                "@dnd-kit/core",
+                "@dnd-kit/sortable",
+                "@dnd-kit/utilities",
+                "@/lib/objectSerialization"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/StaffModal.tsx",
+            "lines": 928,
+            "chars": 58783,
+            "imports": 9,
+            "deps": [
+                "react",
+                "react-dom",
+                "framer-motion",
+                "lucide-react",
+                "react-i18next",
+                "next/image",
+                "./RotatingImages",
+                "./CertificationsModal",
+                "./motion/SharedElement"
+            ],
+            "inbound": 3
+        },
+        {
+            "path": "src/components/admin/PatientContentManager.tsx",
+            "lines": 1103,
+            "chars": 55372,
+            "imports": 8,
+            "deps": [
+                "react",
+                "../../services/adminApi",
+                "@tanstack/react-virtual",
+                "lucide-react",
+                "./AIFormFillButton",
+                "./TranslationTabs",
+                "./SeoSentinel",
+                "../../lib/seoSentinel"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/LandingHeader.tsx",
+            "lines": 804,
+            "chars": 48841,
+            "imports": 10,
+            "deps": [
+                "react",
+                "next/image",
+                "next/navigation",
+                "lucide-react",
+                "react-i18next",
+                "framer-motion",
+                "../hooks/useOptimizedScroll",
+                "../hooks/useNavigationScroll",
+                "./TransitionLink",
+                "./motion/SharedElement"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/ProcedureEditor.tsx",
+            "lines": 924,
+            "chars": 45802,
+            "imports": 6,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "../../lib/procedureSeo",
+                "lucide-react"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/ChatbotManager.tsx",
+            "lines": 797,
+            "chars": 41602,
+            "imports": 5,
+            "deps": [
+                "../../lib/client-logger",
+                "react",
+                "next/navigation",
+                "../../services/adminApi",
+                "lucide-react"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/PriceDetailModal.tsx",
+            "lines": 723,
+            "chars": 41456,
+            "imports": 7,
+            "deps": [
+                "react",
+                "react-i18next",
+                "framer-motion",
+                "lucide-react",
+                "react-dom",
+                "@/services/api",
+                "@/lib/currency"
+            ],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/ClientMessagesManager.tsx",
+            "lines": 830,
+            "chars": 41078,
+            "imports": 4,
+            "deps": ["react", "react-i18next", "../../services/adminApi", "lucide-react"],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/admin/BookingManager.tsx",
+            "lines": 842,
+            "chars": 39797,
+            "imports": 8,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "framer-motion",
+                "react-i18next",
+                "@tanstack/react-virtual",
+                "../../services/adminApi",
+                "lucide-react",
+                "../../components/admin/SaveStatusBar"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/components/booking/BookingCalendar.tsx",
+            "lines": 708,
+            "chars": 39705,
+            "imports": 3,
+            "deps": ["react", "framer-motion", "lucide-react"],
+            "inbound": 1
+        },
+        {
+            "path": "src/components/admin/GallerySectionsManager.tsx",
+            "lines": 883,
+            "chars": 37954,
+            "imports": 13,
+            "deps": [
+                "@/lib/client-logger",
+                "react",
+                "next/image",
+                "../../services/adminApi",
+                "@dnd-kit/core",
+                "@dnd-kit/sortable",
+                "@dnd-kit/utilities",
+                "lucide-react",
+                "./SectionBackgroundsManager",
+                "../../components/admin/SaveStatusBar",
+                "../../utils/mediaUrl",
+                "./BatchUploadProgressPanel",
+                "./useBatchUpload"
+            ],
+            "inbound": 0
+        }
+    ],
+    "src/app/api": [
+        {
+            "path": "src/app/api/dashboard/analytics/route.ts",
+            "lines": 1104,
+            "chars": 41267,
+            "imports": 6,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/lib/cache/distributed",
+                "@/lib/logger",
+                "@/app/api/_lib/adminAuth",
+                "../../_lib/methodNotAllowed"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/dashboard/seo-qa/route.ts",
+            "lines": 728,
+            "chars": 25382,
+            "imports": 7,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/lib/seoConfig",
+                "@/lib/seoQuality",
+                "@/lib/logger",
+                "@/app/api/_lib/adminAuth",
+                "../../_lib/methodNotAllowed"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/translations/[entityType]/[entityId]/route.ts",
+            "lines": 559,
+            "chars": 20819,
+            "imports": 9,
+            "deps": [
+                "@/lib/logger",
+                "next/server",
+                "@/db/drizzle",
+                "../../auth",
+                "../../constants",
+                "../../../_lib/methodNotAllowed",
+                "../../rbac",
+                "@/server/services/translationIntegrityService",
+                "../../_lib/upsertContentTranslation"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/translations/auto-translate/route.ts",
+            "lines": 457,
+            "chars": 18139,
+            "imports": 10,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/lib/logger",
+                "next/cache",
+                "../auth",
+                "../constants",
+                "../../_lib/methodNotAllowed",
+                "@/server/utils/safeError",
+                "@/server/services/translationIntegrityService",
+                "../_lib/upsertContentTranslation"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/ai/generate-location-content/route.ts",
+            "lines": 450,
+            "chars": 18103,
+            "imports": 7,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/db/drizzle",
+                "../../../../../lib/withErrorHandling",
+                "../../../../../lib/logger",
+                "@/server/validators/security",
+                "@/server/utils/validationResponses"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/visits/route.ts",
+            "lines": 401,
+            "chars": 16083,
+            "imports": 5,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/lib/cache/invalidation",
+                "@/lib/logger",
+                "../_lib/methodNotAllowed"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/price-catalog/[id]/detail/route.ts",
+            "lines": 305,
+            "chars": 13316,
+            "imports": 9,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/server/repositories/priceCatalog.repository",
+                "@/domains/procedures/services/pricing",
+                "@/server/services/procedureDoctorPricesService",
+                "@/lib/currency",
+                "@/server/services/exchangeRatesService",
+                "@/app/api/_lib/methodNotAllowed",
+                "@/lib/cache/policies"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/content-locations/route.ts",
+            "lines": 358,
+            "chars": 13035,
+            "imports": 7,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/db/drizzle",
+                "@/app/api/patient-content/auth",
+                "../../../../lib/withErrorHandling",
+                "../../../../lib/logger",
+                "next/cache"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/ai/local-seo-assist/route.ts",
+            "lines": 380,
+            "chars": 12965,
+            "imports": 10,
+            "deps": [
+                "next/server",
+                "zod",
+                "../auth",
+                "../huggingface",
+                "@/lib/logger",
+                "@/server/utils/safeError",
+                "@/server/validators/security",
+                "@/server/utils/validationResponses",
+                "../../_lib/methodNotAllowed",
+                "@/lib/seoConfig"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/ai/huggingface-core.ts",
+            "lines": 343,
+            "chars": 12504,
+            "imports": 2,
+            "deps": ["@/lib/logger", "@/server/services/chatbot"],
+            "inbound": 2
+        },
+        {
+            "path": "src/app/api/content-locations/[id]/route.ts",
+            "lines": 330,
+            "chars": 11771,
+            "imports": 4,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/app/api/patient-content/auth",
+                "@/lib/logger"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/dashboard/stats/route.ts",
+            "lines": 309,
+            "chars": 11545,
+            "imports": 5,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/lib/logger",
+                "@/app/api/_lib/adminAuth",
+                "../../_lib/methodNotAllowed"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/locations/[slug]/route.ts",
+            "lines": 289,
+            "chars": 10331,
+            "imports": 6,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/app/api/patient-content/auth",
+                "@/lib/procedureSeo",
+                "../../../../../lib/withErrorHandling",
+                "../../../../../lib/logger"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/medical-travel/dossier/email/route.ts",
+            "lines": 295,
+            "chars": 10308,
+            "imports": 13,
+            "deps": [
+                "next/server",
+                "nodemailer",
+                "zod",
+                "@/app/api/_lib/methodNotAllowed",
+                "@/app/api/_lib/adminAuth",
+                "@/lib/logger",
+                "@/lib/security/html",
+                "@/server/utils/rateLimit",
+                "@/server/utils/safeError",
+                "../../../../../../lib/withErrorHandling",
+                "@/db/drizzle",
+                "@/lib/safeErrorLog",
+                "@/lib/safeLogContext"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/ai/schemas.ts",
+            "lines": 197,
+            "chars": 9482,
+            "imports": 0,
+            "deps": [],
+            "inbound": 3
+        },
+        {
+            "path": "src/app/api/locations/route.ts",
+            "lines": 259,
+            "chars": 8730,
+            "imports": 6,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/app/api/patient-content/auth",
+                "@/lib/procedureSeo",
+                "../../../../lib/withErrorHandling",
+                "../../../../lib/logger"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/medical-travel/dossier/email/route.test.ts",
+            "lines": 220,
+            "chars": 8263,
+            "imports": 2,
+            "deps": ["vitest", "next/server"],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/medieval-travel/entities/[entity]/[id]/route.ts",
+            "lines": 213,
+            "chars": 7581,
+            "imports": 6,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "../../../../../../../lib/withErrorHandling",
+                "@/app/api/patient-content/auth",
+                "@/domains/medieval-travel",
+                "../../../_lib/config"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/specialties/[id]/route.ts",
+            "lines": 205,
+            "chars": 7535,
+            "imports": 8,
+            "deps": [
+                "@/lib/logger",
+                "next/server",
+                "@/db/drizzle",
+                "@/db/schema",
+                "drizzle-orm",
+                "@/server/services/imageUploadProcessing",
+                "../auth",
+                "../../_lib/methodNotAllowed"
+            ],
+            "inbound": 0
+        },
+        {
+            "path": "src/app/api/staff/[id]/certifications/photos/route.ts",
+            "lines": 191,
+            "chars": 7433,
+            "imports": 6,
+            "deps": [
+                "next/server",
+                "@/db/drizzle",
+                "@/lib/logger",
+                "../../../auth",
+                "../../../../_lib/methodNotAllowed",
+                "@/server/services/imageUploadProcessing"
+            ],
+            "inbound": 0
+        }
+    ],
+    "src/server": [
+        {
+            "path": "src/server/services/authService.ts",
+            "lines": 2389,
+            "chars": 74344,
+            "imports": 18,
+            "deps": [
+                "node:crypto",
+                "jsonwebtoken",
+                "nodemailer",
+                "@/server/security/jwtSecret",
+                "next/server",
+                "@simplewebauthn/server",
+                "@/server/repositories/user.repository",
+                "@/server/repositories/authSecurity.repository",
+                "@/server/repositories/authWebauthn.repository",
+                "@/server/security/encryption",
+                "@/server/security/emailValidation",
+                "@/server/security/passwordHasher",
+                "@/server/security/authEnv",
+                "@/server/security/totp",
+                "@/server/security/passwordPolicy",
+                "@/server/security/auditSanitizer",
+                "@/server/utils/rateLimit",
+                "@/server/validators/auth"
+            ],
+            "inbound": 7
+        },
+        {
+            "path": "src/server/controllers/procedures.ts",
+            "lines": 1377,
+            "chars": 55312,
+            "imports": 15,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/app/api/procedures/auth",
+                "@/server/services/authService",
+                "@/server/services/imageUploadProcessing",
+                "@/db/drizzle",
+                "@/server/services/proceduresService",
+                "@/server/validators/procedures",
+                "@/lib/cache/invalidation",
+                "@/lib/cache/distributed",
+                "@/lib/currency",
+                "@/server/services/exchangeRatesService",
+                "@/domains/procedures/services/pricing",
+                "@/domains/procedures/validation/pricing",
+                "@/server/services/procedureDoctorPricesService"
+            ],
+            "inbound": 15
+        },
+        {
+            "path": "src/server/repositories/procedures.repository.ts",
+            "lines": 1327,
+            "chars": 46304,
+            "imports": 4,
+            "deps": [
+                "pg",
+                "@/db/drizzle",
+                "@/lib/logger",
+                "@/server/repositories/priceCatalog.repository"
+            ],
+            "inbound": 2
+        },
+        {
+            "path": "src/server/services/priceManagementService.ts",
+            "lines": 1030,
+            "chars": 35238,
+            "imports": 12,
+            "deps": [
+                "@/db/drizzle",
+                "@/domains/price-management/types",
+                "@/domains/price-management",
+                "@/lib/currency",
+                "@/lib/objectSerialization",
+                "@/server/services/exchangeRatesService",
+                "@/server/services/priceAuditService",
+                "@/server/services/procedurePricingSyncService",
+                "@/server/services/proceduresService",
+                "@/server/services/authService",
+                "@/lib/procedureSeo",
+                "@/server/repositories/priceCatalog.repository"
+            ],
+            "inbound": 8
+        },
+        {
+            "path": "src/server/services/localSeoGenerationService.ts",
+            "lines": 1178,
+            "chars": 32548,
+            "imports": 2,
+            "deps": ["@/db/drizzle", "@/lib/logger"],
+            "inbound": 1
+        },
+        {
+            "path": "src/server/controllers/auth.ts",
+            "lines": 1007,
+            "chars": 32101,
+            "imports": 7,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/lib/logger",
+                "@/server/services/authService",
+                "@/server/validators/auth",
+                "@/server/utils/rateLimit",
+                "@/server/security/authEnv"
+            ],
+            "inbound": 27
+        },
+        {
+            "path": "src/server/services/proceduresService.ts",
+            "lines": 806,
+            "chars": 28164,
+            "imports": 6,
+            "deps": [
+                "@/server/repositories/procedures.repository",
+                "@/server/services/authService",
+                "@/lib/procedureSeo",
+                "@/domains/procedures/services/pricing",
+                "@/server/services/priceAuditService",
+                "@/server/services/procedurePricingSyncService"
+            ],
+            "inbound": 2
+        },
+        {
+            "path": "src/server/repositories/authSecurity.repository.ts",
+            "lines": 923,
+            "chars": 27641,
+            "imports": 1,
+            "deps": ["@/db/drizzle"],
+            "inbound": 1
+        },
+        {
+            "path": "src/server/security/waf.ts",
+            "lines": 888,
+            "chars": 27190,
+            "imports": 2,
+            "deps": ["next/server", "@/server/utils/rateLimit"],
+            "inbound": 3
+        },
+        {
+            "path": "src/server/repositories/user.repository.ts",
+            "lines": 782,
+            "chars": 23767,
+            "imports": 1,
+            "deps": ["@/db/drizzle"],
+            "inbound": 3
+        },
+        {
+            "path": "src/server/services/staffService.ts",
+            "lines": 616,
+            "chars": 21782,
+            "imports": 2,
+            "deps": ["@/server/repositories/staff.repository", "@/lib/staffSeo"],
+            "inbound": 5
+        },
+        {
+            "path": "src/server/security/__tests__/waf.test.ts",
+            "lines": 604,
+            "chars": 21697,
+            "imports": 3,
+            "deps": ["vitest", "next/server", "@/server/security/waf"],
+            "inbound": 0
+        },
+        {
+            "path": "src/server/services/procedureDoctorPricesService.ts",
+            "lines": 559,
+            "chars": 18572,
+            "imports": 7,
+            "deps": [
+                "@/server/repositories/procedureDoctorPrices.repository",
+                "@/db/drizzle",
+                "@/server/repositories/procedures.repository",
+                "@/server/repositories/staff.repository",
+                "@/domains/procedures/services/pricing",
+                "@/server/services/priceAuditService",
+                "@/server/services/procedurePricingSyncService"
+            ],
+            "inbound": 4
+        },
+        {
+            "path": "src/server/repositories/staff.repository.ts",
+            "lines": 518,
+            "chars": 17766,
+            "imports": 2,
+            "deps": ["@/db/drizzle", "@/lib/logger"],
+            "inbound": 2
+        },
+        {
+            "path": "src/server/services/locationIntersectionService.ts",
+            "lines": 524,
+            "chars": 16827,
+            "imports": 4,
+            "deps": [
+                "@/db/drizzle",
+                "@/server/services/staffPublicService",
+                "@/server/services/staffService",
+                "@/server/services/locationAiContentService"
+            ],
+            "inbound": 3
+        },
+        {
+            "path": "src/server/services/__tests__/authService.listAdminUsers.test.ts",
+            "lines": 483,
+            "chars": 16304,
+            "imports": 2,
+            "deps": ["vitest", "@/server/services/authService"],
+            "inbound": 0
+        },
+        {
+            "path": "src/server/services/patientService.ts",
+            "lines": 482,
+            "chars": 16082,
+            "imports": 3,
+            "deps": [
+                "@/server/repositories/patient.repository",
+                "@/lib/safeJson",
+                "@/server/security/encryption"
+            ],
+            "inbound": 2
+        },
+        {
+            "path": "src/server/controllers/staff.ts",
+            "lines": 403,
+            "chars": 15573,
+            "imports": 6,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/server/services/staffService",
+                "@/server/validators/staff",
+                "@/lib/cache/invalidation",
+                "@/lib/cache/distributed"
+            ],
+            "inbound": 12
+        },
+        {
+            "path": "src/server/repositories/priceCatalog.repository.ts",
+            "lines": 332,
+            "chars": 12302,
+            "imports": 1,
+            "deps": ["@/db/drizzle"],
+            "inbound": 4
+        },
+        {
+            "path": "src/server/services/exchangeRatesService.ts",
+            "lines": 419,
+            "chars": 12302,
+            "imports": 3,
+            "deps": [
+                "@/server/repositories/exchangeRates.repository",
+                "@/lib/currency",
+                "@/server/repositories/exchangeRateSettings.repository"
+            ],
+            "inbound": 5
+        }
+    ],
+    "src/db": [
+        {
+            "path": "src/db/schema.ts",
+            "lines": 2285,
+            "chars": 94106,
+            "imports": 2,
+            "deps": ["drizzle-orm/pg-core", "drizzle-orm"],
+            "inbound": 5
+        },
+        {
+            "path": "src/db/helpers.ts",
+            "lines": 250,
+            "chars": 6821,
+            "imports": 4,
+            "deps": ["./drizzle", "drizzle-orm", "./schema"],
+            "inbound": 0
+        },
+        {
+            "path": "src/db/drizzle.ts",
+            "lines": 113,
+            "chars": 3609,
+            "imports": 5,
+            "deps": ["drizzle-orm/node-postgres", "pg", "./schema", "@/lib/logger"],
+            "inbound": 117
+        }
+    ],
+    "src/lib": [
+        {
+            "path": "src/lib/geoAuthority.ts",
+            "lines": 941,
+            "chars": 44459,
+            "imports": 2,
+            "deps": ["next", "@/lib/seoConfig"],
+            "inbound": 27
+        },
+        {
+            "path": "src/lib/medicalSchema.ts",
+            "lines": 1112,
+            "chars": 36473,
+            "imports": 2,
+            "deps": ["./seoConfig", "./jsonLd"],
+            "inbound": 22
+        },
+        {
+            "path": "src/lib/seoConfig.ts",
+            "lines": 767,
+            "chars": 27598,
+            "imports": 0,
+            "deps": [],
+            "inbound": 29
+        },
+        {
+            "path": "src/lib/staffSeo.ts",
+            "lines": 841,
+            "chars": 27465,
+            "imports": 2,
+            "deps": ["./procedureSeo"],
+            "inbound": 7
+        },
+        {
+            "path": "src/lib/seoSentinel.ts",
+            "lines": 611,
+            "chars": 19730,
+            "imports": 1,
+            "deps": ["@/config/seoSentinelProfiles"],
+            "inbound": 6
+        },
+        {
+            "path": "src/lib/seoQuality.ts",
+            "lines": 579,
+            "chars": 18715,
+            "imports": 2,
+            "deps": ["@/db/drizzle", "@/lib/logger"],
+            "inbound": 3
+        },
+        {
+            "path": "src/lib/procedureSeo.ts",
+            "lines": 541,
+            "chars": 17159,
+            "imports": 0,
+            "deps": [],
+            "inbound": 10
+        },
+        {
+            "path": "src/lib/internationalMarkets.ts",
+            "lines": 313,
+            "chars": 11213,
+            "imports": 2,
+            "deps": ["next", "@/lib/seoConfig"],
+            "inbound": 12
+        },
+        {
+            "path": "src/lib/crossBrowserCompat.ts",
+            "lines": 298,
+            "chars": 9867,
+            "imports": 0,
+            "deps": [],
+            "inbound": 1
+        },
+        {
+            "path": "src/lib/visitTracking.ts",
+            "lines": 185,
+            "chars": 5858,
+            "imports": 0,
+            "deps": [],
+            "inbound": 4
+        },
+        {
+            "path": "src/lib/cache/__tests__/distributed.test.ts",
+            "lines": 168,
+            "chars": 5738,
+            "imports": 4,
+            "deps": ["vitest", "../redis", "../memory", "../distributed"],
+            "inbound": 0
+        },
+        {
+            "path": "src/lib/generatePageMetadata.ts",
+            "lines": 173,
+            "chars": 5189,
+            "imports": 2,
+            "deps": ["next", "./seoConfig"],
+            "inbound": 24
+        },
+        {
+            "path": "src/lib/cache/redis.ts",
+            "lines": 182,
+            "chars": 5100,
+            "imports": 2,
+            "deps": ["@upstash/redis", "@/lib/logger"],
+            "inbound": 5
+        },
+        {
+            "path": "src/lib/cache/__tests__/cache.test.ts",
+            "lines": 135,
+            "chars": 4741,
+            "imports": 2,
+            "deps": ["vitest", "../memory"],
+            "inbound": 0
+        },
+        {
+            "path": "src/lib/cache/distributed.ts",
+            "lines": 148,
+            "chars": 4601,
+            "imports": 4,
+            "deps": ["@/lib/logger", "./memory", "./redis"],
+            "inbound": 7
+        },
+        {
+            "path": "src/lib/cache/memory.ts",
+            "lines": 147,
+            "chars": 4534,
+            "imports": 0,
+            "deps": [],
+            "inbound": 5
+        },
+        {
+            "path": "src/lib/security/html.ts",
+            "lines": 158,
+            "chars": 4321,
+            "imports": 0,
+            "deps": [],
+            "inbound": 3
+        },
+        {
+            "path": "src/lib/analytics/runtime.ts",
+            "lines": 141,
+            "chars": 4266,
+            "imports": 0,
+            "deps": [],
+            "inbound": 1
+        },
+        {
+            "path": "src/lib/sanitizeSensitiveData.ts",
+            "lines": 105,
+            "chars": 4071,
+            "imports": 1,
+            "deps": [],
+            "inbound": 7
+        },
+        {
+            "path": "src/lib/safeJson.ts",
+            "lines": 157,
+            "chars": 3810,
+            "imports": 0,
+            "deps": [],
+            "inbound": 5
+        }
+    ],
+    "top_inbound": [
+        {
+            "path": "src/app/api/_lib/methodNotAllowed.ts",
+            "lines": 21,
+            "chars": 557,
+            "imports": 0,
+            "deps": [],
+            "inbound": 156
+        },
+        {
+            "path": "src/db/drizzle.ts",
+            "lines": 113,
+            "chars": 3609,
+            "imports": 5,
+            "deps": ["drizzle-orm/node-postgres", "pg", "./schema", "@/lib/logger"],
+            "inbound": 117
+        },
+        {
+            "path": "lib/logger.ts",
+            "lines": 202,
+            "chars": 5224,
+            "imports": 2,
+            "deps": ["../src/lib/sanitizeSensitiveData", "../src/lib/safeJson"],
+            "inbound": 106
+        },
+        {
+            "path": "src/lib/logger.ts",
+            "lines": 3,
+            "chars": 112,
+            "imports": 1,
+            "deps": ["../../lib/logger"],
+            "inbound": 97
+        },
+        {
+            "path": "src/lib/client-logger.ts",
+            "lines": 126,
+            "chars": 3625,
+            "imports": 1,
+            "deps": ["./sanitizeSensitiveData"],
+            "inbound": 59
+        },
+        {
+            "path": "src/services/adminApi.ts",
+            "lines": 3992,
+            "chars": 124620,
+            "imports": 3,
+            "deps": ["../config/fonts", "../lib/buildRequestHeaders", "../lib/runtimeEnv"],
+            "inbound": 59
+        },
+        {
+            "path": "src/lib/seoConfig.ts",
+            "lines": 767,
+            "chars": 27598,
+            "imports": 0,
+            "deps": [],
+            "inbound": 29
+        },
+        {
+            "path": "src/app/api/_lib/adminAuth.ts",
+            "lines": 98,
+            "chars": 3001,
+            "imports": 4,
+            "deps": [
+                "jsonwebtoken",
+                "next/server",
+                "@/server/security/jwtSecret",
+                "@/server/utils/safeError"
+            ],
+            "inbound": 27
+        },
+        {
+            "path": "src/lib/geoAuthority.ts",
+            "lines": 941,
+            "chars": 44459,
+            "imports": 2,
+            "deps": ["next", "@/lib/seoConfig"],
+            "inbound": 27
+        },
+        {
+            "path": "src/server/controllers/auth.ts",
+            "lines": 1007,
+            "chars": 32101,
+            "imports": 7,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/lib/logger",
+                "@/server/services/authService",
+                "@/server/validators/auth",
+                "@/server/utils/rateLimit",
+                "@/server/security/authEnv"
+            ],
+            "inbound": 27
+        },
+        {
+            "path": "src/lib/generatePageMetadata.ts",
+            "lines": 173,
+            "chars": 5189,
+            "imports": 2,
+            "deps": ["next", "./seoConfig"],
+            "inbound": 24
+        },
+        {
+            "path": "lib/withErrorHandling.ts",
+            "lines": 99,
+            "chars": 2640,
+            "imports": 3,
+            "deps": ["next/server", "./logger", "../src/lib/safeErrorLog"],
+            "inbound": 24
+        },
+        {
+            "path": "src/lib/medicalSchema.ts",
+            "lines": 1112,
+            "chars": 36473,
+            "imports": 2,
+            "deps": ["./seoConfig", "./jsonLd"],
+            "inbound": 22
+        },
+        {
+            "path": "src/server/utils/rateLimit.ts",
+            "lines": 366,
+            "chars": 11080,
+            "imports": 0,
+            "deps": [],
+            "inbound": 22
+        },
+        {
+            "path": "src/server/utils/withLogging.ts",
+            "lines": 45,
+            "chars": 1360,
+            "imports": 1,
+            "deps": ["@/lib/logger"],
+            "inbound": 22
+        },
+        {
+            "path": "src/server/utils/safeError.ts",
+            "lines": 24,
+            "chars": 859,
+            "imports": 0,
+            "deps": [],
+            "inbound": 20
+        },
+        {
+            "path": "src/domains/medical-travel/types/index.ts",
+            "lines": 619,
+            "chars": 15185,
+            "imports": 0,
+            "deps": [],
+            "inbound": 16
+        },
+        {
+            "path": "src/app/api/patient-content/auth.ts",
+            "lines": 19,
+            "chars": 641,
+            "imports": 2,
+            "deps": ["next/server", "../_lib/adminAuth"],
+            "inbound": 15
+        },
+        {
+            "path": "src/server/controllers/procedures.ts",
+            "lines": 1377,
+            "chars": 55312,
+            "imports": 15,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/app/api/procedures/auth",
+                "@/server/services/authService",
+                "@/server/services/imageUploadProcessing",
+                "@/db/drizzle",
+                "@/server/services/proceduresService",
+                "@/server/validators/procedures",
+                "@/lib/cache/invalidation",
+                "@/lib/cache/distributed",
+                "@/lib/currency",
+                "@/server/services/exchangeRatesService",
+                "@/domains/procedures/services/pricing",
+                "@/domains/procedures/validation/pricing",
+                "@/server/services/procedureDoctorPricesService"
+            ],
+            "inbound": 15
+        },
+        {
+            "path": "src/hooks/useReducedMotion.ts",
+            "lines": 160,
+            "chars": 5104,
+            "imports": 3,
+            "deps": ["react", "../utils/browserDetection"],
+            "inbound": 14
+        },
+        {
+            "path": "src/lib/currency.ts",
+            "lines": 115,
+            "chars": 2887,
+            "imports": 0,
+            "deps": [],
+            "inbound": 14
+        },
+        {
+            "path": "src/lib/jsonLd.ts",
+            "lines": 18,
+            "chars": 664,
+            "imports": 1,
+            "deps": ["@/lib/safeJson"],
+            "inbound": 14
+        },
+        {
+            "path": "src/app/api/procedures/auth.ts",
+            "lines": 21,
+            "chars": 739,
+            "imports": 2,
+            "deps": ["next/server", "../_lib/adminAuth"],
+            "inbound": 13
+        },
+        {
+            "path": "src/components/international/internationalData.ts",
+            "lines": 511,
+            "chars": 21125,
+            "imports": 0,
+            "deps": [],
+            "inbound": 13
+        },
+        {
+            "path": "src/server/utils/validationResponses.ts",
+            "lines": 65,
+            "chars": 1577,
+            "imports": 3,
+            "deps": ["next/server", "zod", "@/lib/logger"],
+            "inbound": 13
+        },
+        {
+            "path": "src/components/motion/SharedElement.tsx",
+            "lines": 40,
+            "chars": 987,
+            "imports": 3,
+            "deps": ["react", "framer-motion", "@/motion/tokens"],
+            "inbound": 12
+        },
+        {
+            "path": "src/lib/internationalMarkets.ts",
+            "lines": 313,
+            "chars": 11213,
+            "imports": 2,
+            "deps": ["next", "@/lib/seoConfig"],
+            "inbound": 12
+        },
+        {
+            "path": "src/server/controllers/staff.ts",
+            "lines": 403,
+            "chars": 15573,
+            "imports": 6,
+            "deps": [
+                "next/server",
+                "zod",
+                "@/server/services/staffService",
+                "@/server/validators/staff",
+                "@/lib/cache/invalidation",
+                "@/lib/cache/distributed"
+            ],
+            "inbound": 12
+        },
+        {
+            "path": "src/app/api/gallery-sections/auth.ts",
+            "lines": 14,
+            "chars": 430,
+            "imports": 2,
+            "deps": ["next/server", "../_lib/adminAuth"],
+            "inbound": 11
+        },
+        {
+            "path": "src/server/security/jwtSecret.ts",
+            "lines": 127,
+            "chars": 3463,
+            "imports": 1,
+            "deps": ["@/lib/logger"],
+            "inbound": 11
+        },
+        {
+            "path": "src/server/services/imageUploadProcessing.ts",
+            "lines": 323,
+            "chars": 10123,
+            "imports": 2,
+            "deps": ["@aws-sdk/client-s3", "sharp"],
+            "inbound": 11
+        },
+        {
+            "path": "src/stores/medicalTravelWizardStore.ts",
+            "lines": 93,
+            "chars": 3204,
+            "imports": 4,
+            "deps": [
+                "zustand",
+                "@/domains/medical-travel/types",
+                "@/domains/medical-travel/services",
+                "@/domains/medical-travel/validation"
+            ],
+            "inbound": 11
+        },
+        {
+            "path": "src/components/PageIntroBackground.tsx",
+            "lines": 65,
+            "chars": 2693,
+            "imports": 3,
+            "deps": ["react", "./PhotoGridCarousel", "@/hooks/useReducedMotion"],
+            "inbound": 10
+        },
+        {
+            "path": "src/components/effects/shared.ts",
+            "lines": 84,
+            "chars": 2228,
+            "imports": 0,
+            "deps": [],
+            "inbound": 10
+        },
+        {
+            "path": "src/lib/procedureSeo.ts",
+            "lines": 541,
+            "chars": 17159,
+            "imports": 0,
+            "deps": [],
+            "inbound": 10
+        },
+        {
+            "path": "src/app/(country-markets)/_shared/CityAuthorityPage.tsx",
+            "lines": 163,
+            "chars": 7303,
+            "imports": 6,
+            "deps": [
+                "next/link",
+                "next/navigation",
+                "@/components/StructuredData",
+                "@/lib/medicalSchema",
+                "@/lib/geoAuthority",
+                "@/lib/seoConfig"
+            ],
+            "inbound": 9
+        },
+        {
+            "path": "src/app/api/staff/auth.ts",
+            "lines": 23,
+            "chars": 744,
+            "imports": 2,
+            "deps": ["next/server", "../_lib/adminAuth"],
+            "inbound": 9
+        },
+        {
+            "path": "src/domains/price-management/validation/index.ts",
+            "lines": 127,
+            "chars": 5318,
+            "imports": 2,
+            "deps": ["zod", "@/domains/procedures/validation/pricing"],
+            "inbound": 9
+        },
+        {
+            "path": "src/motion/tokens.ts",
+            "lines": 64,
+            "chars": 1695,
+            "imports": 0,
+            "deps": [],
+            "inbound": 9
+        },
+        {
+            "path": "src/server/validators/security.ts",
+            "lines": 216,
+            "chars": 7189,
+            "imports": 1,
+            "deps": ["zod"],
+            "inbound": 9
+        }
+    ]
+}

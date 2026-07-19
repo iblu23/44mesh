@@ -1,0 +1,328 @@
+{
+  "openai": {
+    "base_url": "https://api.openai.com/v1",
+    "key_var": "OPENAI_API_KEY",
+    "tier": "paid",
+    "models": [
+      {"name": "gpt-4o", "alias": "GPT-4o", "capabilities": ["chat", "vision", "tools", "json"], "context": 128000},
+      {"name": "gpt-4o-mini", "alias": "GPT-4o Mini", "capabilities": ["chat", "vision", "tools", "json"], "context": 128000, "default": true},
+      {"name": "o3-mini", "alias": "o3 Mini", "capabilities": ["chat", "reasoning", "tools"], "context": 200000},
+      {"name": "gpt-4.1", "alias": "GPT-4.1", "capabilities": ["chat", "vision", "tools", "json"], "context": 1048576},
+      {"name": "gpt-4.1-mini", "alias": "GPT-4.1 Mini", "capabilities": ["chat", "vision", "tools", "json"], "context": 1048576},
+      {"name": "gpt-4.1-nano", "alias": "GPT-4.1 Nano", "capabilities": ["chat", "vision", "tools", "json"], "context": 1048576},
+      {"name": "text-embedding-3-large", "alias": "Embedding 3 Large", "capabilities": ["embedding"], "context": 8191, "dimensions": 3072},
+      {"name": "text-embedding-3-small", "alias": "Embedding 3 Small", "capabilities": ["embedding"], "context": 8191, "dimensions": 1536}
+    ],
+    "default_model": "gpt-4o-mini",
+    "rate_limits": {"rpm": 500, "rpd": 10000, "tpm": 200000, "tpd": 2000000}
+  },
+  "openrouter": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "key_var": "OPENROUTER_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "mimo-v2-flash", "alias": "Mimo V2 Flash", "capabilities": ["chat", "tools"], "context": 128000},
+      {"name": "kimi-k2", "alias": "Kimi K2", "capabilities": ["chat", "tools"], "context": 128000},
+      {"name": "devstral-2512", "alias": "Devstral 2512", "capabilities": ["chat"], "context": 64000},
+      {"name": "glm-4.5-air", "alias": "GLM 4.5 Air", "capabilities": ["chat"], "context": 128000},
+      {"name": "deepseek-r1t-chimera", "alias": "DeepSeek R1T Chimera", "capabilities": ["chat", "reasoning"], "context": 64000}
+    ],
+    "default_model": "mimo-v2-flash",
+    "rate_limits": {"rpm": 60, "rpd": 1000, "tpm": 50000, "tpd": 500000},
+    "free_tier": true
+  },
+  "groq": {
+    "base_url": "https://api.groq.com/openai/v1",
+    "key_var": "GROQ_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "kimi-k2-instruct-0905", "alias": "Kimi K2 Instruct", "capabilities": ["chat", "tools"], "context": 128000},
+      {"name": "qwen3-32b", "alias": "Qwen 3 32B", "capabilities": ["chat", "tools"], "context": 128000},
+      {"name": "llama-3.3-70b-versatile", "alias": "Llama 3.3 70B", "capabilities": ["chat", "tools"], "context": 128000},
+      {"name": "llama-4-scout-17b-16e-instruct", "alias": "Llama 4 Scout", "capabilities": ["chat", "vision", "tools"], "context": 262144},
+      {"name": "llama-4-maverick-17b-128e-instruct", "alias": "Llama 4 Maverick", "capabilities": ["chat", "vision", "tools"], "context": 262144}
+    ],
+    "default_model": "kimi-k2-instruct-0905",
+    "rate_limits": {"rpm": 30, "rpd": 7200, "tpm": 20000, "tpd": 500000},
+    "free_tier": true
+  },
+  "google": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "key_var": "GOOGLE_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "gemini-2.5-pro", "alias": "Gemini 2.5 Pro", "capabilities": ["chat", "vision", "tools", "json", "grounding"], "context": 1048576},
+      {"name": "gemini-2.5-flash", "alias": "Gemini 2.5 Flash", "capabilities": ["chat", "vision", "tools", "json", "grounding"], "context": 1048576, "default": true},
+      {"name": "gemini-embedding-001", "alias": "Gemini Embedding", "capabilities": ["embedding"], "context": 2048, "dimensions": 3072}
+    ],
+    "default_model": "gemini-2.5-flash",
+    "rate_limits": {"rpm": 360, "rpd": 1500, "tpm": 1000000, "tpd": 5000000},
+    "free_tier": true
+  },
+  "anthropic": {
+    "base_url": "https://api.anthropic.com/v1",
+    "key_var": "ANTHROPIC_API_KEY",
+    "tier": "paid",
+    "models": [
+      {"name": "claude-sonnet-4-20250514", "alias": "Claude Sonnet 4", "capabilities": ["chat", "vision", "tools", "json"], "context": 200000},
+      {"name": "claude-4-20250514", "alias": "Claude 4", "capabilities": ["chat", "vision", "tools", "json"], "context": 200000}
+    ],
+    "default_model": "claude-sonnet-4-20250514",
+    "rate_limits": {"rpm": 50, "rpd": 1000, "tpm": 100000, "tpd": 1000000}
+  },
+  "deepseek": {
+    "base_url": "https://api.deepseek.com/v1",
+    "key_var": "DEEPSEEK_API_KEY",
+    "tier": "paid",
+    "models": [
+      {"name": "deepseek-chat", "alias": "DeepSeek Chat", "capabilities": ["chat", "reasoning", "tools"], "context": 64000},
+      {"name": "deepseek-reasoner", "alias": "DeepSeek Reasoner", "capabilities": ["chat", "reasoning"], "context": 64000}
+    ],
+    "default_model": "deepseek-chat",
+    "rate_limits": {"rpm": 200, "rpd": 5000, "tpm": 100000, "tpd": 1000000}
+  },
+  "hacxgpt": {
+    "base_url": "https://api.hacxgpt.com/v1",
+    "key_var": "HACXGPT_API_KEY",
+    "tier": "paid",
+    "models": [
+      {"name": "hacxgpt-lightning-flash", "alias": "Lightning Flash", "capabilities": ["chat", "tools"], "context": 32000}
+    ],
+    "default_model": "hacxgpt-lightning-flash",
+    "rate_limits": {"rpm": 100, "rpd": 2000, "tpm": 50000, "tpd": 500000}
+  },
+  "cerebras": {
+    "base_url": "https://api.cerebras.ai/v1",
+    "key_var": "CEREBRAS_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "qwen3-235b", "alias": "Qwen3 235B", "capabilities": ["chat", "tools"], "context": 32768}
+    ],
+    "default_model": "qwen3-235b",
+    "rate_limits": {"rpm": 30, "rpd": 1000, "tpm": 30000, "tpd": 300000},
+    "free_tier": true
+  },
+  "mistral": {
+    "base_url": "https://api.mistral.ai/v1",
+    "key_var": "MISTRAL_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "mistral-large-3", "alias": "Mistral Large 3", "capabilities": ["chat", "tools", "json"], "context": 128000},
+      {"name": "mistral-medium-3.5", "alias": "Mistral Medium 3.5", "capabilities": ["chat", "tools"], "context": 32000},
+      {"name": "codestral", "alias": "Codestral", "capabilities": ["chat", "tools"], "context": 256000},
+      {"name": "devstral-2512", "alias": "Devstral 2512", "capabilities": ["chat"], "context": 32000}
+    ],
+    "default_model": "mistral-large-3",
+    "rate_limits": {"rpm": 30, "rpd": 500, "tpm": 50000, "tpd": 500000},
+    "free_tier": true
+  },
+  "github": {
+    "base_url": "https://models.inference.ai.azure.com/v1",
+    "key_var": "GITHUB_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "gpt-4.1", "alias": "GPT-4.1 (GitHub)", "capabilities": ["chat", "vision", "tools"], "context": 128000},
+      {"name": "gpt-4o", "alias": "GPT-4o (GitHub)", "capabilities": ["chat", "vision", "tools"], "context": 128000},
+      {"name": "gpt-4o-mini", "alias": "GPT-4o Mini (GitHub)", "capabilities": ["chat", "vision", "tools"], "context": 128000},
+      {"name": "text-embedding-3-large", "alias": "Embedding 3 Large (GitHub)", "capabilities": ["embedding"], "context": 8191, "dimensions": 3072},
+      {"name": "text-embedding-3-small", "alias": "Embedding 3 Small (GitHub)", "capabilities": ["embedding"], "context": 8191, "dimensions": 1536}
+    ],
+    "default_model": "gpt-4o-mini",
+    "rate_limits": {"rpm": 30, "rpd": 100, "tpm": 50000, "tpd": 500000},
+    "free_tier": true
+  },
+  "cloudflare": {
+    "base_url": "https://api.cloudflare.com/client/v4/ai/v1",
+    "key_var": "CLOUDFLARE_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "kimi-k2", "alias": "Kimi K2 (Cloudflare)", "capabilities": ["chat", "tools"], "context": 128000},
+      {"name": "glm-4.7", "alias": "GLM 4.7 (Cloudflare)", "capabilities": ["chat"], "context": 128000},
+      {"name": "gpt-oss-20b", "alias": "GPT-OSS 20B (Cloudflare)", "capabilities": ["chat"], "context": 32000},
+      {"name": "bge-m3", "alias": "BGE-M3 Embedding", "capabilities": ["embedding"], "context": 8192, "dimensions": 1024},
+      {"name": "qwen3-embedding-0.6b", "alias": "Qwen3 Embedding", "capabilities": ["embedding"], "context": 8192, "dimensions": 1024}
+    ],
+    "default_model": "kimi-k2",
+    "rate_limits": {"rpm": 50, "rpd": 1000, "tpm": 100000, "tpd": 1000000},
+    "free_tier": true
+  },
+  "cohere": {
+    "base_url": "https://api.cohere.com/v1",
+    "key_var": "COHERE_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "command-r-plus", "alias": "Command R+", "capabilities": ["chat", "tools"], "context": 128000},
+      {"name": "command-a", "alias": "Command-A", "capabilities": ["chat", "tools"], "context": 256000},
+      {"name": "embed-v4.0", "alias": "Embed v4.0", "capabilities": ["embedding"], "context": 512, "dimensions": 1536}
+    ],
+    "default_model": "command-r-plus",
+    "rate_limits": {"rpm": 20, "rpd": 500, "tpm": 20000, "tpd": 200000},
+    "free_tier": true
+  },
+  "huggingface": {
+    "base_url": "https://api-inference.huggingface.co/v1",
+    "key_var": "HUGGINGFACE_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "deepseek-v4-flash", "alias": "DeepSeek V4 Flash (HF)", "capabilities": ["chat", "tools"], "context": 128000},
+      {"name": "kimi-k2.6", "alias": "Kimi K2.6 (HF)", "capabilities": ["chat"], "context": 128000},
+      {"name": "qwen3", "alias": "Qwen3 (HF)", "capabilities": ["chat", "tools"], "context": 128000}
+    ],
+    "default_model": "deepseek-v4-flash",
+    "rate_limits": {"rpm": 30, "rpd": 500, "tpm": 50000, "tpd": 500000},
+    "free_tier": true
+  },
+  "nvidia": {
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "key_var": "NVIDIA_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "nv-embedqa-e5-v5", "alias": "NV-EmbedQA E5", "capabilities": ["embedding"], "context": 512, "dimensions": 1024},
+      {"name": "llama-nemotron-embed-1b-v2", "alias": "Llama Nemotron Embed", "capabilities": ["embedding"], "context": 8192, "dimensions": 2048}
+    ],
+    "default_model": "nv-embedqa-e5-v5",
+    "rate_limits": {"rpm": 40, "rpd": 400, "tpm": 40000, "tpd": 400000},
+    "free_tier": true
+  },
+  "zhipu": {
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "key_var": "ZHIPU_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "glm-4.5", "alias": "GLM 4.5", "capabilities": ["chat", "vision"], "context": 128000},
+      {"name": "glm-4.7-flash", "alias": "GLM 4.7 Flash", "capabilities": ["chat"], "context": 128000}
+    ],
+    "default_model": "glm-4.7-flash",
+    "rate_limits": {"rpm": 60, "rpd": 1000, "tpm": 100000, "tpd": 500000},
+    "free_tier": true
+  },
+  "ollama": {
+    "base_url": "http://localhost:11434/v1",
+    "key_var": "",
+    "tier": "free",
+    "models": [
+      {"name": "glm-4.7", "alias": "GLM 4.7 (Ollama)", "capabilities": ["chat"], "context": 128000},
+      {"name": "kimi-k2", "alias": "Kimi K2 (Ollama)", "capabilities": ["chat"], "context": 128000},
+      {"name": "gpt-oss-20b", "alias": "GPT-OSS (Ollama)", "capabilities": ["chat"], "context": 32000},
+      {"name": "qwen3", "alias": "Qwen3 (Ollama)", "capabilities": ["chat"], "context": 128000}
+    ],
+    "default_model": "glm-4.7",
+    "rate_limits": {"rpm": 99999, "rpd": 999999, "tpm": 99999999, "tpd": 999999999},
+    "free_tier": true,
+    "local": true
+  },
+  "kilo": {
+    "base_url": "https://api.kilo.ai/v1",
+    "key_var": "",
+    "tier": "free",
+    "models": [
+      {"name": "gpt-oss-20b", "alias": "GPT-OSS (Kilo)", "capabilities": ["chat"], "context": 32000}
+    ],
+    "default_model": "gpt-oss-20b",
+    "rate_limits": {"rpm": 20, "rpd": 200, "tpm": 50000, "tpd": 500000},
+    "free_tier": true,
+    "anonymous": true
+  },
+  "pollinations": {
+    "base_url": "https://text.pollinations.ai/v1",
+    "key_var": "",
+    "tier": "free",
+    "models": [
+      {"name": "gpt-oss-20b", "alias": "GPT-OSS (Pollinations)", "capabilities": ["chat"], "context": 32000}
+    ],
+    "default_model": "gpt-oss-20b",
+    "rate_limits": {"rpm": 30, "rpd": 500, "tpm": 100000, "tpd": 1000000},
+    "free_tier": true,
+    "anonymous": true
+  },
+  "llm7": {
+    "base_url": "https://api.llm7.io/v1",
+    "key_var": "",
+    "tier": "free",
+    "models": [
+      {"name": "gpt-oss-20b", "alias": "GPT-OSS (LLM7)", "capabilities": ["chat"], "context": 32000},
+      {"name": "llama-3.1-8b", "alias": "Llama 3.1 8B (LLM7)", "capabilities": ["chat"], "context": 128000},
+      {"name": "glm-4", "alias": "GLM 4 (LLM7)", "capabilities": ["chat"], "context": 128000}
+    ],
+    "default_model": "gpt-oss-20b",
+    "rate_limits": {"rpm": 20, "rpd": 200, "tpm": 30000, "tpd": 300000},
+    "free_tier": true,
+    "anonymous": true
+  },
+  "ovh": {
+    "base_url": "https://api.endpoints.ai.cloud.ovh.net/v1",
+    "key_var": "",
+    "tier": "free",
+    "models": [
+      {"name": "qwen3.5-397b", "alias": "Qwen3.5 397B (OVH)", "capabilities": ["chat"], "context": 32768},
+      {"name": "gpt-oss-20b", "alias": "GPT-OSS (OVH)", "capabilities": ["chat"], "context": 32000},
+      {"name": "llama-3.3-70b", "alias": "Llama 3.3 70B (OVH)", "capabilities": ["chat"], "context": 128000}
+    ],
+    "default_model": "qwen3.5-397b",
+    "rate_limits": {"rpm": 20, "rpd": 500, "tpm": 30000, "tpd": 300000},
+    "free_tier": true,
+    "anonymous": true
+  },
+  "nararouter": {
+    "base_url": "https://router.bynara.id/v1",
+    "key_var": "NARA_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "mistral-large", "alias": "Mistral Large (Nara)", "capabilities": ["chat"], "context": 32000},
+      {"name": "mistral-medium", "alias": "Mistral Medium (Nara)", "capabilities": ["chat"], "context": 32000},
+      {"name": "tencent-hy3", "alias": "Tencent Hy3 (Nara)", "capabilities": ["chat"], "context": 32000}
+    ],
+    "default_model": "mistral-large",
+    "rate_limits": {"rpm": 30, "rpd": 500, "tpm": 50000, "tpd": 500000},
+    "free_tier": true
+  },
+  "aihorde": {
+    "base_url": "https://aihorde.net/api/v1",
+    "key_var": "",
+    "tier": "free",
+    "models": [
+      {"name": "llama-community", "alias": "Llama Community (Horde)", "capabilities": ["chat"], "context": 4096},
+      {"name": "gemma-community", "alias": "Gemma Community (Horde)", "capabilities": ["chat"], "context": 4096},
+      {"name": "cydonia-community", "alias": "Cydonia Community (Horde)", "capabilities": ["chat"], "context": 4096}
+    ],
+    "default_model": "llama-community",
+    "rate_limits": {"rpm": 10, "rpd": 100, "tpm": 10000, "tpd": 100000},
+    "free_tier": true,
+    "anonymous": true,
+    "slow": true
+  },
+  "opencode": {
+    "base_url": "https://api.opencode.ai/zen/v1",
+    "key_var": "OPENCODE_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "deepseek-v4-flash", "alias": "DeepSeek V4 Flash (Zen)", "capabilities": ["chat", "tools", "reasoning"], "context": 128000},
+      {"name": "nemotron", "alias": "Nemotron (Zen)", "capabilities": ["chat"], "context": 128000}
+    ],
+    "default_model": "deepseek-v4-flash",
+    "rate_limits": {"rpm": 60, "rpd": 1000, "tpm": 100000, "tpd": 1000000},
+    "free_tier": true
+  },
+  "aion": {
+    "base_url": "https://api.aionlabs.ai/v1",
+    "key_var": "AION_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "aion-free", "alias": "Aion Free", "capabilities": ["chat"], "context": 32000}
+    ],
+    "default_model": "aion-free",
+    "rate_limits": {"rpm": 20, "rpd": 200, "tpm": 30000, "tpd": 300000},
+    "free_tier": true
+  },
+  "requesty": {
+    "base_url": "https://api.requesty.ai/v1",
+    "key_var": "REQUESTY_API_KEY",
+    "tier": "free",
+    "models": [
+      {"name": "requesty-free", "alias": "Requesty Free", "capabilities": ["chat", "tools"], "context": 64000}
+    ],
+    "default_model": "requesty-free",
+    "rate_limits": {"rpm": 20, "rpd": 200, "tpm": 30000, "tpd": 300000},
+    "free_tier": true
+  }
+}

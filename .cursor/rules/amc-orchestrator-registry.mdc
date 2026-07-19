@@ -1,0 +1,15 @@
+---
+description: AMC orchestrator skill and registry sync for metadata files
+globs: "{skills/**/*.json,amc-agents/contracts/**/*.json,amc-agents/contracts/**/*.ts,amc-agents/core/**/contract.json,amc-agents/specialists/**/contract.json,amc-agents/subagents/**/contract.json,ai-docs/skill-map/**/*.json}"
+alwaysApply: false
+---
+
+# Orchestrator Registry
+
+- Keep skill metadata coherent with orchestrator registration behavior across:
+  - `skills/skills.json` (Python LangChain runtime)
+  - `amc-agents/contracts/schemas.json` and per-agent `contract.json` (TypeScript in-repo platform)
+  - `ai-docs/skill-map/{assistant,conversion,medical}.json` (chat / skill-routing)
+- Preserve risk/safety and routing metadata consistency across skills.
+- Apply additive, backward-compatible updates to the registry.
+- Renaming or removing a skill/agent requires simultaneous updates in all three registries above **plus** `AGENTS.md`, `.github/agents/AMC.agent.md`, `.github/copilot-instructions.md`, and the Cursor contract at `.cursor/rules/000-amc-cursor-orchestrator-contract.mdc`.

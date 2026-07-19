@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//home/iblu/everything-claude-code/**)",
+      "Bash(ls /home/iblu/everything-claude-code/*.md /home/iblu/everything-claude-code/.AMCrules)",
+      "Bash(ls /home/iblu/everything-claude-code/agents/alien*.md)",
+      "Bash(ls -d /home/iblu/everything-claude-code/skills/alien-* /home/iblu/everything-claude-code/skills/ecc-alien-*)",
+      "Bash(ls -d /home/iblu/everything-claude-code/skills/*/)",
+      "Bash(xargs -I{} basename {})",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); [print\\(k\\) for k in d.keys\\(\\) if not k.startswith\\('_'\\)]\")",
+      "Bash(python3 -c ' *)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d, indent=2\\)\\)\")",
+      "Bash(awk 'NR>=1680 && NR<=1730' /home/iblu/ALIEN/src/server/controllers/procedures.ts)",
+      "Bash(awk 'NR>=1900 && NR<=1980' /home/iblu/ALIEN/src/server/controllers/procedures.ts)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d.get\\('scripts',{}\\), indent=2\\)\\)\")",
+      "Bash(node -e \" const fs = require\\('fs'\\); const content = fs.readFileSync\\('.next/server/app/[locale]/\\(marketing\\)/page_client-reference-manifest.js', 'utf8'\\); const match = content.match\\(/globalThis\\\\.__RSC_MANIFEST\\\\[.*?\\\\]=\\(\\\\{.*\\\\}\\)/s\\); const obj = JSON.parse\\(match[1]\\); const ssrMapping = obj.ssrModuleMapping || {}; const edgeMapping = obj.edgeSSRModuleMapping || {}; // Find which module IDs map to admin chunks const adminChunkKeys = []; for \\(const [id, mapping] of Object.entries\\(ssrMapping\\)\\) { const star = mapping['*']; if \\(star && star.chunks\\) { const adminChunks = star.chunks.filter\\(c => c.includes\\('admin'\\) || c.includes\\('Admin'\\)\\); if \\(adminChunks.length\\) adminChunkKeys.push\\({id, chunks: adminChunks}\\); } } console.log\\('SSR module mappings with admin chunks:'\\); adminChunkKeys.forEach\\(x => console.log\\(' id:', x.id, 'chunks:', x.chunks\\)\\); \")"
+    ],
+    "additionalDirectories": [
+      "/home/iblu/everything-claude-code/rules",
+      "/home/iblu/everything-claude-code/agents",
+      "/home/iblu/everything-claude-code/skills",
+      "/home/iblu/everything-claude-code",
+      "/home/iblu/ALIEN/.claude"
+    ]
+  }
+}

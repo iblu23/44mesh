@@ -1,0 +1,292 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "version": "1.0.0",
+    "updatedAt": "2026-04-07",
+    "DuplicationAudit": {
+        "detectionCriteria": {
+            "componentDuplication": [
+                "Two or more components serve the same UX purpose with overlapping props/states.",
+                "A feature/local component reproduces design-system primitive behavior.",
+                "Equivalent interaction states (hover/focus/disabled/loading/error) are reimplemented independently."
+            ],
+            "styleDuplication": [
+                "Hardcoded color or spacing values where semantic token exists.",
+                "Repeated CSS class clusters with >= 80% overlap across files.",
+                "Parallel animation definitions not sourced from tokenized motion values."
+            ],
+            "governanceDuplication": [
+                "Multiple validators checking same rule with diverging thresholds.",
+                "Same policy documented in multiple files without precedence declaration."
+            ]
+        },
+        "findings": [
+            {
+                "clusterId": "COMP-GLASS-001",
+                "duplicateArea": "Glass surface components",
+                "duplicates": [
+                    "src/components/FuturisticHeroPanel.tsx",
+                    "src/components/IntroGlassPanel.tsx",
+                    "src/design-system/components/core/GlassPanel/GlassPanel.tsx"
+                ],
+                "owner": "DesignSystemOwner",
+                "severity": "high",
+                "suggestedConsolidation": "Promote src/design-system/components/core/GlassPanel/GlassPanel.tsx to canonical implementation and migrate legacy components to adapters."
+            },
+            {
+                "clusterId": "COMP-MODAL-002",
+                "duplicateArea": "Dialog/modal implementations",
+                "duplicates": [
+                    "src/components/NewsModal.tsx",
+                    "src/components/CertificationsModal.tsx",
+                    "src/components/shared/Modal.tsx",
+                    "src/design-system/components/core/ModalDialog/ModalDialog.tsx"
+                ],
+                "owner": "DesignSystemOwner",
+                "severity": "high",
+                "suggestedConsolidation": "Use ModalDialog as shared primitive and convert domain modals to wrappers with slot content only."
+            },
+            {
+                "clusterId": "TOKEN-THEME-003",
+                "duplicateArea": "Theme definitions",
+                "duplicates": [
+                    "src/data/themePresets.ts",
+                    "src/design-system/tokens/themes/lightTheme.tokens.json",
+                    "src/design-system/tokens/themes/darkTheme.tokens.json",
+                    "src/design-system/tokens/themes/highContrastTheme.tokens.json"
+                ],
+                "owner": "TokenOwner",
+                "severity": "high",
+                "suggestedConsolidation": "Freeze themePresets.ts and migrate all new work to design-system token bundles with explicit compatibility aliases."
+            },
+            {
+                "clusterId": "GOV-VALIDATION-004",
+                "duplicateArea": "Validation/governance scripts",
+                "duplicates": [
+                    "scripts/tokens/validate-tokens.ts",
+                    "scripts/tokens/validate-primitives-catalog.ts",
+                    "polish/brand_consistency.py"
+                ],
+                "owner": "GovernanceOwner",
+                "severity": "medium",
+                "suggestedConsolidation": "Create a single design validation command that sequences validators with clear precedence and non-overlapping responsibilities."
+            },
+            {
+                "clusterId": "DOC-STRATEGY-005",
+                "duplicateArea": "Step strategy docs",
+                "duplicates": [
+                    "ai-docs/design-system-refactor/step-3-design-tokens-theming.md",
+                    "ai-docs/design-system-refactor/step-4-guardrail-rules.md",
+                    "ai-docs/design-system-refactor/step-5-component-system.md",
+                    "ai-docs/design-system-refactor/step-6-performance-ux-optimization.md"
+                ],
+                "owner": "DocumentationOwner",
+                "severity": "medium",
+                "suggestedConsolidation": "Keep machine-readable JSON as operational source and maintain one consolidated narrative spec with references to each JSON contract."
+            }
+        ]
+    },
+    "CentralPrimitivesPlan": {
+        "canonicalRoots": {
+            "tokens": "src/design-system/tokens",
+            "primitives": "src/design-system/primitives",
+            "coreComponents": "src/design-system/components/core",
+            "barrel": "src/design-system/index.ts"
+        },
+        "targetCentralizedPrimitives": [
+            {
+                "name": "GlassPanel",
+                "canonicalPath": "src/design-system/components/core/GlassPanel/GlassPanel.tsx",
+                "migrationSteps": [
+                    "Backport production layer model and animation contracts from legacy glass components.",
+                    "Expose compatibility adapter exports for legacy imports.",
+                    "Replace legacy imports in feature modules in batches.",
+                    "Remove legacy component files after zero-reference verification."
+                ]
+            },
+            {
+                "name": "ModalDialog",
+                "canonicalPath": "src/design-system/components/core/ModalDialog/ModalDialog.tsx",
+                "migrationSteps": [
+                    "Implement focus trap, aria-modal, and slot-based API.",
+                    "Refactor existing modal variants into wrappers with content slots.",
+                    "Deprecate old modal implementations with migration aliases."
+                ]
+            },
+            {
+                "name": "Form control family",
+                "canonicalPath": "src/design-system/components/core",
+                "migrationSteps": [
+                    "Finalize FormField, TextInput, SelectField, CheckboxField, RadioGroupField, SwitchField behavior.",
+                    "Migrate consultation and contact forms to shared controls.",
+                    "Block new feature-local input controls via lint and PR checklist."
+                ]
+            },
+            {
+                "name": "Theme bundles",
+                "canonicalPath": "src/design-system/tokens/themes",
+                "migrationSteps": [
+                    "Declare token bundle precedence over themePresets.ts for new features.",
+                    "Map any missing legacy keys through compatibility aliases.",
+                    "Phase out themePresets.ts once no runtime dependency remains."
+                ]
+            }
+        ],
+        "antiDuplicationRules": [
+            "All feature/page code imports design-system through '@/design-system' barrel only.",
+            "No new primitive-like component outside src/design-system without DesignSystemOwner approval.",
+            "No raw hex values in feature/page layers where semantic tokens exist.",
+            "Every new component must map to existing primitive or justify new primitive creation."
+        ]
+    },
+    "GovernanceModel": {
+        "roles": [
+            {
+                "role": "DesignSystemOwner",
+                "responsibilities": [
+                    "Own primitive/component APIs and variant contracts.",
+                    "Approve or reject new primitive creation.",
+                    "Drive deprecation and migration of duplicate components."
+                ]
+            },
+            {
+                "role": "TokenOwner",
+                "responsibilities": [
+                    "Own semantic token taxonomy and theme bundle consistency.",
+                    "Maintain token compatibility aliases during migration.",
+                    "Approve token additions and breaking changes."
+                ]
+            },
+            {
+                "role": "GovernanceOwner",
+                "responsibilities": [
+                    "Maintain validation pipelines and CI policy ordering.",
+                    "Resolve overlapping checks between validators.",
+                    "Publish drift reports and remediation recommendations."
+                ]
+            },
+            {
+                "role": "FeatureOwner",
+                "responsibilities": [
+                    "Consume centralized primitives and avoid local forks.",
+                    "Execute migration tasks in owned domains.",
+                    "Report gaps requiring primitive enhancements."
+                ]
+            },
+            {
+                "role": "ReviewerAgent",
+                "responsibilities": [
+                    "Enforce no-duplication rules during review.",
+                    "Block PRs introducing unmanaged duplicates.",
+                    "Confirm accessibility/performance guardrail parity after migration."
+                ]
+            }
+        ],
+        "decisionProcess": {
+            "newPrimitiveRequest": [
+                "FeatureOwner proposes primitive request with reuse analysis.",
+                "DesignSystemOwner reviews overlap against existing catalog.",
+                "TokenOwner validates token impact if new visual semantics required.",
+                "ReviewerAgent enforces checklist before merge."
+            ],
+            "deprecationProcess": [
+                "Mark duplicate as deprecated with owner and target replacement.",
+                "Provide adapter or codemod path.",
+                "Track migration progress weekly.",
+                "Remove deprecated artifact once references reach zero."
+            ],
+            "changeManagement": [
+                "All breaking design-system changes require migration notes.",
+                "Use feature flags or canary rollout for high-risk UI surfaces.",
+                "Update step JSON contracts when ownership or policy changes."
+            ]
+        },
+        "operationalCadence": {
+            "weekly": ["Duplication delta review", "Open migration blockers", "Drift incidents"],
+            "biweekly": [
+                "Design-system adoption % by feature",
+                "Validator overlap and false positives"
+            ],
+            "monthly": ["Policy refresh", "Deprecated artifact removal review"]
+        }
+    },
+    "AdoptionTimeline": {
+        "milestones": [
+            {
+                "id": "M1",
+                "name": "Baseline freeze and authority declaration",
+                "duration": "Week 1-2",
+                "owner": "TokenOwner",
+                "deliverables": [
+                    "Declare canonical token and primitive roots.",
+                    "Freeze net-new duplicates in legacy paths.",
+                    "Publish migration tracker for duplicate clusters."
+                ],
+                "exitCriteria": [
+                    "No new duplicate components created.",
+                    "All duplicate clusters have assigned owners and status."
+                ]
+            },
+            {
+                "id": "M2",
+                "name": "High-risk component consolidation",
+                "duration": "Week 3-5",
+                "owner": "DesignSystemOwner",
+                "deliverables": [
+                    "Consolidate GlassPanel variants into canonical core path.",
+                    "Introduce adapter exports for legacy component paths.",
+                    "Start modal family unification around ModalDialog."
+                ],
+                "exitCriteria": [
+                    "Canonical GlassPanel used by new work.",
+                    "Legacy paths marked deprecated with replacement guidance."
+                ]
+            },
+            {
+                "id": "M3",
+                "name": "Form primitive migration",
+                "duration": "Week 6-8",
+                "owner": "FeatureOwner",
+                "deliverables": [
+                    "Migrate consultation/contact forms to centralized controls.",
+                    "Remove feature-local forks of input controls.",
+                    "Ensure accessibility parity and i18n/RTL correctness."
+                ],
+                "exitCriteria": [
+                    "At least 60% of targeted forms use centralized primitives.",
+                    "No new form control forks in feature code."
+                ]
+            },
+            {
+                "id": "M4",
+                "name": "Validation and governance harmonization",
+                "duration": "Week 9-10",
+                "owner": "GovernanceOwner",
+                "deliverables": [
+                    "Create unified design validation command chain.",
+                    "Clarify precedence between token/primitives validators and brand audit.",
+                    "Enable duplication KPIs in regular reporting."
+                ],
+                "exitCriteria": [
+                    "Single documented CI gate order.",
+                    "Zero unresolved validator responsibility overlap."
+                ]
+            },
+            {
+                "id": "M5",
+                "name": "Cleanup and full adoption",
+                "duration": "Week 11-14",
+                "owner": "DesignSystemOwner",
+                "deliverables": [
+                    "Remove deprecated duplicates with zero references.",
+                    "Consolidate strategy docs around machine-readable contracts.",
+                    "Publish adoption completion report."
+                ],
+                "exitCriteria": [
+                    "No active duplicate clusters with high severity.",
+                    "Design-system adoption >= 90% on targeted feature surfaces."
+                ]
+            }
+        ],
+        "dependencyOrder": ["M1", "M2", "M3", "M4", "M5"]
+    }
+}

@@ -1,0 +1,20 @@
+{
+  "system_name": "alien-memory",
+  "processing_purpose": "Context-aware retrieval and regression prevention",
+  "data_categories": ["task summaries", "operational decisions", "validation outcomes"],
+  "pii_present": false,
+  "legal_basis": "legitimate_interest",
+  "retention_period_days": 180,
+  "data_subject_rights_supported": ["access", "delete", "rectify"],
+  "access_controls": ["rbac", "approval_required_for_restricted"],
+  "encryption_controls": ["aes-256-gcm-at-rest", "tls-terminating-upstream"],
+  "risk_summary": "Restricted records require approval and are redacted in previews.",
+  "mitigation_actions": [
+    "automatic pii detection and masking",
+    "append-only audit logging",
+    "least-privilege role checks",
+    "periodic key rotation"
+  ],
+  "owner": "SecurityAgent",
+  "reviewed_at": "2026-04-07T16:00:00.000Z"
+}

@@ -1,0 +1,76 @@
+{
+  "id": "agent.planner.v1",
+  "name": "PlannerAgent",
+  "version": "1.0.0",
+  "responsibility": "Builds deterministic execution plans and system bindings.",
+  "dependencies": [
+    "system-02-dynamic-skill-registry",
+    "system-03-sub-agent-orchestration-engine",
+    "system-04-structured-operation-logging",
+    "system-06-standardized-prompt-templating",
+    "system-07-persistent-memory-context"
+  ],
+  "inputSchemaRef": "../../contracts/schemas.json#/definitions/InputContext",
+  "outputSchemaRef": "../../contracts/schemas.json#/definitions/ExecutionContract",
+  "executionContract": {
+    "preconditions": [
+      "context.intent is present",
+      "systems.allowedSystems is non-empty"
+    ],
+    "postconditions": [
+      "deterministic result emitted",
+      "consumed systems declared"
+    ],
+    "timeoutMs": 90000,
+    "retryPolicy": {
+      "maxRetries": 2,
+      "backoffMs": [
+        1000,
+        3000
+      ],
+      "retryOn": [
+        "timeout",
+        "transient_dependency_error"
+      ]
+    },
+    "parallelizable": true,
+    "idempotent": true,
+    "synchronization": {
+      "mustRunAfter": [],
+      "mustRunBefore": [
+        "agent.reviewer.v1"
+      ],
+      "exclusiveWith": []
+    },
+    "logging": {
+      "level": "info",
+      "includeCorrelationId": true,
+      "includeSystemBindings": true
+    },
+    "failureModes": [
+      {
+        "code": "PLANNERAGENT_TIMEOUT",
+        "severity": "medium",
+        "description": "Execution timed out."
+      },
+      {
+        "code": "PLANNERAGENT_PRECONDITION",
+        "severity": "high",
+        "description": "Precondition failed."
+      },
+      {
+        "code": "PLANNERAGENT_CONTRACT",
+        "severity": "high",
+        "description": "Contract violation detected."
+      }
+    ]
+  },
+  "parallel": {
+    "safe": true,
+    "maxConcurrency": 4,
+    "requiresOrderingKey": false,
+    "guardedResources": [
+      "none"
+    ]
+  }
+}

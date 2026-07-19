@@ -1,0 +1,86 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://alien.local/schemas/procedure-phase12-integration-readiness.json",
+    "title": "Procedure Phase 12 integration readiness (request/response envelope)",
+    "type": "object",
+    "required": ["request", "response"],
+    "properties": {
+        "request": {
+            "type": "object",
+            "required": ["currentTopicFingerprint", "validation"],
+            "properties": {
+                "correlationId": { "type": "string", "format": "uuid" },
+                "seoOverrideJustification": { "type": ["string", "null"] },
+                "lastOrchestrationTopicFingerprint": { "type": ["string", "null"] },
+                "currentTopicFingerprint": { "type": "string", "minLength": 1 },
+                "validation": {
+                    "type": "object",
+                    "required": ["name"],
+                    "properties": {
+                        "name": { "type": "string", "minLength": 1 },
+                        "slug": { "type": ["string", "null"] },
+                        "seoTitle": { "type": ["string", "null"] },
+                        "seoDescription": { "type": ["string", "null"] },
+                        "seoKeywords": { "type": ["string", "null"] },
+                        "targetStatus": {
+                            "type": "string",
+                            "enum": [
+                                "draft",
+                                "in_review",
+                                "approved",
+                                "scheduled",
+                                "published",
+                                "archived"
+                            ]
+                        },
+                        "treatment": { "type": "object" }
+                    },
+                    "additionalProperties": true
+                }
+            },
+            "additionalProperties": false
+        },
+        "response": {
+            "type": "object",
+            "required": [
+                "correlationId",
+                "generatedAt",
+                "modules",
+                "endToEndReady",
+                "publishingBlockedReasons",
+                "readinessFingerprint"
+            ],
+            "properties": {
+                "correlationId": { "type": "string" },
+                "generatedAt": { "type": "string" },
+                "endToEndReady": { "type": "boolean" },
+                "readinessFingerprint": { "type": "string" },
+                "publishingBlockedReasons": {
+                    "type": "array",
+                    "items": { "type": "string" }
+                },
+                "modules": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "required": ["module", "status"],
+                        "properties": {
+                            "module": {
+                                "type": "string",
+                                "enum": ["editor", "ai", "validator", "publishing"]
+                            },
+                            "status": {
+                                "type": "string",
+                                "enum": ["ok", "warning", "blocked", "skipped"]
+                            },
+                            "detail": { "type": "string" }
+                        }
+                    }
+                },
+                "seoReport": { "type": "object" }
+            },
+            "additionalProperties": true
+        }
+    },
+    "additionalProperties": false
+}

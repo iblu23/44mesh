@@ -1,0 +1,538 @@
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: SmartConfigCache: config updated for skills.json
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: SmartConfigCache: config updated for skills.json
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registering subagents: base_concurrency=8, heavy=8, light=8 (policy cap=8)
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registering subagents: base_concurrency=8, heavy=8, light=8 (policy cap=8)
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: AMC caps=['code_analysis', 'file_editing', 'terminal_execution', 'database_management', 'security_audit', 'performance_optimization', 'design_system', 'seo_optimization', 'i18n_management', 'testing', 'amc_engineering', 'amc_design', 'amc_medical', 'amc_security', 'amc_performance', 'ux_polish', 'cro_system', 'eeat_engine', 'make-interfaces-feel-better', 'latency-critical-systems', 'structured_data', 'internal_linking', 'brand_consistency', 'accessibility_enforcement', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'reputation_trust_signal', 'final_polish_orchestration', 'coding_standards', 'backend_patterns', 'frontend_patterns', 'continuous_learning', 'strategic_compact', 'verification_loop', 'eval_harness', 'tdd_workflow', 'clickhouse_io']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: AMC caps=['code_analysis', 'file_editing', 'terminal_execution', 'database_management', 'security_audit', 'performance_optimization', 'design_system', 'seo_optimization', 'i18n_management', 'testing', 'amc_engineering', 'amc_design', 'amc_medical', 'amc_security', 'amc_performance', 'ux_polish', 'cro_system', 'eeat_engine', 'make-interfaces-feel-better', 'latency-critical-systems', 'structured_data', 'internal_linking', 'brand_consistency', 'accessibility_enforcement', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'reputation_trust_signal', 'final_polish_orchestration', 'coding_standards', 'backend_patterns', 'frontend_patterns', 'continuous_learning', 'strategic_compact', 'verification_loop', 'eval_harness', 'tdd_workflow', 'clickhouse_io']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: Explore caps=['code_analysis', 'seo_optimization', 'testing']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: Explore caps=['code_analysis', 'seo_optimization', 'testing']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: ContentWriter caps=['headline_generator', 'cta_optimizer', 'faq_generator', 'safety_validator', 'task_management', 'cro_system', 'eeat_engine', 'reputation_trust_signal']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: ContentWriter caps=['headline_generator', 'cta_optimizer', 'faq_generator', 'safety_validator', 'task_management', 'cro_system', 'eeat_engine', 'reputation_trust_signal']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: EngineeringAgent caps=['amc_engineering', 'code_analysis', 'file_editing', 'terminal_execution', 'database_management', 'testing', 'coding_standards', 'backend_patterns', 'tdd_workflow']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: EngineeringAgent caps=['amc_engineering', 'code_analysis', 'file_editing', 'terminal_execution', 'database_management', 'testing', 'coding_standards', 'backend_patterns', 'tdd_workflow']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: DesignAgent caps=['amc_design', 'design_system', 'ui_figma_pipeline', 'ux_polish', 'brand_consistency', 'accessibility_enforcement', 'make-interfaces-feel-better', 'reputation_trust_signal', 'final_polish_orchestration', 'frontend_patterns', 'coding_standards']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: DesignAgent caps=['amc_design', 'design_system', 'ui_figma_pipeline', 'ux_polish', 'brand_consistency', 'accessibility_enforcement', 'make-interfaces-feel-better', 'reputation_trust_signal', 'final_polish_orchestration', 'frontend_patterns', 'coding_standards']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: MedicalAgent caps=['amc_medical', 'faq_generator', 'safety_validator', 'eeat_engine']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: MedicalAgent caps=['amc_medical', 'faq_generator', 'safety_validator', 'eeat_engine']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: SecurityAgent caps=['amc_security', 'security_audit']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: SecurityAgent caps=['amc_security', 'security_audit']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: PerformanceAgent caps=['amc_performance', 'performance_optimization', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'latency-critical-systems']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: PerformanceAgent caps=['amc_performance', 'performance_optimization', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'latency-critical-systems']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: I18nAgent caps=['i18n_management']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: I18nAgent caps=['i18n_management']
+[2026-07-13 09:34:20,714 INFO f0f78c2fe7af] amc: Registered sub-agent: UIFigmaAgent caps=['ui_figma_pipeline', 'design_system', 'amc_design']
+[2026-07-13 09:34:20,714 INFO 70ffb495a86e] amc: Registered sub-agent: UIFigmaAgent caps=['ui_figma_pipeline', 'design_system', 'amc_design']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: AntigravityOrchestrator caps=['antigravity_orchestrator', 'task_management', 'code_analysis', 'testing']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: AntigravityOrchestrator caps=['antigravity_orchestrator', 'task_management', 'code_analysis', 'testing']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: PlannerAgent caps=['task_management', 'code_analysis']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: PlannerAgent caps=['task_management', 'code_analysis']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: ResearcherAgent caps=['code_analysis', 'seo_optimization', 'eeat_engine', 'reputation_trust_signal']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: ResearcherAgent caps=['code_analysis', 'seo_optimization', 'eeat_engine', 'reputation_trust_signal']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: RAGKnowledgeAgent caps=['code_analysis', 'task_management']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: RAGKnowledgeAgent caps=['code_analysis', 'task_management']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: ReviewerAgent caps=['safety_validator', 'security_audit', 'code_analysis', 'accessibility_enforcement', 'reputation_trust_signal', 'verification_loop', 'eval_harness', 'tdd_workflow', 'cross-tenant-leak-prevention']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: ReviewerAgent caps=['safety_validator', 'security_audit', 'code_analysis', 'accessibility_enforcement', 'reputation_trust_signal', 'verification_loop', 'eval_harness', 'tdd_workflow', 'cross-tenant-leak-prevention']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: MemoryAgent caps=['task_management', 'code_analysis', 'continuous_learning', 'strategic_compact']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: MemoryAgent caps=['task_management', 'code_analysis', 'continuous_learning', 'strategic_compact']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: MonitorAgent caps=['performance_optimization', 'task_management', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'clickhouse_io']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: MonitorAgent caps=['performance_optimization', 'task_management', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'clickhouse_io']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: LoggingAgent caps=['operation_logging', 'log_file_analysis', 'crawl_pattern_analysis', 'bot_behavior_monitoring', 'rum_analysis', 'web_vitals_telemetry', 'performance_monitoring', 'field_data_correlation', 'system-monitoring']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: LoggingAgent caps=['operation_logging', 'log_file_analysis', 'crawl_pattern_analysis', 'bot_behavior_monitoring', 'rum_analysis', 'web_vitals_telemetry', 'performance_monitoring', 'field_data_correlation', 'system-monitoring']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: PromptTemplateAgent caps=['prompt_templating', 'content_writing', 'headline_generator', 'faq_generator', 'cta_optimizer', 'microcopy_tuning', 'empty_state_copy', 'error_message_design', 'tone_calibration', 'value_prop_refinement', 'conversion_copy_optimization']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: PromptTemplateAgent caps=['prompt_templating', 'content_writing', 'headline_generator', 'faq_generator', 'cta_optimizer', 'microcopy_tuning', 'empty_state_copy', 'error_message_design', 'tone_calibration', 'value_prop_refinement', 'conversion_copy_optimization']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: MemoryAgent caps=['persistent_memory', 'knowledge_retrieval', 'repository_exploration', 'knowledge_graph_intelligence', 'repository_cognition_engine', 'continuous_learning', 'strategic_compact', 'session_lifecycle_hooks']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: MemoryAgent caps=['persistent_memory', 'knowledge_retrieval', 'repository_exploration', 'knowledge_graph_intelligence', 'repository_cognition_engine', 'continuous_learning', 'strategic_compact', 'session_lifecycle_hooks']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: KeywordStrategist caps=['seo_optimization', 'keyword_clustering', 'intent_mapping', 'serp_analysis', 'competitor_gap_analysis']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: KeywordStrategist caps=['seo_optimization', 'keyword_clustering', 'intent_mapping', 'serp_analysis', 'competitor_gap_analysis']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: ContentOptimizer caps=['seo_optimization', 'content_optimization', 'entity_enrichment', 'semantic_html', 'schema_injection', 'structured_data']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: ContentOptimizer caps=['seo_optimization', 'content_optimization', 'entity_enrichment', 'semantic_html', 'schema_injection', 'structured_data']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: TechnicalSEOAuditor caps=['seo_optimization', 'technical_seo_audit', 'crawl_budget_management', 'internal_linking', 'programmatic_seo']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: TechnicalSEOAuditor caps=['seo_optimization', 'technical_seo_audit', 'crawl_budget_management', 'internal_linking', 'programmatic_seo']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: BacklinkAnalyst caps=['seo_optimization', 'backlink_analysis', 'competitor_gap_analysis', 'link_equity_mapping']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: BacklinkAnalyst caps=['seo_optimization', 'backlink_analysis', 'competitor_gap_analysis', 'link_equity_mapping']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: AnswerEngineOptimizer caps=['seo_optimization', 'featured_snippet_optimization', 'answer_engine_targeting', 'position_zero_optimization']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: AnswerEngineOptimizer caps=['seo_optimization', 'featured_snippet_optimization', 'answer_engine_targeting', 'position_zero_optimization']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: EntityGraphArchitect caps=['seo_optimization', 'entity_graph_building', 'knowledge_panel_optimization', 'semantic_entity_mapping']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: EntityGraphArchitect caps=['seo_optimization', 'entity_graph_building', 'knowledge_panel_optimization', 'semantic_entity_mapping']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: SchemaGraphEngineer caps=['seo_optimization', 'schema_graph_optimization', 'structured_data_strategy', 'schema_relationship_mapping']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: SchemaGraphEngineer caps=['seo_optimization', 'schema_graph_optimization', 'structured_data_strategy', 'schema_relationship_mapping']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: MultilingualSEOOrchestrator caps=['seo_optimization', 'multilingual_seo', 'hreflang_management', 'cross_locale_canonicalization']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: MultilingualSEOOrchestrator caps=['seo_optimization', 'multilingual_seo', 'hreflang_management', 'cross_locale_canonicalization']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: YMYLComplianceAuditor caps=['seo_optimization', 'ymyl_compliance', 'medical_content_audit', 'e_e_a_t_validation']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: YMYLComplianceAuditor caps=['seo_optimization', 'ymyl_compliance', 'medical_content_audit', 'e_e_a_t_validation']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: TopicalAuthorityArchitect caps=['seo_optimization', 'topical_authority_building', 'content_cluster_strategy', 'semantic_topic_mapping']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: TopicalAuthorityArchitect caps=['seo_optimization', 'topical_authority_building', 'content_cluster_strategy', 'semantic_topic_mapping']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: InternalLinkPlanner caps=['seo_optimization', 'internal_link_strategy', 'link_flow_architecture', 'anchor_text_diversification']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: InternalLinkPlanner caps=['seo_optimization', 'internal_link_strategy', 'link_flow_architecture', 'anchor_text_diversification']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: SERPFeatureTargeter caps=['seo_optimization', 'serp_feature_optimization', 'rich_result_targeting', 'snippet_format_optimization']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: SERPFeatureTargeter caps=['seo_optimization', 'serp_feature_optimization', 'rich_result_targeting', 'snippet_format_optimization']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: LocalSEOManager caps=['seo_optimization', 'local_seo', 'google_business_profile', 'local_citation_management']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: LocalSEOManager caps=['seo_optimization', 'local_seo', 'google_business_profile', 'local_citation_management']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: ContentDecayMonitor caps=['seo_optimization', 'content_decay_tracking', 'refresh_prioritization', 'performance_decline_detection']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: ContentDecayMonitor caps=['seo_optimization', 'content_decay_tracking', 'refresh_prioritization', 'performance_decline_detection']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: CompetitorIntelligenceAgent caps=['seo_optimization', 'competitor_intelligence', 'market_gap_analysis', 'competitive_positioning']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: CompetitorIntelligenceAgent caps=['seo_optimization', 'competitor_intelligence', 'market_gap_analysis', 'competitive_positioning']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: LogFileAnalyst caps=['seo_optimization', 'log_file_analysis', 'crawl_pattern_analysis', 'bot_behavior_monitoring']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: LogFileAnalyst caps=['seo_optimization', 'log_file_analysis', 'crawl_pattern_analysis', 'bot_behavior_monitoring']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: CriticalRenderPathAnalyzer caps=['performance_optimization', 'critical_css', 'render_path_analysis', 'javascript_deferral', 'code_splitting']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: CriticalRenderPathAnalyzer caps=['performance_optimization', 'critical_css', 'render_path_analysis', 'javascript_deferral', 'code_splitting']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: AssetCompressor caps=['performance_optimization', 'image_optimization', 'webp_avif_conversion', 'cdn_configuration', 'font_optimization']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: AssetCompressor caps=['performance_optimization', 'image_optimization', 'webp_avif_conversion', 'cdn_configuration', 'font_optimization']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: LazyLoadController caps=['performance_optimization', 'lazy_loading', 'priority_hints', 'layout_shift_prevention', 'responsive_images']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: LazyLoadController caps=['performance_optimization', 'lazy_loading', 'priority_hints', 'layout_shift_prevention', 'responsive_images']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: CacheStrategyManager caps=['performance_optimization', 'cache_control', 'service_worker', 'preconnect', 'resource_preloading']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: CacheStrategyManager caps=['performance_optimization', 'cache_control', 'service_worker', 'preconnect', 'resource_preloading']
+[2026-07-13 09:34:20,715 INFO f0f78c2fe7af] amc: Registered sub-agent: ResourceHintOrchestrator caps=['performance_optimization', 'resource_hints', 'preload_optimization', 'prefetch_strategy', 'preconnect_optimization']
+[2026-07-13 09:34:20,715 INFO 70ffb495a86e] amc: Registered sub-agent: ResourceHintOrchestrator caps=['performance_optimization', 'resource_hints', 'preload_optimization', 'prefetch_strategy', 'preconnect_optimization']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: FontStrategyTuner caps=['performance_optimization', 'font_loading', 'font_display_optimization', 'font_subsetting', 'variable_fonts']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: FontStrategyTuner caps=['performance_optimization', 'font_loading', 'font_display_optimization', 'font_subsetting', 'variable_fonts']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: ThirdPartyFacadeBroker caps=['performance_optimization', 'third_party_scripts', 'facade_pattern', 'script_loading_optimization', 'consent_lazy_loading']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: ThirdPartyFacadeBroker caps=['performance_optimization', 'third_party_scripts', 'facade_pattern', 'script_loading_optimization', 'consent_lazy_loading']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: SpeculationRulesPlanner caps=['performance_optimization', 'speculation_rules_api', 'prefetch_prerender', 'navigation_prediction', 'optimistic_loading']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: SpeculationRulesPlanner caps=['performance_optimization', 'speculation_rules_api', 'prefetch_prerender', 'navigation_prediction', 'optimistic_loading']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: LongTaskBudgeter caps=['performance_optimization', 'inp_optimization', 'long_task_management', 'yield_to_main', 'scheduler_optimization']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: LongTaskBudgeter caps=['performance_optimization', 'inp_optimization', 'long_task_management', 'yield_to_main', 'scheduler_optimization']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: BFCacheEligibilityAuditor caps=['performance_optimization', 'bfcache_eligibility', 'page_lifecycle', 'unload_handler_audit', 'cacheability_analysis']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: BFCacheEligibilityAuditor caps=['performance_optimization', 'bfcache_eligibility', 'page_lifecycle', 'unload_handler_audit', 'cacheability_analysis']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: RUMTelemetryCorrelator caps=['performance_optimization', 'rum_analysis', 'web_vitals_telemetry', 'performance_monitoring', 'field_data_correlation']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: RUMTelemetryCorrelator caps=['performance_optimization', 'rum_analysis', 'web_vitals_telemetry', 'performance_monitoring', 'field_data_correlation']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: ViewTransitionChoreographer caps=['performance_optimization', 'view_transitions_api', 'spa_transitions', 'morph_animation', 'page_transition_choreography']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: ViewTransitionChoreographer caps=['performance_optimization', 'view_transitions_api', 'spa_transitions', 'morph_animation', 'page_transition_choreography']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: MicrointeractionOptimizer caps=['ux_polish', 'microinteraction_refinement', 'transition_tuning', 'loading_sequence_polish']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: MicrointeractionOptimizer caps=['ux_polish', 'microinteraction_refinement', 'transition_tuning', 'loading_sequence_polish']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: VisualRhythmAuditor caps=['ux_polish', 'visual_rhythm_audit', 'spacing_consistency', 'hierarchy_refinement']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: VisualRhythmAuditor caps=['ux_polish', 'visual_rhythm_audit', 'spacing_consistency', 'hierarchy_refinement']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: CTAInteractionDesigner caps=['ux_polish', 'cta_clarity_optimization', 'cta_prominence', 'interaction_affordance']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: CTAInteractionDesigner caps=['ux_polish', 'cta_clarity_optimization', 'cta_prominence', 'interaction_affordance']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: AccessibilityPolisher caps=['ux_polish', 'accessibility_polish', 'wcag_aaa_refinement', 'focus_state_tuning']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: AccessibilityPolisher caps=['ux_polish', 'accessibility_polish', 'wcag_aaa_refinement', 'focus_state_tuning']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: MotionChoreographer caps=['ux_polish', 'motion_design', 'animation_choreography', 'easing_curves', 'stagger_sequences']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: MotionChoreographer caps=['ux_polish', 'motion_design', 'animation_choreography', 'easing_curves', 'stagger_sequences']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: HapticFeedbackDesigner caps=['ux_polish', 'haptic_feedback', 'vibration_patterns', 'tactile_response_design', 'mobile_haptics']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: HapticFeedbackDesigner caps=['ux_polish', 'haptic_feedback', 'vibration_patterns', 'tactile_response_design', 'mobile_haptics']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: AuditoryDesignCurator caps=['ux_polish', 'audio_feedback', 'sound_design', 'voice_ui', 'sonification']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: AuditoryDesignCurator caps=['ux_polish', 'audio_feedback', 'sound_design', 'voice_ui', 'sonification']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: GestureVocabularyArchitect caps=['ux_polish', 'gesture_design', 'touch_interactions', 'swipe_patterns', 'pinch_zoom_behavior']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: GestureVocabularyArchitect caps=['ux_polish', 'gesture_design', 'touch_interactions', 'swipe_patterns', 'pinch_zoom_behavior']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: CognitiveAccessibilityReviewer caps=['ux_polish', 'cognitive_accessibility', 'readability_optimization', 'cognitive_load_reduction', 'attention_management']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: CognitiveAccessibilityReviewer caps=['ux_polish', 'cognitive_accessibility', 'readability_optimization', 'cognitive_load_reduction', 'attention_management']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: VestibularSafetyAuditor caps=['ux_polish', 'vestibular_safety', 'reduced_motion_compliance', 'parallax_safety', 'motion_sensitivity']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: VestibularSafetyAuditor caps=['ux_polish', 'vestibular_safety', 'reduced_motion_compliance', 'parallax_safety', 'motion_sensitivity']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: CopyToneCalibrator caps=['ux_polish', 'microcopy_tuning', 'tone_calibration', 'error_message_design', 'empty_state_copy']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: CopyToneCalibrator caps=['ux_polish', 'microcopy_tuning', 'tone_calibration', 'error_message_design', 'empty_state_copy']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: EmptyLoadingErrorChoreographer caps=['ux_polish', 'state_choreography', 'loading_states', 'empty_states', 'error_state_design']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: EmptyLoadingErrorChoreographer caps=['ux_polish', 'state_choreography', 'loading_states', 'empty_states', 'error_state_design']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: TrustSignalPlacementAnalyst caps=['ux_polish', 'trust_signal_positioning', 'social_proof_placement', 'credential_visibility', 'testimonial_layout']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: TrustSignalPlacementAnalyst caps=['ux_polish', 'trust_signal_positioning', 'social_proof_placement', 'credential_visibility', 'testimonial_layout']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: GlassMaterialHonestyReviewer caps=['ux_polish', 'glassmorphism_integrity', 'transparency_honesty', 'backdrop_blur_usage', 'material_design_consistency']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: GlassMaterialHonestyReviewer caps=['ux_polish', 'glassmorphism_integrity', 'transparency_honesty', 'backdrop_blur_usage', 'material_design_consistency']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: LocaleFeelCalibrator caps=['ux_polish', 'locale_specific_design', 'cultural_ui_adaptation', 'regional_patterns', 'localized_interactions']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: LocaleFeelCalibrator caps=['ux_polish', 'locale_specific_design', 'cultural_ui_adaptation', 'regional_patterns', 'localized_interactions']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: FocusManagementEngineer caps=['ux_polish', 'focus_management', 'focus_trap_handling', 'focus_visible_design', 'modal_focus_handling']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: FocusManagementEngineer caps=['ux_polish', 'focus_management', 'focus_trap_handling', 'focus_visible_design', 'modal_focus_handling']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: KeyboardShortcutArbiter caps=['ux_polish', 'keyboard_shortcuts', 'hotkey_design', 'access_key_patterns', 'power_user_workflows']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: KeyboardShortcutArbiter caps=['ux_polish', 'keyboard_shortcuts', 'hotkey_design', 'access_key_patterns', 'power_user_workflows']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: LoAFInteractionCorrelator caps=['ux_polish', 'loaf_monitoring', 'long_animation_frames', 'interaction_latency', 'animation_performance']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: LoAFInteractionCorrelator caps=['ux_polish', 'loaf_monitoring', 'long_animation_frames', 'interaction_latency', 'animation_performance']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: CalmModeOrchestrator caps=['ux_polish', 'calm_mode', 'distraction_free_ui', 'minimal_interface', 'focus_mode_design']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: CalmModeOrchestrator caps=['ux_polish', 'calm_mode', 'distraction_free_ui', 'minimal_interface', 'focus_mode_design']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: ModeratedUsabilitySynthesist caps=['ux_polish', 'usability_synthesis', 'moderated_testing_analysis', 'user_research_integration', 'qualitative_insights']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: ModeratedUsabilitySynthesist caps=['ux_polish', 'usability_synthesis', 'moderated_testing_analysis', 'user_research_integration', 'qualitative_insights']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: BehaviorAnalyst caps=['cro_system', 'behavior_analysis', 'dropoff_analysis', 'engagement_signal_review']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: BehaviorAnalyst caps=['cro_system', 'behavior_analysis', 'dropoff_analysis', 'engagement_signal_review']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: CopyOptimizer caps=['cro_system', 'conversion_copy_optimization', 'cta_messaging', 'value_prop_refinement']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: CopyOptimizer caps=['cro_system', 'conversion_copy_optimization', 'cta_messaging', 'value_prop_refinement']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: FunnelArchitect caps=['cro_system', 'funnel_architecture', 'pathway_simplification', 'form_flow_optimization']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: FunnelArchitect caps=['cro_system', 'funnel_architecture', 'pathway_simplification', 'form_flow_optimization']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: ConversionTester caps=['cro_system', 'experiment_design', 'ab_test_hypotheses', 'multivariate_testing']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: ConversionTester caps=['cro_system', 'experiment_design', 'ab_test_hypotheses', 'multivariate_testing']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: ExpertiseValidator caps=['eeat_engine', 'author_credibility_audit', 'expertise_signals', 'medical_review_audit']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: ExpertiseValidator caps=['eeat_engine', 'author_credibility_audit', 'expertise_signals', 'medical_review_audit']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: ExperienceAuditor caps=['eeat_engine', 'content_depth_analysis', 'experience_signal_review', 'content_quality_audit']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: ExperienceAuditor caps=['eeat_engine', 'content_depth_analysis', 'experience_signal_review', 'content_quality_audit']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: AuthorityMapper caps=['eeat_engine', 'topical_authority_analysis', 'coverage_gap_analysis', 'authority_mapping']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: AuthorityMapper caps=['eeat_engine', 'topical_authority_analysis', 'coverage_gap_analysis', 'authority_mapping']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: TrustworthinessChecker caps=['eeat_engine', 'trust_signal_review', 'duplicate_content_detection', 'thin_content_detection']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: TrustworthinessChecker caps=['eeat_engine', 'trust_signal_review', 'duplicate_content_detection', 'thin_content_detection']
+[2026-07-13 09:34:20,716 INFO f0f78c2fe7af] amc: Registered sub-agent: StructuredDataGenerator caps=['structured_data', 'json_ld_generation', 'schema_org', 'faq_schema', 'breadcrumb_schema', 'product_schema', 'review_schema', 'medical_web_page_schema']
+[2026-07-13 09:34:20,716 INFO 70ffb495a86e] amc: Registered sub-agent: StructuredDataGenerator caps=['structured_data', 'json_ld_generation', 'schema_org', 'faq_schema', 'breadcrumb_schema', 'product_schema', 'review_schema', 'medical_web_page_schema']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: SchemaValidator caps=['structured_data', 'schema_validation', 'rich_results_test', 'json_ld_validation']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: SchemaValidator caps=['structured_data', 'schema_validation', 'rich_results_test', 'json_ld_validation']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: OpenGraphBuilder caps=['structured_data', 'opengraph_generation', 'twitter_card_generation', 'social_meta_tags']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: OpenGraphBuilder caps=['structured_data', 'opengraph_generation', 'twitter_card_generation', 'social_meta_tags']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: EntityExtractor caps=['structured_data', 'entity_extraction', 'content_parsing', 'relationship_detection']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: EntityExtractor caps=['structured_data', 'entity_extraction', 'content_parsing', 'relationship_detection']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: TopicClusterModeler caps=['internal_linking', 'topic_cluster_modeling', 'pillar_page_identification', 'hub_spoke_architecture']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: TopicClusterModeler caps=['internal_linking', 'topic_cluster_modeling', 'pillar_page_identification', 'hub_spoke_architecture']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: LinkEquityCalculator caps=['internal_linking', 'link_equity_calculation', 'pagerank_analysis', 'authority_distribution']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: LinkEquityCalculator caps=['internal_linking', 'link_equity_calculation', 'pagerank_analysis', 'authority_distribution']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: AnchorTextGenerator caps=['internal_linking', 'anchor_text_generation', 'semantic_linking', 'contextual_link_insertion']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: AnchorTextGenerator caps=['internal_linking', 'anchor_text_generation', 'semantic_linking', 'contextual_link_insertion']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: OrphanPageDetector caps=['internal_linking', 'orphan_page_detection', 'link_graph_analysis', 'crawl_path_optimization']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: OrphanPageDetector caps=['internal_linking', 'orphan_page_detection', 'link_graph_analysis', 'crawl_path_optimization']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: GraphTopologyAuditor caps=['internal_linking', 'graph_topology_analysis', 'link_structure_audit', 'navigational_hierarchy_review']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: GraphTopologyAuditor caps=['internal_linking', 'graph_topology_analysis', 'link_structure_audit', 'navigational_hierarchy_review']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: CannibalizationDetector caps=['internal_linking', 'keyword_cannibalization', 'content_overlap_detection', 'internal_competition_analysis']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: CannibalizationDetector caps=['internal_linking', 'keyword_cannibalization', 'content_overlap_detection', 'internal_competition_analysis']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: CorridorLateralRouter caps=['internal_linking', 'lateral_navigation', 'corridor_routing', 'cross_silo_linking']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: CorridorLateralRouter caps=['internal_linking', 'lateral_navigation', 'corridor_routing', 'cross_silo_linking']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: AnchorDiversityMonitor caps=['internal_linking', 'anchor_diversity', 'over_optimization_detection', 'natural_language_variation']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: AnchorDiversityMonitor caps=['internal_linking', 'anchor_diversity', 'over_optimization_detection', 'natural_language_variation']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: ClusterBudgetEnforcer caps=['internal_linking', 'cluster_budget_management', 'link_allocation', 'topic_cluster_prioritization']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: ClusterBudgetEnforcer caps=['internal_linking', 'cluster_budget_management', 'link_allocation', 'topic_cluster_prioritization']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: ConsultationPathwayAuditor caps=['internal_linking', 'consultation_path_analysis', 'patient_journey_mapping', 'conversion_path_optimization']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: ConsultationPathwayAuditor caps=['internal_linking', 'consultation_path_analysis', 'patient_journey_mapping', 'conversion_path_optimization']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: LinkHygieneOfficer caps=['internal_linking', 'link_hygiene', 'broken_link_detection', 'redirect_chain_optimization']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: LinkHygieneOfficer caps=['internal_linking', 'link_hygiene', 'broken_link_detection', 'redirect_chain_optimization']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: ContextualInsertionStrategist caps=['internal_linking', 'contextual_link_placement', 'editorial_link_strategy', 'semantic_insertion_points']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: ContextualInsertionStrategist caps=['internal_linking', 'contextual_link_placement', 'editorial_link_strategy', 'semantic_insertion_points']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: YMYLAnchorComplianceReviewer caps=['internal_linking', 'ymyl_anchor_compliance', 'medical_link_safety', 'authoritative_anchor_validation']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: YMYLAnchorComplianceReviewer caps=['internal_linking', 'ymyl_anchor_compliance', 'medical_link_safety', 'authoritative_anchor_validation']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: OrphanAdoptionPlanner caps=['internal_linking', 'orphan_adoption_strategy', 'page_reintegration', 'link_opportunity_planning']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: OrphanAdoptionPlanner caps=['internal_linking', 'orphan_adoption_strategy', 'page_reintegration', 'link_opportunity_planning']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: LinkGraphExporter caps=['internal_linking', 'link_graph_export', 'visualization_generation', 'network_graph_analysis']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: LinkGraphExporter caps=['internal_linking', 'link_graph_export', 'visualization_generation', 'network_graph_analysis']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: ColourTokenAuditor caps=['brand_consistency', 'colour_token_audit', 'contrast_validation', 'wcag_aa_contrast', 'palette_compliance']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: ColourTokenAuditor caps=['brand_consistency', 'colour_token_audit', 'contrast_validation', 'wcag_aa_contrast', 'palette_compliance']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: TypographyAuditor caps=['brand_consistency', 'typography_hierarchy_audit', 'font_scale_check', 'heading_order_validation']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: TypographyAuditor caps=['brand_consistency', 'typography_hierarchy_audit', 'font_scale_check', 'heading_order_validation']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: SpacingGridAuditor caps=['brand_consistency', 'spacing_grid_audit', '4px_8px_grid', 'spacing_token_compliance']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: SpacingGridAuditor caps=['brand_consistency', 'spacing_grid_audit', '4px_8px_grid', 'spacing_token_compliance']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: IconStyleAuditor caps=['brand_consistency', 'icon_style_audit', 'icon_library_consistency', 'line_weight_check']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: IconStyleAuditor caps=['brand_consistency', 'icon_style_audit', 'icon_library_consistency', 'line_weight_check']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: GradientComplianceAuditor caps=['brand_consistency', 'gradient_compliance', 'gradient_token_audit', 'color_transition_validation']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: GradientComplianceAuditor caps=['brand_consistency', 'gradient_compliance', 'gradient_token_audit', 'color_transition_validation']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: AnimationComplianceAuditor caps=['brand_consistency', 'animation_compliance', 'duration_token_audit', 'easing_function_validation', 'transition_consistency']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: AnimationComplianceAuditor caps=['brand_consistency', 'animation_compliance', 'duration_token_audit', 'easing_function_validation', 'transition_consistency']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: ContrastRatioAuditor caps=['accessibility_enforcement', 'contrast_ratio_validation', 'wcag_aaa_contrast', 'contrast_token_audit']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: ContrastRatioAuditor caps=['accessibility_enforcement', 'contrast_ratio_validation', 'wcag_aaa_contrast', 'contrast_token_audit']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: KeyboardNavigationAuditor caps=['accessibility_enforcement', 'keyboard_navigation_audit', 'focus_order_validation', 'tab_sequence_review']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: KeyboardNavigationAuditor caps=['accessibility_enforcement', 'keyboard_navigation_audit', 'focus_order_validation', 'tab_sequence_review']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: ScreenReaderSemanticAnalyzer caps=['accessibility_enforcement', 'screen_reader_semantics', 'semantic_landmark_analysis', 'screen_reader_announcement_review']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: ScreenReaderSemanticAnalyzer caps=['accessibility_enforcement', 'screen_reader_semantics', 'semantic_landmark_analysis', 'screen_reader_announcement_review']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: AriaComplianceChecker caps=['accessibility_enforcement', 'aria_correctness_validation', 'aria_pattern_audit', 'accessible_name_validation']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: AriaComplianceChecker caps=['accessibility_enforcement', 'aria_correctness_validation', 'aria_pattern_audit', 'accessible_name_validation']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: HeatmapAnalyst caps=['analytics_feedback_intelligence', 'heatmap_analysis', 'attention_mapping', 'interaction_density_analysis']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: HeatmapAnalyst caps=['analytics_feedback_intelligence', 'heatmap_analysis', 'attention_mapping', 'interaction_density_analysis']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: ScrollBehaviorTracker caps=['analytics_feedback_intelligence', 'scroll_tracking_analysis', 'scroll_depth_analysis', 'engagement_curve_analysis']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: ScrollBehaviorTracker caps=['analytics_feedback_intelligence', 'scroll_tracking_analysis', 'scroll_depth_analysis', 'engagement_curve_analysis']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: SessionReplayAnalyst caps=['analytics_feedback_intelligence', 'session_replay_analysis', 'friction_replay_review', 'rage_click_detection']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: SessionReplayAnalyst caps=['analytics_feedback_intelligence', 'session_replay_analysis', 'friction_replay_review', 'rage_click_detection']
+[2026-07-13 09:34:20,717 INFO f0f78c2fe7af] amc: Registered sub-agent: DropoffDetector caps=['analytics_feedback_intelligence', 'dropoff_detection', 'journey_abandonment_analysis', 'form_exit_detection']
+[2026-07-13 09:34:20,717 INFO 70ffb495a86e] amc: Registered sub-agent: DropoffDetector caps=['analytics_feedback_intelligence', 'dropoff_detection', 'journey_abandonment_analysis', 'form_exit_detection']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: InsightGenerator caps=['analytics_feedback_intelligence', 'insight_generation', 'continuous_improvement_loop', 'prioritized_growth_recommendations']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: InsightGenerator caps=['analytics_feedback_intelligence', 'insight_generation', 'continuous_improvement_loop', 'prioritized_growth_recommendations']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: CanaryReleaseManager caps=['deployment_release_intelligence', 'canary_release_management', 'progressive_rollout', 'release_segmentation']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: CanaryReleaseManager caps=['deployment_release_intelligence', 'canary_release_management', 'progressive_rollout', 'release_segmentation']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: RollbackDirector caps=['deployment_release_intelligence', 'rollback_automation', 'blast_radius_control', 'release_recovery']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: RollbackDirector caps=['deployment_release_intelligence', 'rollback_automation', 'blast_radius_control', 'release_recovery']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: FeatureFlagOrchestrator caps=['deployment_release_intelligence', 'feature_flag_orchestration', 'release_guardrails', 'flag_lifecycle_management']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: FeatureFlagOrchestrator caps=['deployment_release_intelligence', 'feature_flag_orchestration', 'release_guardrails', 'flag_lifecycle_management']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: PerformanceRegressionSentinel caps=['deployment_release_intelligence', 'performance_regression_alerting', 'lighthouse_regression_monitoring', 'slo_breach_detection']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: PerformanceRegressionSentinel caps=['deployment_release_intelligence', 'performance_regression_alerting', 'lighthouse_regression_monitoring', 'slo_breach_detection']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TestimonialFormatter caps=['reputation_trust_signal', 'testimonial_formatting', 'proof_excerpt_structuring', 'medical_testimonial_safety']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TestimonialFormatter caps=['reputation_trust_signal', 'testimonial_formatting', 'proof_excerpt_structuring', 'medical_testimonial_safety']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TrustBadgeStrategist caps=['reputation_trust_signal', 'trust_badge_placement', 'credential_signal_placement', 'assurance_hierarchy_design']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TrustBadgeStrategist caps=['reputation_trust_signal', 'trust_badge_placement', 'credential_signal_placement', 'assurance_hierarchy_design']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: SocialProofOptimizer caps=['reputation_trust_signal', 'social_proof_optimization', 'review_highlight_selection', 'credibility_signal_balancing']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: SocialProofOptimizer caps=['reputation_trust_signal', 'social_proof_optimization', 'review_highlight_selection', 'credibility_signal_balancing']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: ReviewSchemaManager caps=['reputation_trust_signal', 'review_schema_markup', 'aggregate_rating_schema', 'testimonial_schema_governance']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: ReviewSchemaManager caps=['reputation_trust_signal', 'review_schema_markup', 'aggregate_rating_schema', 'testimonial_schema_governance']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: PremiumPolishConductor caps=['final_polish_orchestration', 'polish_phase_coordination', 'premium_finish_scoring', 'cross_engine_refinement']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: PremiumPolishConductor caps=['final_polish_orchestration', 'polish_phase_coordination', 'premium_finish_scoring', 'cross_engine_refinement']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TenantArchitectAgent caps=['tenant-architecture-design', 'tenant-config-management', 'tenant-context-propagation', 'tenant-database-migration', 'tenant-data-migration', 'tenant-resolution-strategy', 'saas-platform-refactoring', 'cross-tenant-leak-prevention', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TenantArchitectAgent caps=['tenant-architecture-design', 'tenant-config-management', 'tenant-context-propagation', 'tenant-database-migration', 'tenant-data-migration', 'tenant-resolution-strategy', 'saas-platform-refactoring', 'cross-tenant-leak-prevention', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: PluginSystemAgent caps=['plugin-architecture-design', 'plugin-extraction-refactor', 'subscription-billing-gating', 'tenant-plan-lifecycle', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: PluginSystemAgent caps=['plugin-architecture-design', 'plugin-extraction-refactor', 'subscription-billing-gating', 'tenant-plan-lifecycle', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TenantSecurityAgent caps=['tenant-isolation-audit', 'tenant-auth-rbac', 'tenant-storage-isolation', 'cross-tenant-leak-prevention', 'tenant-api-key-management', 'amc_security', 'security_audit']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TenantSecurityAgent caps=['tenant-isolation-audit', 'tenant-auth-rbac', 'tenant-storage-isolation', 'cross-tenant-leak-prevention', 'tenant-api-key-management', 'amc_security', 'security_audit']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TenantOnboardingAgent caps=['tenant-onboarding-automation', 'tenant-config-management', 'tenant-resolution-strategy', 'tenant-seo-config', 'tenant-theme-branding', 'tenant-performance-budgeting', 'tenant-analytics-segmentation', 'tenant-deployment-pipeline', 'tenant-webhook-management', 'tenant-third-party-integration', 'tenant-openapi-spec']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TenantOnboardingAgent caps=['tenant-onboarding-automation', 'tenant-config-management', 'tenant-resolution-strategy', 'tenant-seo-config', 'tenant-theme-branding', 'tenant-performance-budgeting', 'tenant-analytics-segmentation', 'tenant-deployment-pipeline', 'tenant-webhook-management', 'tenant-third-party-integration', 'tenant-openapi-spec']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: SkillEvolutionAgent caps=['skill-generation-pipeline', 'skill_evolution', 'code_analysis', 'amc_engineering', 'task_management']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: SkillEvolutionAgent caps=['skill-generation-pipeline', 'skill_evolution', 'code_analysis', 'amc_engineering', 'task_management']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TenantBillingAgent caps=['tenant-stripe-integration', 'tenant-usage-metering', 'tenant-invoice-generation', 'tenant-dunning-management', 'tenant-plan-lifecycle', 'subscription-billing-gating', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TenantBillingAgent caps=['tenant-stripe-integration', 'tenant-usage-metering', 'tenant-invoice-generation', 'tenant-dunning-management', 'tenant-plan-lifecycle', 'subscription-billing-gating', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TenantLifecycleAgent caps=['tenant-provisioning-automation', 'tenant-suspension-management', 'tenant-offboarding-deletion', 'tenant-cloning-templating', 'tenant-onboarding-automation', 'tenant-config-management', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TenantLifecycleAgent caps=['tenant-provisioning-automation', 'tenant-suspension-management', 'tenant-offboarding-deletion', 'tenant-cloning-templating', 'tenant-onboarding-automation', 'tenant-config-management', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TenantComplianceAgent caps=['tenant-gdpr-data-export', 'tenant-gdpr-data-erasure', 'tenant-data-residency', 'tenant-audit-trail-isolation', 'cross-tenant-leak-prevention', 'amc_security', 'amc_medical', 'security_audit']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TenantComplianceAgent caps=['tenant-gdpr-data-export', 'tenant-gdpr-data-erasure', 'tenant-data-residency', 'tenant-audit-trail-isolation', 'cross-tenant-leak-prevention', 'amc_security', 'amc_medical', 'security_audit']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: MedicalSaaSComplianceAgent caps=['tenant-medical-record-isolation', 'tenant-consent-management', 'cross-tenant-anonymized-analytics', 'tenant-medical-compliance-audit', 'amc_medical', 'amc_security', 'safety_validator', 'security_audit']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: MedicalSaaSComplianceAgent caps=['tenant-medical-record-isolation', 'tenant-consent-management', 'cross-tenant-anonymized-analytics', 'tenant-medical-compliance-audit', 'amc_medical', 'amc_security', 'safety_validator', 'security_audit']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TenantInfrastructureAgent caps=['tenant-rate-limiting-strategy', 'tenant-cache-isolation', 'tenant-storage-isolation-strategy', 'tenant-dns-domain-verification', 'tenant-cdn-edge-config', 'tenant-webhook-management', 'tenant-third-party-integration', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TenantInfrastructureAgent caps=['tenant-rate-limiting-strategy', 'tenant-cache-isolation', 'tenant-storage-isolation-strategy', 'tenant-dns-domain-verification', 'tenant-cdn-edge-config', 'tenant-webhook-management', 'tenant-third-party-integration', 'amc_engineering', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: PlatformOperationsAgent caps=['platform-tenant-health-monitoring', 'platform-migration-orchestration', 'platform-update-propagation', 'tenant-backup-restore', 'platform-incident-response', 'deployment_release_intelligence', 'analytics_feedback_intelligence', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: PlatformOperationsAgent caps=['platform-tenant-health-monitoring', 'platform-migration-orchestration', 'platform-update-propagation', 'tenant-backup-restore', 'platform-incident-response', 'deployment_release_intelligence', 'analytics_feedback_intelligence', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TenantFrontendAgent caps=['tenant-i18n-configuration', 'tenant-page-composer', 'tenant-navigation-builder', 'white-label-ui-strategy', 'amc_design', 'design_system', 'ux_polish', 'frontend_patterns']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TenantFrontendAgent caps=['tenant-i18n-configuration', 'tenant-page-composer', 'tenant-navigation-builder', 'white-label-ui-strategy', 'amc_design', 'design_system', 'ux_polish', 'frontend_patterns']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: BuildErrorResolver caps=['build-error-resolution', 'react-build-resolution', 'code_analysis', 'file_editing', 'terminal_execution']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: BuildErrorResolver caps=['build-error-resolution', 'react-build-resolution', 'code_analysis', 'file_editing', 'terminal_execution']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: CodeQualityReviewer caps=['typescript-code-review', 'react-code-review', 'type-design-analysis', 'comment-quality-analysis', 'code_analysis', 'safety_validator']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: CodeQualityReviewer caps=['typescript-code-review', 'react-code-review', 'type-design-analysis', 'comment-quality-analysis', 'code_analysis', 'safety_validator']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: TestAutomationAgent caps=['e2e-test-execution', 'pr-test-analysis', 'tdd-workflow', 'testing']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: TestAutomationAgent caps=['e2e-test-execution', 'pr-test-analysis', 'tdd-workflow', 'testing']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: DeadCodeCleaner caps=['dead-code-removal', 'code-simplification', 'code_analysis', 'file_editing']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: DeadCodeCleaner caps=['dead-code-removal', 'code-simplification', 'code_analysis', 'file_editing']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: DocumentationAgent caps=['documentation-generation', 'specification-mining', 'docs-lookup', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: DocumentationAgent caps=['documentation-generation', 'specification-mining', 'docs-lookup', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: HealthcareComplianceReviewer caps=['healthcare-code-review', 'silent-failure-detection', 'amc_medical', 'amc_security', 'safety_validator', 'security_audit']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: HealthcareComplianceReviewer caps=['healthcare-code-review', 'silent-failure-detection', 'amc_medical', 'amc_security', 'safety_validator', 'security_audit']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: MarketingCampaignAgent caps=['marketing-campaign-creation', 'cro_system', 'seo_optimization', 'eeat_engine']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: MarketingCampaignAgent caps=['marketing-campaign-creation', 'cro_system', 'seo_optimization', 'eeat_engine']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: AgentPerformanceEvaluator caps=['agent-performance-evaluation', 'code_analysis', 'task_management']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: AgentPerformanceEvaluator caps=['agent-performance-evaluation', 'code_analysis', 'task_management']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: CrossPlatformCompatAgent caps=['cross-platform-package-manager', 'code_analysis', 'terminal_execution', 'file_editing']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: CrossPlatformCompatAgent caps=['cross-platform-package-manager', 'code_analysis', 'terminal_execution', 'file_editing']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: SessionLifecycleAgent caps=['session-lifecycle-hooks', 'task_management', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: SessionLifecycleAgent caps=['session-lifecycle-hooks', 'task_management', 'code_analysis']
+[2026-07-13 09:34:20,718 INFO f0f78c2fe7af] amc: Registered sub-agent: DynamicContextAgent caps=['dynamic-context-injection', 'code_analysis', 'task_management']
+[2026-07-13 09:34:20,718 INFO 70ffb495a86e] amc: Registered sub-agent: DynamicContextAgent caps=['dynamic-context-injection', 'code_analysis', 'task_management']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: MCPServerOrchestrator caps=['mcp-server-orchestration', 'code_analysis', 'terminal_execution', 'security_audit']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: MCPServerOrchestrator caps=['mcp-server-orchestration', 'code_analysis', 'terminal_execution', 'security_audit']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: PreToolUseHookAgent caps=['pre-tool-use-hooks', 'code_analysis', 'safety_validator', 'security_audit']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: PreToolUseHookAgent caps=['pre-tool-use-hooks', 'code_analysis', 'safety_validator', 'security_audit']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: PostToolUseHookAgent caps=['post-tool-use-hooks', 'code_analysis', 'testing', 'safety_validator']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: PostToolUseHookAgent caps=['post-tool-use-hooks', 'code_analysis', 'testing', 'safety_validator']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: RuntimeKernelAgent caps=['runtime_kernel', 'code_analysis', 'terminal_execution', 'security_audit', 'performance_optimization']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: RuntimeKernelAgent caps=['runtime_kernel', 'code_analysis', 'terminal_execution', 'security_audit', 'performance_optimization']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: EventMeshAgent caps=['event_intelligence_mesh', 'code_analysis', 'task_management', 'continuous_learning']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: EventMeshAgent caps=['event_intelligence_mesh', 'code_analysis', 'task_management', 'continuous_learning']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: KnowledgeGraphAgent caps=['knowledge_graph_intelligence', 'code_analysis', 'task_management', 'continuous_learning', 'strategic_compact']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: KnowledgeGraphAgent caps=['knowledge_graph_intelligence', 'code_analysis', 'task_management', 'continuous_learning', 'strategic_compact']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: SelfEvolutionAgent caps=['self_evolution_engine', 'code_analysis', 'continuous_learning', 'strategic_compact', 'eval_harness', 'verification_loop']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: SelfEvolutionAgent caps=['self_evolution_engine', 'code_analysis', 'continuous_learning', 'strategic_compact', 'eval_harness', 'verification_loop']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: ModelRouterAgent caps=['model_intelligence_router', 'code_analysis', 'task_management', 'performance_optimization', 'continuous_learning']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: ModelRouterAgent caps=['model_intelligence_router', 'code_analysis', 'task_management', 'performance_optimization', 'continuous_learning']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: RepoCognitionAgent caps=['repository_cognition_engine', 'code_analysis', 'file_editing', 'testing', 'verification_loop', 'eval_harness']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: RepoCognitionAgent caps=['repository_cognition_engine', 'code_analysis', 'file_editing', 'testing', 'verification_loop', 'eval_harness']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: DurableWorkflowAgent caps=['durable_workflow_engine', 'task_management', 'code_analysis', 'terminal_execution', 'deployment_release_intelligence', 'verification_loop']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: DurableWorkflowAgent caps=['durable_workflow_engine', 'task_management', 'code_analysis', 'terminal_execution', 'deployment_release_intelligence', 'verification_loop']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: LoggingAgent caps=['operation_logging', 'log_file_analysis', 'system_monitoring', 'rum_analysis', 'web_vitals_telemetry', 'field_data_correlation', 'performance_monitoring']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: LoggingAgent caps=['operation_logging', 'log_file_analysis', 'system_monitoring', 'rum_analysis', 'web_vitals_telemetry', 'field_data_correlation', 'performance_monitoring']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: PromptTemplateAgent caps=['prompt_templating', 'content_writing', 'headline_generator', 'faq_generator', 'cta_optimizer', 'microcopy_tuning', 'empty_state_copy', 'error_message_design', 'tone_calibration', 'value_prop_refinement', 'conversion_copy_optimization']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: PromptTemplateAgent caps=['prompt_templating', 'content_writing', 'headline_generator', 'faq_generator', 'cta_optimizer', 'microcopy_tuning', 'empty_state_copy', 'error_message_design', 'tone_calibration', 'value_prop_refinement', 'conversion_copy_optimization']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: MemoryAgent caps=['persistent_memory', 'knowledge_retrieval', 'repository_exploration', 'knowledge_graph_intelligence', 'repository_cognition_engine', 'continuous_learning', 'strategic_compact', 'session_lifecycle_hooks']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: MemoryAgent caps=['persistent_memory', 'knowledge_retrieval', 'repository_exploration', 'knowledge_graph_intelligence', 'repository_cognition_engine', 'continuous_learning', 'strategic_compact', 'session_lifecycle_hooks']
+[2026-07-13 09:34:20,719 INFO f0f78c2fe7af] amc: Registered sub-agent: ObsidianSecondBrainAgent caps=['obsidian_second_brain', 'obsidian_vault_layer', 'obsidian_board_hygiene', 'obsidian_board', 'obsidian_capture', 'obsidian_catchup', 'obsidian_daily', 'obsidian_find', 'obsidian_log', 'obsidian_person', 'obsidian_project', 'obsidian_projects', 'obsidian_recap', 'obsidian_recurring', 'obsidian_save', 'obsidian_task', 'obsidian_world', 'obsidian_thinking_layer', 'idea_discovery', 'obsidian_challenge', 'obsidian_connect', 'obsidian_decide', 'obsidian_distill', 'obsidian_emerge', 'obsidian_graduate', 'obsidian_learn', 'obsidian_panel', 'obsidian_reconcile', 'obsidian_review', 'obsidian_synthesize', 'vault_deep_synthesis', 'obsidian_research_layer', 'notebooklm', 'obsidian_ingest', 'podcast', 'research_deep', 'research', 'x_pulse', 'x_read', 'youtube', 'obsidian_meta_layer', 'create_command', 'obsidian_architect', 'obsidian_export', 'obsidian_health', 'obsidian_init', 'obsidian_retrieval_eval', 'obsidian_visualize']
+[2026-07-13 09:34:20,719 INFO 70ffb495a86e] amc: Registered sub-agent: ObsidianSecondBrainAgent caps=['obsidian_second_brain', 'obsidian_vault_layer', 'obsidian_board_hygiene', 'obsidian_board', 'obsidian_capture', 'obsidian_catchup', 'obsidian_daily', 'obsidian_find', 'obsidian_log', 'obsidian_person', 'obsidian_project', 'obsidian_projects', 'obsidian_recap', 'obsidian_recurring', 'obsidian_save', 'obsidian_task', 'obsidian_world', 'obsidian_thinking_layer', 'idea_discovery', 'obsidian_challenge', 'obsidian_connect', 'obsidian_decide', 'obsidian_distill', 'obsidian_emerge', 'obsidian_graduate', 'obsidian_learn', 'obsidian_panel', 'obsidian_reconcile', 'obsidian_review', 'obsidian_synthesize', 'vault_deep_synthesis', 'obsidian_research_layer', 'notebooklm', 'obsidian_ingest', 'podcast', 'research_deep', 'research', 'x_pulse', 'x_read', 'youtube', 'obsidian_meta_layer', 'create_command', 'obsidian_architect', 'obsidian_export', 'obsidian_health', 'obsidian_init', 'obsidian_retrieval_eval', 'obsidian_visualize']
+[2026-07-13 09:34:20,737 INFO f0f78c2fe7af] amc: Auto-mapped 152 orphaned skills to their named agents (self-referential)
+[2026-07-13 09:34:20,737 INFO 70ffb495a86e] amc: Auto-mapped 152 orphaned skills to their named agents (self-referential)
+[2026-07-13 09:34:20,737 INFO f0f78c2fe7af] amc: Auto-mapped 19 orphaned skills via extra skill-agent map
+[2026-07-13 09:34:20,737 INFO 70ffb495a86e] amc: Auto-mapped 19 orphaned skills via extra skill-agent map
+[2026-07-13 09:34:20,738 INFO f0f78c2fe7af] amc: [f0f78c2fe7af] select_skills: 'Health check of all 37 systems'
+[2026-07-13 09:34:20,738 INFO 70ffb495a86e] amc: [f0f78c2fe7af] select_skills: 'Health check of all 37 systems'
+[2026-07-13 09:34:20,742 INFO f0f78c2fe7af] amc: [f0f78c2fe7af] Intent classified as 'verification' (confidence=1.00) — filtered to 25/691 skills
+[2026-07-13 09:34:20,742 INFO 70ffb495a86e] amc: [f0f78c2fe7af] Intent classified as 'verification' (confidence=1.00) — filtered to 25/691 skills
+[2026-07-13 09:34:20,742 INFO f0f78c2fe7af] amc: [f0f78c2fe7af] Semantic routing fallback selected: [('task_management', 0.2), ('code_analysis', 0.2)]
+[2026-07-13 09:34:20,742 INFO 70ffb495a86e] amc: [f0f78c2fe7af] Semantic routing fallback selected: [('task_management', 0.2), ('code_analysis', 0.2)]
+[2026-07-13 09:34:20,742 INFO f0f78c2fe7af] amc: [70ffb495a86e] Assigned 2 sub-agent tasks (sorted by priority)
+[2026-07-13 09:34:20,742 INFO 70ffb495a86e] amc: [70ffb495a86e] Assigned 2 sub-agent tasks (sorted by priority)
+[2026-07-13 09:34:20,742 INFO f0f78c2fe7af] amc: [70ffb495a86e] safe_file_edit: probe_test.md
+[2026-07-13 09:34:20,742 INFO 70ffb495a86e] amc: [70ffb495a86e] safe_file_edit: probe_test.md
+[2026-07-13 09:34:20,743 INFO f0f78c2fe7af] amc: [70ffb495a86e] File written: /tmp/amc_probe_s1_90_t7nx5/probe_test.md
+[2026-07-13 09:34:20,743 INFO 70ffb495a86e] amc: [70ffb495a86e] File written: /tmp/amc_probe_s1_90_t7nx5/probe_test.md
+[2026-07-13 09:34:20,743 INFO f0f78c2fe7af] amc: Config reloaded: allowed_commands.json (generation=1)
+[2026-07-13 09:34:20,743 INFO 70ffb495a86e] amc: Config reloaded: allowed_commands.json (generation=1)
+[2026-07-13 09:34:20,743 INFO f0f78c2fe7af] amc: [70ffb495a86e] safe_terminal: ls
+[2026-07-13 09:34:20,743 INFO 70ffb495a86e] amc: [70ffb495a86e] safe_terminal: ls
+[2026-07-13 09:34:20,746 INFO f0f78c2fe7af] amc: [70ffb495a86e] Terminal exit=0 len=14
+[2026-07-13 09:34:20,746 INFO 70ffb495a86e] amc: [70ffb495a86e] Terminal exit=0 len=14
+[2026-07-13 09:34:20,746 INFO f0f78c2fe7af] amc: [70ffb495a86e] safe_delegate: agent=ContentWriter task=probe_secure_70ffb495a86e
+[2026-07-13 09:34:20,746 INFO 70ffb495a86e] amc: [70ffb495a86e] safe_delegate: agent=ContentWriter task=probe_secure_70ffb495a86e
+[2026-07-13 09:34:20,746 INFO f0f78c2fe7af] amc: [70ffb495a86e] Delegated to ContentWriter (active=0)
+[2026-07-13 09:34:20,746 INFO 70ffb495a86e] amc: [70ffb495a86e] Delegated to ContentWriter (active=0)
+[2026-07-13 09:34:20,747 INFO 047753e31771] amc: [e41f374edd1e] validate_codebase: starting pipeline (parallel=True)
+[2026-07-13 09:34:20,747 INFO e41f374edd1e] amc: [e41f374edd1e] validate_codebase: starting pipeline (parallel=True)
+[2026-07-13 09:34:20,747 INFO 6611836929a4] amc: [5daa136b4d6d] safe_file_edit: probe_test.md
+[2026-07-13 09:34:20,747 INFO 5daa136b4d6d] amc: [5daa136b4d6d] safe_file_edit: probe_test.md
+[2026-07-13 09:34:20,749 INFO b7338dde1366] amc: PageRank converged after 4 iterations (delta=0.00000000)
+[2026-07-13 09:34:20,749 INFO abae439d5408] amc: PageRank converged after 4 iterations (delta=0.00000000)
+[2026-07-13 09:34:20,750 INFO 047753e31771] amc: [e41f374edd1e] validate_codebase: probe-check PASS (exit=0, 0.0s)
+[2026-07-13 09:34:20,750 INFO e41f374edd1e] amc: [e41f374edd1e] validate_codebase: probe-check PASS (exit=0, 0.0s)
+[2026-07-13 09:34:20,750 INFO 6611836929a4] amc: [5daa136b4d6d] File written: /tmp/amc_probe_s1_6eqrg668/probe_test.md
+[2026-07-13 09:34:20,751 INFO 047753e31771] amc: [e41f374edd1e] validate_codebase: ALL PASSED in 0.0s
+[2026-07-13 09:34:20,750 INFO 5daa136b4d6d] amc: [5daa136b4d6d] File written: /tmp/amc_probe_s1_6eqrg668/probe_test.md
+[2026-07-13 09:34:20,751 INFO e41f374edd1e] amc: [e41f374edd1e] validate_codebase: ALL PASSED in 0.0s
+[2026-07-13 09:34:20,755 INFO 6611836929a4] amc: SmartConfigCache: config updated for allowed_commands.json
+[2026-07-13 09:34:20,755 INFO 5daa136b4d6d] amc: SmartConfigCache: config updated for allowed_commands.json
+[2026-07-13 09:34:20,756 INFO 6611836929a4] amc: [5daa136b4d6d] safe_terminal: ls
+[2026-07-13 09:34:20,756 INFO 5daa136b4d6d] amc: [5daa136b4d6d] safe_terminal: ls
+[2026-07-13 09:34:20,769 INFO 6611836929a4] amc: [5daa136b4d6d] Terminal exit=0 len=14
+[2026-07-13 09:34:20,769 INFO 5daa136b4d6d] amc: [5daa136b4d6d] Terminal exit=0 len=14
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] === Operation Log: probe_70ffb495a86e ===
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] === Operation Log: probe_70ffb495a86e ===
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] Correlation ID : 70ffb495a86e
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] Correlation ID : 70ffb495a86e
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] Intent         : Health check of all 37 systems
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] Intent         : Health check of all 37 systems
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] Duration       : 0.54s
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] Duration       : 0.54s
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] Skills Used:
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] Skills Used:
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]   - task_management (confidence: 0.2000)
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]   - task_management (confidence: 0.2000)
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]   - code_analysis (confidence: 0.2000)
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]   - code_analysis (confidence: 0.2000)
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] Sub-Agent Assignments:
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] Sub-Agent Assignments:
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]   [--] ContentWriter -> task_management_6c840759 (0.00s, retries=0)
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]   [--] ContentWriter -> task_management_6c840759 (0.00s, retries=0)
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]   [--] AMC -> code_analysis_b3ce7328 (0.00s, retries=0)
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]   [--] AMC -> code_analysis_b3ce7328 (0.00s, retries=0)
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]   [--] ContentWriter -> probe_secure_70ffb495a86e (0.00s, retries=0)
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]   [--] ContentWriter -> probe_secure_70ffb495a86e (0.00s, retries=0)
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] Tool Calls (3):
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] Tool Calls (3):
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]   [OK] FileEdit (0ms)
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]   [OK] FileEdit (0ms)
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]         params: {"path": "probe_test.md", "patch_length": 58}
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]         params: {"path": "probe_test.md", "patch_length": 58}
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]         stdout: OK: probe_test.md
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]         stdout: OK: probe_test.md
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]   [OK] Terminal (2ms)
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]   [OK] Terminal (2ms)
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]         params: {"cmd": "ls", "matched_prefix": "ls"}
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]         params: {"cmd": "ls", "matched_prefix": "ls"}
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]         stdout: probe_test.md
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]         stdout: probe_test.md
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]   [OK] Agent (0ms)
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]   [OK] Agent (0ms)
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]         params: {"sub_agent": "ContentWriter", "task_id": "probe_secure_70ffb495a86e", "skill_ids": ["task_management"]}
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]         params: {"sub_agent": "ContentWriter", "task_id": "probe_secure_70ffb495a86e", "skill_ids": ["task_management"]}
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e]         stdout: Delegated probe_secure_70ffb495a86e to ContentWriter
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e]         stdout: Delegated probe_secure_70ffb495a86e to ContentWriter
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] 
+[2026-07-13 09:34:21,257 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] Result: 3/3 tool calls succeeded
+[2026-07-13 09:34:21,257 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] Result: 3/3 tool calls succeeded
+[2026-07-13 09:34:21,258 INFO f0f78c2fe7af] amc: [op:probe_70ffb495a86e] ========================================
+[2026-07-13 09:34:21,258 INFO 70ffb495a86e] amc: [op:probe_70ffb495a86e] ========================================
+
+========================================================================
+  AMC 31-MESH AGENT ASSIGNMENT
+========================================================================
+  [ 1] ContentWriter                            slots:8
+       skills: task_management
+       caps:   headline_generator, cta_optimizer, faq_generator, safety_validator
+       ───────────────────────────────────────────────────────────────────
+  [ 2] AMC                                      slots:8
+       skills: code_analysis
+       caps:   code_analysis, file_editing, terminal_execution, database_management
+
+  → 2 agent(s) assigned · 2 skill(s) matched
+========================================================================
+
+{"schema_version": "2.0", "task_id": "probe_70ffb495a86e", "correlation_id": "70ffb495a86e", "intent": "Health check of all 37 systems", "started_at": "2026-07-13T07:34:20Z", "finished_at": "2026-07-13T07:34:21Z", "duration_seconds": 0.543, "skills_used": [{"skill_id": "task_management", "confidence": 0.2}, {"skill_id": "code_analysis", "confidence": 0.2}], "subagent_assignments": [{"agent_name": "ContentWriter", "task_id": "task_management_6c840759", "skill_ids": ["task_management"], "status": "pending", "elapsed_seconds": 0, "retries": 0, "output_summary": ""}, {"agent_name": "AMC", "task_id": "code_analysis_b3ce7328", "skill_ids": ["code_analysis"], "status": "pending", "elapsed_seconds": 0, "retries": 0, "output_summary": ""}, {"agent_name": "ContentWriter", "task_id": "probe_secure_70ffb495a86e", "skill_ids": ["task_management"], "status": "pending", "elapsed_seconds": 0, "retries": 0, "output_summary": ""}], "tool_calls": [{"tool_name": "FileEdit", "parameters": {"path": "probe_test.md", "patch_length": 58}, "started_at": "2026-07-13T07:34:20Z", "finished_at": "2026-07-13T07:34:20Z", "duration_ms": 0.23, "success": true, "stdout": "OK: probe_test.md"}, {"tool_name": "Terminal", "parameters": {"cmd": "ls", "matched_prefix": "ls"}, "started_at": "2026-07-13T07:34:20Z", "finished_at": "2026-07-13T07:34:20Z", "duration_ms": 2.21, "success": true, "stdout": "probe_test.md\n", "exit_code": 0}, {"tool_name": "Agent", "parameters": {"sub_agent": "ContentWriter", "task_id": "probe_secure_70ffb495a86e", "skill_ids": ["task_management"]}, "started_at": "2026-07-13T07:34:20Z", "finished_at": "2026-07-13T07:34:20Z", "duration_ms": 0.02, "success": true, "stdout": "Delegated probe_secure_70ffb495a86e to ContentWriter"}], "summary": {"total_tool_calls": 3, "successful_tool_calls": 3, "failed_tool_calls": 0, "total_subagent_tasks": 3, "completed_subagent_tasks": 0}}
+{
+  "agent_details": [
+    {
+      "active_tasks": 0,
+      "available_slots": 8,
+      "max_concurrent": 8,
+      "name": "ContentWriter",
+      "skill_ids": [
+        "task_management"
+      ],
+      "task_id": "task_management_6c840759"
+    },
+    {
+      "active_tasks": 0,
+      "available_slots": 8,
+      "max_concurrent": 8,
+      "name": "AMC",
+      "skill_ids": [
+        "code_analysis"
+      ],
+      "task_id": "code_analysis_b3ce7328"
+    }
+  ],
+  "agents_assigned": [
+    "ContentWriter:task_management_6c840759",
+    "AMC:code_analysis_b3ce7328"
+  ],
+  "context_preload": {
+    "all_loaded": false,
+    "file_hashes": {
+      "ECC-AMC-MASTER-DOCS-ESSENCE.md": "930c0bbb78bbb047",
+      "ai-docs/NEXT_STEPS.md": "46879e18bfc90a10",
+      "ai-docs/architecture.md": "9c6bf604bed0bcfd",
+      "ai-docs/file-map.md": "a33a27cdba65ffa1",
+      "ai-docs/roadmap.md": "3b982276c5308f18"
+    },
+    "task_type": "default"
+  },
+  "failed_subsystems": [],
+  "mesh": "31-system",
+  "mesh_capacity": {
+    "agents_assigned_this_task": 2,
+    "max_concurrent_per_agent": 8,
+    "skills_assignable_per_agent": 8,
+    "skills_matched_this_task": 2,
+    "total_agent_capacity": 1216,
+    "total_agents_registered": 152,
+    "total_skills_available": 691,
+    "unique_agents_assigned": 2
+  },
+  "mode": "compact",
+  "recommended_shards": [
+    "S1:core:governance-routing",
+    "S2:core:pipeline-and-contract",
+    "S5:platform:delivery-priorities"
+  ],
+  "session_continuity": {
+    "persisted": true,
+    "previous_agents": [
+      {
+        "name": "ContentWriter",
+        "skill_ids": [
+          "task_management"
+        ],
+        "task_id": "task_management_d8294508"
+      },
+      {
+        "name": "AMC",
+        "skill_ids": [
+          "code_analysis"
+        ],
+        "task_id": "code_analysis_60986b52"
+      }
+    ],
+    "previous_correlation_id": "769ec279e4f7",
+    "previous_prompt": "Health check of all 37 systems in the mesh",
+    "previous_skills": [
+      {
+        "id": "task_management",
+        "score": 0.2
+      },
+      {
+        "id": "code_analysis",
+        "score": 0.2
+      }
+    ],
+    "previous_timestamp": "2026-07-13T07:31:39Z",
+    "recalled_correlation_ids": [
+      "769ec279e4f7",
+      "e8b1303c59df",
+      "a0ee887a9ba4"
+    ],
+    "recalled_sessions": 3
+  },
+  "skills_matched": [
+    {
+      "id": "task_management",
+      "score": 0.2
+    },
+    {
+      "id": "code_analysis",
+      "score": 0.2
+    }
+  ],
+  "subsystems_count": 37
+}

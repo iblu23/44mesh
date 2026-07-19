@@ -1,0 +1,126 @@
+{
+    "StyleGuide": {
+        "metadata": {
+            "version": "1.0.0",
+            "authors": ["DesignSystemOwner", "FrontendTechLead"],
+            "date": "2026-04-07",
+            "owner": "DesignSystemOwner"
+        },
+        "tokens": [
+            {
+                "tokenId": "color.text.primary",
+                "category": "color",
+                "value": "#111111",
+                "source": "src/design-system/tokens/themes/light.json"
+            },
+            {
+                "tokenId": "spacing.4",
+                "category": "spacing",
+                "value": "1rem",
+                "source": "src/design-system/tokens/base/spacing.json"
+            }
+        ],
+        "components": [
+            {
+                "componentId": "core.button",
+                "tokenRefs": ["color.text.primary", "spacing.4"],
+                "status": "ready"
+            }
+        ],
+        "usageRules": [
+            {
+                "ruleId": "sg-001",
+                "description": "Use semantic token references; never inline hex values in component code.",
+                "severity": "error"
+            }
+        ]
+    },
+    "HandoffDocs": {
+        "metadata": {
+            "version": "1.0.0",
+            "owner": "FrontendTechLead",
+            "updatedAt": "2026-04-07"
+        },
+        "checklists": [
+            {
+                "checklistId": "handoff-design-ready",
+                "phase": "design-ready",
+                "items": [
+                    "All variants named",
+                    "Token bindings verified",
+                    "Accessibility notes attached"
+                ]
+            }
+        ],
+        "runbooks": [
+            {
+                "runbookId": "rb-figma-drift",
+                "trigger": "Token drift between Figma and code",
+                "owner": "DesignOps",
+                "steps": ["Run token export", "Diff against code", "Open remediation PR"],
+                "fallback": "Escalate to DesignSystemOwner and freeze new component merges"
+            }
+        ]
+    },
+    "FigmaSyncPlan": {
+        "metadata": {
+            "version": "1.0.0",
+            "owner": "DesignOps",
+            "tooling": ["UI-FIGMA", "scripts/tokens/generate-css-vars.ts"]
+        },
+        "mapping": [
+            {
+                "tokenId": "color.text.primary",
+                "figmaVariable": "Color/Text/Primary",
+                "codePath": "src/design-system/tokens/themes/light.json"
+            }
+        ],
+        "syncJobs": [
+            {
+                "jobId": "sync-nightly",
+                "direction": "bi-directional",
+                "schedule": "0 2 * * *",
+                "validator": "scripts/ci/step11-validate-artifacts.mjs"
+            }
+        ],
+        "conflictPolicy": {
+            "sourceOfTruth": "code",
+            "resolutionWindowHours": 24,
+            "escalationOwner": "DesignSystemOwner"
+        }
+    },
+    "CollaborationCadence": {
+        "metadata": {
+            "version": "1.0.0",
+            "owner": "EngineeringManager",
+            "updatedAt": "2026-04-07"
+        },
+        "rhythms": [
+            {
+                "meetingId": "cad-weekly-design-dev",
+                "frequency": "weekly",
+                "participants": ["DesignSystemOwner", "FrontendTechLead", "QAOwner"],
+                "outcomes": [
+                    "Approve changes",
+                    "Assign migration tasks",
+                    "Confirm release blockers"
+                ]
+            }
+        ],
+        "artifactTimeline": [
+            {
+                "artifact": "StyleGuide",
+                "owner": "DesignSystemOwner",
+                "due": "2026-04-11",
+                "handoffTo": "FrontendTechLead"
+            }
+        ],
+        "handoffRules": [
+            {
+                "ruleId": "handoff-001",
+                "condition": "Schema validation passes and owner signs",
+                "action": "Promote artifact status to approved and open implementation ticket"
+            }
+        ]
+    }
+}

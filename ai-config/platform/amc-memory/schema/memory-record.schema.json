@@ -1,0 +1,195 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "alien.memory.record.v1",
+  "title": "ALIEN Memory Record",
+  "type": "object",
+  "required": [
+    "id",
+    "content",
+    "content_type",
+    "created_at",
+    "source",
+    "author",
+    "version",
+    "context_window",
+    "pii_flag",
+    "sensitivity_level",
+    "retention_policy",
+    "embedding_id",
+    "access_level",
+    "tags",
+    "metadata"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 128,
+      "pattern": "^[a-z0-9._:-]+$"
+    },
+    "content": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50000
+    },
+    "content_preview": {
+      "type": "string",
+      "maxLength": 512,
+      "default": ""
+    },
+    "content_type": {
+      "type": "string",
+      "enum": ["note", "decision", "log", "summary", "policy", "incident", "artifact"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "default": null
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^v[0-9]+$",
+      "default": "v1"
+    },
+    "context_window": {
+      "type": "integer",
+      "minimum": 128,
+      "maximum": 32768,
+      "default": 4096
+    },
+    "pii_flag": {
+      "type": "boolean",
+      "default": false
+    },
+    "sensitivity_level": {
+      "type": "string",
+      "enum": ["public", "internal", "sensitive", "restricted"],
+      "default": "internal"
+    },
+    "retention_policy": {
+      "type": "object",
+      "required": ["ttl_seconds", "mode"],
+      "properties": {
+        "ttl_seconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 31536000,
+          "default": 15552000
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["ttl", "indefinite"],
+          "default": "ttl"
+        },
+        "delete_after_expiry": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "embedding_id": {
+      "type": "string",
+      "minLength": 12,
+      "maxLength": 128
+    },
+    "access_level": {
+      "type": "string",
+      "enum": ["public", "internal", "restricted"],
+      "default": "internal"
+    },
+    "access_controls": {
+      "type": "object",
+      "properties": {
+        "roles": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "default": []
+        },
+        "approval_required": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "additionalProperties": false,
+      "default": {
+        "roles": [],
+        "approval_required": false
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64
+      },
+      "maxItems": 64,
+      "default": []
+    },
+    "metadata": {
+      "type": "object",
+      "required": ["provenance", "embedding_reference", "privacy", "audit"],
+      "properties": {
+        "provenance": {
+          "type": "object",
+          "required": ["trace_id", "source_revision"],
+          "properties": {
+            "trace_id": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "source_revision": { "type": "string", "minLength": 1, "maxLength": 128 }
+          },
+          "additionalProperties": true
+        },
+        "embedding_reference": {
+          "type": "object",
+          "required": ["model", "dimension", "cache_key"],
+          "properties": {
+            "model": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "dimension": { "type": "integer", "minimum": 16, "maximum": 4096 },
+            "cache_key": { "type": "string", "minLength": 1, "maxLength": 256 }
+          },
+          "additionalProperties": false
+        },
+        "privacy": {
+          "type": "object",
+          "required": ["redaction_applied", "pii_types"],
+          "properties": {
+            "redaction_applied": { "type": "boolean" },
+            "pii_types": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1, "maxLength": 64 },
+              "default": []
+            }
+          },
+          "additionalProperties": false
+        },
+        "audit": {
+          "type": "object",
+          "required": ["created_by", "created_at"],
+          "properties": {
+            "created_by": { "type": "string", "minLength": 1, "maxLength": 128 },
+            "created_at": { "type": "string", "format": "date-time" },
+            "updated_at": { "type": ["string", "null"], "format": "date-time", "default": null }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,120 @@
+# ci.yml
+# Main CI workflow orchestrating the complete pipeline.
+# Pipeline: Lint → Unit Tests → Integration Tests → Security Scan → Coverage Report
+
+name: CI
+
+on:
+  push:
+    branches: [main, develop, feature/*]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Stage 1: Lint
+  lint:
+    name: Code Quality
+    uses: ./.github/workflows/lint.yml
+
+  # Stage 1b: ALIEN Literal Scan
+  alien-literal-scan:
+    name: ALIEN Literal Scan
+    uses: ./.github/workflows/alien-literal-scan.yml
+
+  # Stage 1c: AI Config Sync Check
+  ai-config-check:
+    name: AI Config Sync
+    needs: [lint, alien-literal-scan]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm ci
+      - name: Check all IDE adapters in sync
+        run: npm run rules:check
+
+  # Stage 2: Unit Tests
+  unit-tests:
+    name: Unit Tests
+    needs: lint
+    uses: ./.github/workflows/test.yml
+    with:
+      test-type: unit
+      python-version: '3.11'
+
+  # Stage 3: Integration Tests
+  integration-tests:
+    name: Integration Tests
+    needs: unit-tests
+    uses: ./.github/workflows/test.yml
+    with:
+      test-type: integration
+      python-version: '3.11'
+
+  # Stage 4: Security Scan
+  security-scan:
+    name: Security Analysis
+    needs: [unit-tests, integration-tests]
+    uses: ./.github/workflows/security.yml
+
+  # Stage 5: Coverage Report
+  coverage:
+    name: Coverage Report
+    needs: [unit-tests, integration-tests]
+    uses: ./.github/workflows/test.yml
+    with:
+      test-type: coverage
+      python-version: '3.11'
+
+  # Final status check
+  ci-complete:
+    name: CI Complete
+    needs: [lint, alien-literal-scan, ai-config-check, unit-tests, integration-tests, security-scan, coverage]
+    runs-on: ubuntu-latest
+    if: always()
+    steps:
+      - name: Check all jobs passed
+        run: |
+          echo "Lint: ${{ needs.lint.result }}"
+          echo "ALIEN Literal Scan: ${{ needs.alien-literal-scan.result }}"
+          echo "AI Config Sync: ${{ needs.ai-config-check.result }}"
+          echo "Unit Tests: ${{ needs.unit-tests.result }}"
+          echo "Integration Tests: ${{ needs.integration-tests.result }}"
+          echo "Security Scan: ${{ needs.security-scan.result }}"
+          echo "Coverage: ${{ needs.coverage.result }}"
+          
+          if [[ "${{ needs.lint.result }}" != "success" ]] || \
+             [[ "${{ needs.alien-literal-scan.result }}" != "success" ]] || \
+             [[ "${{ needs.ai-config-check.result }}" != "success" ]] || \
+             [[ "${{ needs.unit-tests.result }}" != "success" ]] || \
+             [[ "${{ needs.integration-tests.result }}" != "success" ]] || \
+             [[ "${{ needs.security-scan.result }}" != "success" ]] || \
+             [[ "${{ needs.coverage.result }}" != "success" ]]; then
+            echo "❌ CI pipeline failed"
+            exit 1
+          fi
+          
+          echo "✅ CI pipeline passed"
+
+  # Build status notification
+  notify:
+    name: Notify
+    needs: ci-complete
+    runs-on: ubuntu-latest
+    if: always() && github.event_name == 'push'
+    steps:
+      - name: Build Status
+        run: |
+          if [[ "${{ needs.ci-complete.result }}" == "success" ]]; then
+            echo "✅ Build successful for ${{ github.ref }}"
+          else
+            echo "❌ Build failed for ${{ github.ref }}"
+          fi

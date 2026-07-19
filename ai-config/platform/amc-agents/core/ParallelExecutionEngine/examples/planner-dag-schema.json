@@ -1,0 +1,50 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "ParallelExecutionEngine DAG Schema",
+    "type": "object",
+    "required": ["nodes"],
+    "properties": {
+        "metadata": {
+            "type": "object",
+            "additionalProperties": true
+        },
+        "nodes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+                "type": "object",
+                "required": ["id", "action", "args", "kwargs", "depends_on"],
+                "properties": {
+                    "id": { "type": "string", "minLength": 1 },
+                    "action": { "type": "string", "minLength": 1 },
+                    "args": { "type": "array" },
+                    "kwargs": { "type": "object", "additionalProperties": true },
+                    "depends_on": {
+                        "type": "array",
+                        "items": { "type": "string" }
+                    },
+                    "resources": {
+                        "type": "object",
+                        "additionalProperties": {
+                            "type": "string",
+                            "enum": ["read", "write"]
+                        }
+                    },
+                    "deterministic": { "type": "boolean", "default": true },
+                    "timeout_ms": { "type": "integer", "minimum": 1 },
+                    "retry": {
+                        "type": "object",
+                        "required": ["attempts", "backoff_ms"],
+                        "properties": {
+                            "attempts": { "type": "integer", "minimum": 0, "maximum": 5 },
+                            "backoff_ms": { "type": "integer", "minimum": 0 }
+                        },
+                        "additionalProperties": false
+                    }
+                },
+                "additionalProperties": false
+            }
+        }
+    },
+    "additionalProperties": false
+}
