@@ -18,6 +18,13 @@ Architecture:
 - ContextOptimizer: Relevance-based context assembly
 """
 
+from runtime.memory.semantic import (
+    MemoryRecord,
+    MemoryStore,
+    RetrievalResult,
+    SemanticIndex,
+    SimilaritySearch,
+)
 from runtime.memory.context import (
     ContextAssembler,
     ContextConfig,

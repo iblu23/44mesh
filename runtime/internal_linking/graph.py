@@ -731,13 +731,13 @@ class LinkGraphAnalyzer:
         nodes: Dict[str, LinkNode],
         edges: List[LinkEdge],
     ) -> List[List[str]]:
-        """Find clusters that only link internally."""
-        # Build contextual link graph
+        """Find clusters of pages that only link to each other (no external contextual links)."""
+        # Build adjacency for contextual links only
         adj: Dict[str, Set[str]] = defaultdict(set)
         reverse_adj: Dict[str, Set[str]] = defaultdict(set)
 
         for edge in edges:
-            if edge.link_type == "contextual" and not edge.is_nofollow:
+            if edge.link_type == "contextual":
                 adj[edge.source_url].add(edge.target_url)
                 reverse_adj[edge.target_url].add(edge.source_url)
 
@@ -746,63 +746,45 @@ class LinkGraphAnalyzer:
         components = []
 
         for url in nodes:
-            def _find_isolated_clusters(nodes: Dict[str, LinkNode], edges: List[LinkEdge]) -> List[List[str]]:
-            """Find clusters of pages that only link to each other (no external contextual links)."""
-            # Build adjacency for contextual links only
-            adj: Dict[str, Set[str]] = defaultdict(set)
-            reverse_adj: Dict[str, Set[str]] = defaultdict(set)
+            if url not in visited:
+                stack = [url]
+                component: List[str] = []
 
-            for edge in edges:
-                if edge.link_type == "contextual":
-                    adj[edge.source_url].add(edge.target_url)
-                    reverse_adj[edge.target_url].add(edge.source_url)
+                while stack:
+                    current = stack.pop()
+                    if current in visited:
+                        continue
+                    visited.add(current)
+                    component.append(current)
+                    stack.extend(adj.get(current, []))
+                    stack.extend(reverse_adj.get(current, []))
 
-            # Find connected components
-            visited = set()
-            components = []
+                if len(component) > 1:
+                    components.append(component)
 
-            for url in nodes:
-                if url not in visited:
-                    stack = [url]
-                    component = []
-
-                    while stack:
-                        current = stack.pop()
-                        if current in visited:
-                            continue
-                        visited.add(current)
-                        component.append(current)
-                        stack.extend(adj.get(current, []))
-                        stack.extend(reverse_adj.get(current, []))
-
-                    if len(component) > 1:
-                        components.append(component)
-
-            # Check if component is isolated (no external contextual links)
-            isolated = []
-            for component in components:
-                has_external = False
-                for url in component:
-                    # Check outbound
-                    for target in adj.get(url, []):
-                        if target not in component:
-                            has_external = True
-                            break
-                    # Check inbound
-                    for source in reverse_adj.get(url, []):
-                        if source not in component:
-                            has_external = True
-                            break
-
-                    if has_external:
+        # Check if component is isolated (no external contextual links)
+        isolated = []
+        for component in components:
+            has_external = False
+            for url in component:
+                # Check outbound
+                for target in adj.get(url, []):
+                    if target not in component:
+                        has_external = True
+                        break
+                # Check inbound
+                for source in reverse_adj.get(url, []):
+                    if source not in component:
+                        has_external = True
                         break
 
-                if not has_external:
-                    isolated.append(component)
+                if has_external:
+                    break
 
-            return isolated
+            if not has_external:
+                isolated.append(component)
 
-        return _find_isolated_clusters(self.builder.nodes, self.builder.edges)
+        return isolated
 
     def _generate_recommendations(
         self,

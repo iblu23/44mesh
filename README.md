@@ -5,7 +5,6 @@ A production-grade multi-agent AI orchestration platform spanning **37 interconn
 ---
 
 ## Architecture
-
 ### 6 Clusters — Unidirectional Dependency Flow
 
 ```
