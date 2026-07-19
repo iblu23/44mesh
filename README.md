@@ -1,7 +1,5 @@
 # 37-System Mesh / ALIEN
 
-**FREE TEKNO IS NOT A CRIME** — Underground Rave Soundsystem Collective Platform.
-
 A production-grade multi-agent AI orchestration platform spanning **37 interconnected subsystems** across **6 clusters**, coordinating **691 skills** and **151 agents**. The mesh provides a complete runtime for autonomous AI agent operation: semantic skill routing, event-driven orchestration, persistent memory, knowledge graph intelligence, multi-provider model routing, self-evolution, security compliance, and more.
 
 ---
