@@ -106,6 +106,12 @@ class SystemId(int, Enum):
     CONTENT_EXTRACTION_INTELLIGENCE = 40
     CRAWL_SOURCE_INTELLIGENCE = 41
 
+    # Design DNA Cluster (43-44) — ported from zanwei/design-dna.
+    # 43 = Polish cluster: reference → DNA JSON extraction.
+    # 44 = Polish cluster: DNA JSON → implementation generation.
+    DESIGN_DNA_EXTRACTION = 43
+    VISUAL_EFFECTS_RENDERING = 44
+
     @property
     def cluster(self) -> Cluster:
         """Return the cluster this system belongs to."""
@@ -115,7 +121,7 @@ class SystemId(int, Enum):
             return Cluster.INFRASTRUCTURE
         if self.value in {9, 12, 13, 14, 15, 20}:
             return Cluster.GROWTH
-        if self.value in {11, 16, 17}:
+        if self.value in {11, 16, 17, 43, 44}:
             return Cluster.POLISH
         return Cluster.ORCHESTRATOR
 

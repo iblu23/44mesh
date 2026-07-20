@@ -1,5 +1,5 @@
 ---
-description: Engage the ALIEN 37-system mesh for the current task
+description: Engage the ALIEN 43-system mesh for the current task
 argument-hint: [task description]
 allowed-tools: [Read, Glob, Grep, Bash, Write, Edit]
 ---
@@ -8,7 +8,7 @@ allowed-tools: [Read, Glob, Grep, Bash, Write, Edit]
 
 The user invoked this command with: $ARGUMENTS
 
-Engage the ALIEN 37-system AI operating kernel for the requested work. Treat the
+Engage the ALIEN 43-system AI operating kernel for the requested work. Treat the
 arguments as the task description. If no arguments were supplied, use the
 user's current request.
 

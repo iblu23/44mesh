@@ -2,7 +2,7 @@
 runtime/bridge — System 42: Agency Catalog Bridge.
 
 Imports The Agency (https://github.com/msitarzewski/agency-agents) agent
-catalog into the 37mesh runtime:
+catalog into the 43mesh runtime:
 
   - Parses YAML frontmatter + markdown body from each agent .md file
   - Emits SkillEntry records into skills/skills.json with 256D embeddings

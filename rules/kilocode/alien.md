@@ -1,4 +1,4 @@
-# FREE TEKNO IS NOT A CRIME RULES: THE 37-SYSTEM MESH
+# FREE TEKNO IS NOT A CRIME RULES: THE 41-SYSTEM MESH
 
 # CRITICAL: PRE-COMPUTATION PROTOCOL (CONTEXT REDUCTION — READ BEFORE THINKING)
 
@@ -29,7 +29,7 @@ Set `ALIEN_PRECOMPUTATION_FORCE_READ=1` to force full re-read.
 
 After ingesting the graph summary, **in-editor orchestration** uses this contract in **GitHub Copilot** (VS Code / Copilot Chat), **Cursor** (Cursor Agent + `.cursor/rules`), **Kilocode** (synced `alien.md`), and **Windsurf** (Cascade + `.windsurfrules`). Each product uses **its own** model and billing configuration — not repository `OPENAI_API_KEY` for normal IDE chat. Use `python ALIEN.py <workspace_root>` only when you intentionally run the optional standalone LangChain launcher or mesh utilities (see `ALIEN.py` at repo root).
 
-**Mesh probe CLI (no external LLM API):** `python ALIEN.py <workspace_root> [persist_dir] --task "<user prompt>"` runs deterministic routing through subsystem **2** (skill registry) and subsystem **3** (sub-agent assignment) with stable local embeddings. In the ALIEN checkout under **Cursor**, `beforeSubmitPrompt` runs this automatically (see `.cursor/hooks.json`); logs append under `.cursor/hooks/logs/`. **Copilot, Kilocode, and Windsurf** do not ship that hook — run the same command manually or from automation if you want the probe. The active IDE agent must still apply the full 37-system contract every turn; the probe does not replace any IDE’s model layer.
+**Mesh probe CLI (no external LLM API):** `python ALIEN.py <workspace_root> [persist_dir] --task "<user prompt>"` runs deterministic routing through subsystem **2** (skill registry) and subsystem **3** (sub-agent assignment) with stable local embeddings. In the ALIEN checkout under **Cursor**, `beforeSubmitPrompt` runs this automatically (see `.cursor/hooks.json`); logs append under `.cursor/hooks/logs/`. **Copilot, Kilocode, and Windsurf** do not ship that hook — run the same command manually or from automation if you want the probe. The active IDE agent must still apply the full 43-system contract every turn; the probe does not replace any IDE’s model layer.
 
 # MANDATORY: AGENT & SUB-AGENT DELEGATION
 
@@ -145,7 +145,7 @@ The `ALIEN.py` orchestrator mirrors this registry identically. Changes to sub-ag
 
 Intent routing in `ALIEN.py` is semantic and always on. This file must never drift back to keyword-only or manually activated routing.
 
-Single source-of-truth rule: after every prompt, route execution through the 37-system orchestrator contract (Systems 1-37, with System 21 as final arbitration) via `main.py` -> `ALIEN.py` -> `run_alien_task()`.
+Single source-of-truth rule: after every prompt, route execution through the 43-system orchestrator contract (Systems 1-44 across 8 clusters: Cognitive, Infrastructure, Growth, Polish, Orchestrator, Hermes Enhancement, Crawler Capability Wave, Design DNA) via `main.py` -> `ALIEN.py` -> `run_alien_task()`.
 
 Orchestrator capabilities synced from `ALIEN.py`:
 
@@ -283,18 +283,18 @@ When I ask for a feature or fix, you must process it through these phases:
 
 ## OUTPUT FORMAT (MANDATORY — EVERY response, NO EXCEPTIONS)
 
-**Every response MUST end with the 37-Mesh Task Summary block.** This is
+**Every response MUST end with the 43-Mesh Task Summary block.** This is
 non-negotiable — no response is complete without it, regardless of task
 length, complexity, or whether the task was interrupted.
 
 ```
 ---
-**37-Mesh Task Summary**
+**43-Mesh Task Summary**
 
 **Phase:** [Analyze|Prune|Upgrade|Optimize|Validate|Polish|Growth]
 **Engaged:** [system IDs] **Skipped:** [system IDs] **Partial:** [system IDs]
 
-**Mesh Capacity:** Agents=[N/149] Skills=[N/625] Capacity=[N/1192] Assigned=[N] Matched=[N]
+**Mesh Capacity:** Agents=[N/151] Skills=[N/691] Capacity=[N/1192] Assigned=[N] Matched=[N]
 **Skills Matched:** [skill_id (score), ...]
 **Agents Assigned:** [agent:task_id, ...]
 
@@ -304,8 +304,8 @@ length, complexity, or whether the task was interrupted.
 ```
 
 On task stop/interruption, use ⏸ for partially engaged systems and list
-all remaining work. The full 37-system engagement checklist (✓ / — / ⏸
-for each of the 37 systems) is emitted on explicit request, task
+all remaining work. The full 43-system engagement checklist (✓ / — / ⏸
+for each of the 41 systems) is emitted on explicit request, task
 stop/interruption, or when any system reports `available: false`.
 
 ---

@@ -1,6 +1,6 @@
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# .AMCrules — AMC 37-SYSTEM PROTOCOL GOVERNANCE LAYER (31 Original + 6 Hermes Enhancement)
+# .AMCrules — AMC 41-SYSTEM PROTOCOL GOVERNANCE LAYER (31 Original + 6 Hermes Enhancement + 4 Crawler Capability Wave)
 
 # ═══════════════════════════════════════════════════════════════════════════════
 
@@ -10,7 +10,7 @@
 
 # sub-agent, and orchestrator operating within the AMC workspace.
 
-# It enforces the 7-Phase Pipeline, the 37-System Mesh, and the State
+# It enforces the 7-Phase Pipeline, the 41-System Mesh, and the State
 
 # Machine protocol that prevents premature task completion.
 
@@ -18,7 +18,7 @@
 
 # ANY agent that reads this workspace MUST honour these rules.
 
-# Updates: 2026-07-15 — Expanded from 21-system to 37-system coverage
+# Updates: 2026-07-20 — Expanded from 37-system to 41-system coverage (Crawler Capability Wave S38-S41)
 
 RELATIONSHIP_TO_COPILOT_INSTRUCTIONS:
 governance_owner: .AMCrules
@@ -41,21 +41,21 @@ After ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md, when starting Python orchestration wor
 run python AMC.py at the repo root (see AMC.py docstring).
 required_files:
   - ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md   # Graph audit; read before application source
-  - ai-docs/architecture.md              # High-level 37-System Tiered Mesh
+  - ai-docs/architecture.md              # High-level 41-System Tiered Mesh
   - ai-docs/file-map.md                  # Where logic lives (no monoliths)
   - ai-docs/roadmap.md                   # The "Why" and "Where we are going"
   - ai-docs/NEXT_STEPS.md                # The immediate priority (prevents scope creep)
 
 # ─────────────────────────────────────────────────────────────────────────────
 
-# SECTION 2 — THE 37-SYSTEM MESH (31 Original + 6 Hermes Enhancement)
+# SECTION 2 — THE 41-SYSTEM MESH (31 Original + 6 Hermes Enhancement + 4 Crawler Capability Wave)
 
 # ─────────────────────────────────────────────────────────────────────────────
 
 SYSTEM_MESH:
 description: >
-AMC Global Brain — 37 interconnected intelligence systems organised
-into six clusters. Every system has a designated owner module.
+AMC Global Brain — 41 interconnected intelligence systems organised
+into seven clusters. Every system has a designated owner module.
 
 # ── Cluster: Core (The Cognitive Engine) — Systems 1,2,3,6,7,24,26,27,29,30,31 ────
 
@@ -344,6 +344,37 @@ cluster_hermes_enhancements:
         Discord, Slack, Webhook, API), session routing, DM pairing
         authorization, and cross-platform delivery. Inspired by Hermes Agent.
 
+# ── Crawler Capability Wave Cluster (crawl4AI Port) — Systems 38-41 ──
+
+cluster_crawler_capability_wave:
+  name: Crawler Capability Wave
+  alias: The crawl4AI Port Layer
+  systems:
+    38:
+      name: Web Crawl Engine
+      module: runtime/crawler_wave/web_crawl_engine
+      description: >
+        Browser pool (headless Chromium), cache layer, dispatcher
+        health, robots.txt compliance. Ported from crawl4AI.
+    39:
+      name: Deep Crawl Traversal
+      module: runtime/crawler_wave/deep_crawl_traversal
+      description: >
+        BFS/DFS traversal strategies, filter/scorer stats, depth/budget
+        control, deduplication. Ported from crawl4AI.
+    40:
+      name: Content Extraction Intelligence
+      module: runtime/crawler_wave/content_extraction
+      description: >
+        Markdown/structured-content pipeline, schema.org extraction,
+        readability scoring, chunking. Ported from crawl4AI.
+    41:
+      name: Crawl Source Intelligence
+      module: runtime/crawler_wave/crawl_source_intelligence
+      description: >
+        Source registry, crawl policy enforcement, source-crawler
+        availability, freshness tracking. Ported from crawl4AI.
+
 # ─────────────────────────────────────────────────────────────────────────────
 
 # SECTION 3 — THE 7-PHASE PIPELINE (STRICT FLOW)
@@ -419,6 +450,7 @@ valid_clusters:
   - Infrastructure # Systems 4, 5, 8, 10, 18, 19, 22, 23, 25
   - Orchestrator   # Systems 21, 28 (coordinates across clusters)
   - Hermes Enhancement # Systems 32–37 (self-improving AI layer)
+  - Crawler Capability Wave # Systems 38–41 (crawl4AI port layer)
 
 transition_rules:
   - >
@@ -645,6 +677,6 @@ registry:
 
 # ═══════════════════════════════════════════════════════════════════════════════
 
-# END OF .AMCrules — AMC 37-SYSTEM PROTOCOL GOVERNANCE LAYER
+# END OF .AMCrules — AMC 41-SYSTEM PROTOCOL GOVERNANCE LAYER
 
 # ═══════════════════════════════════════════════════════════════════════════════

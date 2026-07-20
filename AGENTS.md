@@ -1,6 +1,6 @@
-# FREE TEKNO IS NOT A CRIME Agent Configuration
+# STREETWEAR MATRIX UNBOUND Agent Configuration
 
-**FREE TEKNO IS NOT A CRIME** — Underground Rave Soundsystem Collective Platform.
+**STREETWEAR MATRIX UNBOUND** — High-End Custom Apparel Platform.
 
 Canonical AI/IDE configuration lives under `ai-config/`. Legacy paths such as `ai-docs/`, `.cursor/rules/`, `.agents/skills/`, and `.github/copilot-instructions.md` are generated adapters; run `npm run ai-config:sync` after editing canonical files.
 
@@ -106,7 +106,7 @@ reduced token cost. Full files remain available on demand.
 - **Files > 300 lines**: Split into `/core`, `/intelligence`, `/infrastructure`
 - **Microinteractions**: Always include `duration-200 ease-in-out` transitions
 - **WCAG AAA**: `aria-*` attributes, contrast > 7:1 on consultation/pricing surfaces
-- **Rave-safe copy**: No corporate speak, authentic underground voice, community-first language
+- **Streetwear-safe copy**: No corporate speak, authentic raw voice, hype-driven language
 
 ## Live Surfaces (minimal edits only)
 
@@ -123,7 +123,7 @@ Do not silently rewrite these. Read module docs first.
 - `LoadingOverlay`, `PremiumLoadingOverlay` → `ThinkingOverlay`
 - `ProcedureIntentFilterSet`, `ServiceManager`
 - External exchange-rate feed (NBP only now)
-- Medical/clinical components from legacy ALIEN platform
+- Medical/clinical components from legacy platforms
 
 ## Skills
 
@@ -135,12 +135,12 @@ Invoke with `@skill-name` (e.g. `@alien-engineering`):
 | `alien-design`               | Glassmorphism, DESIGN.md tokens, Tailwind |
 | `alien-security`             | WAF, JWT/Argon2/TOTP, RBAC, GDPR/HIPAA    |
 | `alien-performance`          | LCP/INP/CLS, WebGL quality modes, bundle  |
-| `alien-medical`              | YMYL E-E-A-T, patient content, GDPR       |
+| `alien-apparel`              | Streetwear tone, product descriptions, CRO |
 | `alien-performance`          | Core Web Vitals, bundle analysis          |
 | `antigravity-orchestrator` | Multi-step tasks, visual validation       |
 | `ui-figma-pipeline`        | Figma sync, design token normalization    |
-| `obsidian-second-brain`    | 44-command vault: capture, think, research, meta — wired to 37-system mesh |
-| `use-alien` | ALIEN 37-system mesh probe. Trigger: `/use-alien` |
+| `obsidian-second-brain`    | 44-command vault: capture, think, research, meta — wired to 43-system mesh |
+| `use-alien` | ALIEN 43-system mesh probe (43 subsystems, 8 clusters). Trigger: `/use-alien` |
 
 ## Graphify
 
@@ -148,7 +148,7 @@ The graph summary is mandatory in **Mandatory Reading Order** above (before sour
 
 ## SEO Sentinel
 
-Tuning file: `src/config/seoSentinelProfiles.ts`. Profiles: `events`, `artists`, `mixes`, `local-seo`, `collective-content`. Adjust `weights.*` and `thresholds.green/yellow/publish`.
+Tuning file: `src/config/seoSentinelProfiles.ts`. Profiles: `drops`, `collections`, `products`, `local-seo`, `brand-content`. Adjust `weights.*` and `thresholds.green/yellow/publish`.
 
 ## Admin First Login
 

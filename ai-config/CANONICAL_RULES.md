@@ -92,7 +92,7 @@ Adapters (`.windsurfrules`, `.github/copilot-instructions.md`, `AGENTS.md`,
 ## 31-System Mesh
 
 - Always-on, semantic routing (no trigger phrase required)
-- 8 parallel agents mandatory on every prompt (max 8 concurrent)
+- 8–12 parallel agents mandatory on every prompt (max 12 concurrent, dispatched in waves via `ALIEN_WAVE_SIZE`; set `ALIEN_WAVE_SIZE=0` for legacy all-at-once)
 - 7-Phase Pipeline: Analyze → Prune → Upgrade → Optimize → Validate → Polish → Growth
 - Pre-computation: progressive 2-wave context reduction (ECC essence + KG extracts + shards + indexed) per `ai-config/docs/CONTEXT_REDUCTION_MASTER_PLAN.md`
 - Probe: run `ALIEN.py --task` on every prompt

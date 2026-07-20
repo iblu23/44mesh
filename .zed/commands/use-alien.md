@@ -1,6 +1,6 @@
 # /use-alien
 
-Engages the ALIEN 37-system mesh for the current task.
+Engages the ALIEN 43-system mesh for the current task.
 
 ## Usage
 
@@ -24,7 +24,7 @@ Loads essential context (~2.5K tokens):
 
 Runs `python3 ALIEN.py "/home/iblu/ALIEN PROJECT" --task "<task>"` to:
 
-- Verify all 37 subsystems are healthy (`available: true`) across 6 clusters
+- Verify all 43 subsystems are healthy (`available: true`) across 8 clusters
 - Load task-type-specific context shards from `alien-context/shards/`
 - Route skills and assign sub-agents for the task
 - Output: `context_preload`, `mesh_capacity`, `skills_matched`, `agents_assigned`
@@ -34,10 +34,10 @@ Runs `python3 ALIEN.py "/home/iblu/ALIEN PROJECT" --task "<task>"` to:
 Assigns 8 parallel agents covering different perspectives:
 Engineering, Security, Performance, Design/UX, Medical, i18n, Review, Content/Planning
 
-### 4. 37-Mesh Task Summary
+### 4. 43-Mesh Task Summary
 
-Outputs the 37-Mesh Task Summary with:
-- Subsystems status (37/37 available)
+Outputs the 43-Mesh Task Summary with:
+- Subsystems status (43/43 available)
 - Skills matched with confidence scores
 - Sub-agents assigned with task details
 - Context preload status
@@ -56,4 +56,4 @@ Outputs the 37-Mesh Task Summary with:
 
 The ALIEN mesh is **always-on** via the orchestrator rules — skill auto-routing
 occurs on every prompt. This command provides the explicit handshake — running the
-mesh probe and surfacing the full 37-system status for verification.
+mesh probe and surfacing the full 43-system status for verification.

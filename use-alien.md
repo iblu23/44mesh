@@ -1,27 +1,28 @@
 ---
-description: "MANDATORY: Invoke when user says 'use alien', 'use 37 system mesh', 'engage 37 mesh', 'run the mesh', 'use 31 mesh' (legacy), 'use 21 mesh' (legacy), or any similar phrase — also auto-invokes on every prompt via always-on semantic routing"
+description: "MANDATORY: Invoke when user says 'use alien', 'use 41 system mesh', 'engage 41 mesh', 'run the mesh', 'use 37 mesh' (legacy), 'use 31 mesh' (legacy), 'use 21 mesh' (legacy), or any similar phrase — also auto-invokes on every prompt via always-on semantic routing"
 ---
 
 # Use ALIEN
 
 Invoke this workflow when the user says "use alien" (or any phrase that
-asks to engage the 37-system mesh for the current request). The mesh is also
+asks to engage the 41-system mesh for the current request). The mesh is also
 always-on via `.windsurfrules` / `.github/copilot-instructions.md` — this workflow
 is the explicit, on-demand handshake that proves the mesh is live and surfaces the
 routed skills and assigned sub-agents for the prompt.
 
 ## When to use
 
-- **Always.** The 37-system mesh is always-on for every prompt via semantic
+- **Always.** The 41-system mesh is always-on for every prompt via semantic
   intent routing in `.windsurfrules`. No trigger phrase is required — the mesh
   automatically detects intent, selects skills, assigns sub-agents, and
   activates subsystems on every user prompt.
-- User explicitly says "use alien", "run the mesh", "engage 37 mesh",
-  "use the 37 system mesh", "engage 31 mesh" (legacy),
+- User explicitly says "use alien", "run the mesh", "engage 41 mesh",
+  "use the 41 system mesh", "engage 37 mesh" (legacy),
+  "use the 37 system mesh" (legacy), "engage 31 mesh" (legacy),
   "use the 31 system mesh" (legacy), or any similar phrase — with or
   without a leading slash. This triggers the explicit handshake (mesh probe
   + summary) in addition to the always-on routing.
-- User wants confirmation that the 37-system mesh is integrated and working in
+- User wants confirmation that the 41-system mesh is integrated and working in
   the `/home/iblu/ALIEN` directory before proceeding with a task.
 
 ## Long & Complex Prompt Protocol (MANDATORY — NEVER SKIP)
@@ -48,7 +49,7 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
 4. **Requirement checklist.** Enumerate every requirement from the
    decomposition. Track each as ✓ (addressed), ⏸ (in progress), or
    ○ (pending) throughout the task.
-5. **No skipping.** The 37-system mesh pre-computation protocol (Step 0),
+5. **No skipping.** The 41-system mesh pre-computation protocol (Step 0),
    mesh probe (Step 1), and 6 parallel agent assignment (Step 4) are
    **mandatory for every prompt** — especially long and complex ones.
    A long prompt does not justify skipping context loading or mesh
@@ -60,14 +61,14 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
 ### Anti-skip enforcement
 
 - **Never** skip Step 0 (pre-computation) because "the prompt is too long
-  to read all those files too." The files provide the context needed to
-  understand the prompt correctly.
+   to read all those files too." The files provide the context needed to
+   understand the prompt correctly.
 - **Never** skip the mesh probe (Step 1) because "the task is urgent."
-   The probe takes seconds and validates all 37 subsystems.
+   The probe takes seconds and validates all 43 subsystems.
 - **Never** reduce parallel agent assignment below 4 because "the prompt
-  is simple enough for one agent." The 8-agent mandate is unconditional.
-- **Never** skip the 37-Mesh Task Summary (Step 6) because "the response
-  is already long." The summary is mandatory for every turn.
+   is simple enough for one agent." The 8-agent mandate is unconditional.
+- **Never** skip the 41-Mesh Task Summary (Step 6) because "the response
+   is already long." The summary is mandatory for every turn.
 
 ## Steps
 
@@ -147,7 +148,7 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
    and continue.
 
 1. **Run the mesh probe** for the current user prompt. This exercises
-   all 37 subsystems with stable local operations — no external LLM API
+   all 43 subsystems with stable local operations — no external LLM API
    call, no network. Each subsystem returns an `available: true` health
    check in the JSON output.
 
@@ -186,8 +187,8 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
      - `total_agents_registered` — total sub-agents in the registry
      - `total_skills_available` — total skills in skills.json
      - `total_agent_capacity` — sum of max_concurrent across all agents
-     - `max_concurrent_per_agent` — per-agent concurrency limit (default 8,
-       override via `ALIEN_MAX_AGENT_CONCURRENCY` env var)
+      - `max_concurrent_per_agent` — per-agent concurrency limit (default 12,
+        override via `ALIEN_MAX_AGENT_CONCURRENCY` env var)
      - `agents_assigned_this_task` — number of agent assignments for this prompt
      - `unique_agents_assigned` — number of distinct agents assigned
      - `skills_matched_this_task` — number of skills matched by semantic routing
@@ -197,13 +198,13 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
    - `agents_assigned` — all sub-agent assignments for the matched skills.
    - `agent_details` — per-agent breakdown including name, task_id, skill_ids,
      active_tasks, max_concurrent, and available_slots.
-   - `subsystems_count` — must be 37 (confirms all 37 subsystems are
-      registered across 6 clusters: Cognitive, Infrastructure, Growth,
-      Polish, Orchestrator, Hermes Enhancement).
-   - `failed_subsystems` — list of any subsystems reporting `available: false`.
+     - `subsystems_count` — must be 43 (confirms all 43 subsystems are
+        registered across 8 clusters: Cognitive, Infrastructure, Growth,
+        Polish, Orchestrator, Hermes Enhancement, Crawler Capability Wave, Design DNA).
+    - `failed_subsystems` — list of any subsystems reporting `available: false`.
 
 2a. **Graphify knowledge graph check (MANDATORY).** The knowledge graph
-   is a required component of the 37-system mesh. Per `AGENTS.md`:
+   is a required component of the 43-system mesh. Per `AGENTS.md`:
    "The graph summary is mandatory in Mandatory Reading Order above
    (before source code). After modifying code, run `/graphify . --update`
    so the summary stays current."
@@ -254,7 +255,7 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
 
    - Apply the 7-phase pipeline (Analyze → Prune → Upgrade → Optimize →
      Validate → Polish → Growth) documented in
-     `21-SYSTEM-MESH-GUIDE.md` (legacy filename, covers full 37-system mesh)
+     `21-SYSTEM-MESH-GUIDE.md` (legacy filename, covers full 41-system mesh)
      and `.windsurfrules`.
    - Load the relevant domain skill before editing. Skill files live at
      `.agents/skills/<skill-name>/SKILL.md`:
@@ -280,7 +281,7 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
      (subsystem 5 — Validation Pipeline) and, for UI tasks, the
      System 16/17 completion gate via `python3 main.py`.
 
-6. **Emit the 37-Mesh Task Summary** at the end of the response, or
+6. **Emit the 41-Mesh Task Summary** at the end of the response, or
    **immediately upon any task stop / interruption** (see "Task Stop /
    Interruption Protocol" below). This is **mandatory** for every
    turn.
@@ -316,13 +317,13 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
    **Remaining:** [pending work or "none — complete"]
    ```
 
-   **Full checklist** (all 37 systems listed individually) is emitted only:
-   - On explicit request ("show full mesh summary")
-   - On task stop/interruption
-   - When any system reports `available: false`
+    **Full checklist** (all 41 systems listed individually) is emitted only:
+    - On explicit request ("show full mesh summary")
+    - On task stop/interruption
+    - When any system reports `available: false`
 
-   For the full checklist template, see the "Task Stop / Interruption
-   Protocol" section below.
+    For the full checklist template, see the "Task Stop / Interruption
+    Protocol" section below.
 
    ```
    **Phase Status:** [Analyze | Prune | Upgrade | Optimize | Validate | Polish | Growth]
@@ -338,66 +339,76 @@ a reason to skip the mesh — it is a reason to engage it more thoroughly.**
    **Validation:** [typecheck / lint / build / test results, or "not required" + reason]
    **Delegation:** [Task subagent_types + skills used, or "inline — no delegation"]
 
-   **37-System Engagement Checklist:**
-   Mark each system ✓ (engaged), — (not touched), or ⏸ (partially engaged / in-progress).
-   On interruption or stop, use ⏸ for any system started but not completed.
+    **41-System Engagement Checklist:**
+    Mark each system ✓ (engaged), — (not touched), or ⏸ (partially engaged / in-progress).
+    On interruption or stop, use ⏸ for any system started but not completed.
 
-   Cognitive Cluster:
-   1. Secure Tool Action Wrapping: [✓/—/⏸]
-   2. Dynamic Skill Registry: [✓/—/⏸]
-   3. Sub-Agent Orchestration: [✓/—/⏸]
-   4. Structured Operation Logging: [✓/—/⏸]
-   5. Validation Pipeline: [✓/—/⏸]
-   6. Standardized Prompt Templating: [✓/—/⏸]
-   7. Persistent Memory & Context: [✓/—/⏸]
+    Cognitive Cluster:
+    1. Secure Tool Action Wrapping: [✓/—/⏸]
+    2. Dynamic Skill Registry: [✓/—/⏸]
+    3. Sub-Agent Orchestration: [✓/—/⏸]
+    4. Structured Operation Logging: [✓/—/⏸]
+    5. Validation Pipeline: [✓/—/⏸]
+    6. Standardized Prompt Templating: [✓/—/⏸]
+    7. Persistent Memory & Context: [✓/—/⏸]
 
-   Infrastructure Cluster:
-   8. Security & Compliance: [✓/—/⏸]
-   9. SEO Intelligence Engine: [✓/—/⏸]
-   10. Core Web Vitals & Perf Optimizer: [✓/—/⏸]
-   11. UX Polish & Microinteraction Engine: [✓/—/⏸]
-   12. Conversion Rate Optimization: [✓/—/⏸]
-   13. Content Quality & E-E-A-T Engine: [✓/—/⏸]
-   14. Structured Data & Rich Snippet Engine: [✓/—/⏸]
-   15. Internal Linking Graph Optimizer: [✓/—/⏸]
-   16. Visual & Brand Consistency Engine: [✓/—/⏸]
-   17. Accessibility Enforcement Engine: [✓/—/⏸]
-   18. Analytics & Feedback Intelligence: [✓/—/⏸]
-   19. Deployment & Release Intelligence: [✓/—/⏸]
-   20. Reputation & Trust Signal Engine: [✓/—/⏸]
+    Infrastructure Cluster:
+    8. Security & Compliance: [✓/—/⏸]
+    9. SEO Intelligence Engine: [✓/—/⏸]
+    10. Core Web Vitals & Perf Optimizer: [✓/—/⏸]
+    11. UX Polish & Microinteraction Engine: [✓/—/⏸]
+    12. Conversion Rate Optimization: [✓/—/⏸]
+    13. Content Quality & E-E-A-T Engine: [✓/—/⏸]
+    14. Structured Data & Rich Snippet Engine: [✓/—/⏸]
+    15. Internal Linking Graph Optimizer: [✓/—/⏸]
+    16. Visual & Brand Consistency Engine: [✓/—/⏸]
+    17. Accessibility Enforcement Engine: [✓/—/⏸]
+    18. Analytics & Feedback Intelligence: [✓/—/⏸]
+    19. Deployment & Release Intelligence: [✓/—/⏸]
+    20. Reputation & Trust Signal Engine: [✓/—/⏸]
 
-   Polish Cluster:
-   21. Final Polish Orchestrator: [✓/—/⏸]
+    Polish Cluster:
+    21. Final Polish Orchestrator: [✓/—/⏸]
 
-   Wave 1-4 Extension Systems:
-   22. Runtime Kernel: [✓/—/⏸]
-   23. Event Intelligence Mesh: [✓/—/⏸]
-   24. Knowledge Graph Intelligence: [✓/—/⏸]
-   25. Self-Evolution Engine: [✓/—/⏸]
-   26. Model Intelligence Router: [✓/—/⏸]
-   27. Repository Cognition Engine: [✓/—/⏸]
-   28. Durable Workflow Engine: [✓/—/⏸]
+    Wave 1-4 Extension Systems:
+    22. Runtime Kernel: [✓/—/⏸]
+    23. Event Intelligence Mesh: [✓/—/⏸]
+    24. Knowledge Graph Intelligence: [✓/—/⏸]
+    25. Self-Evolution Engine: [✓/—/⏸]
+    26. Model Intelligence Router: [✓/—/⏸]
+    27. Repository Cognition Engine: [✓/—/⏸]
+    28. Durable Workflow Engine: [✓/—/⏸]
 
-   Optional Evolution Subsystems:
-   29. Execution Intelligence: [✓/—/⏸]
-   30. Context Intelligence: [✓/—/⏸]
-   31. Adaptive Planning: [✓/—/⏸]
+    Optional Evolution Subsystems:
+    29. Execution Intelligence: [✓/—/⏸]
+    30. Context Intelligence: [✓/—/⏸]
+    31. Adaptive Planning: [✓/—/⏸]
 
-   Hermes Enhancement Subsystems (Python-native):
-   32. Skill Evolution: [✓/—/⏸]
-   33. Persistent Memory v2: [✓/—/⏸]
-   34. Plugin System: [✓/—/⏸]
-   35. MCP Integration: [✓/—/⏸]
-   36. Cron Scheduler: [✓/—/⏸]
-   37. Messaging Gateway: [✓/—/⏸]
+    Hermes Enhancement Subsystems (Python-native):
+    32. Skill Evolution: [✓/—/⏸]
+    33. Persistent Memory v2: [✓/—/⏸]
+    34. Plugin System: [✓/—/⏸]
+    35. MCP Integration: [✓/—/⏸]
+    36. Cron Scheduler: [✓/—/⏸]
+    37. Messaging Gateway: [✓/—/⏸]
+
+    Crawler Capability Wave Subsystems (crawl4AI port):
+    38. Web Crawl Engine: [✓/—/⏸]
+    39. Deep Crawl Traversal: [✓/—/⏸]
+    40. Content Extraction Intelligence: [✓/—/⏸]
+    41. Crawl Source Intelligence: [✓/—/⏸]
+
+    Design DNA Cluster Subsystems (zanwei/design-dna port):
+    43. Design DNA Extraction: [✓/—/⏸]
+    44. Visual Effects Rendering: [✓/—/⏸]
 
    **Remaining Work:** [List phases/systems still to complete, or "none — task complete".
    On interruption, this field is MANDATORY and must list all pending work.]
    ```
 
-## 37-System Cluster Topology
+## 43-System Cluster Topology
 
-The 37 subsystems are organized into 6 clusters with directed event flow:
+The 43 subsystems are organized into 8 clusters with directed event flow:
 
 ```
 COGNITIVE (1,2,3,6,7,24,26,27,29,30,31)
@@ -412,6 +423,14 @@ INFRASTRUCTURE (4,5,8,10,18,19,22,23,25)
 HERMES ENHANCEMENT (32,33,34,35,36,37)
   ↓ Events (integrated with existing mesh)
   COGNITIVE → HERMES, INFRASTRUCTURE → HERMES
+
+CRAWLER CAPABILITY WAVE (38,39,40,41)
+  ↓ Events (integrated with existing mesh)
+  COGNITIVE → CRAWLER, INFRASTRUCTURE → CRAWLER, GROWTH → CRAWLER
+
+DESIGN DNA CLUSTER (43,44)
+  ↓ Events (integrated with existing mesh)
+  POLISH → DESIGN DNA, GROWTH → DESIGN DNA, CRAWLER → DESIGN DNA
 ```
 
 - **Cognitive** (1-7, 24, 26-27, 29-31): AI/ML foundation, skill routing, agent orchestration, prompt templating, memory, knowledge graph, context intelligence, adaptive planning
@@ -420,24 +439,29 @@ HERMES ENHANCEMENT (32,33,34,35,36,37)
 - **Polish** (11, 16, 17): UX microinteractions, brand consistency, accessibility enforcement
 - **Orchestrator** (21, 28): Final polish gatekeeper, durable workflow engine
 - **Hermes Enhancement** (32-37): Skill evolution, persistent memory v2, plugin system, MCP integration, cron scheduler, messaging gateway (Python-native mesh probes)
+- **Crawler Capability Wave** (38-41): Web crawl engine, deep crawl traversal, content extraction intelligence, crawl source intelligence (ported from crawl4AI)
+- **Design DNA** (43-44): Design DNA extraction (3-dimension reference analysis: design_system/design_style/visual_effects; 223-field schema-governed profile), visual effects rendering engine (DNA JSON + content → HTML/CSS/JS with tier-aware library selection, 9 effect templates, fallback guard, prefers-reduced-motion discipline) (ported from zanwei/design-dna)
 
 ## Notes
 
 - The mesh is always-on per `.windsurfrules` and
   `.github/copilot-instructions.md`. This workflow is the explicit
   trigger/verification path, not a prerequisite for mesh engagement.
-- All 37 subsystems are registered in `ALIEN.py` (systems 1-21 core +
+- All 43 subsystems are registered in `ALIEN.py` (systems 1-21 core +
   22-28 Wave 1-4 extensions + 29-31 optional evolution + 32-37 Hermes
-  Enhancement) and `main.py` (System 21 — FinalPolishOrchestrator).
-- The probe exercises all 37 subsystems with deterministic, local-only
+  Enhancement + 38-41 Crawler Capability Wave + 43-44 Design DNA Cluster) and `main.py` (System 21 — FinalPolishOrchestrator).
+- The probe exercises all 43 subsystems with deterministic, local-only
   operations. Each subsystem returns `available: true` with metrics on
   success, or `available: false` with a `reason` string on failure.
 - Skills live in `skills/skills.json` (590 skills, 256D deterministic
   embeddings); sub-agents are registered by `_register_default_subagents`
-   in `ALIEN.py` (149 unique agents). All 625 skills are mapped to 37 subsystems
-  via `skills/skill-to-system-map.json` with zero unmapped skills.
-  Each agent can handle up to `ALIEN_MAX_AGENT_CONCURRENCY` (default 8) concurrent
-  tasks, for a total mesh capacity of 1192 concurrent agent slots.
+   in `ALIEN.py` (149 unique agents). All 625 skills are mapped to 43 subsystems
+   via `skills/skill-to-system-map.json` with zero unmapped skills.
+   Each agent can handle up to `ALIEN_MAX_AGENT_CONCURRENCY` (default 12) concurrent
+   tasks, for a total mesh capacity of 1788+ concurrent agent slots. Admitted
+   tasks are dispatched in waves of `ALIEN_WAVE_SIZE` (default = `ALIEN_MAX_GLOBAL_WORKERS`,
+   i.e. 12) so not all agents run at once; set `ALIEN_WAVE_SIZE=0` for legacy
+   all-at-once behaviour.
 - No external API key is required for the `--task` probe or the smoke test.
 - The probe is idempotent — repeated runs produce consistent results with
   no state drift. Temp files and sandboxes are cleaned up automatically.
@@ -464,7 +488,7 @@ HERMES ENHANCEMENT (32,33,34,35,36,37)
 ## Task Stop / Interruption Protocol (MANDATORY)
 
 When a task is stopped, interrupted, or reaches a point where manual
-continuation is needed, the agent **must always** emit a 37-Mesh Task
+continuation is needed, the agent **must always** emit a 41-Mesh Task
 Summary before yielding control. This is non-negotiable — even if the
 task was stopped mid-phase, the summary must be produced so the user
 knows exactly which systems, agents, and skills were engaged up to that
@@ -472,7 +496,7 @@ point and what remains.
 
 ### Steps on stop / interruption
 
-1. **Emit the 37-Mesh Task Summary** using the same template as Step 6
+1. **Emit the 41-Mesh Task Summary** using the same template as Step 6
    above, with these adjustments:
    - **Phase Status:** Mark the current phase and note "(INTERRUPTED)"
      or "(STOPPED — manual continuation needed)".
@@ -481,14 +505,14 @@ point and what remains.
    - **Agents Assigned (Subsystem 3):** List all sub-agents that were
      assigned, their task IDs, and their status (completed / in-progress
      / pending).
-   - **37-System Engagement Checklist:** Mark each system with ✓
-     (engaged), — (not touched), or ⏸ (partially engaged / in-progress).
-     Use ⏸ for any system that was started but not completed due to the
-     interruption.
+    - **41-System Engagement Checklist:** Mark each system with ✓
+      (engaged), — (not touched), or ⏸ (partially engaged / in-progress).
+      Use ⏸ for any system that was started but not completed due to the
+      interruption.
    - **Remaining Work:** Add a section after the checklist listing what
      phases and systems still need to be completed on continuation.
 
-2. **Do not skip any field.** The full 37-system checklist must always
+2. **Do not skip any field.** The full 43-system checklist must always
    be present — even if most systems are marked —. This ensures the
    user can see the complete mesh state at the interruption point.
 
@@ -508,7 +532,7 @@ continuation:
    essence + task-specific KG extract + NEXT_STEPS) and applicable shards
    before any other action. Use hash-based skip if file hashes are unchanged.
 
-2. **Run the mesh probe** to verify all 37 systems are still active and
+2. **Run the mesh probe** to verify all 41 systems are still active and
    available:
 
    ```bash
@@ -519,26 +543,26 @@ continuation:
    Check the output for:
    - `context_preload.all_loaded: true` — pre-computation files
      present and readable (task-type specific set)
-    - All 37 `subsystem_N_*` keys present with `available: true`
-    - `subsystems_declared` lists 1..37
+    - All 41 `subsystem_N_*` keys present with `available: true`
+    - `subsystems_declared` lists 1..41
    - No `available: false` entries
 
-3. **Emit the 37-Mesh Task Summary for the resumed session.** This is
+3. **Emit the 41-Mesh Task Summary for the resumed session.** This is
    mandatory — the continuation output must always include the full
-   37-system mesh summary showing:
+   43-system mesh summary showing:
    - Which systems, agents, and skills were engaged in the prior
      (stopped) session (from the interruption summary)
    - Which systems, agents, and skills are being engaged now in the
      continuation
    - Updated phase status reflecting progress across both sessions
-   - The full 37-System Engagement Checklist with cumulative ✓/—/⏸
+   - The full 41-System Engagement Checklist with cumulative ✓/—/⏸
      marks across the prior + continuation sessions
 
    If the prior session's interruption summary is not available in
    context, reconstruct it from the mesh probe output and any available
    task history before proceeding.
 
-4. **At the end of the continuation**, emit a final 37-Mesh Task Summary
+4. **At the end of the continuation**, emit a final 41-Mesh Task Summary
    covering the complete task (prior + continuation), with all systems
    marked ✓ or — and no ⏸ remaining (unless the task is stopped again).
 

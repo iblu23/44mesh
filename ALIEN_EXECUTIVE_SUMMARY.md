@@ -8,7 +8,7 @@
 
 ALIEN to dwuwarstwowa platforma technologiczna składająca się z:
 
-- **ALIEN 31 Mesh** — produkcyjnej platformy orkiestracji wieloagentowej AI (37 systemów, 6 klastrów, 116+ sub-agentów), zaprojektowanej do automatyzacji całego cyklu życia oprogramowania: analizy, architektury, kodu, integracji, testowania, deploymentu i utrzymania.
+- **ALIEN 31 Mesh** — produkcyjnej platformy orkiestracji wieloagentowej AI (43 systemy, 8 klastrów, 116+ sub-agentów), zaprojektowanej do automatyzacji całego cyklu życia oprogramowania: analizy, architektury, kodu, integracji, testowania, deploymentu i utrzymania.
 - **ALIEN-VISION** — luksusowej platformy medycznej SaaS (Next.js 16, React 19, TypeScript, Drizzle ORM, PostgreSQL/Neon), obsługującej klinikę Art Medical Center w Szczecinie oraz przygotowywanej do modelu multi-tenantowego (wieloklinicznego).
 
 Platforma łączy medyczną aplikację front-endową z zaawansowanym zapleczem AI, które może być wdrożone jako niezależny produkt dla sektora publicznego, prywatnego i instytucjonalnego.
@@ -23,7 +23,7 @@ ALIEN 31 Mesh zawiera pięć kluczowych innowacji objętych zgłoszeniami patent
 |-----------|------|----------------------|
 | **Deterministyczny semantyczny routing 256D** | Wektory generowane haszem SHA256 — bez zewnętrznych modeli embeddingowych, reprodukowalne i szybkie (<100 ms) | Zero kosztów API embedding, pełna kontrola, działanie offline |
 | **Dynamiczne odkrywanie umiejętności** | System samodzielnie identyfikuje nowe skille na podstawie wyników wykonania agentów | System uczy się i rozszerza bez ręcznej konfiguracji |
-| **Hierarchiczna architektura 6 klastrów** | Cognitive → Infrastructure → Growth/Polish → Orchestrator → Hermes Enhancement z wymuszonymi granicami zależności | Eliminacja cascade failure, jasna separacja odpowiedzialności |
+| **Hierarchiczna architektura 7 klastrów** | Cognitive → Infrastructure → Growth/Polish → Orchestrator → Hermes Enhancement → Crawler Capability Wave z wymuszonymi granicami zależności | Eliminacja cascade failure, jasna separacja odpowiedzialności |
 | **Wielowarstwowe piaskowanie bezpieczeństwa** | Izolacja systemu plików, sieci, procesów + automatyczna redakcja PII | Bezpieczne wykonywanie niezaufanego kodu, zgodność GDPR/HIPAA |
 | **Semantyczna pamięć wektorowa** | Pamięć kontekstowa z retrieverem podobieństwa opartym na wzorcach użycia | Trwały kontekst między sesjami i zadaniami |
 
@@ -31,7 +31,7 @@ ALIEN 31 Mesh zawiera pięć kluczowych innowacji objętych zgłoszeniami patent
 
 ---
 
-## 3. Architektura 31 Mesh — 6 klastrów
+## 3. Architektura 31 Mesh — 7 klastrów
 
 ```
 COGNITIVE (1-3, 6-7)      → routing, memory, agents, compliance
@@ -40,6 +40,7 @@ GROWTH (9, 12-17, 20)     → SEO, CRO, E-E-A-T, structured data, brand, linking
 POLISH (11, 16, 17)       → UX, accessibility, brand consistency
 ORCHESTRATOR (21)         → final coordination, completion gates
 HERMES ENHANCEMENT (32-37)→ skill evolution, plugin runtime, context compression, cron, memory, tools
+CRAWLER CAPABILITY WAVE (38-41) → web crawl engine, deep traversal, content extraction, source intelligence
 ```
 
 Kluczowe wzorce: **event-driven architecture**, **Railway-Oriented Programming** (`Result[T, E]`), **contract-first development**, **configuration over coding**, **security-first design**.
@@ -178,7 +179,7 @@ ALIEN to **gotowa, produkcyjna, chroniona IP platforma technologiczna** z dwoma 
 1. **ALIEN 31 Mesh** — generyczna fabryka oprogramowania z AI, która skraca Time-to-Market o 55–70% i może być sprzedawana jako enterprise/SaaS do sektora publicznego i prywatnego.
 2. **ALIEN-VISION** — najbardziej zaawansowana medyczna platforma SEO w Polsce, gotowa do skalowania na setki klinik i rynki międzynarodowe.
 
-**Główne przewagi konkurencyjne:** kompletność (31 systemów zamiast 15–20 osobnych narzędzi), skalowalność (od startupu do infrastruktury narodowej), bezpieczeństwo wbudowane (nie nakładane), dostępność WCAG AAA, architektura production-ready.
+**Główne przewagi konkurencyjne:** kompletność (43 systemy zamiast 15–20 osobnych narzędzi), skalowalność (od startupu do infrastruktury narodowej), bezpieczeństwo wbudowane (nie nakładane), dostępność WCAG AAA, architektura production-ready.
 
 **Następne kroki rekomendowane:**
 1. Prezentacja pilota 31 Mesh dla wybranej instytucji publicznej (3-miesięczny POC).

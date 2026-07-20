@@ -2,7 +2,7 @@
 
 ## Status: Structural Directories (Empty Implementation)
 
-The 37 system directories in `alien-systems/` are **structural placeholders** that define the mesh topology but do not contain implementation files.
+The 41 system directories in `alien-systems/` are **structural placeholders** that define the mesh topology but do not contain implementation files. The 2 Design DNA directories (S43, S44) are the exception — they ship with README documentation of their runtime implementations.
 
 ## Architecture: Decentralized Implementation
 
@@ -22,6 +22,10 @@ The actual subsystem implementations are distributed across the codebase:
 - **S35 (MCP Integration)**: `alien-infrastructure/mcp-integration/`
 - **S36 (Cron Scheduler)**: `alien-infrastructure/cron-scheduler/`
 - **S37 (Messaging Gateway)**: `alien-infrastructure/messaging-gateway/`, `alien-infrastructure/context-compression/`, `alien-infrastructure/tool-system/`
+- **S38 (Web Crawl Engine)**: `runtime/crawler_wave/web_crawl_engine.py`
+- **S39 (Deep Crawl Traversal)**: `runtime/crawler_wave/deep_crawl_traversal.py`
+- **S40 (Content Extraction Intelligence)**: `runtime/crawler_wave/content_extraction.py`
+- **S41 (Crawl Source Intelligence)**: `runtime/crawler_wave/crawl_source_intelligence.py`
 
 ### Mesh Core: `mesh-core/`
 - TypeScript implementations for agent-to-agent communication
@@ -29,10 +33,10 @@ The actual subsystem implementations are distributed across the codebase:
 
 ## Why Empty Directories?
 
-1. **Architectural Intent**: The directories were created to represent the 37-system mesh topology in the filesystem, but implementations were consolidated into `runtime/` for better organization.
+1. **Architectural Intent**: The directories were created to represent the 41-system mesh topology in the filesystem, but implementations were consolidated into `runtime/` for better organization.
 
 2. **Historical Evolution**: The mesh evolved from a directory-per-system model to a consolidated runtime model. The empty directories were retained for:
-   - Documentation of the 37-system topology
+   - Documentation of the 41-system topology
    - Future expansion if needed
    - Reference for system boundaries
 
@@ -40,6 +44,7 @@ The actual subsystem implementations are distributed across the codebase:
    - `runtime/orchestration/` - Agent orchestration and skill routing
    - `runtime/kernel/` - Runtime kernel and lifecycle management
    - `runtime/hermes/` - Hermes enhancement systems (S32-S37)
+   - `runtime/crawler_wave/` - Crawler Capability Wave systems (S38-S41)
    - Domain-specific directories for each cluster
 
 ## Migration Path
@@ -95,3 +100,9 @@ If you need to populate these directories with actual implementations:
 | S35 | system-35-mcp-integration | `alien-infrastructure/mcp-integration/` + `runtime/hermes/mcp_integration.py` |
 | S36 | system-36-cron-scheduler | `alien-infrastructure/cron-scheduler/` + `runtime/hermes/cron_scheduler.py` |
 | S37 | system-37-messaging-gateway | `alien-infrastructure/messaging-gateway/` + `runtime/hermes/messaging_gateway.py` |
+| S38 | system-38-web-crawl-engine | `runtime/crawler/core/web_crawler.py` |
+| S39 | system-39-deep-crawl-traversal | `runtime/crawler/intelligence/deep_strategies.py` |
+| S40 | system-40-content-extraction-intelligence | `runtime/crawler/intelligence/extraction.py` |
+| S41 | system-41-crawl-source-intelligence | `runtime/crawler/sources/google_search.py` |
+| S43 | system-43-design-dna-extraction | `runtime/design_dna/extraction.py` + `runtime/design_dna/schema.py` |
+| S44 | system-44-visual-effects-rendering | `runtime/design_dna/generation.py` |

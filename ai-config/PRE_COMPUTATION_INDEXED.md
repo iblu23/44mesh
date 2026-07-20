@@ -32,7 +32,7 @@ NEVER: Prisma, second ORM, Pages Router, legacy Vite expansion
 
 ---
 
-## [MESH] 31-System Mesh
+## [MESH] 41-System Mesh
 
 ```
 COGNITIVE (1,2,3,6,7,24,26,27,29,30,31)
@@ -43,6 +43,10 @@ INFRASTRUCTURE (4,5,8,10,18,19,22,23,25)
   └─→ POLISH (11,16,17)
         ↓ Events
         ORCHESTRATOR (21,28)
+              ↓ Events
+              HERMES ENHANCEMENT (32,33,34,35,36,37)
+                    ↓ Events
+                    CRAWLER CAPABILITY WAVE (38,39,40,41)
 ```
 
 - **Cognitive** (1-7, 24, 26-27, 29-31): AI/ML, skill routing, agent orchestration, memory, knowledge graph, context, adaptive planning
@@ -50,10 +54,12 @@ INFRASTRUCTURE (4,5,8,10,18,19,22,23,25)
 - **Growth** (9, 12-15, 20): SEO, CRO, content quality, structured data, internal linking, trust
 - **Polish** (11, 16, 17): UX microinteractions, brand consistency, accessibility
 - **Orchestrator** (21, 28): Final polish gatekeeper, durable workflow
+- **Hermes Enhancement** (32-37): Skill evolution, persistent memory v2, plugin system, MCP integration, cron scheduler, messaging gateway
+- **Crawler Capability Wave** (38-41): Web crawl engine, deep crawl traversal, content extraction intelligence, crawl source intelligence (ported from crawl4AI)
 
 **7-Phase Pipeline:** Analyze → Prune → Upgrade → Optimize → Validate → Polish → Growth
 
-**8 parallel agents mandatory** on every prompt (max 8 concurrent).
+**8–12 parallel agents mandatory** on every prompt (max 12 concurrent, dispatched in waves via `ALIEN_WAVE_SIZE`).
 
 **Priority Hierarchy:** Medical safety > Security/GDPR > DESIGN.md > ECC engineering > 7-Phase Pipeline > agent routing > brand voice
 

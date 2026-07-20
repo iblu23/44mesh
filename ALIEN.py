@@ -3,7 +3,7 @@
 ALIEN.py
 Master Launcher for ALIEN Agent — Full-stack Medical SaaS
 
-Subsystems (37 total, 6 clusters):
+Subsystems (43 total, 8 clusters):
   Cognitive (11):
     1. Secure Tool Action Wrapping  — safe_file_edit, safe_terminal, safe_delegate
     2. Dynamic Skill Registry        — skills/skills.json + select_skills()
@@ -59,7 +59,11 @@ Subsystems (37 total, 6 clusters):
     40. Content Extraction Intelligence — CSS/XPath/Regex/Cosine/LLM extraction, BM25/Pruning content filters, markdown generation, chunking strategies, HTML table extraction, antibot detector, link preview, domain mapper (soft-404), URL seeder (sitemap/robots), adaptive crawler
     41. Crawl Source Intelligence — GoogleSearchCrawler (ported), RACrawler/BandcampCrawler/SoundCloudCrawler (TODO stubs), RSSFeedCrawler (ported)
 
-Mesh Scale: 691 skills (256D embeddings), 151 agents, 41 subsystems in 6 clusters.
+  Design DNA Cluster (2) — ported from zanwei/design-dna:
+    43. Design DNA Extraction — three-dimension reference analysis (design_system / design_style / visual_effects), schema-governed 223-field profile, observe/extract/completeness/validate pipeline, conflict tracking, vocabulary normalization
+    44. Visual Effects Rendering Engine — DNA JSON + content -> faithful implementation (HTML/CSS/JS), technology-tier library selection (lightweight/medium/heavy), 9 effect implementations (gradient-animation, noise-field, floating-dots, scene-bg, noise-distortion, custom-cursor, glass, path-draw, split-letter-animate), fallback guard, prefers-reduced-motion, 13-point quality checklist
+
+Mesh Scale: 691 skills (256D embeddings), 151 agents, 43 subsystems in 8 clusters.
 
 Pipeline:
     Analyze -> Prune -> Upgrade -> Optimize -> Validate -> Polish -> Growth
@@ -78,9 +82,11 @@ Usage:
   subsystem 28: Durable Workflow Engine checkpointed workflow execution,
   subsystem 38: Web Crawl Engine browser/cache/dispatcher health,
   subsystem 39: Deep Crawl Traversal filter/scorer stats,
-  subsystem 40: Content Extraction Intelligence pipeline availability,
-  subsystem 41: Crawl Source Intelligence source-crawler availability)
-  with stable local embeddings and no external LLM API.
+   subsystem 40: Content Extraction Intelligence pipeline availability,
+   subsystem 41: Crawl Source Intelligence source-crawler availability,
+   subsystem 43: Design DNA Extraction schema/extractor/validator health,
+   subsystem 44: Visual Effects Rendering generator/tier/quality-check health)
+   with stable local embeddings and no external LLM API.
   Cursor beforeSubmitPrompt hooks use this path. Cursor Agent (and Copilot/Kilocode
   chat) use the IDE’s own model connection; they do not rely on this script for
   inference.
@@ -333,6 +339,23 @@ _ProviderRouter: Any = None
 _ContextCompressor: Any = None
 _SubagentDelegator: Any = None
 _MESSAGING_GATEWAY_AVAILABLE = False
+
+# Design DNA Cluster (S43-S44) -- ported from zanwei/design-dna
+_DesignDNAExtractor: Any = None
+_extract_dna_from_reference: Any = None
+_validate_dna: Any = None
+_DESIGN_DNA_SCHEMA: Any = None
+_DESIGN_DNA_DIMENSIONS: Any = None
+_FIELD_GUIDANCE: Any = None
+_get_schema_summary: Any = None
+_DESIGN_DNA_EXTRACTION_AVAILABLE = False
+_DesignDNAGenerator: Any = None
+_generate_from_dna: Any = None
+_get_generation_guide: Any = None
+_PERFORMANCE_TIERS: Any = None
+_TIER_LIBRARIES: Any = None
+_EFFECT_IMPLEMENTATIONS: Any = None
+_VISUAL_EFFECTS_RENDERING_AVAILABLE = False
 
 _heavy_imports_loaded = False
 
@@ -1432,6 +1455,12 @@ def get_llm_request_queue() -> LLMRequestQueue:
 
 # Import from core.utils instead
 from core.utils import stable_text_embedding
+
+# System 42 — Agency Catalog Bridge (skill_id -> agent_name map loaded from JSON)
+try:
+    from runtime.bridge.skill_agent_map import load_skill_agent_map as _load_agency_skill_agent_map
+except Exception:  # pragma: no cover - bridge optional
+    _load_agency_skill_agent_map = None
 
 # Stub implementations for provider adapters (TypeScript implementations in mesh-core/)
 class _BaseProviderAdapter:
@@ -2653,7 +2682,7 @@ SkillRegistry = _ExtractedSkillRegistry
 class SubAgentEntry:
     name: str
     capabilities: List[str]
-    max_concurrent: int = 8
+    max_concurrent: int = 12
     active_tasks: int = 0
     handler: Optional[Callable[[WorkItem], str]] = None
     # Semaphore is initialised in __post_init__ from max_concurrent.
@@ -3273,18 +3302,34 @@ class MetricsResponder:
 
 
 # ---------------------------------------------------------------------------
-# Concurrency policy constants (align implementation with policy: max 8)
+# Concurrency policy constants (align implementation with policy: max 12).
+# Max parallel agents was raised from 8 -> 12, and admitted tasks are now
+# dispatched in WAVES (batches) of ``_WAVE_SIZE`` rather than all at once.
+# Override any of these via environment variables.
 # ---------------------------------------------------------------------------
 
-_MAX_GLOBAL_WORKERS: int = int(os.environ.get("ALIEN_MAX_GLOBAL_WORKERS", "8"))
-_MAX_AGENT_CONCURRENCY: int = int(os.environ.get("ALIEN_MAX_AGENT_CONCURRENCY", "8"))
+_MAX_GLOBAL_WORKERS: int = int(os.environ.get("ALIEN_MAX_GLOBAL_WORKERS", "12"))
+_MAX_AGENT_CONCURRENCY: int = int(os.environ.get("ALIEN_MAX_AGENT_CONCURRENCY", "12"))
 _TASK_QUEUE_MAXSIZE: int = int(os.environ.get("ALIEN_TASK_QUEUE_MAXSIZE", "100"))
+
+# Wave (batched) dispatch size — number of admitted tasks processed per wave
+# before the next wave begins. Defaults to ``_MAX_GLOBAL_WORKERS`` so a wave
+# fills the worker pool once (not all agents run at once). Set
+# ``ALIEN_WAVE_SIZE=0`` to disable batching (legacy all-at-once behaviour),
+# or ``ALIEN_WAVE_SIZE=N`` for a custom wave size.
+_env_wave_raw = os.environ.get("ALIEN_WAVE_SIZE", "")
+if _env_wave_raw.strip() == "":
+    _WAVE_SIZE: Optional[int] = _MAX_GLOBAL_WORKERS  # default: wave = worker pool
+elif _env_wave_raw.strip() == "0":
+    _WAVE_SIZE = None  # explicit disable -> all-at-once (legacy)
+else:
+    _WAVE_SIZE = max(1, int(_env_wave_raw))
 
 
 def _detect_optimal_workers(explicit: Optional[int] = None) -> int:
     """Auto-detect optimal thread pool size based on system capacity.
 
-    Policy: capped at ``_MAX_GLOBAL_WORKERS`` (default 8, override via
+    Policy: capped at ``_MAX_GLOBAL_WORKERS`` (default 12, override via
     ``ALIEN_MAX_GLOBAL_WORKERS`` env var) to align with the documented contract.
 
     If an explicit value is provided it is still capped by the policy ceiling.
@@ -3309,6 +3354,8 @@ class Orchestrator:
       - Priority queue (high-risk first) with fairness aging
       - Non-blocking resource scheduling with deadlock detection
       - Backpressure under true overload instead of preemptive throttling
+      - Wave (batched) dispatch: admitted tasks run in waves of ``wave_size``
+        rather than all at once, bounding peak concurrency and memory pressure.
     """
 
     def __init__(
@@ -3319,6 +3366,7 @@ class Orchestrator:
         queue_maxsize: Optional[int] = None,
         block_on_full: bool = True,
         aimd: Optional[AdaptiveConcurrency] = None,
+        wave_size: Optional[int] = None,
     ):
         # Resolve worker count: explicit max_workers > max_parallel (legacy) > auto-detect
         resolved = max_workers if max_workers is not None else max_parallel
@@ -3331,6 +3379,14 @@ class Orchestrator:
         self._lock = threading.Lock()
         self._override_queue: List[Tuple[SubAgentEntry, WorkItem]] = []
         self._aimd = aimd  # AIMD controller (S3.6)
+        # Wave (batched) dispatch: process admitted tasks in waves of this size
+        # rather than submitting all to a single ThreadPoolExecutor at once.
+        # Defaults to ``_WAVE_SIZE`` (env: ALIEN_WAVE_SIZE, falls back to
+        # ``_MAX_GLOBAL_WORKERS``). Set to ``None`` or ``0`` to disable
+        # batching (legacy all-at-once behaviour).
+        if wave_size is not None and wave_size <= 0:
+            wave_size = None  # 0/negative = disabled
+        self._wave_size: Optional[int] = wave_size if wave_size is not None else _WAVE_SIZE
 
     # ... rest unchanged initially but parallelize will be rewritten below
 
@@ -3360,15 +3416,26 @@ class Orchestrator:
     def parallelize(
         self,
         assignments: List[Tuple[SubAgentEntry, WorkItem]],
+        wave_size: Optional[int] = None,
     ) -> List[SubAgentResult]:
         """
         Run sub-agent tasks in parallel using ThreadPoolExecutor with
-        dynamically-sized worker pool.
+        dynamically-sized worker pool, processed in WAVES (batches).
 
         Tasks are admitted through a bounded queue (backpressure gate) before
         being dispatched to the thread pool.  If the queue is full and
         ``block_on_full=False``, excess tasks are rejected and a failed
         SubAgentResult is returned for each rejected task.
+
+        Admitted tasks are dispatched in waves of ``wave_size`` (default:
+        ``self._wave_size``, which defaults to ``self._max_workers``). Each
+        wave runs to completion before the next wave begins. This bounds peak
+        concurrency, reduces thread-pool memory pressure, and means not all
+        agents run at once — useful when the number of admitted tasks exceeds
+        the worker cap or when downstream resources (LLM APIs, databases) are
+        rate-limited. Set ``wave_size=0`` or ``None`` to fall back to the
+        legacy all-at-once behaviour (single ThreadPoolExecutor for all
+        admitted tasks).
 
         Uses _dispatch_task_wrapper to guarantee symmetric active_tasks accounting.
         """
@@ -3384,10 +3451,19 @@ class Orchestrator:
             logger.debug("[%s] No tasks to parallelize", cid)
             return []
 
+        # Resolve effective wave size: explicit arg > self._wave_size.
+        # wave_size <= 0 (or None) means "all at once" (legacy behaviour).
+        if wave_size is not None and wave_size <= 0:
+            effective_wave: Optional[int] = None
+        else:
+            effective_wave = wave_size if wave_size is not None else self._wave_size
+
         # Log initial state for observability
         logger.info(
-            "[%s] Orchestrator.parallelize: %d tasks, max_workers=%d, queue_maxsize=%d",
-            cid, len(all_tasks), self._max_workers, self._task_queue.maxsize
+            "[%s] Orchestrator.parallelize: %d tasks, max_workers=%d, wave_size=%s, queue_maxsize=%d",
+            cid, len(all_tasks), self._max_workers,
+            effective_wave if effective_wave is not None else "off",
+            self._task_queue.maxsize,
         )
 
         # --- Backpressure gate: enqueue all tasks through the bounded queue ---
@@ -3425,41 +3501,71 @@ class Orchestrator:
         if not admitted:
             return results
 
-        with ThreadPoolExecutor(max_workers=self._max_workers) as pool:
-            futures: Dict[Future[SubAgentResult], str] = {}
+        # --- Wave (batched) dispatch ---
+        # Split admitted tasks into waves of `effective_wave` items each. If
+        # effective_wave is None (or >= len(admitted)), fall back to a single
+        # wave containing all admitted tasks (legacy all-at-once behaviour).
+        if effective_wave is None or effective_wave >= len(admitted):
+            waves: List[List[Tuple[SubAgentEntry, WorkItem]]] = [admitted]
+            logger.info(
+                "[%s] Single-wave dispatch: %d tasks (wave batching off)",
+                cid, len(admitted),
+            )
+        else:
+            waves = [admitted[i:i + effective_wave] for i in range(0, len(admitted), effective_wave)]
+            logger.info(
+                "[%s] Wave dispatch: %d tasks in %d waves of up to %d",
+                cid, len(admitted), len(waves), effective_wave,
+            )
 
-            # Capture the current oplog so we can propagate it to worker threads
-            # (threading.local is not inherited by child threads).
-            current_oplog = _get_current_oplog()
+        # Capture the current oplog so we can propagate it to worker threads
+        # (threading.local is not inherited by child threads).
+        current_oplog = _get_current_oplog()
 
-            for agent, work in admitted:
-                # Use wrapper to ensure symmetric active_tasks increment/decrement
-                future = pool.submit(_dispatch_task_wrapper, agent, work, self._max_retries, current_oplog)
-                futures[future] = work.task_id
+        for wave_idx, wave in enumerate(waves):
+            wave_start = time.monotonic()
+            logger.info(
+                "[%s] Wave %d/%d starting: %d tasks",
+                cid, wave_idx + 1, len(waves), len(wave),
+            )
 
-                with self._lock:
-                    self._progress[work.task_id] = "running"
+            with ThreadPoolExecutor(max_workers=self._max_workers) as pool:
+                futures: Dict[Future[SubAgentResult], str] = {}
 
-            for future in as_completed(futures):
-                task_id = futures[future]
-                try:
-                    result = future.result()
-                    results.append(result)
-                    status = "completed" if result.success else "failed"
-                except Exception as exc:
-                    results.append(
-                        SubAgentResult(
-                            agent_name="unknown",
-                            task_id=task_id,
-                            success=False,
-                            output=str(exc),
-                            elapsed_seconds=0,
+                for agent, work in wave:
+                    # Use wrapper to ensure symmetric active_tasks increment/decrement
+                    future = pool.submit(_dispatch_task_wrapper, agent, work, self._max_retries, current_oplog)
+                    futures[future] = work.task_id
+
+                    with self._lock:
+                        self._progress[work.task_id] = "running"
+
+                for future in as_completed(futures):
+                    task_id = futures[future]
+                    try:
+                        result = future.result()
+                        results.append(result)
+                        status = "completed" if result.success else "failed"
+                    except Exception as exc:
+                        results.append(
+                            SubAgentResult(
+                                agent_name="unknown",
+                                task_id=task_id,
+                                success=False,
+                                output=str(exc),
+                                elapsed_seconds=0,
+                            )
                         )
-                    )
-                    status = "error"
+                        status = "error"
 
-                with self._lock:
-                    self._progress[task_id] = status
+                    with self._lock:
+                        self._progress[task_id] = status
+
+            wave_elapsed = time.monotonic() - wave_start
+            logger.info(
+                "[%s] Wave %d/%d finished in %.2fs",
+                cid, wave_idx + 1, len(waves), wave_elapsed,
+            )
 
         # Update operation log
         oplog = _get_current_oplog()
@@ -3489,7 +3595,7 @@ class Orchestrator:
 
         logger.info(
             "[%s] Orchestrator finished: %d/%d succeeded, %d failed, %d rejected "
-            "(elapsed=%.2fs, workers=%d, queue_depth=%d)",
+            "(elapsed=%.2fs, workers=%d, wave_size=%s, waves=%d, queue_depth=%d)",
             cid,
             success_count,
             len(results),
@@ -3497,6 +3603,8 @@ class Orchestrator:
             rejected_count,
             elapsed,
             self._max_workers,
+            effective_wave if effective_wave is not None else "off",
+            len(waves),
             self._task_queue.qsize(),
         )
 
@@ -3518,6 +3626,7 @@ class Orchestrator:
         with self._lock:
             return {
                 "max_parallel": self._max_workers,  # renamed internally but preserve key for compatibility
+                "wave_size": self._wave_size,  # wave (batched) dispatch size; None = all-at-once (legacy)
                 "pending_overrides": len(self._override_queue),
                 "tracked_tasks": len(self._progress),
                 "queue_maxsize": self._task_queue.maxsize,
@@ -3625,7 +3734,7 @@ def validate_codebase(
 ) -> ValidationResult:
     """
     Run the validation pipeline: typecheck, lint, test.
-        Production build is NOT required — 37 Mesh operates autonomously within IDE environments.
+        Production build is NOT required — 41 Mesh operates autonomously within IDE environments.
 
     Args:
         sandbox: Path to the project root directory
@@ -6076,7 +6185,7 @@ def _run_knowledge_graph_probe(
             entity_id=f"probe-{correlation_id}-system",
             canonical_name="alien-mesh-probe",
             entity_type=_EntityType.SYSTEM,
-            display_name="ALIEN 37-System Mesh Probe",
+            display_name="ALIEN 41-System Mesh Probe",
             tags={"probe", "system24"},
             provenance=provenance,
         )
@@ -7137,7 +7246,7 @@ def _run_runtime_kernel_probe(
 
 
 # ---------------------------------------------------------------------------
-# Probe functions for systems 4-21 and 31-37 (added to achieve full 37-system
+# Probe functions for systems 4-21 and 31-41 (added to achieve full 41-system
 # probe coverage).  Each follows the same pattern as the existing probes for
 # systems 22-30: instantiate, exercise, return health dict.
 # ---------------------------------------------------------------------------
@@ -8044,6 +8153,395 @@ def _run_messaging_gateway_probe(
 # The real S7 probe at the earlier definition is now used correctly.
 
 
+# =============================================================================
+# Crawler Capability Wave probes (S38-S41) — ported from crawl4AI
+# =============================================================================
+
+def _run_web_crawl_engine_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 38 — Web Crawl Engine: AsyncWebCrawler + BrowserManager + cache + dispatcher.
+
+    Verifies that the core crawler module imports and that a BrowserManager,
+    AsyncURLCache, and RateLimiter can be instantiated without a network.
+    """
+    try:
+        from runtime.crawler.core.web_crawler import AsyncWebCrawler
+        from runtime.crawler.core.config import BrowserConfig, CrawlerRunConfig
+        from runtime.crawler.core.cache_context import CacheContext, CacheMode
+        from runtime.crawler.infrastructure.browser_manager import BrowserManager
+        from runtime.crawler.infrastructure.cache import AsyncURLCache
+        from runtime.crawler.infrastructure.dispatcher import (
+            RateLimiter,
+            SemaphoreDispatcher,
+            MemoryAdaptiveDispatcher,
+        )
+        from runtime.crawler.infrastructure.strategies import (
+            AsyncPlaywrightCrawlerStrategy,
+            AsyncHTTPCrawlerStrategy,
+        )
+        from runtime.crawler.infrastructure.proxy import (
+            ProxyConfig,
+            RoundRobinProxyStrategy,
+        )
+        from runtime.crawler.infrastructure.user_agent import UserAgentGenerator
+        from runtime.crawler.infrastructure.pdf import PDFProcessor
+        from runtime.crawler.infrastructure.ssl_cert import SSLCertificate
+
+        bm = BrowserManager()
+        cache = AsyncURLCache()
+        rl = RateLimiter(base_delay=(0.0, 0.0))
+        ua = UserAgentGenerator().generate()
+        sem = SemaphoreDispatcher(rate_limiter=rl, max_concurrent=2)
+        mem = MemoryAdaptiveDispatcher(rate_limiter=rl, max_concurrent=2)
+        bc = BrowserConfig()
+        rc = CrawlerRunConfig(url="https://ra.co")
+        ctx = CacheContext("https://ra.co", CacheMode.ENABLED)
+        crawler = AsyncWebCrawler(config=bc)
+        http_strategy = AsyncHTTPCrawlerStrategy()
+        return {
+            "available": True,
+            "system_id": 38,
+            "components": {
+                "async_web_crawler": {"available": True},
+                "browser_manager": {"available": True, "max_browsers": bm.max_browsers},
+                "url_cache": {"available": True, "db_path": str(cache.db_path)},
+                "rate_limiter": {"available": True, "domains_tracked": len(rl.domains)},
+                "semaphore_dispatcher": {"available": True},
+                "memory_adaptive_dispatcher": {"available": True},
+                "playwright_strategy": {"available": True},
+                "http_strategy": {"available": True},
+                "user_agent_generator": {"available": True, "sample_ua_len": len(ua)},
+                "pdf_processor": {"available": True},
+                "ssl_certificate": {"available": True},
+            },
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"web_crawl_engine probe error: {exc}"}
+
+
+def _run_deep_crawl_traversal_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 39 — Deep Crawl Traversal: BFS/DFS/BestFirst + filters + scorers."""
+    try:
+        from runtime.crawler.intelligence.deep_strategy import DeepCrawlStrategy, DeepCrawlDecorator
+        from runtime.crawler.intelligence.deep_strategies import (
+            BFSDeepCrawlStrategy,
+            DFSDeepCrawlStrategy,
+        )
+        from runtime.crawler.intelligence.deep_strategies_bff import (
+            BestFirstCrawlingStrategy,
+        )
+        from runtime.crawler.intelligence.filters import (
+            FilterChain,
+            URLPatternFilter,
+            DomainFilter,
+            ContentTypeFilter,
+            ContentRelevanceFilter,
+            SEOFilter,
+        )
+        from runtime.crawler.intelligence.scorers import (
+            CompositeScorer,
+            KeywordRelevanceScorer,
+            PathDepthScorer,
+            ContentTypeScorer,
+            FreshnessScorer,
+            DomainAuthorityScorer,
+        )
+
+        chain = FilterChain([
+            DomainFilter(allowed_domains=["ra.co"]),
+            URLPatternFilter(["*/events/*"]),
+            SEOFilter(max_depth=4),
+        ])
+        scorer = CompositeScorer([
+            KeywordRelevanceScorer(["techno", "berlin"]),
+            FreshnessScorer(current_year=2026),
+            DomainAuthorityScorer({"ra.co": 0.95}),
+        ])
+        bfs = BFSDeepCrawlStrategy(max_depth=2, url_filters=chain, scorer=scorer)
+        dfs = DFSDeepCrawlStrategy(max_depth=2, url_filters=chain)
+        bff = BestFirstCrawlingStrategy(max_depth=2, url_filters=chain, scorer=scorer)
+        sample_score = scorer("https://ra.co/events/de/berlin/2026-techno-rave")
+        return {
+            "available": True,
+            "system_id": 39,
+            "components": {
+                "bfs_strategy": {"available": True, "max_depth": bfs.max_depth},
+                "dfs_strategy": {"available": True, "max_depth": dfs.max_depth},
+                "best_first_strategy": {"available": True, "max_depth": bff.max_depth},
+                "filter_chain": {"available": True, "filter_count": len(chain.filters)},
+                "composite_scorer": {"available": True, "scorer_count": len(scorer.scorers)},
+                "sample_score": round(sample_score, 3),
+            },
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"deep_crawl_traversal probe error: {exc}"}
+
+
+def _run_content_extraction_intelligence_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 40 — Content Extraction Intelligence: extraction, filters, markdown,
+    chunking, tables, antibot, link preview, domain mapper, URL seeder, adaptive.
+    """
+    try:
+        from runtime.crawler.intelligence.extraction import (
+            ExtractionStrategy,
+            JsonCssExtractionStrategy,
+            JsonXPathExtractionStrategy,
+            RegexExtractionStrategy,
+            CosineStrategy,
+            NoExtraction,
+        )
+        from runtime.crawler.intelligence.content_filter import (
+            BM25ContentFilter,
+            PruningContentFilter,
+        )
+        from runtime.crawler.intelligence.markdown import DefaultMarkdownGenerator
+        from runtime.crawler.intelligence.chunking import (
+            RegexChunking,
+            SlidingWindowChunking,
+            FixedLengthWordChunking,
+        )
+        from runtime.crawler.intelligence.tables import DefaultTableExtraction
+        from runtime.crawler.intelligence.antibot import AntibotDetector, is_blocked
+        from runtime.crawler.intelligence.link_preview import LinkPreview
+        from runtime.crawler.intelligence.domain_mapper import DomainMapper
+        from runtime.crawler.intelligence.url_seeder import AsyncUrlSeeder, SeedingConfig
+        from runtime.crawler.intelligence.adaptive import (
+            AdaptiveCrawler,
+            AdaptiveConfig,
+            StatisticalStrategy,
+        )
+
+        md_gen = DefaultMarkdownGenerator()
+        sample_md = md_gen.generate_markdown(
+            "<html><body><h1>Rave</h1><p>Techno in Berlin.</p></body></html>"
+        )
+        bm25 = BM25ContentFilter(user_query="techno berlin")
+        pruning = PruningContentFilter()
+        chunker = SlidingWindowChunking(chunk_size=50, overlap=10)
+        tables = DefaultTableExtraction()
+        antibot = AntibotDetector()
+        verdict = antibot.check(
+            "https://ra.co",
+            "<html><head><title>RA.co Events</title></head><body><h1>Techno events</h1></body></html>",
+            200,
+        )
+        seeder = AsyncUrlSeeder()
+        mapper = DomainMapper()
+        adaptive = AdaptiveCrawler(crawler=None, strategy=StatisticalStrategy(AdaptiveConfig()))
+        return {
+            "available": True,
+            "system_id": 40,
+            "components": {
+                "css_extraction": {"available": True},
+                "xpath_extraction": {"available": True},
+                "regex_extraction": {"available": True},
+                "cosine_strategy": {"available": True},
+                "bm25_filter": {"available": True},
+                "pruning_filter": {"available": True},
+                "markdown_generator": {"available": True, "sample_len": len(sample_md.raw_markdown)},
+                "chunking": {"available": True, "sample_chunks": len(chunker.chunk(" ".join(["x"] * 100)))},
+                "table_extraction": {"available": True},
+                "antibot_detector": {"available": True, "sample_blocked": verdict.blocked},
+                "link_preview": {"available": True},
+                "domain_mapper": {"available": True},
+                "url_seeder": {"available": True},
+                "adaptive_crawler": {"available": True},
+            },
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"content_extraction_intelligence probe error: {exc}"}
+
+
+def _run_crawl_source_intelligence_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 41 — Crawl Source Intelligence: Google Search + RA/Bandcamp/SoundCloud/RSS."""
+    try:
+        from runtime.crawler.sources.google_search import GoogleSearchCrawler
+        from runtime.crawler.sources.ra import RACrawler
+        from runtime.crawler.sources.bandcamp import BandcampCrawler
+        from runtime.crawler.sources.soundcloud import SoundCloudCrawler
+        from runtime.crawler.sources.rss import RSSFeedCrawler
+
+        gc = GoogleSearchCrawler()
+        ra = RACrawler()
+        bc = BandcampCrawler()
+        sc = SoundCloudCrawler()
+        rss = RSSFeedCrawler()
+        sample_url = gc._build_url("techno berlin", "text", country="de")
+        sample_feed = """<?xml version="1.0"?><rss version="2.0"><channel>
+<title>T</title><item><title>e1</title><link>https://ra.co/1</link></item></channel></rss>"""
+        parsed = rss._parse("https://ra.co/rss", sample_feed)
+        return {
+            "available": True,
+            "system_id": 41,
+            "components": {
+                "google_search_crawler": {"available": True, "sample_url_len": len(sample_url)},
+                "ra_crawler": {"available": True, "status": "todo_scaffold"},
+                "bandcamp_crawler": {"available": True, "status": "todo_scaffold"},
+                "soundcloud_crawler": {"available": True, "status": "todo_scaffold"},
+                "rss_feed_crawler": {"available": True, "sample_entries": len(parsed.entries)},
+            },
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"crawl_source_intelligence probe error: {exc}"}
+
+
+def _run_design_dna_extraction_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 43 -- Design DNA Extraction (ported from zanwei/design-dna).
+
+    Verifies the three-dimension schema (design_system / design_style /
+    visual_effects), the extractor's observe/extract/completeness loop,
+    and the validator. Exercises a sample reference to confirm the full
+    Phase-2 pipeline (reference -> DNA JSON) is functional.
+    """
+    if not _DESIGN_DNA_EXTRACTION_AVAILABLE:
+        return {"available": False, "reason": "design_dna.extraction module not importable"}
+    try:
+        summary = _get_schema_summary()
+        ex = _DesignDNAExtractor(name="probe-sample", description="43mesh probe reference")
+        ex.observe("ref-1", {
+            "design_system.color.primary.hex": "#2E192B",
+            "design_system.color.surface.background": "#FFFDFA",
+            "design_system.typography.font_families.body": "Inter",
+            "visual_effects.overview.performance_tier": "medium",
+            "visual_effects.particle_systems.enabled": True,
+            "visual_effects.particle_systems.type": "floating-dots",
+            "visual_effects.glassmorphism_neumorphism.enabled": True,
+            "visual_effects.glassmorphism_neumorphism.style": "glass",
+        })
+        dna = ex.extract()
+        comp = ex.completeness(dna)
+        valid = _validate_dna(dna)
+        return {
+            "available": True,
+            "system_id": 43,
+            "dimensions": list(_DESIGN_DNA_DIMENSIONS),
+            "schema_total_fields": summary["total_fields"],
+            "fields_per_dimension": summary["fields_per_dimension"],
+            "field_guidance_entries": summary["field_guidance_entries"],
+            "sample_dna_extracted": True,
+            "sample_completeness_pct": comp["overall_pct"],
+            "sample_conflicts": len(dna.get("conflicts", [])),
+            "sample_valid": valid["valid"],
+            "module_loaded": True,
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"design_dna_extraction probe error: {exc}"}
+
+
+def _run_visual_effects_rendering_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 44 -- Visual Effects Rendering Engine (ported from zanwei/design-dna).
+
+    Verifies the generator's token-to-CSS mapping, technology-tier
+    library selection, effect-snippet assembly, fallback guard emission,
+    and the 13-point quality checklist. Exercises a sample DNA JSON to
+    confirm the full Phase-3 pipeline (DNA + content -> implementation)
+    is functional.
+    """
+    if not _VISUAL_EFFECTS_RENDERING_AVAILABLE:
+        return {"available": False, "reason": "design_dna.generation module not importable"}
+    try:
+        guide = _get_generation_guide()
+        ex = _DesignDNAExtractor(name="probe-sample", description="43mesh probe reference")
+        ex.observe("ref-1", {
+            "design_system.color.primary.hex": "#2E192B",
+            "design_system.color.secondary.hex": "#6B2D5C",
+            "design_system.color.accent.hex": "#E8B4CF",
+            "design_system.color.surface.background": "#FFFDFA",
+            "design_system.color.surface.card": "#FFFFFF",
+            "design_system.typography.font_families.heading": "Inter",
+            "design_system.typography.font_families.body": "Inter",
+            "design_system.shape.border_radius.small": "4px",
+            "design_system.shape.border_radius.medium": "8px",
+            "design_system.shape.border_radius.large": "16px",
+            "design_system.elevation.levels.low": "0 1px 2px rgba(0,0,0,0.08)",
+            "design_system.elevation.levels.medium": "0 4px 12px rgba(0,0,0,0.12)",
+            "design_system.motion.easing": "cubic-bezier(0.4, 0, 0.2, 1)",
+            "design_system.motion.duration_scale.micro": "120ms",
+            "design_system.motion.duration_scale.normal": "200ms",
+            "design_system.motion.duration_scale.macro": "400ms",
+            "design_system.spacing.scale": "4px base unit",
+            "design_system.components.button_style": "pill primary, ghost secondary",
+            "visual_effects.overview.performance_tier": "heavy",
+            "visual_effects.overview.fallback_strategy": "reduce to CSS",
+            "visual_effects.overview.primary_technology": "WebGL/Three.js",
+            "visual_effects.background_effects.type": "gradient-animation",
+            "visual_effects.background_effects.params.speed": "12s",
+            "visual_effects.particle_systems.enabled": True,
+            "visual_effects.particle_systems.type": "floating-dots",
+            "visual_effects.particle_systems.params.count": 80,
+            "visual_effects.particle_systems.params.interaction": "mouse-repel",
+            "visual_effects.3d_elements.enabled": True,
+            "visual_effects.3d_elements.type": "scene-bg",
+            "visual_effects.3d_elements.params.renderer": "WebGLRenderer",
+            "visual_effects.3d_elements.params.post_processing": ["bloom", "FXAA"],
+            "visual_effects.glassmorphism_neumorphism.enabled": True,
+            "visual_effects.glassmorphism_neumorphism.style": "glass",
+            "visual_effects.glassmorphism_neumorphism.params.blur_radius": 16,
+            "visual_effects.glassmorphism_neumorphism.params.transparency": 0.6,
+            "visual_effects.cursor_effects.enabled": True,
+            "visual_effects.cursor_effects.type": "custom-cursor",
+            "visual_effects.cursor_effects.params.shape": "circle",
+            "visual_effects.cursor_effects.params.size": 24,
+            "visual_effects.svg_animations.enabled": True,
+            "visual_effects.svg_animations.type": "path-draw",
+            "visual_effects.text_effects.type": "split-letter-animate",
+            "visual_effects.text_effects.params.stagger": 0.04,
+            "design_style.aesthetic.mood": ["calm", "premium", "warm"],
+            "design_style.aesthetic.genre": "luxury editorial",
+        })
+        dna = ex.extract()
+        gen = _DesignDNAGenerator(
+            dna=dna,
+            content={"body": "<main><h1>Probe</h1></main>", "head": ""},
+            output_format="html",
+        )
+        out = gen.generate()
+        qc = gen.quality_check()
+        css_tokens = _DesignDNAGenerator(dna=dna, output_format="css-tokens").generate()
+        return {
+            "available": True,
+            "system_id": 44,
+            "performance_tiers": list(_PERFORMANCE_TIERS),
+            "library_tiers": {k: list(v.keys()) for k, v in _TIER_LIBRARIES.items()},
+            "effect_implementations": list(_EFFECT_IMPLEMENTATIONS.keys()),
+            "sample_tier": gen._tier(),
+            "sample_libraries_loaded": len(gen._library_tags()),
+            "sample_output_chars": len(out),
+            "sample_css_tokens_chars": len(css_tokens),
+            "sample_qc_passed": qc["passed"],
+            "sample_qc_total": qc["total"],
+            "sample_qc_overall_pass": qc["overall_pass"],
+            "guide_priority_steps": len(guide["priority_order"]),
+            "guide_checklist_entries": len(guide["quality_checklist"]),
+            "module_loaded": True,
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"visual_effects_rendering probe error: {exc}"}
+
+
 _PRE_COMPUTATION_FILES = [
     "ECC-ALIEN-MASTER-DOCS-ESSENCE.md",
     "ai-docs/kg-default.md",
@@ -8294,7 +8792,7 @@ def _compact_probe_output(full: Dict[str, Any]) -> Dict[str, Any]:
     mesh_cap = full.get("mesh_capacity", {})
 
     compact: Dict[str, Any] = {
-        "mesh": full.get("mesh", "37-system"),
+        "mesh": full.get("mesh", "41-system"),
         "mode": "compact",
         "context_preload": {
             "all_loaded": full.get("context_preload", {}).get("all_loaded", False),
@@ -8381,9 +8879,9 @@ def run_cursor_mesh_probe(
     diff_from: Optional[Dict[str, Any]] = None,
 ) -> Dict[str, Any]:
     """
-    Deterministic 37-system mesh handshake for Cursor hooks (no LLM API).
+    Deterministic 41-system mesh handshake for Cursor hooks (no LLM API).
 
-    Exercises all 37 subsystems with stable local operations — no external
+    Exercises all 43 subsystems with stable local operations — no external
     LLM API, no network.  Systems 1-3 (secure tools, skill registry, sub-agent
     orchestration), systems 4-8 (operation logging, validation pipeline, prompt
     templating, persistent memory, security/compliance), systems 9-21 (SEO,
@@ -8392,9 +8890,10 @@ def run_cursor_mesh_probe(
     reputation/trust, final polish orchestrator), systems 22-30 (runtime kernel,
     event mesh, knowledge graph, self-evolution, model router, repo cognition,
     durable workflow, execution intelligence, context intelligence), and
-    systems 31-37 (adaptive planning / steering queue, skill evolution,
+    systems 31-41 (adaptive planning / steering queue, skill evolution,
     persistent memory v2, plugin system, MCP integration, cron scheduler,
-    messaging gateway).
+    messaging gateway), and systems 43-44 (design DNA extraction,
+    visual effects rendering).
 
     Also verifies that pre-computation protocol files exist and are readable
     — the ``context_preload`` key in the output confirms the agent has
@@ -8404,14 +8903,14 @@ def run_cursor_mesh_probe(
     - Lazy heavy imports (opt 4): _load_heavy_imports() deferred to first call
     - Probe cache (opt 2): file-based cache with 60s TTL, keyed by prompt hash
     - Conditional pre-computation (opt 3): task-type-specific file sets
-    - Parallelized probes (opt 1): ThreadPoolExecutor for 29 subsystem probes
+    - Parallelized probes (opt 1): ThreadPoolExecutor for 31 subsystem probes
     - Compact output (Phase 1): reduce ~4K tokens to ~500 for IDE consumption
 
     Args:
         user_prompt: The user's task prompt for skill routing.
         workspace_path: Path to the workspace root.
         compact: If True (default), return pruned output for IDE context.
-            If False, return full probe output with all 37 subsystem details.
+            If False, return full probe output with all 43 subsystem details.
     """
     # Optimization 2 — check cache before any work
     cache_key = _probe_cache_key(user_prompt, workspace_path)
@@ -8464,7 +8963,7 @@ def run_cursor_mesh_probe(
         subagent_registry = SubAgentRegistry()
         _register_default_subagents(subagent_registry)
 
-        # Wire Obsidian vault into all 37 subsystems
+        # Wire Obsidian vault into all 43 subsystems
         vault_path = str(Path(workspace_path) / "Obsidian Vault") if workspace_path else None
         if vault_path and Path(vault_path).is_dir():
             wire_vault_to_mesh(vault_path)
@@ -8504,7 +9003,7 @@ def run_cursor_mesh_probe(
         # ── Pre-task agent assignment banner ──────────────────────────────
         if assigned:
             print("\n" + "=" * 72)
-            print("  ALIEN 37-MESH AGENT ASSIGNMENT")
+            print("  ALIEN 41-MESH AGENT ASSIGNMENT")
             print("=" * 72)
             # Group assigned agents by their matched skills
             skill_to_agents: Dict[str, list] = {}
@@ -8626,7 +9125,7 @@ def run_cursor_mesh_probe(
             cid, mesh_agent_data, subagent_registry,
         )
 
-        # Optimization 1 — Parallelize the 29 remaining subsystem probes
+        # Optimization 1 — Parallelize the 31 remaining subsystem probes
         # via ThreadPoolExecutor.  All probes are independent read-only
         # operations with no shared mutable state.
         _probe_specs: List[Tuple[str, Callable[..., Dict[str, Any]], tuple]] = [
@@ -8665,6 +9164,14 @@ def run_cursor_mesh_probe(
             ("mcp_integration", _run_mcp_integration_probe, (cid, selected, mesh_agent_data)),
             ("cron_scheduler", _run_cron_scheduler_probe, (cid, selected, mesh_agent_data)),
             ("messaging_gateway", _run_messaging_gateway_probe, (cid, selected, mesh_agent_data)),
+            # Crawler Capability Wave (S38-S41) — ported from crawl4AI
+            ("web_crawl_engine", _run_web_crawl_engine_probe, (cid, selected, mesh_agent_data)),
+            ("deep_crawl_traversal", _run_deep_crawl_traversal_probe, (cid, selected, mesh_agent_data)),
+            ("content_extraction_intelligence", _run_content_extraction_intelligence_probe, (cid, selected, mesh_agent_data)),
+            ("crawl_source_intelligence", _run_crawl_source_intelligence_probe, (cid, selected, mesh_agent_data)),
+            # Design DNA Cluster (S43-S44) -- ported from zanwei/design-dna
+            ("design_dna_extraction", _run_design_dna_extraction_probe, (cid, selected, mesh_agent_data)),
+            ("visual_effects_rendering", _run_visual_effects_rendering_probe, (cid, selected, mesh_agent_data)),
         ]
 
         probe_results: Dict[str, Dict[str, Any]] = {}
@@ -8702,7 +9209,7 @@ def run_cursor_mesh_probe(
             })
 
         result = {
-            "mesh": "37-system",
+            "mesh": "41-system",
             "mode": "cursor_mesh_probe",
             "context_preload": context_preload,
             "mesh_capacity": {
@@ -8753,7 +9260,15 @@ def run_cursor_mesh_probe(
              "subsystem_35_mcp_integration": probe_results.get("mcp_integration", {"available": False, "reason": "not probed"}),
              "subsystem_36_cron_scheduler": probe_results.get("cron_scheduler", {"available": False, "reason": "not probed"}),
              "subsystem_37_messaging_gateway": probe_results.get("messaging_gateway", {"available": False, "reason": "not probed"}),
-             "subsystems_declared": list(range(1, 38)),
+             # Crawler Capability Wave (S38-S41) — ported from crawl4AI
+             "subsystem_38_web_crawl_engine": probe_results.get("web_crawl_engine", {"available": False, "reason": "not probed"}),
+             "subsystem_39_deep_crawl_traversal": probe_results.get("deep_crawl_traversal", {"available": False, "reason": "not probed"}),
+             "subsystem_40_content_extraction_intelligence": probe_results.get("content_extraction_intelligence", {"available": False, "reason": "not probed"}),
+             "subsystem_41_crawl_source_intelligence": probe_results.get("crawl_source_intelligence", {"available": False, "reason": "not probed"}),
+             # Design DNA Cluster (S43-S44) -- ported from zanwei/design-dna
+             "subsystem_43_design_dna_extraction": probe_results.get("design_dna_extraction", {"available": False, "reason": "not probed"}),
+             "subsystem_44_visual_effects_rendering": probe_results.get("visual_effects_rendering", {"available": False, "reason": "not probed"}),
+             "subsystems_declared": list(range(1, 42)) + [43, 44],
             "recommended_shards": _get_recommended_shards(task_type),
             "prompt_chars": len(user_prompt),
             "session_continuity": {
@@ -8890,11 +9405,11 @@ def _register_default_subagents(registry: SubAgentRegistry) -> None:
     based on system capacity to avoid artificial rate limiting.
     """
 
-    # Concurrency limits aligned with policy contract (max 8 per agent).
+    # Concurrency limits aligned with policy contract (max 12 per agent).
     # Override via ALIEN_MAX_AGENT_CONCURRENCY env var.
-    BASE_MAX_CONCURRENT = _MAX_AGENT_CONCURRENCY          # default 8
-    HEAVY_AGENT_LIMIT   = _MAX_AGENT_CONCURRENCY          # default 8
-    LIGHT_AGENT_LIMIT   = _MAX_AGENT_CONCURRENCY          # default 8
+    BASE_MAX_CONCURRENT = _MAX_AGENT_CONCURRENCY          # default 12
+    HEAVY_AGENT_LIMIT   = _MAX_AGENT_CONCURRENCY          # default 12
+    LIGHT_AGENT_LIMIT   = _MAX_AGENT_CONCURRENCY          # default 12
 
     logger.info(
         "Registering subagents: base_concurrency=%d, heavy=%d, light=%d (policy cap=%d)",
@@ -10347,6 +10862,52 @@ def _register_default_subagents(registry: SubAgentRegistry) -> None:
         max_concurrent=HEAVY_AGENT_LIMIT,
     ))
 
+    # --- System 42 — Agency Catalog Bridge division agents ---
+    # One SubAgentEntry per imported agency-agents division. Each carries
+    # that division's skill_ids as capabilities so the routing engine
+    # (via _capability_overlap_score at L2737) picks the right division
+    # agent automatically. Capabilities are loaded from skills.json at
+    # boot via _auto_map_orphaned_skills below — we only register the
+    # agent shells here so SubAgentRegistry knows about them.
+    #
+    # This keeps SubAgentRegistry well under the OpenCode 119-agent hard
+    # limit (16 base + 4 crawl + 13 division = 33 agents total).
+    #
+    # Skill_id prefixes (set in runtime/bridge/import_policy.yaml):
+    #   aca-*  academic              -> system-24
+    #   dsg-*  design                -> system-16
+    #   eng-*  engineering           -> system-03
+    #   gmd-*  game-development      -> system-29
+    #   mkt-*  marketing             -> system-09
+    #   pmd-*  paid-media            -> system-18
+    #   prd-*  product               -> system-31
+    #   pjm-*  project-management    -> system-31
+    #   sec-*  security              -> system-08
+    #   xrc-*  spatial-computing     -> system-29
+    #   spe-*  specialized           -> system-03
+    #   sup-*  support               -> system-18
+    #   tst-*  testing               -> system-05
+    for _div_agent_name in (
+        "AcademicDivisionAgent",
+        "DesignDivisionAgent",
+        "EngineeringDivisionAgent",
+        "GameDevelopmentDivisionAgent",
+        "MarketingDivisionAgent",
+        "PaidMediaDivisionAgent",
+        "ProductDivisionAgent",
+        "ProjectManagementDivisionAgent",
+        "SecurityDivisionAgent",
+        "SpatialComputingDivisionAgent",
+        "SpecializedDivisionAgent",
+        "SupportDivisionAgent",
+        "TestingDivisionAgent",
+    ):
+        registry.register(SubAgentEntry(
+            name=_div_agent_name,
+            capabilities=[],  # populated by _auto_map_orphaned_skills below
+            max_concurrent=BASE_MAX_CONCURRENT,
+        ))
+
     # --- Auto-map any unmapped skills to ALIEN (zero-orphan guarantee) ---
     _auto_map_orphaned_skills(registry)
 
@@ -10398,6 +10959,19 @@ _EXTRA_SKILL_AGENT_MAP: Dict[str, str] = {
     "strategic_compact": "MemoryAgent",
     "session_lifecycle_hooks": "MemoryAgent",
 }
+
+# System 42 — Agency Catalog Bridge: overlay the JSON-backed map on top of
+# the legacy inline dict. The JSON file (runtime/bridge/skill_agent_map.json)
+# is generated by `python3 -m runtime.bridge.sync_runner` and contains both
+# the legacy 45 entries above AND ~174 agency-agents entries mapping each
+# imported skill_id to its division agent (e.g. "eng-frontend-developer" ->
+# "EngineeringDivisionAgent"). Falls back to the inline dict if the bridge
+# is unavailable or the JSON file is missing/corrupt.
+if _load_agency_skill_agent_map is not None:
+    try:
+        _EXTRA_SKILL_AGENT_MAP.update(_load_agency_skill_agent_map())
+    except Exception:  # pragma: no cover - defensive
+        pass
 
 
 def _auto_map_orphaned_skills(registry: SubAgentRegistry) -> None:
@@ -10476,6 +11050,17 @@ def _auto_map_orphaned_skills(registry: SubAgentRegistry) -> None:
                 "Auto-mapped %d remaining orphaned skills to EngineeringAgent (secondary fallback)",
                 len(still_orphaned),
             )
+
+    # Rebuild capability index to pick up newly mapped skills
+    # _auto_map_orphaned_skills modifies agent.capabilities directly but
+    # does not update _capability_index, causing find_for_skill to return
+    # empty for any skill that was not registered by SubAgentRegistry.register().
+    registry._capability_index.clear()
+    for agent in registry.all():
+        for cap in agent.capabilities:
+            bucket = registry._capability_index.setdefault(cap, [])
+            if agent not in bucket:
+                bucket.append(agent)
 
 
 class ProcessWatchdog:

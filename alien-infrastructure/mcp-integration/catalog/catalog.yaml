@@ -358,3 +358,29 @@ entries:
     install:
       command: npx
       args: ["-y", "@modelcontextprotocol/server-docker"]
+
+  - id: reactbits
+    name: ReactBits
+    description: 135+ animated React components from ReactBits.dev for creative developers (read-only component browsing, search, and demo generation)
+    source: https://github.com/ceorkm/reactbits-mcp-server
+    transport: stdio
+    command: npx
+    args: ["-y", "reactbits-dev-mcp-server"]
+    auth: api_key
+    setupNotes: |
+      Optional GitHub token raises rate limit from 60 to 5,000 requests/hour.
+      Works without a token at the reduced rate. If providing a token, use a
+      classic PAT with public repo read scope only (no write scopes).
+      Set GITHUB_TOKEN in your .env file or pass it during installation.
+    trustLevel: community
+    tools:
+      defaultEnabled:
+        - list_components
+        - get_component
+        - search_components
+        - get_component_demo
+        - list_categories
+    manifestVersion: 1
+    install:
+      command: npm
+      args: ["install", "-g", "reactbits-dev-mcp-server"]

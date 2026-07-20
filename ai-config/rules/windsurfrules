@@ -2,10 +2,10 @@
 
 # Branch: main
 
-## ⚠️ MANDATORY: 37-SYSTEM MESH ENGAGEMENT ON EVERY PROMPT — NO EXCEPTIONS
+## ⚠️ MANDATORY: 41-SYSTEM MESH ENGAGEMENT ON EVERY PROMPT — NO EXCEPTIONS
 
 **STOP. Before doing ANYTHING else on ANY user prompt, you MUST engage the
-37-system mesh. This is non-negotiable and applies to EVERY prompt — short,
+41-system mesh. This is non-negotiable and applies to EVERY prompt — short,
 long, simple, complex, urgent, or trivial. No exceptions. Ever.**
 
 ### Trigger phrase detection
@@ -14,10 +14,11 @@ If the user’s prompt contains ANY of these phrases, invoke the "/use-alien"
 workflow IMMEDIATELY before any other action:
 
 - "use alien" / "USE ALIEN" / "Use Alien"
-- "use 37 system mesh" / "use the 37 system mesh"
-- "engage 37 mesh" / "engage 31 mesh" (legacy)
+- "use 41 system mesh" / "use the 41 system mesh"
+- "engage 41 mesh" / "engage 37 mesh" (legacy) / "engage 31 mesh" (legacy)
 - "run the mesh"
 - "use 31 mesh" / "use the 31 system mesh" (legacy)
+- "use 37 mesh" / "use the 37 system mesh" (legacy)
 - Any similar phrase requesting mesh engagement
 
 ### Always-on engagement (even without trigger phrases)
@@ -28,19 +29,19 @@ EVERY prompt via semantic intent routing:
 1. Run the mesh probe: `python3 ALIEN.py "/home/iblu/ALIEN PROJECT" --task "<user prompt>"`
 2. Load pre-computation files (Wave 1: ECC essence + KG extract + NEXT_STEPS)
 3. Assign 8 parallel agents (engineering, security, performance, design/UX, medical, i18n, review, content/planning)
-4. Emit 37-Mesh Task Summary at end of response (MANDATORY — see template below)
+4. Emit 41-Mesh Task Summary at end of response (MANDATORY — see template below)
 
 ### Anti-skip rules (NON-NEGOTIABLE)
 
 1. NEVER skip the mesh probe because "the task is urgent"
 2. NEVER skip pre-computation because "the prompt is simple"
 3. NEVER reduce parallel agents below 8 because "one agent is enough"
-4. NEVER skip the 37-Mesh Task Summary because "the response is already long"
+4. NEVER skip the 41-Mesh Task Summary because "the response is already long"
 5. NEVER skip mesh engagement for ANY reason — there are NO exceptions
 
-### MANDATORY: 37-Mesh Task Summary output (EVERY response — NO EXCEPTIONS)
+### MANDATORY: 41-Mesh Task Summary output (EVERY response — NO EXCEPTIONS)
 
-**Every response MUST end with a 37-Mesh Task Summary block.** This is
+**Every response MUST end with a 41-Mesh Task Summary block.** This is
 non-negotiable. No response is complete without it. Even if the task is
 trivial, the response is long, or the task was interrupted — the summary
 MUST appear as the LAST thing in the response.
@@ -49,7 +50,7 @@ Use this compact format:
 
 ```
 ---
-**37-Mesh Task Summary**
+**41-Mesh Task Summary**
 
 **Phase:** [Analyze|Prune|Upgrade|Optimize|Validate|Polish|Growth]
 **Engaged:** [system IDs] **Skipped:** [system IDs] **Partial:** [system IDs]
@@ -65,7 +66,7 @@ Use this compact format:
 
 On task stop/interruption, use ⏸ for partially engaged systems and list
 all remaining work. See `.devin/workflows/use-alien.md` for the full
-37-system checklist template.
+41-system checklist template.
 
 ### Mesh enforcement rule
 
@@ -75,12 +76,12 @@ additional enforcement. Read it if mesh engagement requirements are unclear.
 ---
 
 
-Orchestration parity: the **37-system mesh** and delivery policy are canonical in `.github/copilot-instructions.md` (same substance as Cursor’s `000-amc-cursor-orchestrator-contract.mdc` and Kilocode’s synced `amc.md`). After policy edits, run `npm run ai-config:sync` and keep this file aligned.
+Orchestration parity: the **41-system mesh** and delivery policy are canonical in `.github/copilot-instructions.md` (same substance as Cursor’s `000-amc-cursor-orchestrator-contract.mdc` and Kilocode’s synced `amc.md`). After policy edits, run `npm run ai-config:sync` and keep this file aligned.
 
-## 37-SYSTEM MESH — ALWAYS-ON (READ BEFORE EVERY PROMPT)
+## 41-SYSTEM MESH — ALWAYS-ON (READ BEFORE EVERY PROMPT)
 
-The 37-system mesh is **always-on** for every prompt — no trigger phrase required.
-When the user says "use alien", "use 37 system mesh", or any similar phrase, the
+The 41-system mesh is **always-on** for every prompt — no trigger phrase required.
+When the user says "use alien", "use 41 system mesh", or any similar phrase, the
 mesh engages explicitly via the `/use-alien` workflow. When no such phrase is
 present, the mesh **still engages automatically** via semantic intent routing.
 
@@ -92,12 +93,12 @@ present, the mesh **still engages automatically** via semantic intent routing.
 3. **Assign sub-agents** via `assign_sub_agents()` — matches selected skills to
    registered agents in `SubAgentRegistry` (151 sub-agents in `ALIEN.py`).
 4. **Activate subsystems** via `skills/skill-to-system-map.json` — maps skills to
-   37 subsystems across 6 clusters (Cognitive, Infrastructure, Growth, Polish,
-   Orchestrator, Hermes Enhancement).
+   41 subsystems across 7 clusters (Cognitive, Infrastructure, Growth, Polish,
+   Orchestrator, Hermes Enhancement, Crawler Capability Wave).
 5. **Auto-map orphans** — `_auto_map_orphaned_skills()` guarantees zero
    unmapped skills.
 
-### 37-System cluster topology
+### 41-System cluster topology
 
 ```
 COGNITIVE (1,2,3,6,7,24,26,27,29,30,31)
@@ -110,6 +111,8 @@ INFRASTRUCTURE (4,5,8,10,18,19,22,23,25)
         ORCHESTRATOR (21,28)
               ↓ Events
               HERMES ENHANCEMENT (32,33,34,35,36,37)
+                    ↓ Events
+                    CRAWLER CAPABILITY WAVE (38,39,40,41)
 ```
 
 ### Agent auto-discovery

@@ -8,6 +8,7 @@ from .growth import load_growth_modules
 from .polish import load_polish_modules
 from .orchestrator import load_orchestrator_modules
 from .hermes import load_hermes_modules
+from .design_dna import load_design_dna_modules
 
 
 def load_all_heavy_imports() -> dict[str, Any]:
@@ -19,4 +20,5 @@ def load_all_heavy_imports() -> dict[str, Any]:
     result.update(load_polish_modules())
     result.update(load_orchestrator_modules())
     result.update(load_hermes_modules())
+    result.update(load_design_dna_modules())
     return result

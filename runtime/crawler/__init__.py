@@ -2,7 +2,7 @@
 
 Provides external web crawling, deep traversal, content extraction, and
 source-specific crawlers (Google Search, RA/Bandcamp/SoundCloud/RSS stubs)
-for the FREE TEKNO platform. Adapted from crawl4AI to 37mesh conventions.
+for the FREE TEKNO platform. Adapted from crawl4AI to 43mesh conventions.
 
 Systems:
     38 — WEB_CRAWL_ENGINE: AsyncPlaywright/HTTP crawl strategies, dispatcher, cache.

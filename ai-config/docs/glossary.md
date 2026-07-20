@@ -132,12 +132,13 @@
 
 ## 31-System Mesh
 
-- **31-System Mesh**: Always-on orchestration framework with 37 subsystems across 6 clusters. Engages automatically on every prompt via semantic intent routing.
-- **Cluster**: Top-level mesh grouping — Cognitive (1,2,3,6,7,24,26,27,29,30,31), Infrastructure (4,5,8,10,18,19,22,23,25), Growth (9,12,13,14,15,20), Polish (11,16,17), Orchestrator (21,28).
+- **31-System Mesh**: Always-on orchestration framework with 43 subsystems across 8 clusters. Engages automatically on every prompt via semantic intent routing. (Name retained for legacy compatibility; the live mesh has grown from 31 → 37 → 41 → 43 systems.)
+- **Cluster**: Top-level mesh grouping — Cognitive (1,2,3,6,7,24,26,27,29,30,31), Infrastructure (4,5,8,10,18,19,22,23,25), Growth (9,12,13,14,15,20), Polish (11,16,17), Orchestrator (21,28), Hermes Enhancement (32-37), Crawler Capability Wave (38-41), Design DNA (43-44).
 - **Subsystem**: Individual system within the mesh (e.g., System 1 = Secure Tool Action Wrapping, System 9 = SEO Intelligence). Each has health check, rules, and validators.
 - **Skill**: Capability definition in `skills/skills.json` with 256D embedding vector, keywords, risk level, and dependencies. 625 total skills.
 - **Skill Registry**: `SkillRegistry` class (`runtime/orchestration/skill_registry.py`) — semantic skill selection via cosine similarity + keyword + description scoring.
-- **Sub-Agent**: Specialized agent registered in `SubAgentRegistry` (`ALIEN.py`). 149 unique sub-agents, max 8 concurrent per agent.
+- **Sub-Agent**: Specialized agent registered in `SubAgentRegistry` (`ALIEN.py`). 149 unique sub-agents, max 12 concurrent per agent (override via `ALIEN_MAX_AGENT_CONCURRENCY`).
+- **Wave Dispatch**: Orchestrator (`ALIEN.py`) processes admitted tasks in waves of `ALIEN_WAVE_SIZE` (default = `ALIEN_MAX_GLOBAL_WORKERS` = 12) rather than all at once, bounding peak concurrency. Set `ALIEN_WAVE_SIZE=0` for legacy all-at-once behaviour.
 - **Mesh Probe**: Deterministic health check exercising all 31 subsystems. Run via `python3 ALIEN.py /path --task "prompt"`. No LLM API call, no network.
 - **Semantic Routing**: Always-on intent detection → skill selection → sub-agent assignment. Zero-config, no keyword-only routing.
 - **Pre-computation Protocol**: Progressive 2-wave context loading strategy. Wave 1: ECC essence + KG extract + NEXT_STEPS. Wave 2: architecture/file-map/roadmap (on demand).

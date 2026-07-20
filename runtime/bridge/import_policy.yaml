@@ -1,5 +1,5 @@
-# Agency-Agents Import Policy for 37mesh integration.
-# Controls which divisions and slugs are imported into the 37mesh
+# Agency-Agents Import Policy for 43mesh integration.
+# Controls which divisions and slugs are imported into the 43mesh
 # SkillRegistry / SubAgentRegistry / skill-to-system-map.
 #
 # Edit this file to change import scope without touching code.
@@ -22,10 +22,11 @@ divisions:
   specialized:         { action: subset }
   game-development:    { action: subset }
 
-  finance:             { action: skip }   # out of scope for rave platform
-  gis:                 { action: skip }   # no geospatial home in 37mesh
-  healthcare:          { action: skip }   # AGENTS.md "Removed/Superseded: Medical/clinical"
-  sales:               { action: skip }   # community-first, not B2B
+  # 2026-07-20 expansion — STREETWEAR MATRIX UNBOUND business ops + local SEO.
+  finance:             { action: import }   # FP&A, bookkeeping, tax strategy, investment research — apparel biz ops
+  gis:                 { action: import }   # local SEO, retail locations, shipping geospatial, drone product photography
+  healthcare:          { action: subset }   # innovation strategist + clinical evidence only; sovereign-health blocked
+  sales:               { action: import }   # B2B custom apparel: account strategy, deal strategy, sales engineering, proposals
 
 # Slug-level blocklist (regex, matched against the bare slug without division prefix).
 # Used by `subset` divisions to drop non-universal / off-topic agents.
@@ -33,6 +34,9 @@ slug_blocklist_regex:
   - "(?i)baidu|bilibili|china|cross-border|douyin|kuaishou|livestream-commerce"
   - "(?i)private-domain|short-video-editing|tiktok|wechat|weibo|xiaohongshu|zhihu"
   - "(?i)instagram-curator"  # China-flavored framing
+  # healthcare subset: only innovation-strategist + clinical-evidence-agent pass;
+  # sovereign-health-systems-agent (government policy) is out of scope.
+  - "(?i)sovereign-health"
   # specialized industry-specific skip list
   - "(?i)accounts-payable|change-management|chief-financial|corporate-training"
   - "(?i)customer-service|customer-success|esg-sustainability|government-digital"
@@ -44,14 +48,16 @@ slug_blocklist_regex:
   - "(?i)specialized-french-consulting|specialized-korean-business"
   - "(?i)specialized-pricing-analyst|specialized-salesforce-architect"
   - "(?i)specialized-strategy-duel|study-abroad|supply-chain-strategist"
-  # game-development engine-specific subdirs (kept as top-level slugs only)
-  - "(?i)^(unity|unreal-engine|godot|blender|roblox-studio)"
+  # game-development engine-specific subdirs (kept as top-level slugs only).
+  # Slugs are derived from the filename stem, so "unreal-engine/unreal-x.md"
+  # becomes slug "unreal-x" — match the engine prefix directly.
+  - "(?i)^(unity|unreal|godot|blender|roblox)"
 
 # Slug allowlist for `subset` divisions: if non-empty, ONLY these slugs import.
 # Empty means "import all except blocklist". Currently we use blocklist only.
 slug_allowlist: []
 
-# Per-division skill_id prefix and target 37mesh systems.
+# Per-division skill_id prefix and target 43mesh systems.
 division_prefix:
   academic:           aca
   design:             dsg
@@ -66,6 +72,11 @@ division_prefix:
   specialized:        spe
   support:            sup
   testing:            tst
+  # 2026-07-20 expansion
+  finance:            fin
+  gis:                gis
+  healthcare:         hlt
+  sales:              sls
 
 division_systems:
   academic:           [system-24-knowledge-graph-intelligence, system-02-dynamic-skill-registry]
@@ -81,6 +92,11 @@ division_systems:
   specialized:        [system-03-sub-agent-orchestration-engine, system-02-dynamic-skill-registry]
   support:            [system-18-analytics-feedback-intelligence-layer, system-20-reputation-trust-signal-engine]
   testing:            [system-05-validation-pipeline, system-17-accessibility-enforcement-engine]
+  # 2026-07-20 expansion — map each new division to 1-2 existing 43mesh systems.
+  finance:            [system-18-analytics-feedback-intelligence-layer, system-12-conversion-rate-optimization-system]   # financial analytics, ROI optimization
+  gis:                [system-09-seo-intelligence-engine, system-15-internal-linking-graph-optimizer]                     # local SEO, geographic link graph
+  healthcare:         [system-08-security-compliance-enforcement, system-13-content-quality-eeat-engine]                  # compliance + E-E-A-T evidence
+  sales:              [system-12-conversion-rate-optimization-system, system-20-reputation-trust-signal-engine]           # conversion + trust
 
 # Risk-level overrides. Default rules:
 #   HIGH   if division=security OR slug matches high_risk_regex

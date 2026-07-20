@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "generatedAt": "2026-04-07T13:29:13Z",
+  "generatedAt": "2026-07-20T00:55:41Z",
   "format": {
     "encoding": "UTF-8",
     "newline": "LF",
@@ -53,7 +53,13 @@
       "system-34-plugin-system",
       "system-35-mcp-integration",
       "system-36-cron-scheduler",
-      "system-37-messaging-gateway"
+      "system-37-messaging-gateway",
+      "system-38-web-crawl-engine",
+      "system-39-deep-crawl-traversal",
+      "system-40-content-extraction-intelligence",
+      "system-41-crawl-source-intelligence",
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering"
     ]
   },
   "mappings": {
@@ -2154,6 +2160,863 @@
     ],
     "youtube": [
       "system-06-standardized-prompt-templating"
+    ],
+    "aca-anthropologist": [
+      "system-24-knowledge-graph-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "aca-geographer": [
+      "system-24-knowledge-graph-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "aca-historian": [
+      "system-24-knowledge-graph-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "aca-narratologist": [
+      "system-24-knowledge-graph-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "aca-psychologist": [
+      "system-24-knowledge-graph-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "aca-statistician": [
+      "system-24-knowledge-graph-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "dsg-brand-guardian": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "dsg-image-prompt-engineer": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "dsg-inclusive-visuals-specialist": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "dsg-persona-walkthrough": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "dsg-ui-designer": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "dsg-ux-architect": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "dsg-ux-researcher": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "dsg-visual-storyteller": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "dsg-whimsy-injector": [
+      "system-16-visual-brand-consistency-engine",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "eng-ai-data-remediation-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-ai-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-api-platform-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-autonomous-optimization-architect": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-backend-architect": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-cms-developer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-code-reviewer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-codebase-onboarding-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-data-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-database-optimizer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-database-reliability-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-desktop-app-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-developer-tooling-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-devops-automator": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-drupal-performance": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-drupal-shopping-cart": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-email-intelligence-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-embedded-firmware-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-feishu-integration-developer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-filament-optimization-specialist": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-finops-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-frontend-developer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-gaussdb-expert": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-git-workflow-master": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-i18n-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-identity-access-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-incident-response-commander": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-iot-fleet-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-it-service-manager": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-minimal-change-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-mobile-app-builder": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-mobile-release-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-multi-agent-systems-architect": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-network-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-orgscript-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-payments-billing-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-prompt-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-rag-pipeline-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-rapid-prototyper": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-realtime-collaboration-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-search-relevance-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-section-508-specialist": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-senior-developer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-software-architect": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-solidity-smart-contract-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-sre": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-technical-writer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-uswds-developer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-video-streaming-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-voice-ai-integration-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-webassembly-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-wechat-mini-program-developer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-wordpress-performance": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "eng-wordpress-shopping-cart": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-29-execution-intelligence"
+    ],
+    "gmd-game-audio-engineer": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "gmd-game-designer": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "gmd-level-designer": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "gmd-narrative-designer": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "gmd-technical-artist": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "mkt-aeo-foundations": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-agentic-search-optimizer": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-ai-citation-strategist": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-app-store-optimizer": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-book-co-author": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-carousel-growth-engine": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-content-creator": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-email-strategist": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-global-podcast-strategist": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-growth-hacker": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-linkedin-content-creator": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-multi-platform-publisher": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-podcast-strategist": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-pr-communications-manager": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-reddit-community-builder": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-seo-specialist": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-social-media-strategist": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-twitter-engager": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-video-optimization-specialist": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "mkt-x-twitter-intelligence-analyst": [
+      "system-09-seo-intelligence-engine",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "pmd-auditor": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "pmd-creative-strategist": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "pmd-paid-social-strategist": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "pmd-ppc-strategist": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "pmd-programmatic-buyer": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "pmd-search-query-analyst": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "pmd-tracking-specialist": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "prd-behavioral-nudge-engine": [
+      "system-31-adaptive-planning",
+      "system-02-dynamic-skill-registry"
+    ],
+    "prd-feedback-synthesizer": [
+      "system-31-adaptive-planning",
+      "system-02-dynamic-skill-registry"
+    ],
+    "prd-manager": [
+      "system-31-adaptive-planning",
+      "system-02-dynamic-skill-registry"
+    ],
+    "prd-sprint-prioritizer": [
+      "system-31-adaptive-planning",
+      "system-02-dynamic-skill-registry"
+    ],
+    "prd-trend-researcher": [
+      "system-31-adaptive-planning",
+      "system-02-dynamic-skill-registry"
+    ],
+    "pjm-experiment-tracker": [
+      "system-31-adaptive-planning",
+      "system-28-durable-workflow-engine"
+    ],
+    "pjm-jira-workflow-steward": [
+      "system-31-adaptive-planning",
+      "system-28-durable-workflow-engine"
+    ],
+    "pjm-meeting-notes-specialist": [
+      "system-31-adaptive-planning",
+      "system-28-durable-workflow-engine"
+    ],
+    "pjm-project-shepherd": [
+      "system-31-adaptive-planning",
+      "system-28-durable-workflow-engine"
+    ],
+    "pjm-studio-operations": [
+      "system-31-adaptive-planning",
+      "system-28-durable-workflow-engine"
+    ],
+    "pjm-studio-producer": [
+      "system-31-adaptive-planning",
+      "system-28-durable-workflow-engine"
+    ],
+    "pjm-project-manager-senior": [
+      "system-31-adaptive-planning",
+      "system-28-durable-workflow-engine"
+    ],
+    "sec-ai-generated-code-auditor": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-appsec-engineer": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-architect": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-blockchain-security-auditor": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-cloud-security-architect": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-compliance-auditor": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-incident-responder": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-penetration-tester": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-secrets-credential-engineer": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-senior-secops": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-threat-detection-engineer": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sec-threat-intelligence-analyst": [
+      "system-08-security-compliance-enforcement",
+      "system-02-dynamic-skill-registry"
+    ],
+    "xrc-macos-spatial-metal-engineer": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "xrc-terminal-integration-specialist": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "xrc-visionos-spatial-engineer": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "xrc-xr-cockpit-interaction-specialist": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "xrc-xr-immersive-developer": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "xrc-xr-interface-architect": [
+      "system-29-execution-intelligence",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-agentic-identity-trust": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-agents-orchestrator": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-automation-governance-architect": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-business-strategist": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-data-consolidation-agent": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-data-privacy-officer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-identity-graph-operator": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-language-translator": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-lsp-index-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-operations-manager": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-organizational-psychologist": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-personal-growth-mentor": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-chief-of-staff": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-civil-engineer": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-codebase-archaeologist": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-cultural-intelligence-strategist": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-developer-advocate": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-document-generator": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-fedramp-rmf-compliance": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-french-consulting-market": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-korean-business-navigator": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-mcp-builder": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-model-qa": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-pricing-analyst": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-salesforce-architect": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-strategy-duel-agent": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-workflow-architect": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "spe-zk-steward": [
+      "system-03-sub-agent-orchestration-engine",
+      "system-02-dynamic-skill-registry"
+    ],
+    "sup-analytics-reporter": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sup-executive-summary-generator": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sup-finance-tracker": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sup-infrastructure-maintainer": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sup-legal-compliance-checker": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sup-support-responder": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "tst-accessibility-auditor": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "tst-api-tester": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "tst-evidence-collector": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "tst-performance-benchmarker": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "tst-reality-checker": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "tst-test-automation-engineer": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "tst-test-results-analyzer": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "tst-tool-evaluator": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "tst-workflow-optimizer": [
+      "system-05-validation-pipeline",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "fin-bookkeeper-controller": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "fin-financial-analyst": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "fin-fpa-analyst": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "fin-investment-researcher": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "fin-tax-strategist": [
+      "system-18-analytics-feedback-intelligence-layer",
+      "system-12-conversion-rate-optimization-system"
+    ],
+    "gis-3d-scene-developer": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-analyst": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-bim-specialist": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-cartography-designer": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-drone-reality-mapping": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-geoai-ml-engineer": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-geoprocessing-specialist": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-qa-engineer": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-solution-engineer": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-spatial-data-engineer": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-spatial-data-scientist": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-technical-consultant": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "gis-web-gis-developer": [
+      "system-09-seo-intelligence-engine",
+      "system-15-internal-linking-graph-optimizer"
+    ],
+    "hlt-clinical-evidence-agent": [
+      "system-08-security-compliance-enforcement",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "hlt-innovation-strategist": [
+      "system-08-security-compliance-enforcement",
+      "system-13-content-quality-eeat-engine"
+    ],
+    "sls-account-strategist": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sls-coach": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sls-deal-strategist": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sls-discovery-coach": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sls-engineer": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sls-offer-lead-gen-strategist": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sls-outbound-strategist": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sls-pipeline-analyst": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "sls-proposal-strategist": [
+      "system-12-conversion-rate-optimization-system",
+      "system-20-reputation-trust-signal-engine"
+    ],
+    "genjutsu_gum_design": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "genjutsu_theme_presets": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "genjutsu_cursor_trail": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "genjutsu_shadow_walk": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "genjutsu_whisper_bubble": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-11-ux-polish-microinteraction-engine"
+    ],
+    "genjutsu_ephemeral_content": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-17-accessibility-enforcement-engine"
+    ],
+    "genjutsu_grid_backgrounds": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "genjutsu_reddit_mono_typography": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-16-visual-brand-consistency-engine"
+    ],
+    "genjutsu_glow_glass_effects": [
+      "system-43-design-dna-extraction",
+      "system-44-visual-effects-rendering",
+      "system-11-ux-polish-microinteraction-engine"
     ]
   },
   "details": {
@@ -3554,6 +4417,122 @@
       "dependencies": [
         "operation_logging",
         "analytics_feedback_intelligence"
+      ],
+      "compositionEnabled": true
+    },
+    "system-43-design-dna-extraction": {
+      "requiredSystems": [
+        "system-43-design-dna-extraction"
+      ],
+      "optionalSystems": [
+        "system-16-visual-brand-consistency-engine",
+        "system-11-ux-polish-microinteraction-engine"
+      ],
+      "composedSystems": [
+        "system-43-design-dna-extraction",
+        "system-44-visual-effects-rendering"
+      ],
+      "dependencies": [
+        "design-system",
+        "brand_consistency_engine",
+        "ux_polish"
+      ],
+      "compositionEnabled": true
+    },
+    "system-44-visual-effects-rendering": {
+      "requiredSystems": [
+        "system-44-visual-effects-rendering"
+      ],
+      "optionalSystems": [
+        "system-43-design-dna-extraction",
+        "system-11-ux-polish-microinteraction-engine"
+      ],
+      "composedSystems": [
+        "system-43-design-dna-extraction",
+        "system-44-visual-effects-rendering"
+      ],
+      "dependencies": [
+        "motion_design",
+        "gesture_design",
+        "design_system"
+      ],
+      "compositionEnabled": true
+    },
+    "system-38-web-crawl-engine": {
+      "requiredSystems": [
+        "system-38-web-crawl-engine"
+      ],
+      "optionalSystems": [
+        "system-23-event-intelligence-mesh",
+        "system-22-runtime-kernel"
+      ],
+      "composedSystems": [
+        "system-38-web-crawl-engine",
+        "system-39-deep-crawl-traversal"
+      ],
+      "dependencies": [
+        "web_crawl_engine",
+        "async_web_crawler",
+        "browser_automation"
+      ],
+      "compositionEnabled": true
+    },
+    "system-39-deep-crawl-traversal": {
+      "requiredSystems": [
+        "system-39-deep-crawl-traversal"
+      ],
+      "optionalSystems": [
+        "system-24-knowledge-graph-intelligence",
+        "system-15-internal-linking-graph-optimizer"
+      ],
+      "composedSystems": [
+        "system-38-web-crawl-engine",
+        "system-39-deep-crawl-traversal"
+      ],
+      "dependencies": [
+        "deep_crawl_traversal",
+        "bfs_crawl",
+        "dfs_crawl",
+        "best_first_crawl"
+      ],
+      "compositionEnabled": true
+    },
+    "system-40-content-extraction-intelligence": {
+      "requiredSystems": [
+        "system-40-content-extraction-intelligence"
+      ],
+      "optionalSystems": [
+        "system-13-content-quality-eeat-engine",
+        "system-24-knowledge-graph-intelligence"
+      ],
+      "composedSystems": [
+        "system-40-content-extraction-intelligence",
+        "system-41-crawl-source-intelligence"
+      ],
+      "dependencies": [
+        "content_extraction_intelligence",
+        "css_extraction",
+        "markdown_generation",
+        "chunking_strategy"
+      ],
+      "compositionEnabled": true
+    },
+    "system-41-crawl-source-intelligence": {
+      "requiredSystems": [
+        "system-41-crawl-source-intelligence"
+      ],
+      "optionalSystems": [
+        "system-18-analytics-feedback-intelligence-layer",
+        "system-20-reputation-trust-signal-engine"
+      ],
+      "composedSystems": [
+        "system-40-content-extraction-intelligence",
+        "system-41-crawl-source-intelligence"
+      ],
+      "dependencies": [
+        "crawl_source_intelligence",
+        "rss_feed_crawl",
+        "atom_feed_crawl"
       ],
       "compositionEnabled": true
     }

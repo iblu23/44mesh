@@ -183,7 +183,7 @@ def load_cognitive_modules() -> dict[str, Any]:
         )
         from runtime.crawler.intelligence.extraction import (
             ExtractionStrategy,
-            NoExtractionStrategy,
+            NoExtraction,
             RegexExtractionStrategy,
             JsonCssExtractionStrategy,
             JsonXPathExtractionStrategy,

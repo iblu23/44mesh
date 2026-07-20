@@ -136,8 +136,8 @@ Invoke with `@skill-name` (e.g. `@alien-engineering`):
 | `alien-performance`          | Core Web Vitals, bundle analysis          |
 | `antigravity-orchestrator` | Multi-step tasks, visual validation       |
 | `ui-figma-pipeline`        | Figma sync, design token normalization    |
-| `obsidian-second-brain`    | 44-command vault: capture, think, research, meta — wired to 37-system mesh |
-| `use-alien` | ALIEN 37-system mesh probe. Trigger: `/use-alien` |
+| `obsidian-second-brain`    | 44-command vault: capture, think, research, meta — wired to 43-system mesh |
+| `use-alien` | ALIEN 43-system mesh probe (43 subsystems, 8 clusters). Trigger: `/use-alien` |
 
 ## Graphify
 

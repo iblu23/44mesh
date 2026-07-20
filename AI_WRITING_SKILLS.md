@@ -1,6 +1,6 @@
 # ALIEN Writing Skills
 
-Reusable prompt templates for AI agents performing conversion-focused, premium-safe medical writing tasks in this workspace.
+Reusable prompt templates for AI agents performing conversion-focused, streetwear apparel writing tasks in this workspace.
 
 Apply [AI_SYSTEM_PROMPT.md](AI_SYSTEM_PROMPT.md) first.
 
@@ -9,7 +9,7 @@ These templates are also scaffolded as repository skills in `.github/skills/`:
 - `headline-generator`
 - `cta-optimizer`
 - `faq-generator`
-- `safety-validator`
+- `hype-validator`
 
 ## Headline Generator
 
@@ -25,7 +25,7 @@ These templates are also scaffolded as repository skills in `.github/skills/`:
 ✍️ Headline Generator
 Writing
 
-Generate 3 luxury medical headlines.
+Generate 3 high-end streetwear drops headlines.
 
 Input:
 {context}
@@ -75,9 +75,9 @@ Output:
 
 ### Use When
 
-- Drafting patient-facing treatment FAQs
-- Supporting procedure landing pages
-- Addressing common safety and recovery concerns
+- Drafting customer-facing product drop FAQs
+- Supporting apparel drop landing pages
+- Addressing common sizing, shipping, and fabric concerns
 
 ### Prompt Template
 
@@ -85,42 +85,42 @@ Output:
 🩺 FAQ Generator
 Writing
 
-Generate 5 patient FAQs.
+Generate 5 hype apparel FAQs.
 
 Input:
-{treatment}
+{product}
 
 Rules:
 
 simple language
 address concerns
-include recovery, safety, results
+include sizing, materials, drops
 
 Output:
 
 Q&A list
 ```
 
-## Safety Validator
+## Hype Validator
 
 ### Use When
 
-- Reviewing marketing copy for compliance
-- Softening overclaims in treatment content
-- Adding missing medical caution language
+- Reviewing marketing copy for authenticity
+- Strengthening bold claims in product descriptions
+- Ensuring streetwear tone is maintained
 
 ### Prompt Template
 
 ```text
-⚕️ Safety Validator
+🔥 Hype Validator
 Writing
 
-Check content for medical compliance.
+Check content for authentic streetwear positioning.
 
 Tasks:
 
-remove guarantees
-add disclaimer if missing
+remove sanitized corporate speak
+add scarcity/hype signals
 
 Output:
 
@@ -129,8 +129,8 @@ corrected version
 
 ## Output Guidance
 
-- Keep wording premium, calm, and medically safe.
-- Do not diagnose.
-- Do not guarantee outcomes.
-- Acknowledge that results and recovery vary by patient.
-- Encourage consultation whenever treatment suitability or outcomes are discussed.
+- Keep wording raw, bold, and authentic to streetwear culture.
+- Do not use generic corporate language.
+- Ensure descriptions emphasize quality and exclusivity.
+- Acknowledge scarcity and fast sell-outs.
+- Encourage immediate checkout.

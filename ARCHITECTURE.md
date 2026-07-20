@@ -27,7 +27,7 @@ The 31-System Mesh is a production-grade, multi-agent orchestration platform des
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
-│                           37-SYSTEM MESH                                     │
+│                           41-SYSTEM MESH                                     │
 ├─────────────────────────────────────────────────────────────────────────────┤
 │                                                                              │
 │  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐    ┌─────────────┐  │
@@ -48,6 +48,12 @@ The 31-System Mesh is a production-grade, multi-agent orchestration platform des
 │                         ┌─────────────────────┐                            │
 │                         │  HERMES ENHANCEMENT │                            │
 │                         │  (Systems 32–37)   │                            │
+│                         └─────────────────────┘                            │
+│                                    │                                       │
+│                                    ▼                                       │
+│                         ┌─────────────────────┐                            │
+│                         │  CRAWLER CAPABILITY │                            │
+│                         │   WAVE (S38–S41)   │                            │
 │                         └─────────────────────┘                            │
 │                                                                              │
 └─────────────────────────────────────────────────────────────────────────────┘
@@ -133,6 +139,19 @@ The Hermes Enhancement Cluster adds 6 new subsystems (S32–S37) inspired by Nou
 | 37 | Gateway & Cross-cutting | Messaging gateway (20+ adapters), ACP/IDE integration, provider router, context compression, subagent delegation | Platform Architecture Team |
 
 **Cluster Responsibility:** Self-improving agent capabilities, persistent memory, extensibility, MCP ecosystem integration, automation, IDE/messaging connectivity
+
+### 2.1.6 Crawler Capability Wave Cluster (Systems 38–41)
+
+The Crawler Capability Wave Cluster adds 4 new subsystems (S38–S41) ported from crawl4AI. These extend the ALIEN mesh with browser-driven web crawling, deep traversal, content extraction, and source intelligence capabilities.
+
+| ID | System | Purpose | Owner |
+|----|--------|---------|-------|
+| 38 | Web Crawl Engine | Browser pool, cache, dispatcher health for headless crawling | AI Platform Team |
+| 39 | Deep Crawl Traversal | Filter/scorer stats, BFS/DFS traversal strategies, depth/budget control | AI Platform Team |
+| 40 | Content Extraction Intelligence | Markdown/structured-content pipeline, schema.org extraction, readability scoring | Content Team |
+| 41 | Crawl Source Intelligence | Source-crawler availability, source registry, crawl policy enforcement | Growth Team |
+
+**Cluster Responsibility:** Production-grade web crawling, deep traversal, content extraction, and source intelligence for programmatic SEO, research, and knowledge-graph feeding
 
 #### Orchestrator Cluster (System 21)
 
@@ -257,12 +276,15 @@ Cognitive ───────▶ Infrastructure ───────▶ Growt
       │                                    │
       │                                    ▼
       └──────────────────────────────▶ Polish
-                                             │
-                                             ▼
-                                     Orchestrator (21)
-                                             │
-                                             ▼
-                                     Hermes Enhancement (32–37)
+                                              │
+                                              ▼
+                                      Orchestrator (21)
+                                              │
+                                              ▼
+                                      Hermes Enhancement (32–37)
+                                              │
+                                              ▼
+                                      Crawler Capability Wave (38–41)
 ```
 
 **Forbidden Dependencies (Enforced):**
@@ -274,6 +296,7 @@ Cognitive ───────▶ Infrastructure ───────▶ Growt
 | Polish → Growth | Build-time warning |
 | Orchestrator → Cognitive | Event-only, no direct dependency |
 | Hermes Enhancement → Cognitive | Event-only, no direct dependency |
+| Crawler Capability Wave → Cognitive | Event-only, no direct dependency |
 | Any circular | Runtime exception + CI failure |
 
 ### 4.2 Dependency Chain Example
@@ -324,6 +347,10 @@ Generates Mermaid syntax for visualizing the dependency graph.
 | MCPIntegrationService | 35 | Platform Infrastructure | 5000ms | `catalog_search`, `install`, `configure_auth`, `set_tool_filter` |
 | CronSchedulerService | 36 | DevOps | 3000ms | `create_job`, `list_jobs`, `create_webhook` |
 | GatewayService | 37 | Platform Architecture | 6000ms | `start_gateway`, `register_adapter`, `resolve_provider` |
+| WebCrawlEngineService | 38 | AI Platform | 8000ms | `crawl_url`, `get_cache`, `dispatch_batch` |
+| DeepCrawlTraversalService | 39 | AI Platform | 10000ms | `traverse_bfs`, `traverse_dfs`, `score_filter` |
+| ContentExtractionService | 40 | Content | 5000ms | `extract_markdown`, `extract_schema`, `score_readability` |
+| CrawlSourceIntelligenceService | 41 | Growth | 3000ms | `register_source`, `get_policy`, `list_sources` |
 
 ### 5.2 Data Ownership
 
@@ -475,7 +502,7 @@ await provider.reload()
 
 ### ADR-001: Cluster-Based Organization
 
-**Decision:** Organize 37 systems into 6 clusters based on functional domains.
+**Decision:** Organize 43 systems into 8 clusters based on functional domains.
 
 **Rationale:**
 - Cognitive systems form the AI/ML foundation
@@ -483,6 +510,8 @@ await provider.reload()
 - Growth and Polish are consumer-facing optimization layers
 - Orchestrator is a meta-layer coordinating all others
 - Hermes Enhancement provides plugin, tool, memory, and automation capabilities
+- Crawler Capability Wave provides external web intelligence
+- Design DNA provides reference-to-implementation visual design pipelines
 
 **Consequences:**
 - Clear ownership boundaries
@@ -662,8 +691,8 @@ for the full 21-section analysis.
 
 ### Architectural Invariants (Unchanged)
 
-- 31+ subsystem mesh structure (now 37 with Hermes cluster)
-- 6-cluster topology (added Hermes Enhancement as Infrastructure sub-cluster)
+- 31+ subsystem mesh structure (now 41 with Hermes cluster + Crawler Capability Wave)
+- 7-cluster topology (added Hermes Enhancement as Infrastructure sub-cluster, Crawler Capability Wave as Growth-adjacent sub-cluster)
 - Deterministic semantic routing (256D embeddings)
 - Skill registry and routing algorithm
 - 7-phase pipeline
@@ -695,12 +724,28 @@ services.
 
 ---
 
+## 15.1 Crawler Capability Wave Cluster (v4 — crawl4AI Integration)
+
+The Crawler Capability Wave Cluster adds 4 new subsystems (S38–S41) ported from
+the crawl4AI platform, providing production-grade browser-driven web crawling,
+deep traversal, content extraction, and source intelligence for programmatic SEO,
+research workflows, and knowledge-graph feeding.
+
+| ID | Name | Cluster | Status | Description |
+|----|------|---------|--------|-------------|
+| 38 | Web Crawl Engine | Infrastructure | **Implemented** | Browser pool (headless Chromium), cache layer, dispatcher health, robots.txt compliance |
+| 39 | Deep Crawl Traversal | Infrastructure | **Implemented** | BFS/DFS traversal strategies, filter/scorer stats, depth/budget control, deduplication |
+| 40 | Content Extraction Intelligence | Growth | **Implemented** | Markdown/structured-content pipeline, schema.org extraction, readability scoring, chunking |
+| 41 | Crawl Source Intelligence | Growth | **Implemented** | Source registry, crawl policy enforcement, source-crawler availability, freshness tracking |
+
+---
+
 ## 16. Appendix: File Map
 
 ```
 runtime/
 ├── __init__.py              # Module exports and version
-├── interfaces.py            # Core protocols and contracts (incl. evolution subsystems 29-31, Hermes 32-37)
+├── interfaces.py            # Core protocols and contracts (incl. evolution subsystems 29-31, Hermes 32-37, Crawler Wave 38-41)
 ├── configuration.py         # Configuration management (incl. prompt sanitization, ThinkingLevel)
 ├── dependency_graph.py      # Dependency graph and service boundaries
 ├── events.py               # Event system implementation
@@ -1045,7 +1090,7 @@ The ALIEN iOS app is a **native SwiftUI application** following **Clean Architec
          │                                     └────────────────────┘
          ▼
 ┌──────────────────────────────────────────────────────────────────┐
-│                   37-Mesh Backend (shared)                        │
+│                   41-Mesh Backend (shared)                        │
 │  Next.js 16 API Routes (186+ endpoints) — same DB, same auth     │
 │  + New: /api/auth/* endpoints for native OAuth2 PKCE flow        │
 │  + New: /api/push/* endpoints for APNs device token registration │
@@ -1588,11 +1633,11 @@ final class CachedResponse {
 - No automatic retry/backoff (must implement manually)
 - No built-in request logging (use OSLog)
 
-### 18.14 Integration with 37-System Mesh
+### 18.14 Integration with 41-System Mesh
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                     ALIEN 37-System Mesh                             │
+│                     ALIEN 41-System Mesh                             │
 │                                                                    │
 │  COGNITIVE ──▶ INFRASTRUCTURE ──▶ GROWTH ──▶ POLISH                │
 │       │              │                           │                  │
@@ -1604,6 +1649,11 @@ final class CachedResponse {
 │       ▼                                                           │
 │  ┌─────────────────────────────────────────────────────────────┐   │
 │  │              HERMES ENHANCEMENT (S32–37)                    │   │
+│  └─────────────────────────────────────────────────────────────┘   │
+│       │                                                           │
+│       ▼                                                           │
+│  ┌─────────────────────────────────────────────────────────────┐   │
+│  │           CRAWLER CAPABILITY WAVE (S38–41)                  │   │
 │  └─────────────────────────────────────────────────────────────┘   │
 └─────────────────────────────────────────────────────────────────────┘
                               │
@@ -1645,6 +1695,12 @@ final class CachedResponse {
 | S23: Event Mesh | Real-time updates | Push notifications via event bus bridge |
 | S28: Durable Workflow | Offline sync | Background task reconciliation |
 | S37: Gateway | Messaging | In-app chat integration |
+| S38: Web Crawl Engine | Content discovery | Crawled content ingestion |
+| S39: Deep Crawl Traversal | Research | Multi-hop research workflows |
+| S40: Content Extraction | Display rendering | Markdown rendering, schema extraction |
+| S41: Crawl Source Intelligence | SEO | Source-freshness for programmatic SEO |
+| S43: Design DNA Extraction | Design system | Reference → 223-field DNA JSON profile (tokens/style/effects) |
+| S44: Visual Effects Rendering | UI rendering | DNA JSON + content → HTML/CSS/JS with WebGL/shaders/particles |
 
 ### 18.15 Required Backend Changes
 
