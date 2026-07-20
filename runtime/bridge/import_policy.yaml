@@ -44,10 +44,8 @@ slug_blocklist_regex:
   - "(?i)specialized-french-consulting|specialized-korean-business"
   - "(?i)specialized-pricing-analyst|specialized-salesforce-architect"
   - "(?i)specialized-strategy-duel|study-abroad|supply-chain-strategist"
-  # game-development engine-specific subdirs (kept as top-level slugs only).
-  # Slugs are derived from the filename stem, so "unreal-engine/unreal-x.md"
-  # becomes slug "unreal-x" — match the engine prefix directly.
-  - "(?i)^(unity|unreal|godot|blender|roblox)"
+  # game-development engine-specific subdirs (kept as top-level slugs only)
+  - "(?i)^(unity|unreal-engine|godot|blender|roblox-studio)"
 
 # Slug allowlist for `subset` divisions: if non-empty, ONLY these slugs import.
 # Empty means "import all except blocklist". Currently we use blocklist only.

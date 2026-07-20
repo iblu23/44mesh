@@ -105,7 +105,10 @@ class FrontmatterParser:
             raise ParseError(f"{path}: no YAML frontmatter delimiters")
         raw_yaml, body = match.group(1), match.group(2)
 
-        meta = self._load_meta(raw_yaml, path)
+        try:
+            meta = yaml.safe_load(raw_yaml) or {}
+        except yaml.YAMLError as exc:
+            raise ParseError(f"{path}: invalid YAML: {exc}") from exc
 
         if not isinstance(meta, dict):
             raise ParseError(f"{path}: frontmatter is not a mapping")
@@ -150,27 +153,6 @@ class FrontmatterParser:
         )
 
     @staticmethod
-    def _load_meta(raw_yaml: str, path: Path) -> Dict:
-        """Parse YAML frontmatter with a tolerant fallback.
-
-        agency-agents files occasionally have unquoted colons in the
-        description value (e.g. "great DX: intuitive ...") which strict
-        YAML reads as a nested mapping. Fall back to a line-oriented
-        parser that extracts the known scalar keys.
-        """
-        try:
-            meta = yaml.safe_load(raw_yaml) or {}
-            if isinstance(meta, dict):
-                # Detect nested-mapping corruption: if 'description' is a
-                # dict instead of a string, the strict parser mis-read it.
-                if isinstance(meta.get("description"), dict):
-                    raise yaml.YAMLError("description parsed as mapping")
-                return meta
-        except yaml.YAMLError:
-            pass
-        return _FrontmatterLineParser.parse(raw_yaml, path)
-
-    @staticmethod
     def _normalize_color(raw: str) -> str:
         if not raw:
             return "#6B7280"
@@ -207,48 +189,3 @@ class FrontmatterParser:
             seen.add(t_low)
             out.append(t_low)
         return out[:32]  # cap at 32 keywords
-
-
-# =============================================================================
-# Tolerant line-oriented frontmatter parser (fallback)
-# =============================================================================
-
-_KNOWN_KEYS = ("name", "description", "color", "emoji", "vibe", "tools")
-
-
-class _FrontmatterLineParser:
-    """Parse agency-agents YAML frontmatter line-by-line.
-
-    Used as a fallback when PyYAML strict parsing fails because of
-    unquoted colons inside a description value. Each known key is
-    expected on its own line as ``key: value``.
-    """
-
-    @staticmethod
-    def parse(raw_yaml: str, path: Path) -> Dict:
-        meta: Dict = {}
-        for line in raw_yaml.splitlines():
-            # Strip leading whitespace but preserve interior spacing.
-            stripped = line.lstrip()
-            if not stripped or stripped.startswith("#"):
-                continue
-            # Find the first colon that separates key from value.
-            colon = stripped.find(":")
-            if colon <= 0:
-                continue
-            key = stripped[:colon].strip()
-            value = stripped[colon + 1:].strip()
-            if key not in _KNOWN_KEYS:
-                continue
-            # Strip surrounding quotes if present.
-            if len(value) >= 2 and value[0] in "\"'" and value[-1] == value[0]:
-                value = value[1:-1]
-            # Merge with existing value (continuation lines) for multi-line
-            # descriptions: append with a space.
-            if key in meta and isinstance(meta[key], str) and meta[key]:
-                meta[key] = f"{meta[key]} {value}".strip()
-            else:
-                meta[key] = value
-        if not meta:
-            raise ParseError(f"{path}: frontmatter fallback parser found no known keys")
-        return meta

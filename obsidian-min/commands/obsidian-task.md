@@ -1,1 +1,0 @@
-/home/iblu/37mesh/obsidian-second-brain/commands/obsidian-task.md

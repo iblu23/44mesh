@@ -81,13 +81,6 @@ npm run analyze                 # Bundle analysis (ANALYZE=true)
 | `DESIGN.md`                   | Canonical visual token registry           |
 | `Obsidian Vault/`             | Knowledge graph vault (link: Obsidian — open as folder) |
 | `Obsidian Vault/.opencode/`   | obsidian-second-brain (44 commands, AI-first vault, research toolkit) |
-| `Obsidian Vault/Knowledge Graph.md` | Auto-synced bridge note: vault ↔ graphify graph |
-| `obsidian-second-brain/`      | Full 44-command vault skill source (symlinked into ~/.config/opencode/skills/ and ~/.claude/skills/) |
-| `obsidian-min/`               | Lightweight 4-command vault wrapper (capture, log, save, task) - symlinked globally |
-| `graphify-out/`               | Knowledge graph output (graph.json + GRAPH_REPORT.md) - auto-rebuilt by git hook |
-| `scripts/update-knowledge-graph.sh` | Manual graph rebuild + vault bridge sync (incremental / --full / --check) |
-| `.git/hooks/post-commit`      | graphify auto-rebuild hook (installed via `graphify hook install`) |
-| `.git/hooks/post-checkout`    | graphify auto-rebuild hook (installed via `graphify hook install`) |
 
 ## Context Loading (Progressive)
 
@@ -147,60 +140,11 @@ Invoke with `@skill-name` (e.g. `@alien-engineering`):
 | `antigravity-orchestrator` | Multi-step tasks, visual validation       |
 | `ui-figma-pipeline`        | Figma sync, design token normalization    |
 | `obsidian-second-brain`    | 44-command vault: capture, think, research, meta — wired to 37-system mesh |
-| `obsidian-min`             | Lightweight 4-command vault wrapper (capture, log, save, task). Trigger: `/obsidian-min` |
-| `graphify`                 | Knowledge graph builder: any input → clustered communities → HTML + JSON + audit. Trigger: `/graphify` |
 | `use-alien` | ALIEN 37-system mesh probe. Trigger: `/use-alien` |
-| `usemesh` | ALIEN 43-system mesh probe (canonical). Trigger: `/usemesh` |
-
-## Knowledge Graph & Vault Wiring (4 connected components)
-
-Four skills are wired together so repository work is faster and self-documenting:
-
-```
-  You code → git commit
-              ↓
-  .git/hooks/post-commit (graphify built-in)
-              ↓
-  graphify-out/graph.json rebuilt (AST, no LLM)
-              ↓
-  scripts/update-knowledge-graph.sh syncs Obsidian Vault/Knowledge Graph.md
-              ↓
-  Obsidian vault reflects new architecture (node/edge/community counts)
-              ↓
-  /obsidian-log (via obsidian-min) records what changed, references graph communities
-              ↓
-  /obsidian-save on a module adds graphify_node / graphify_communities frontmatter
-              ↓
-  Future Claude reads vault + graph together = full cross-referenced context
-```
-
-| Component | Role | Trigger / Path |
-|-----------|------|----------------|
-| `graphify` | Builds & updates `graphify-out/graph.json` (11.8K nodes, 58K edges, 162 communities) | `/graphify . --update` or auto via git hook |
-| `Obsidian Vault/` | Living AI-first vault bootstrapped with `builder` preset | Open in Obsidian or read via file tools |
-| `obsidian-second-brain` | Full 44-command vault operator | `@obsidian-second-brain` or `/obsidian-*` |
-| `obsidian-min` | Lightweight 4-command wrapper for fast dev notes | `/obsidian-capture`, `/obsidian-log`, `/obsidian-save`, `/obsidian-task` |
-
-**Auto-update (mandatory):** The graph rebuilds automatically after every `git commit`
-and `git checkout` via the graphify git hooks. After **structural** code changes
-(new files, renamed modules, deleted dirs), run `scripts/update-knowledge-graph.sh`
-manually to sync the vault bridge note immediately. For doc/paper/image changes
-(not covered by the AST-only hook), run `/graphify . --update` from your AI assistant.
-
-**Cross-referencing:** Vault notes about code modules should include
-`graphify_node: <node-label>` and `graphify_communities: [<ids>]` frontmatter
-so future-Claude can jump between vault notes and graph nodes. The
-`Obsidian Vault/Knowledge Graph.md` bridge note is the index — read it first
-to understand the current graph shape without parsing 26MB of JSON.
-
-**Gitignore:** `graphify-out/cache/` and `graphify-out/graph.json` are gitignored
-(regenerated automatically). `graphify-out/GRAPH_REPORT.md` is committed as a
-small human-readable audit trail. Run `scripts/update-knowledge-graph.sh --full`
-after a clone to regenerate the full graph.
 
 ## Graphify
 
-The graph summary is mandatory in **Mandatory Reading Order** above (before source code). After modifying code, run `/graphify . --update` so the summary stays current. The git post-commit hook handles this automatically for code files; for docs run it manually.
+The graph summary is mandatory in **Mandatory Reading Order** above (before source code). After modifying code, run `/graphify . --update` so the summary stays current.
 
 ## SEO Sentinel
 

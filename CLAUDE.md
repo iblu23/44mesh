@@ -202,7 +202,7 @@ Skills are auto-selected from intent — the user does not activate them manuall
 
 ## Graphify
 
-Before answering architecture questions, read `ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md`. After modifying code, run `/graphify . --update`. The git `post-commit` hook (installed via `graphify hook install`) rebuilds `graphify-out/graph.json` automatically after every commit; `scripts/update-knowledge-graph.sh` syncs the `Obsidian Vault/Knowledge Graph.md` bridge note. See `AGENTS.md#Knowledge Graph & Vault Wiring` for the full 4-component wiring (graphify + Obsidian Vault + obsidian-min + obsidian-second-brain).
+Before answering architecture questions, read `ai-docs/KNOWLEDGE_GRAPH_SUMMARY.md`. After modifying code, run `/graphify . --update`.
 
 ---
 
