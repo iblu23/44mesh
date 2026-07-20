@@ -54,6 +54,7 @@ def load_infrastructure_modules() -> dict[str, Any]:
             AgentStateSnapshot,
         )
         from runtime.memory.manager import MemoryManager
+        result["_MemoryManager"] = MemoryManager
         result["_CompactionManager"] = CompactionManager
         result["_CompactionSettings"] = CompactionSettings
         result["_CompactionResult"] = CompactionResult
@@ -175,6 +176,74 @@ def load_infrastructure_modules() -> dict[str, Any]:
         result["_DEPLOYMENT_AVAILABLE"] = True
     except Exception:
         result["_DEPLOYMENT_AVAILABLE"] = False
+
+    # Web Crawl Engine (System 38) — ported from crawl4AI
+    try:
+        from runtime.crawler.core.web_crawler import AsyncWebCrawler
+        from runtime.crawler.core.config import BrowserConfig, CrawlerRunConfig
+        from runtime.crawler.core.cache_context import CacheContext, CacheMode
+        from runtime.crawler.core.models import CrawlResult
+        from runtime.crawler.infrastructure.browser_manager import (
+            BrowserManager,
+            ManagedBrowser,
+        )
+        from runtime.crawler.infrastructure.cache import AsyncURLCache
+        from runtime.crawler.infrastructure.cache_validator import (
+            CacheValidator,
+            ValidationResult,
+            CacheValidationResult,
+        )
+        from runtime.crawler.infrastructure.dispatcher import (
+            BaseDispatcher,
+            SemaphoreDispatcher,
+            MemoryAdaptiveDispatcher,
+            RateLimiter,
+        )
+        from runtime.crawler.infrastructure.strategies import (
+            AsyncCrawlerStrategy,
+            AsyncPlaywrightCrawlerStrategy,
+            AsyncHTTPCrawlerStrategy,
+        )
+        from runtime.crawler.infrastructure.proxy import (
+            ProxyConfig,
+            ProxyRotationStrategy,
+            RoundRobinProxyStrategy,
+        )
+        from runtime.crawler.infrastructure.user_agent import (
+            UserAgentGenerator,
+            ValidUAGenerator,
+        )
+        from runtime.crawler.infrastructure.scraping import (
+            LXMLWebScrapingStrategy,
+        )
+        from runtime.crawler.infrastructure.pdf import PDFProcessor
+        from runtime.crawler.infrastructure.ssl_cert import SSLCertificate
+        result["_AsyncWebCrawler"] = AsyncWebCrawler
+        result["_CrawlerBrowserConfig"] = BrowserConfig
+        result["_CrawlerRunConfig"] = CrawlerRunConfig
+        result["_CacheContext"] = CacheContext
+        result["_CrawlerCacheMode"] = CacheMode
+        result["_CrawlResult"] = CrawlResult
+        result["_CrawlerBrowserManager"] = BrowserManager
+        result["_ManagedBrowser"] = ManagedBrowser
+        result["_AsyncURLCache"] = AsyncURLCache
+        result["_CacheValidator"] = CacheValidator
+        result["_CacheValidationResult"] = ValidationResult
+        result["_BaseDispatcher"] = BaseDispatcher
+        result["_SemaphoreDispatcher"] = SemaphoreDispatcher
+        result["_MemoryAdaptiveDispatcher"] = MemoryAdaptiveDispatcher
+        result["_CrawlerRateLimiter"] = RateLimiter
+        result["_AsyncPlaywrightCrawlerStrategy"] = AsyncPlaywrightCrawlerStrategy
+        result["_AsyncHTTPCrawlerStrategy"] = AsyncHTTPCrawlerStrategy
+        result["_ProxyConfig"] = ProxyConfig
+        result["_RoundRobinProxyStrategy"] = RoundRobinProxyStrategy
+        result["_UserAgentGenerator"] = UserAgentGenerator
+        result["_LXMLWebScrapingStrategy"] = LXMLWebScrapingStrategy
+        result["_PDFProcessor"] = PDFProcessor
+        result["_SSLCertificate"] = SSLCertificate
+        result["_WEB_CRAWL_ENGINE_AVAILABLE"] = True
+    except Exception:
+        result["_WEB_CRAWL_ENGINE_AVAILABLE"] = False
 
     return result
 

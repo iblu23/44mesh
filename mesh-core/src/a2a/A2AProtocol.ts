@@ -15,20 +15,6 @@ import {
   CostSnapshot,
   JSONSchema
 } from '../types';
-</Schema>
-<parameter=oldString>
-import { EventEmitter } from 'events';
-import {
-  A2AAgentCard,
-  A2ACapability,
-  A2ASkill,
-  A2ATask,
-  A2ATaskResult,
-  A2AAuth,
-  A2ASecurityConfig,
-  A2ANodeConfig,
-  CostSnapshot,
-} from '../types';
 
 export interface A2AClientConfig {
   meshId: string;

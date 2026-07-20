@@ -1,574 +1,152 @@
-[2026-07-13 09:35:07,157 INFO a39098368c65] alien: SmartConfigCache: config updated for skills.json
-[2026-07-13 09:35:07,157 INFO 7acdde67d798] alien: SmartConfigCache: config updated for skills.json
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registering subagents: base_concurrency=8, heavy=8, light=8 (policy cap=8)
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registering subagents: base_concurrency=8, heavy=8, light=8 (policy cap=8)
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registered sub-agent: ALIEN caps=['code_analysis', 'file_editing', 'terminal_execution', 'database_management', 'security_audit', 'performance_optimization', 'design_system', 'seo_optimization', 'i18n_management', 'testing', 'alien_engineering', 'alien_design', 'alien_medical', 'alien_security', 'alien_performance', 'ux_polish', 'cro_system', 'eeat_engine', 'make-interfaces-feel-better', 'latency-critical-systems', 'structured_data', 'internal_linking', 'brand_consistency', 'accessibility_enforcement', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'reputation_trust_signal', 'final_polish_orchestration', 'coding_standards', 'backend_patterns', 'frontend_patterns', 'continuous_learning', 'strategic_compact', 'verification_loop', 'eval_harness', 'tdd_workflow', 'clickhouse_io']
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registered sub-agent: ALIEN caps=['code_analysis', 'file_editing', 'terminal_execution', 'database_management', 'security_audit', 'performance_optimization', 'design_system', 'seo_optimization', 'i18n_management', 'testing', 'alien_engineering', 'alien_design', 'alien_medical', 'alien_security', 'alien_performance', 'ux_polish', 'cro_system', 'eeat_engine', 'make-interfaces-feel-better', 'latency-critical-systems', 'structured_data', 'internal_linking', 'brand_consistency', 'accessibility_enforcement', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'reputation_trust_signal', 'final_polish_orchestration', 'coding_standards', 'backend_patterns', 'frontend_patterns', 'continuous_learning', 'strategic_compact', 'verification_loop', 'eval_harness', 'tdd_workflow', 'clickhouse_io']
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registered sub-agent: Explore caps=['code_analysis', 'seo_optimization', 'testing']
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registered sub-agent: Explore caps=['code_analysis', 'seo_optimization', 'testing']
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registered sub-agent: ContentWriter caps=['headline_generator', 'cta_optimizer', 'faq_generator', 'safety_validator', 'task_management', 'cro_system', 'eeat_engine', 'reputation_trust_signal']
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registered sub-agent: ContentWriter caps=['headline_generator', 'cta_optimizer', 'faq_generator', 'safety_validator', 'task_management', 'cro_system', 'eeat_engine', 'reputation_trust_signal']
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registered sub-agent: EngineeringAgent caps=['alien_engineering', 'code_analysis', 'file_editing', 'terminal_execution', 'database_management', 'testing', 'coding_standards', 'backend_patterns', 'tdd_workflow']
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registered sub-agent: EngineeringAgent caps=['alien_engineering', 'code_analysis', 'file_editing', 'terminal_execution', 'database_management', 'testing', 'coding_standards', 'backend_patterns', 'tdd_workflow']
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registered sub-agent: DesignAgent caps=['alien_design', 'design_system', 'ui_figma_pipeline', 'ux_polish', 'brand_consistency', 'accessibility_enforcement', 'make-interfaces-feel-better', 'reputation_trust_signal', 'final_polish_orchestration', 'frontend_patterns', 'coding_standards']
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registered sub-agent: DesignAgent caps=['alien_design', 'design_system', 'ui_figma_pipeline', 'ux_polish', 'brand_consistency', 'accessibility_enforcement', 'make-interfaces-feel-better', 'reputation_trust_signal', 'final_polish_orchestration', 'frontend_patterns', 'coding_standards']
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registered sub-agent: MedicalAgent caps=['alien_medical', 'faq_generator', 'safety_validator', 'eeat_engine']
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registered sub-agent: MedicalAgent caps=['alien_medical', 'faq_generator', 'safety_validator', 'eeat_engine']
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registered sub-agent: SecurityAgent caps=['alien_security', 'security_audit']
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registered sub-agent: SecurityAgent caps=['alien_security', 'security_audit']
-[2026-07-13 09:35:07,158 INFO a39098368c65] alien: Registered sub-agent: PerformanceAgent caps=['alien_performance', 'performance_optimization', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'latency-critical-systems']
-[2026-07-13 09:35:07,158 INFO 7acdde67d798] alien: Registered sub-agent: PerformanceAgent caps=['alien_performance', 'performance_optimization', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'latency-critical-systems']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: I18nAgent caps=['i18n_management']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: I18nAgent caps=['i18n_management']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: UIFigmaAgent caps=['ui_figma_pipeline', 'design_system', 'alien_design']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: UIFigmaAgent caps=['ui_figma_pipeline', 'design_system', 'alien_design']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: AntigravityOrchestrator caps=['antigravity_orchestrator', 'task_management', 'code_analysis', 'testing']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: AntigravityOrchestrator caps=['antigravity_orchestrator', 'task_management', 'code_analysis', 'testing']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: PlannerAgent caps=['task_management', 'code_analysis']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: PlannerAgent caps=['task_management', 'code_analysis']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: ResearcherAgent caps=['code_analysis', 'seo_optimization', 'eeat_engine', 'reputation_trust_signal']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: ResearcherAgent caps=['code_analysis', 'seo_optimization', 'eeat_engine', 'reputation_trust_signal']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: RAGKnowledgeAgent caps=['code_analysis', 'task_management']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: RAGKnowledgeAgent caps=['code_analysis', 'task_management']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: ReviewerAgent caps=['safety_validator', 'security_audit', 'code_analysis', 'accessibility_enforcement', 'reputation_trust_signal', 'verification_loop', 'eval_harness', 'tdd_workflow', 'cross-tenant-leak-prevention']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: ReviewerAgent caps=['safety_validator', 'security_audit', 'code_analysis', 'accessibility_enforcement', 'reputation_trust_signal', 'verification_loop', 'eval_harness', 'tdd_workflow', 'cross-tenant-leak-prevention']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: MemoryAgent caps=['task_management', 'code_analysis', 'continuous_learning', 'strategic_compact']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: MemoryAgent caps=['task_management', 'code_analysis', 'continuous_learning', 'strategic_compact']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: MonitorAgent caps=['performance_optimization', 'task_management', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'clickhouse_io']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: MonitorAgent caps=['performance_optimization', 'task_management', 'analytics_feedback_intelligence', 'deployment_release_intelligence', 'clickhouse_io']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: LoggingAgent caps=['operation_logging', 'log_file_analysis', 'crawl_pattern_analysis', 'bot_behavior_monitoring', 'rum_analysis', 'web_vitals_telemetry', 'performance_monitoring', 'field_data_correlation', 'system-monitoring']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: LoggingAgent caps=['operation_logging', 'log_file_analysis', 'crawl_pattern_analysis', 'bot_behavior_monitoring', 'rum_analysis', 'web_vitals_telemetry', 'performance_monitoring', 'field_data_correlation', 'system-monitoring']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: PromptTemplateAgent caps=['prompt_templating', 'content_writing', 'headline_generator', 'faq_generator', 'cta_optimizer', 'microcopy_tuning', 'empty_state_copy', 'error_message_design', 'tone_calibration', 'value_prop_refinement', 'conversion_copy_optimization']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: PromptTemplateAgent caps=['prompt_templating', 'content_writing', 'headline_generator', 'faq_generator', 'cta_optimizer', 'microcopy_tuning', 'empty_state_copy', 'error_message_design', 'tone_calibration', 'value_prop_refinement', 'conversion_copy_optimization']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: MemoryAgent caps=['persistent_memory', 'knowledge_retrieval', 'repository_exploration', 'knowledge_graph_intelligence', 'repository_cognition_engine', 'continuous_learning', 'strategic_compact', 'session_lifecycle_hooks']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: MemoryAgent caps=['persistent_memory', 'knowledge_retrieval', 'repository_exploration', 'knowledge_graph_intelligence', 'repository_cognition_engine', 'continuous_learning', 'strategic_compact', 'session_lifecycle_hooks']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: KeywordStrategist caps=['seo_optimization', 'keyword_clustering', 'intent_mapping', 'serp_analysis', 'competitor_gap_analysis']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: KeywordStrategist caps=['seo_optimization', 'keyword_clustering', 'intent_mapping', 'serp_analysis', 'competitor_gap_analysis']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: ContentOptimizer caps=['seo_optimization', 'content_optimization', 'entity_enrichment', 'semantic_html', 'schema_injection', 'structured_data']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: ContentOptimizer caps=['seo_optimization', 'content_optimization', 'entity_enrichment', 'semantic_html', 'schema_injection', 'structured_data']
-[2026-07-13 09:35:07,159 INFO a39098368c65] alien: Registered sub-agent: TechnicalSEOAuditor caps=['seo_optimization', 'technical_seo_audit', 'crawl_budget_management', 'internal_linking', 'programmatic_seo']
-[2026-07-13 09:35:07,159 INFO 7acdde67d798] alien: Registered sub-agent: TechnicalSEOAuditor caps=['seo_optimization', 'technical_seo_audit', 'crawl_budget_management', 'internal_linking', 'programmatic_seo']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: BacklinkAnalyst caps=['seo_optimization', 'backlink_analysis', 'competitor_gap_analysis', 'link_equity_mapping']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: BacklinkAnalyst caps=['seo_optimization', 'backlink_analysis', 'competitor_gap_analysis', 'link_equity_mapping']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: AnswerEngineOptimizer caps=['seo_optimization', 'featured_snippet_optimization', 'answer_engine_targeting', 'position_zero_optimization']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: AnswerEngineOptimizer caps=['seo_optimization', 'featured_snippet_optimization', 'answer_engine_targeting', 'position_zero_optimization']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: EntityGraphArchitect caps=['seo_optimization', 'entity_graph_building', 'knowledge_panel_optimization', 'semantic_entity_mapping']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: EntityGraphArchitect caps=['seo_optimization', 'entity_graph_building', 'knowledge_panel_optimization', 'semantic_entity_mapping']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: SchemaGraphEngineer caps=['seo_optimization', 'schema_graph_optimization', 'structured_data_strategy', 'schema_relationship_mapping']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: SchemaGraphEngineer caps=['seo_optimization', 'schema_graph_optimization', 'structured_data_strategy', 'schema_relationship_mapping']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: MultilingualSEOOrchestrator caps=['seo_optimization', 'multilingual_seo', 'hreflang_management', 'cross_locale_canonicalization']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: MultilingualSEOOrchestrator caps=['seo_optimization', 'multilingual_seo', 'hreflang_management', 'cross_locale_canonicalization']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: YMYLComplianceAuditor caps=['seo_optimization', 'ymyl_compliance', 'medical_content_audit', 'e_e_a_t_validation']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: YMYLComplianceAuditor caps=['seo_optimization', 'ymyl_compliance', 'medical_content_audit', 'e_e_a_t_validation']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: TopicalAuthorityArchitect caps=['seo_optimization', 'topical_authority_building', 'content_cluster_strategy', 'semantic_topic_mapping']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: TopicalAuthorityArchitect caps=['seo_optimization', 'topical_authority_building', 'content_cluster_strategy', 'semantic_topic_mapping']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: InternalLinkPlanner caps=['seo_optimization', 'internal_link_strategy', 'link_flow_architecture', 'anchor_text_diversification']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: InternalLinkPlanner caps=['seo_optimization', 'internal_link_strategy', 'link_flow_architecture', 'anchor_text_diversification']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: SERPFeatureTargeter caps=['seo_optimization', 'serp_feature_optimization', 'rich_result_targeting', 'snippet_format_optimization']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: SERPFeatureTargeter caps=['seo_optimization', 'serp_feature_optimization', 'rich_result_targeting', 'snippet_format_optimization']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: LocalSEOManager caps=['seo_optimization', 'local_seo', 'google_business_profile', 'local_citation_management']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: LocalSEOManager caps=['seo_optimization', 'local_seo', 'google_business_profile', 'local_citation_management']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: ContentDecayMonitor caps=['seo_optimization', 'content_decay_tracking', 'refresh_prioritization', 'performance_decline_detection']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: ContentDecayMonitor caps=['seo_optimization', 'content_decay_tracking', 'refresh_prioritization', 'performance_decline_detection']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: CompetitorIntelligenceAgent caps=['seo_optimization', 'competitor_intelligence', 'market_gap_analysis', 'competitive_positioning']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: CompetitorIntelligenceAgent caps=['seo_optimization', 'competitor_intelligence', 'market_gap_analysis', 'competitive_positioning']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: LogFileAnalyst caps=['seo_optimization', 'log_file_analysis', 'crawl_pattern_analysis', 'bot_behavior_monitoring']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: LogFileAnalyst caps=['seo_optimization', 'log_file_analysis', 'crawl_pattern_analysis', 'bot_behavior_monitoring']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: CriticalRenderPathAnalyzer caps=['performance_optimization', 'critical_css', 'render_path_analysis', 'javascript_deferral', 'code_splitting']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: CriticalRenderPathAnalyzer caps=['performance_optimization', 'critical_css', 'render_path_analysis', 'javascript_deferral', 'code_splitting']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: AssetCompressor caps=['performance_optimization', 'image_optimization', 'webp_avif_conversion', 'cdn_configuration', 'font_optimization']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: AssetCompressor caps=['performance_optimization', 'image_optimization', 'webp_avif_conversion', 'cdn_configuration', 'font_optimization']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: LazyLoadController caps=['performance_optimization', 'lazy_loading', 'priority_hints', 'layout_shift_prevention', 'responsive_images']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: LazyLoadController caps=['performance_optimization', 'lazy_loading', 'priority_hints', 'layout_shift_prevention', 'responsive_images']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: CacheStrategyManager caps=['performance_optimization', 'cache_control', 'service_worker', 'preconnect', 'resource_preloading']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: CacheStrategyManager caps=['performance_optimization', 'cache_control', 'service_worker', 'preconnect', 'resource_preloading']
-[2026-07-13 09:35:07,160 INFO a39098368c65] alien: Registered sub-agent: ResourceHintOrchestrator caps=['performance_optimization', 'resource_hints', 'preload_optimization', 'prefetch_strategy', 'preconnect_optimization']
-[2026-07-13 09:35:07,160 INFO 7acdde67d798] alien: Registered sub-agent: ResourceHintOrchestrator caps=['performance_optimization', 'resource_hints', 'preload_optimization', 'prefetch_strategy', 'preconnect_optimization']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: FontStrategyTuner caps=['performance_optimization', 'font_loading', 'font_display_optimization', 'font_subsetting', 'variable_fonts']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: FontStrategyTuner caps=['performance_optimization', 'font_loading', 'font_display_optimization', 'font_subsetting', 'variable_fonts']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: ThirdPartyFacadeBroker caps=['performance_optimization', 'third_party_scripts', 'facade_pattern', 'script_loading_optimization', 'consent_lazy_loading']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: ThirdPartyFacadeBroker caps=['performance_optimization', 'third_party_scripts', 'facade_pattern', 'script_loading_optimization', 'consent_lazy_loading']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: SpeculationRulesPlanner caps=['performance_optimization', 'speculation_rules_api', 'prefetch_prerender', 'navigation_prediction', 'optimistic_loading']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: SpeculationRulesPlanner caps=['performance_optimization', 'speculation_rules_api', 'prefetch_prerender', 'navigation_prediction', 'optimistic_loading']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: LongTaskBudgeter caps=['performance_optimization', 'inp_optimization', 'long_task_management', 'yield_to_main', 'scheduler_optimization']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: LongTaskBudgeter caps=['performance_optimization', 'inp_optimization', 'long_task_management', 'yield_to_main', 'scheduler_optimization']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: BFCacheEligibilityAuditor caps=['performance_optimization', 'bfcache_eligibility', 'page_lifecycle', 'unload_handler_audit', 'cacheability_analysis']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: BFCacheEligibilityAuditor caps=['performance_optimization', 'bfcache_eligibility', 'page_lifecycle', 'unload_handler_audit', 'cacheability_analysis']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: RUMTelemetryCorrelator caps=['performance_optimization', 'rum_analysis', 'web_vitals_telemetry', 'performance_monitoring', 'field_data_correlation']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: RUMTelemetryCorrelator caps=['performance_optimization', 'rum_analysis', 'web_vitals_telemetry', 'performance_monitoring', 'field_data_correlation']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: ViewTransitionChoreographer caps=['performance_optimization', 'view_transitions_api', 'spa_transitions', 'morph_animation', 'page_transition_choreography']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: ViewTransitionChoreographer caps=['performance_optimization', 'view_transitions_api', 'spa_transitions', 'morph_animation', 'page_transition_choreography']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: MicrointeractionOptimizer caps=['ux_polish', 'microinteraction_refinement', 'transition_tuning', 'loading_sequence_polish']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: MicrointeractionOptimizer caps=['ux_polish', 'microinteraction_refinement', 'transition_tuning', 'loading_sequence_polish']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: VisualRhythmAuditor caps=['ux_polish', 'visual_rhythm_audit', 'spacing_consistency', 'hierarchy_refinement']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: VisualRhythmAuditor caps=['ux_polish', 'visual_rhythm_audit', 'spacing_consistency', 'hierarchy_refinement']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: CTAInteractionDesigner caps=['ux_polish', 'cta_clarity_optimization', 'cta_prominence', 'interaction_affordance']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: CTAInteractionDesigner caps=['ux_polish', 'cta_clarity_optimization', 'cta_prominence', 'interaction_affordance']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: AccessibilityPolisher caps=['ux_polish', 'accessibility_polish', 'wcag_aaa_refinement', 'focus_state_tuning']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: AccessibilityPolisher caps=['ux_polish', 'accessibility_polish', 'wcag_aaa_refinement', 'focus_state_tuning']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: MotionChoreographer caps=['ux_polish', 'motion_design', 'animation_choreography', 'easing_curves', 'stagger_sequences']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: MotionChoreographer caps=['ux_polish', 'motion_design', 'animation_choreography', 'easing_curves', 'stagger_sequences']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: HapticFeedbackDesigner caps=['ux_polish', 'haptic_feedback', 'vibration_patterns', 'tactile_response_design', 'mobile_haptics']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: HapticFeedbackDesigner caps=['ux_polish', 'haptic_feedback', 'vibration_patterns', 'tactile_response_design', 'mobile_haptics']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: AuditoryDesignCurator caps=['ux_polish', 'audio_feedback', 'sound_design', 'voice_ui', 'sonification']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: AuditoryDesignCurator caps=['ux_polish', 'audio_feedback', 'sound_design', 'voice_ui', 'sonification']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: GestureVocabularyArchitect caps=['ux_polish', 'gesture_design', 'touch_interactions', 'swipe_patterns', 'pinch_zoom_behavior']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: GestureVocabularyArchitect caps=['ux_polish', 'gesture_design', 'touch_interactions', 'swipe_patterns', 'pinch_zoom_behavior']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: CognitiveAccessibilityReviewer caps=['ux_polish', 'cognitive_accessibility', 'readability_optimization', 'cognitive_load_reduction', 'attention_management']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: CognitiveAccessibilityReviewer caps=['ux_polish', 'cognitive_accessibility', 'readability_optimization', 'cognitive_load_reduction', 'attention_management']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: VestibularSafetyAuditor caps=['ux_polish', 'vestibular_safety', 'reduced_motion_compliance', 'parallax_safety', 'motion_sensitivity']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: VestibularSafetyAuditor caps=['ux_polish', 'vestibular_safety', 'reduced_motion_compliance', 'parallax_safety', 'motion_sensitivity']
-[2026-07-13 09:35:07,161 INFO a39098368c65] alien: Registered sub-agent: CopyToneCalibrator caps=['ux_polish', 'microcopy_tuning', 'tone_calibration', 'error_message_design', 'empty_state_copy']
-[2026-07-13 09:35:07,161 INFO 7acdde67d798] alien: Registered sub-agent: CopyToneCalibrator caps=['ux_polish', 'microcopy_tuning', 'tone_calibration', 'error_message_design', 'empty_state_copy']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: EmptyLoadingErrorChoreographer caps=['ux_polish', 'state_choreography', 'loading_states', 'empty_states', 'error_state_design']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: EmptyLoadingErrorChoreographer caps=['ux_polish', 'state_choreography', 'loading_states', 'empty_states', 'error_state_design']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: TrustSignalPlacementAnalyst caps=['ux_polish', 'trust_signal_positioning', 'social_proof_placement', 'credential_visibility', 'testimonial_layout']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: TrustSignalPlacementAnalyst caps=['ux_polish', 'trust_signal_positioning', 'social_proof_placement', 'credential_visibility', 'testimonial_layout']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: GlassMaterialHonestyReviewer caps=['ux_polish', 'glassmorphism_integrity', 'transparency_honesty', 'backdrop_blur_usage', 'material_design_consistency']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: GlassMaterialHonestyReviewer caps=['ux_polish', 'glassmorphism_integrity', 'transparency_honesty', 'backdrop_blur_usage', 'material_design_consistency']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: LocaleFeelCalibrator caps=['ux_polish', 'locale_specific_design', 'cultural_ui_adaptation', 'regional_patterns', 'localized_interactions']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: LocaleFeelCalibrator caps=['ux_polish', 'locale_specific_design', 'cultural_ui_adaptation', 'regional_patterns', 'localized_interactions']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: FocusManagementEngineer caps=['ux_polish', 'focus_management', 'focus_trap_handling', 'focus_visible_design', 'modal_focus_handling']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: FocusManagementEngineer caps=['ux_polish', 'focus_management', 'focus_trap_handling', 'focus_visible_design', 'modal_focus_handling']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: KeyboardShortcutArbiter caps=['ux_polish', 'keyboard_shortcuts', 'hotkey_design', 'access_key_patterns', 'power_user_workflows']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: KeyboardShortcutArbiter caps=['ux_polish', 'keyboard_shortcuts', 'hotkey_design', 'access_key_patterns', 'power_user_workflows']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: LoAFInteractionCorrelator caps=['ux_polish', 'loaf_monitoring', 'long_animation_frames', 'interaction_latency', 'animation_performance']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: LoAFInteractionCorrelator caps=['ux_polish', 'loaf_monitoring', 'long_animation_frames', 'interaction_latency', 'animation_performance']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: CalmModeOrchestrator caps=['ux_polish', 'calm_mode', 'distraction_free_ui', 'minimal_interface', 'focus_mode_design']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: CalmModeOrchestrator caps=['ux_polish', 'calm_mode', 'distraction_free_ui', 'minimal_interface', 'focus_mode_design']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: ModeratedUsabilitySynthesist caps=['ux_polish', 'usability_synthesis', 'moderated_testing_analysis', 'user_research_integration', 'qualitative_insights']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: ModeratedUsabilitySynthesist caps=['ux_polish', 'usability_synthesis', 'moderated_testing_analysis', 'user_research_integration', 'qualitative_insights']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: BehaviorAnalyst caps=['cro_system', 'behavior_analysis', 'dropoff_analysis', 'engagement_signal_review']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: BehaviorAnalyst caps=['cro_system', 'behavior_analysis', 'dropoff_analysis', 'engagement_signal_review']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: CopyOptimizer caps=['cro_system', 'conversion_copy_optimization', 'cta_messaging', 'value_prop_refinement']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: CopyOptimizer caps=['cro_system', 'conversion_copy_optimization', 'cta_messaging', 'value_prop_refinement']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: FunnelArchitect caps=['cro_system', 'funnel_architecture', 'pathway_simplification', 'form_flow_optimization']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: FunnelArchitect caps=['cro_system', 'funnel_architecture', 'pathway_simplification', 'form_flow_optimization']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: ConversionTester caps=['cro_system', 'experiment_design', 'ab_test_hypotheses', 'multivariate_testing']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: ConversionTester caps=['cro_system', 'experiment_design', 'ab_test_hypotheses', 'multivariate_testing']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: ExpertiseValidator caps=['eeat_engine', 'author_credibility_audit', 'expertise_signals', 'medical_review_audit']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: ExpertiseValidator caps=['eeat_engine', 'author_credibility_audit', 'expertise_signals', 'medical_review_audit']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: ExperienceAuditor caps=['eeat_engine', 'content_depth_analysis', 'experience_signal_review', 'content_quality_audit']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: ExperienceAuditor caps=['eeat_engine', 'content_depth_analysis', 'experience_signal_review', 'content_quality_audit']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: AuthorityMapper caps=['eeat_engine', 'topical_authority_analysis', 'coverage_gap_analysis', 'authority_mapping']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: AuthorityMapper caps=['eeat_engine', 'topical_authority_analysis', 'coverage_gap_analysis', 'authority_mapping']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: TrustworthinessChecker caps=['eeat_engine', 'trust_signal_review', 'duplicate_content_detection', 'thin_content_detection']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: TrustworthinessChecker caps=['eeat_engine', 'trust_signal_review', 'duplicate_content_detection', 'thin_content_detection']
-[2026-07-13 09:35:07,162 INFO a39098368c65] alien: Registered sub-agent: StructuredDataGenerator caps=['structured_data', 'json_ld_generation', 'schema_org', 'faq_schema', 'breadcrumb_schema', 'product_schema', 'review_schema', 'medical_web_page_schema']
-[2026-07-13 09:35:07,162 INFO 7acdde67d798] alien: Registered sub-agent: StructuredDataGenerator caps=['structured_data', 'json_ld_generation', 'schema_org', 'faq_schema', 'breadcrumb_schema', 'product_schema', 'review_schema', 'medical_web_page_schema']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: SchemaValidator caps=['structured_data', 'schema_validation', 'rich_results_test', 'json_ld_validation']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: SchemaValidator caps=['structured_data', 'schema_validation', 'rich_results_test', 'json_ld_validation']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: OpenGraphBuilder caps=['structured_data', 'opengraph_generation', 'twitter_card_generation', 'social_meta_tags']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: OpenGraphBuilder caps=['structured_data', 'opengraph_generation', 'twitter_card_generation', 'social_meta_tags']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: EntityExtractor caps=['structured_data', 'entity_extraction', 'content_parsing', 'relationship_detection']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: EntityExtractor caps=['structured_data', 'entity_extraction', 'content_parsing', 'relationship_detection']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: TopicClusterModeler caps=['internal_linking', 'topic_cluster_modeling', 'pillar_page_identification', 'hub_spoke_architecture']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: TopicClusterModeler caps=['internal_linking', 'topic_cluster_modeling', 'pillar_page_identification', 'hub_spoke_architecture']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: LinkEquityCalculator caps=['internal_linking', 'link_equity_calculation', 'pagerank_analysis', 'authority_distribution']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: LinkEquityCalculator caps=['internal_linking', 'link_equity_calculation', 'pagerank_analysis', 'authority_distribution']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: AnchorTextGenerator caps=['internal_linking', 'anchor_text_generation', 'semantic_linking', 'contextual_link_insertion']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: AnchorTextGenerator caps=['internal_linking', 'anchor_text_generation', 'semantic_linking', 'contextual_link_insertion']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: OrphanPageDetector caps=['internal_linking', 'orphan_page_detection', 'link_graph_analysis', 'crawl_path_optimization']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: OrphanPageDetector caps=['internal_linking', 'orphan_page_detection', 'link_graph_analysis', 'crawl_path_optimization']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: GraphTopologyAuditor caps=['internal_linking', 'graph_topology_analysis', 'link_structure_audit', 'navigational_hierarchy_review']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: GraphTopologyAuditor caps=['internal_linking', 'graph_topology_analysis', 'link_structure_audit', 'navigational_hierarchy_review']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: CannibalizationDetector caps=['internal_linking', 'keyword_cannibalization', 'content_overlap_detection', 'internal_competition_analysis']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: CannibalizationDetector caps=['internal_linking', 'keyword_cannibalization', 'content_overlap_detection', 'internal_competition_analysis']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: CorridorLateralRouter caps=['internal_linking', 'lateral_navigation', 'corridor_routing', 'cross_silo_linking']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: CorridorLateralRouter caps=['internal_linking', 'lateral_navigation', 'corridor_routing', 'cross_silo_linking']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: AnchorDiversityMonitor caps=['internal_linking', 'anchor_diversity', 'over_optimization_detection', 'natural_language_variation']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: AnchorDiversityMonitor caps=['internal_linking', 'anchor_diversity', 'over_optimization_detection', 'natural_language_variation']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: ClusterBudgetEnforcer caps=['internal_linking', 'cluster_budget_management', 'link_allocation', 'topic_cluster_prioritization']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: ClusterBudgetEnforcer caps=['internal_linking', 'cluster_budget_management', 'link_allocation', 'topic_cluster_prioritization']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: ConsultationPathwayAuditor caps=['internal_linking', 'consultation_path_analysis', 'patient_journey_mapping', 'conversion_path_optimization']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: ConsultationPathwayAuditor caps=['internal_linking', 'consultation_path_analysis', 'patient_journey_mapping', 'conversion_path_optimization']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: LinkHygieneOfficer caps=['internal_linking', 'link_hygiene', 'broken_link_detection', 'redirect_chain_optimization']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: LinkHygieneOfficer caps=['internal_linking', 'link_hygiene', 'broken_link_detection', 'redirect_chain_optimization']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: ContextualInsertionStrategist caps=['internal_linking', 'contextual_link_placement', 'editorial_link_strategy', 'semantic_insertion_points']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: ContextualInsertionStrategist caps=['internal_linking', 'contextual_link_placement', 'editorial_link_strategy', 'semantic_insertion_points']
-[2026-07-13 09:35:07,163 INFO a39098368c65] alien: Registered sub-agent: YMYLAnchorComplianceReviewer caps=['internal_linking', 'ymyl_anchor_compliance', 'medical_link_safety', 'authoritative_anchor_validation']
-[2026-07-13 09:35:07,163 INFO 7acdde67d798] alien: Registered sub-agent: YMYLAnchorComplianceReviewer caps=['internal_linking', 'ymyl_anchor_compliance', 'medical_link_safety', 'authoritative_anchor_validation']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: OrphanAdoptionPlanner caps=['internal_linking', 'orphan_adoption_strategy', 'page_reintegration', 'link_opportunity_planning']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: OrphanAdoptionPlanner caps=['internal_linking', 'orphan_adoption_strategy', 'page_reintegration', 'link_opportunity_planning']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: LinkGraphExporter caps=['internal_linking', 'link_graph_export', 'visualization_generation', 'network_graph_analysis']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: LinkGraphExporter caps=['internal_linking', 'link_graph_export', 'visualization_generation', 'network_graph_analysis']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: ColourTokenAuditor caps=['brand_consistency', 'colour_token_audit', 'contrast_validation', 'wcag_aa_contrast', 'palette_compliance']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: ColourTokenAuditor caps=['brand_consistency', 'colour_token_audit', 'contrast_validation', 'wcag_aa_contrast', 'palette_compliance']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: TypographyAuditor caps=['brand_consistency', 'typography_hierarchy_audit', 'font_scale_check', 'heading_order_validation']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: TypographyAuditor caps=['brand_consistency', 'typography_hierarchy_audit', 'font_scale_check', 'heading_order_validation']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: SpacingGridAuditor caps=['brand_consistency', 'spacing_grid_audit', '4px_8px_grid', 'spacing_token_compliance']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: SpacingGridAuditor caps=['brand_consistency', 'spacing_grid_audit', '4px_8px_grid', 'spacing_token_compliance']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: IconStyleAuditor caps=['brand_consistency', 'icon_style_audit', 'icon_library_consistency', 'line_weight_check']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: IconStyleAuditor caps=['brand_consistency', 'icon_style_audit', 'icon_library_consistency', 'line_weight_check']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: GradientComplianceAuditor caps=['brand_consistency', 'gradient_compliance', 'gradient_token_audit', 'color_transition_validation']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: GradientComplianceAuditor caps=['brand_consistency', 'gradient_compliance', 'gradient_token_audit', 'color_transition_validation']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: AnimationComplianceAuditor caps=['brand_consistency', 'animation_compliance', 'duration_token_audit', 'easing_function_validation', 'transition_consistency']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: AnimationComplianceAuditor caps=['brand_consistency', 'animation_compliance', 'duration_token_audit', 'easing_function_validation', 'transition_consistency']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: ContrastRatioAuditor caps=['accessibility_enforcement', 'contrast_ratio_validation', 'wcag_aaa_contrast', 'contrast_token_audit']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: ContrastRatioAuditor caps=['accessibility_enforcement', 'contrast_ratio_validation', 'wcag_aaa_contrast', 'contrast_token_audit']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: KeyboardNavigationAuditor caps=['accessibility_enforcement', 'keyboard_navigation_audit', 'focus_order_validation', 'tab_sequence_review']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: KeyboardNavigationAuditor caps=['accessibility_enforcement', 'keyboard_navigation_audit', 'focus_order_validation', 'tab_sequence_review']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: ScreenReaderSemanticAnalyzer caps=['accessibility_enforcement', 'screen_reader_semantics', 'semantic_landmark_analysis', 'screen_reader_announcement_review']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: ScreenReaderSemanticAnalyzer caps=['accessibility_enforcement', 'screen_reader_semantics', 'semantic_landmark_analysis', 'screen_reader_announcement_review']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: AriaComplianceChecker caps=['accessibility_enforcement', 'aria_correctness_validation', 'aria_pattern_audit', 'accessible_name_validation']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: AriaComplianceChecker caps=['accessibility_enforcement', 'aria_correctness_validation', 'aria_pattern_audit', 'accessible_name_validation']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: HeatmapAnalyst caps=['analytics_feedback_intelligence', 'heatmap_analysis', 'attention_mapping', 'interaction_density_analysis']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: HeatmapAnalyst caps=['analytics_feedback_intelligence', 'heatmap_analysis', 'attention_mapping', 'interaction_density_analysis']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: ScrollBehaviorTracker caps=['analytics_feedback_intelligence', 'scroll_tracking_analysis', 'scroll_depth_analysis', 'engagement_curve_analysis']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: ScrollBehaviorTracker caps=['analytics_feedback_intelligence', 'scroll_tracking_analysis', 'scroll_depth_analysis', 'engagement_curve_analysis']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: SessionReplayAnalyst caps=['analytics_feedback_intelligence', 'session_replay_analysis', 'friction_replay_review', 'rage_click_detection']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: SessionReplayAnalyst caps=['analytics_feedback_intelligence', 'session_replay_analysis', 'friction_replay_review', 'rage_click_detection']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: DropoffDetector caps=['analytics_feedback_intelligence', 'dropoff_detection', 'journey_abandonment_analysis', 'form_exit_detection']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: DropoffDetector caps=['analytics_feedback_intelligence', 'dropoff_detection', 'journey_abandonment_analysis', 'form_exit_detection']
-[2026-07-13 09:35:07,164 INFO a39098368c65] alien: Registered sub-agent: InsightGenerator caps=['analytics_feedback_intelligence', 'insight_generation', 'continuous_improvement_loop', 'prioritized_growth_recommendations']
-[2026-07-13 09:35:07,164 INFO 7acdde67d798] alien: Registered sub-agent: InsightGenerator caps=['analytics_feedback_intelligence', 'insight_generation', 'continuous_improvement_loop', 'prioritized_growth_recommendations']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: CanaryReleaseManager caps=['deployment_release_intelligence', 'canary_release_management', 'progressive_rollout', 'release_segmentation']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: CanaryReleaseManager caps=['deployment_release_intelligence', 'canary_release_management', 'progressive_rollout', 'release_segmentation']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: RollbackDirector caps=['deployment_release_intelligence', 'rollback_automation', 'blast_radius_control', 'release_recovery']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: RollbackDirector caps=['deployment_release_intelligence', 'rollback_automation', 'blast_radius_control', 'release_recovery']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: FeatureFlagOrchestrator caps=['deployment_release_intelligence', 'feature_flag_orchestration', 'release_guardrails', 'flag_lifecycle_management']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: FeatureFlagOrchestrator caps=['deployment_release_intelligence', 'feature_flag_orchestration', 'release_guardrails', 'flag_lifecycle_management']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: PerformanceRegressionSentinel caps=['deployment_release_intelligence', 'performance_regression_alerting', 'lighthouse_regression_monitoring', 'slo_breach_detection']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: PerformanceRegressionSentinel caps=['deployment_release_intelligence', 'performance_regression_alerting', 'lighthouse_regression_monitoring', 'slo_breach_detection']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: TestimonialFormatter caps=['reputation_trust_signal', 'testimonial_formatting', 'proof_excerpt_structuring', 'medical_testimonial_safety']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: TestimonialFormatter caps=['reputation_trust_signal', 'testimonial_formatting', 'proof_excerpt_structuring', 'medical_testimonial_safety']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: TrustBadgeStrategist caps=['reputation_trust_signal', 'trust_badge_placement', 'credential_signal_placement', 'assurance_hierarchy_design']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: TrustBadgeStrategist caps=['reputation_trust_signal', 'trust_badge_placement', 'credential_signal_placement', 'assurance_hierarchy_design']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: SocialProofOptimizer caps=['reputation_trust_signal', 'social_proof_optimization', 'review_highlight_selection', 'credibility_signal_balancing']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: SocialProofOptimizer caps=['reputation_trust_signal', 'social_proof_optimization', 'review_highlight_selection', 'credibility_signal_balancing']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: ReviewSchemaManager caps=['reputation_trust_signal', 'review_schema_markup', 'aggregate_rating_schema', 'testimonial_schema_governance']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: ReviewSchemaManager caps=['reputation_trust_signal', 'review_schema_markup', 'aggregate_rating_schema', 'testimonial_schema_governance']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: PremiumPolishConductor caps=['final_polish_orchestration', 'polish_phase_coordination', 'premium_finish_scoring', 'cross_engine_refinement']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: PremiumPolishConductor caps=['final_polish_orchestration', 'polish_phase_coordination', 'premium_finish_scoring', 'cross_engine_refinement']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: TenantArchitectAgent caps=['tenant-architecture-design', 'tenant-config-management', 'tenant-context-propagation', 'tenant-database-migration', 'tenant-data-migration', 'tenant-resolution-strategy', 'saas-platform-refactoring', 'cross-tenant-leak-prevention', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: TenantArchitectAgent caps=['tenant-architecture-design', 'tenant-config-management', 'tenant-context-propagation', 'tenant-database-migration', 'tenant-data-migration', 'tenant-resolution-strategy', 'saas-platform-refactoring', 'cross-tenant-leak-prevention', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: PluginSystemAgent caps=['plugin-architecture-design', 'plugin-extraction-refactor', 'subscription-billing-gating', 'tenant-plan-lifecycle', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: PluginSystemAgent caps=['plugin-architecture-design', 'plugin-extraction-refactor', 'subscription-billing-gating', 'tenant-plan-lifecycle', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: TenantSecurityAgent caps=['tenant-isolation-audit', 'tenant-auth-rbac', 'tenant-storage-isolation', 'cross-tenant-leak-prevention', 'tenant-api-key-management', 'alien_security', 'security_audit']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: TenantSecurityAgent caps=['tenant-isolation-audit', 'tenant-auth-rbac', 'tenant-storage-isolation', 'cross-tenant-leak-prevention', 'tenant-api-key-management', 'alien_security', 'security_audit']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: TenantOnboardingAgent caps=['tenant-onboarding-automation', 'tenant-config-management', 'tenant-resolution-strategy', 'tenant-seo-config', 'tenant-theme-branding', 'tenant-performance-budgeting', 'tenant-analytics-segmentation', 'tenant-deployment-pipeline', 'tenant-webhook-management', 'tenant-third-party-integration', 'tenant-openapi-spec']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: TenantOnboardingAgent caps=['tenant-onboarding-automation', 'tenant-config-management', 'tenant-resolution-strategy', 'tenant-seo-config', 'tenant-theme-branding', 'tenant-performance-budgeting', 'tenant-analytics-segmentation', 'tenant-deployment-pipeline', 'tenant-webhook-management', 'tenant-third-party-integration', 'tenant-openapi-spec']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: SkillEvolutionAgent caps=['skill-generation-pipeline', 'skill_evolution', 'code_analysis', 'alien_engineering', 'task_management']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: SkillEvolutionAgent caps=['skill-generation-pipeline', 'skill_evolution', 'code_analysis', 'alien_engineering', 'task_management']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: TenantBillingAgent caps=['tenant-stripe-integration', 'tenant-usage-metering', 'tenant-invoice-generation', 'tenant-dunning-management', 'tenant-plan-lifecycle', 'subscription-billing-gating', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: TenantBillingAgent caps=['tenant-stripe-integration', 'tenant-usage-metering', 'tenant-invoice-generation', 'tenant-dunning-management', 'tenant-plan-lifecycle', 'subscription-billing-gating', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: TenantLifecycleAgent caps=['tenant-provisioning-automation', 'tenant-suspension-management', 'tenant-offboarding-deletion', 'tenant-cloning-templating', 'tenant-onboarding-automation', 'tenant-config-management', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: TenantLifecycleAgent caps=['tenant-provisioning-automation', 'tenant-suspension-management', 'tenant-offboarding-deletion', 'tenant-cloning-templating', 'tenant-onboarding-automation', 'tenant-config-management', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: TenantComplianceAgent caps=['tenant-gdpr-data-export', 'tenant-gdpr-data-erasure', 'tenant-data-residency', 'tenant-audit-trail-isolation', 'cross-tenant-leak-prevention', 'alien_security', 'alien_medical', 'security_audit']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: TenantComplianceAgent caps=['tenant-gdpr-data-export', 'tenant-gdpr-data-erasure', 'tenant-data-residency', 'tenant-audit-trail-isolation', 'cross-tenant-leak-prevention', 'alien_security', 'alien_medical', 'security_audit']
-[2026-07-13 09:35:07,165 INFO a39098368c65] alien: Registered sub-agent: MedicalSaaSComplianceAgent caps=['tenant-medical-record-isolation', 'tenant-consent-management', 'cross-tenant-anonymized-analytics', 'tenant-medical-compliance-audit', 'alien_medical', 'alien_security', 'safety_validator', 'security_audit']
-[2026-07-13 09:35:07,165 INFO 7acdde67d798] alien: Registered sub-agent: MedicalSaaSComplianceAgent caps=['tenant-medical-record-isolation', 'tenant-consent-management', 'cross-tenant-anonymized-analytics', 'tenant-medical-compliance-audit', 'alien_medical', 'alien_security', 'safety_validator', 'security_audit']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: TenantInfrastructureAgent caps=['tenant-rate-limiting-strategy', 'tenant-cache-isolation', 'tenant-storage-isolation-strategy', 'tenant-dns-domain-verification', 'tenant-cdn-edge-config', 'tenant-webhook-management', 'tenant-third-party-integration', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: TenantInfrastructureAgent caps=['tenant-rate-limiting-strategy', 'tenant-cache-isolation', 'tenant-storage-isolation-strategy', 'tenant-dns-domain-verification', 'tenant-cdn-edge-config', 'tenant-webhook-management', 'tenant-third-party-integration', 'alien_engineering', 'code_analysis']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: PlatformOperationsAgent caps=['platform-tenant-health-monitoring', 'platform-migration-orchestration', 'platform-update-propagation', 'tenant-backup-restore', 'platform-incident-response', 'deployment_release_intelligence', 'analytics_feedback_intelligence', 'code_analysis']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: PlatformOperationsAgent caps=['platform-tenant-health-monitoring', 'platform-migration-orchestration', 'platform-update-propagation', 'tenant-backup-restore', 'platform-incident-response', 'deployment_release_intelligence', 'analytics_feedback_intelligence', 'code_analysis']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: TenantFrontendAgent caps=['tenant-i18n-configuration', 'tenant-page-composer', 'tenant-navigation-builder', 'white-label-ui-strategy', 'alien_design', 'design_system', 'ux_polish', 'frontend_patterns']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: TenantFrontendAgent caps=['tenant-i18n-configuration', 'tenant-page-composer', 'tenant-navigation-builder', 'white-label-ui-strategy', 'alien_design', 'design_system', 'ux_polish', 'frontend_patterns']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: BuildErrorResolver caps=['build-error-resolution', 'react-build-resolution', 'code_analysis', 'file_editing', 'terminal_execution']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: BuildErrorResolver caps=['build-error-resolution', 'react-build-resolution', 'code_analysis', 'file_editing', 'terminal_execution']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: CodeQualityReviewer caps=['typescript-code-review', 'react-code-review', 'type-design-analysis', 'comment-quality-analysis', 'code_analysis', 'safety_validator']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: CodeQualityReviewer caps=['typescript-code-review', 'react-code-review', 'type-design-analysis', 'comment-quality-analysis', 'code_analysis', 'safety_validator']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: TestAutomationAgent caps=['e2e-test-execution', 'pr-test-analysis', 'tdd-workflow', 'testing']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: TestAutomationAgent caps=['e2e-test-execution', 'pr-test-analysis', 'tdd-workflow', 'testing']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: DeadCodeCleaner caps=['dead-code-removal', 'code-simplification', 'code_analysis', 'file_editing']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: DeadCodeCleaner caps=['dead-code-removal', 'code-simplification', 'code_analysis', 'file_editing']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: DocumentationAgent caps=['documentation-generation', 'specification-mining', 'docs-lookup', 'code_analysis']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: DocumentationAgent caps=['documentation-generation', 'specification-mining', 'docs-lookup', 'code_analysis']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: HealthcareComplianceReviewer caps=['healthcare-code-review', 'silent-failure-detection', 'alien_medical', 'alien_security', 'safety_validator', 'security_audit']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: HealthcareComplianceReviewer caps=['healthcare-code-review', 'silent-failure-detection', 'alien_medical', 'alien_security', 'safety_validator', 'security_audit']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: MarketingCampaignAgent caps=['marketing-campaign-creation', 'cro_system', 'seo_optimization', 'eeat_engine']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: MarketingCampaignAgent caps=['marketing-campaign-creation', 'cro_system', 'seo_optimization', 'eeat_engine']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: AgentPerformanceEvaluator caps=['agent-performance-evaluation', 'code_analysis', 'task_management']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: AgentPerformanceEvaluator caps=['agent-performance-evaluation', 'code_analysis', 'task_management']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: CrossPlatformCompatAgent caps=['cross-platform-package-manager', 'code_analysis', 'terminal_execution', 'file_editing']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: CrossPlatformCompatAgent caps=['cross-platform-package-manager', 'code_analysis', 'terminal_execution', 'file_editing']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: SessionLifecycleAgent caps=['session-lifecycle-hooks', 'task_management', 'code_analysis']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: SessionLifecycleAgent caps=['session-lifecycle-hooks', 'task_management', 'code_analysis']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: DynamicContextAgent caps=['dynamic-context-injection', 'code_analysis', 'task_management']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: DynamicContextAgent caps=['dynamic-context-injection', 'code_analysis', 'task_management']
-[2026-07-13 09:35:07,166 INFO a39098368c65] alien: Registered sub-agent: MCPServerOrchestrator caps=['mcp-server-orchestration', 'code_analysis', 'terminal_execution', 'security_audit']
-[2026-07-13 09:35:07,166 INFO 7acdde67d798] alien: Registered sub-agent: MCPServerOrchestrator caps=['mcp-server-orchestration', 'code_analysis', 'terminal_execution', 'security_audit']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: PreToolUseHookAgent caps=['pre-tool-use-hooks', 'code_analysis', 'safety_validator', 'security_audit']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: PreToolUseHookAgent caps=['pre-tool-use-hooks', 'code_analysis', 'safety_validator', 'security_audit']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: PostToolUseHookAgent caps=['post-tool-use-hooks', 'code_analysis', 'testing', 'safety_validator']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: PostToolUseHookAgent caps=['post-tool-use-hooks', 'code_analysis', 'testing', 'safety_validator']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: RuntimeKernelAgent caps=['runtime_kernel', 'code_analysis', 'terminal_execution', 'security_audit', 'performance_optimization']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: RuntimeKernelAgent caps=['runtime_kernel', 'code_analysis', 'terminal_execution', 'security_audit', 'performance_optimization']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: EventMeshAgent caps=['event_intelligence_mesh', 'code_analysis', 'task_management', 'continuous_learning']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: EventMeshAgent caps=['event_intelligence_mesh', 'code_analysis', 'task_management', 'continuous_learning']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: KnowledgeGraphAgent caps=['knowledge_graph_intelligence', 'code_analysis', 'task_management', 'continuous_learning', 'strategic_compact']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: KnowledgeGraphAgent caps=['knowledge_graph_intelligence', 'code_analysis', 'task_management', 'continuous_learning', 'strategic_compact']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: SelfEvolutionAgent caps=['self_evolution_engine', 'code_analysis', 'continuous_learning', 'strategic_compact', 'eval_harness', 'verification_loop']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: SelfEvolutionAgent caps=['self_evolution_engine', 'code_analysis', 'continuous_learning', 'strategic_compact', 'eval_harness', 'verification_loop']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: ModelRouterAgent caps=['model_intelligence_router', 'code_analysis', 'task_management', 'performance_optimization', 'continuous_learning']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: ModelRouterAgent caps=['model_intelligence_router', 'code_analysis', 'task_management', 'performance_optimization', 'continuous_learning']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: RepoCognitionAgent caps=['repository_cognition_engine', 'code_analysis', 'file_editing', 'testing', 'verification_loop', 'eval_harness']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: RepoCognitionAgent caps=['repository_cognition_engine', 'code_analysis', 'file_editing', 'testing', 'verification_loop', 'eval_harness']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: DurableWorkflowAgent caps=['durable_workflow_engine', 'task_management', 'code_analysis', 'terminal_execution', 'deployment_release_intelligence', 'verification_loop']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: DurableWorkflowAgent caps=['durable_workflow_engine', 'task_management', 'code_analysis', 'terminal_execution', 'deployment_release_intelligence', 'verification_loop']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: LoggingAgent caps=['operation_logging', 'log_file_analysis', 'system_monitoring', 'rum_analysis', 'web_vitals_telemetry', 'field_data_correlation', 'performance_monitoring']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: LoggingAgent caps=['operation_logging', 'log_file_analysis', 'system_monitoring', 'rum_analysis', 'web_vitals_telemetry', 'field_data_correlation', 'performance_monitoring']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: PromptTemplateAgent caps=['prompt_templating', 'content_writing', 'headline_generator', 'faq_generator', 'cta_optimizer', 'microcopy_tuning', 'empty_state_copy', 'error_message_design', 'tone_calibration', 'value_prop_refinement', 'conversion_copy_optimization']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: PromptTemplateAgent caps=['prompt_templating', 'content_writing', 'headline_generator', 'faq_generator', 'cta_optimizer', 'microcopy_tuning', 'empty_state_copy', 'error_message_design', 'tone_calibration', 'value_prop_refinement', 'conversion_copy_optimization']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: MemoryAgent caps=['persistent_memory', 'knowledge_retrieval', 'repository_exploration', 'knowledge_graph_intelligence', 'repository_cognition_engine', 'continuous_learning', 'strategic_compact', 'session_lifecycle_hooks']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: MemoryAgent caps=['persistent_memory', 'knowledge_retrieval', 'repository_exploration', 'knowledge_graph_intelligence', 'repository_cognition_engine', 'continuous_learning', 'strategic_compact', 'session_lifecycle_hooks']
-[2026-07-13 09:35:07,167 INFO a39098368c65] alien: Registered sub-agent: ObsidianSecondBrainAgent caps=['obsidian_second_brain', 'obsidian_vault_layer', 'obsidian_board_hygiene', 'obsidian_board', 'obsidian_capture', 'obsidian_catchup', 'obsidian_daily', 'obsidian_find', 'obsidian_log', 'obsidian_person', 'obsidian_project', 'obsidian_projects', 'obsidian_recap', 'obsidian_recurring', 'obsidian_save', 'obsidian_task', 'obsidian_world', 'obsidian_thinking_layer', 'idea_discovery', 'obsidian_challenge', 'obsidian_connect', 'obsidian_decide', 'obsidian_distill', 'obsidian_emerge', 'obsidian_graduate', 'obsidian_learn', 'obsidian_panel', 'obsidian_reconcile', 'obsidian_review', 'obsidian_synthesize', 'vault_deep_synthesis', 'obsidian_research_layer', 'notebooklm', 'obsidian_ingest', 'podcast', 'research_deep', 'research', 'x_pulse', 'x_read', 'youtube', 'obsidian_meta_layer', 'create_command', 'obsidian_architect', 'obsidian_export', 'obsidian_health', 'obsidian_init', 'obsidian_retrieval_eval', 'obsidian_visualize']
-[2026-07-13 09:35:07,167 INFO 7acdde67d798] alien: Registered sub-agent: ObsidianSecondBrainAgent caps=['obsidian_second_brain', 'obsidian_vault_layer', 'obsidian_board_hygiene', 'obsidian_board', 'obsidian_capture', 'obsidian_catchup', 'obsidian_daily', 'obsidian_find', 'obsidian_log', 'obsidian_person', 'obsidian_project', 'obsidian_projects', 'obsidian_recap', 'obsidian_recurring', 'obsidian_save', 'obsidian_task', 'obsidian_world', 'obsidian_thinking_layer', 'idea_discovery', 'obsidian_challenge', 'obsidian_connect', 'obsidian_decide', 'obsidian_distill', 'obsidian_emerge', 'obsidian_graduate', 'obsidian_learn', 'obsidian_panel', 'obsidian_reconcile', 'obsidian_review', 'obsidian_synthesize', 'vault_deep_synthesis', 'obsidian_research_layer', 'notebooklm', 'obsidian_ingest', 'podcast', 'research_deep', 'research', 'x_pulse', 'x_read', 'youtube', 'obsidian_meta_layer', 'create_command', 'obsidian_architect', 'obsidian_export', 'obsidian_health', 'obsidian_init', 'obsidian_retrieval_eval', 'obsidian_visualize']
-[2026-07-13 09:35:07,194 INFO a39098368c65] alien: Auto-mapped 152 orphaned skills to their named agents (self-referential)
-[2026-07-13 09:35:07,194 INFO 7acdde67d798] alien: Auto-mapped 152 orphaned skills to their named agents (self-referential)
-[2026-07-13 09:35:07,194 INFO a39098368c65] alien: Auto-mapped 19 orphaned skills via extra skill-agent map
-[2026-07-13 09:35:07,194 INFO 7acdde67d798] alien: Auto-mapped 19 orphaned skills via extra skill-agent map
-[2026-07-13 09:35:07,196 INFO a39098368c65] alien: [a39098368c65] select_skills: 'Full health check of all 37 systems'
-[2026-07-13 09:35:07,196 INFO 7acdde67d798] alien: [a39098368c65] select_skills: 'Full health check of all 37 systems'
-[2026-07-13 09:35:07,201 INFO a39098368c65] alien: [a39098368c65] Intent classified as 'verification' (confidence=1.00) — filtered to 25/691 skills
-[2026-07-13 09:35:07,201 INFO 7acdde67d798] alien: [a39098368c65] Intent classified as 'verification' (confidence=1.00) — filtered to 25/691 skills
-[2026-07-13 09:35:07,201 INFO a39098368c65] alien: [a39098368c65] Semantic routing fallback selected: [('task_management', 0.2), ('code_analysis', 0.2)]
-[2026-07-13 09:35:07,201 INFO 7acdde67d798] alien: [a39098368c65] Semantic routing fallback selected: [('task_management', 0.2), ('code_analysis', 0.2)]
-[2026-07-13 09:35:07,202 INFO a39098368c65] alien: [7acdde67d798] Assigned 2 sub-agent tasks (sorted by priority)
-[2026-07-13 09:35:07,202 INFO 7acdde67d798] alien: [7acdde67d798] Assigned 2 sub-agent tasks (sorted by priority)
-[2026-07-13 09:35:07,202 INFO a39098368c65] alien: [7acdde67d798] safe_file_edit: probe_test.md
-[2026-07-13 09:35:07,202 INFO 7acdde67d798] alien: [7acdde67d798] safe_file_edit: probe_test.md
-[2026-07-13 09:35:07,202 INFO a39098368c65] alien: [7acdde67d798] File written: /tmp/alien_probe_s1_dxbjr42_/probe_test.md
-[2026-07-13 09:35:07,202 INFO 7acdde67d798] alien: [7acdde67d798] File written: /tmp/alien_probe_s1_dxbjr42_/probe_test.md
-[2026-07-13 09:35:07,203 INFO a39098368c65] alien: Config reloaded: allowed_commands.json (generation=1)
-[2026-07-13 09:35:07,203 INFO 7acdde67d798] alien: Config reloaded: allowed_commands.json (generation=1)
-[2026-07-13 09:35:07,203 INFO a39098368c65] alien: [7acdde67d798] safe_terminal: ls
-[2026-07-13 09:35:07,203 INFO 7acdde67d798] alien: [7acdde67d798] safe_terminal: ls
-[2026-07-13 09:35:07,205 INFO a39098368c65] alien: [7acdde67d798] Terminal exit=0 len=14
-[2026-07-13 09:35:07,205 INFO 7acdde67d798] alien: [7acdde67d798] Terminal exit=0 len=14
-[2026-07-13 09:35:07,205 INFO a39098368c65] alien: [7acdde67d798] safe_delegate: agent=ContentWriter task=probe_secure_7acdde67d798
-[2026-07-13 09:35:07,205 INFO 7acdde67d798] alien: [7acdde67d798] safe_delegate: agent=ContentWriter task=probe_secure_7acdde67d798
-[2026-07-13 09:35:07,205 INFO a39098368c65] alien: [7acdde67d798] Delegated to ContentWriter (active=0)
-[2026-07-13 09:35:07,205 INFO 7acdde67d798] alien: [7acdde67d798] Delegated to ContentWriter (active=0)
-[2026-07-13 09:35:07,207 INFO cf760ae5fdb6] alien: [0c23a518bbdb] validate_codebase: starting pipeline (parallel=True)
-[2026-07-13 09:35:07,207 INFO 0c23a518bbdb] alien: [0c23a518bbdb] validate_codebase: starting pipeline (parallel=True)
-[2026-07-13 09:35:07,207 INFO 286819a8e839] alien: [e43026532308] safe_file_edit: probe_test.md
-[2026-07-13 09:35:07,207 INFO e43026532308] alien: [e43026532308] safe_file_edit: probe_test.md
-[2026-07-13 09:35:07,210 INFO ca641c3c73de] alien: PageRank converged after 4 iterations (delta=0.00000000)
-[2026-07-13 09:35:07,210 INFO 5dbc80553904] alien: PageRank converged after 4 iterations (delta=0.00000000)
-[2026-07-13 09:35:07,215 INFO cf760ae5fdb6] alien: [0c23a518bbdb] validate_codebase: probe-check PASS (exit=0, 0.0s)
-[2026-07-13 09:35:07,215 INFO 0c23a518bbdb] alien: [0c23a518bbdb] validate_codebase: probe-check PASS (exit=0, 0.0s)
-[2026-07-13 09:35:07,216 INFO cf760ae5fdb6] alien: [0c23a518bbdb] validate_codebase: ALL PASSED in 0.0s
-[2026-07-13 09:35:07,216 INFO 0c23a518bbdb] alien: [0c23a518bbdb] validate_codebase: ALL PASSED in 0.0s
-[2026-07-13 09:35:07,218 INFO 286819a8e839] alien: [e43026532308] File written: /tmp/alien_probe_s1_09rieckb/probe_test.md
-[2026-07-13 09:35:07,218 INFO e43026532308] alien: [e43026532308] File written: /tmp/alien_probe_s1_09rieckb/probe_test.md
-[2026-07-13 09:35:07,224 INFO 286819a8e839] alien: SmartConfigCache: config updated for allowed_commands.json
-[2026-07-13 09:35:07,224 INFO e43026532308] alien: SmartConfigCache: config updated for allowed_commands.json
-[2026-07-13 09:35:07,229 INFO 286819a8e839] alien: [e43026532308] safe_terminal: ls
-[2026-07-13 09:35:07,229 INFO e43026532308] alien: [e43026532308] safe_terminal: ls
-[2026-07-13 09:35:07,246 INFO 286819a8e839] alien: [e43026532308] Terminal exit=0 len=14
-[2026-07-13 09:35:07,246 INFO e43026532308] alien: [e43026532308] Terminal exit=0 len=14
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] === Operation Log: probe_7acdde67d798 ===
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] === Operation Log: probe_7acdde67d798 ===
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] Correlation ID : 7acdde67d798
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] Correlation ID : 7acdde67d798
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] Intent         : Full health check of all 37 systems
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] Intent         : Full health check of all 37 systems
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] Duration       : 0.57s
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] Duration       : 0.57s
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] Skills Used:
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] Skills Used:
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]   - task_management (confidence: 0.2000)
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]   - task_management (confidence: 0.2000)
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]   - code_analysis (confidence: 0.2000)
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]   - code_analysis (confidence: 0.2000)
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] Sub-Agent Assignments:
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] Sub-Agent Assignments:
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]   [--] ContentWriter -> task_management_fae26de6 (0.00s, retries=0)
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]   [--] ContentWriter -> task_management_fae26de6 (0.00s, retries=0)
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]   [--] ALIEN -> code_analysis_9793bea5 (0.00s, retries=0)
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]   [--] ALIEN -> code_analysis_9793bea5 (0.00s, retries=0)
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]   [--] ContentWriter -> probe_secure_7acdde67d798 (0.00s, retries=0)
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]   [--] ContentWriter -> probe_secure_7acdde67d798 (0.00s, retries=0)
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] Tool Calls (3):
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] Tool Calls (3):
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]   [OK] FileEdit (0ms)
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]   [OK] FileEdit (0ms)
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]         params: {"path": "probe_test.md", "patch_length": 58}
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]         params: {"path": "probe_test.md", "patch_length": 58}
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]         stdout: OK: probe_test.md
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]         stdout: OK: probe_test.md
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]   [OK] Terminal (2ms)
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]   [OK] Terminal (2ms)
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]         params: {"cmd": "ls", "matched_prefix": "ls"}
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]         params: {"cmd": "ls", "matched_prefix": "ls"}
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]         stdout: probe_test.md
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]         stdout: probe_test.md
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]   [OK] Agent (0ms)
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]   [OK] Agent (0ms)
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]         params: {"sub_agent": "ContentWriter", "task_id": "probe_secure_7acdde67d798", "skill_ids": ["task_management"]}
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]         params: {"sub_agent": "ContentWriter", "task_id": "probe_secure_7acdde67d798", "skill_ids": ["task_management"]}
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798]         stdout: Delegated probe_secure_7acdde67d798 to ContentWriter
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798]         stdout: Delegated probe_secure_7acdde67d798 to ContentWriter
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] 
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] Result: 3/3 tool calls succeeded
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] Result: 3/3 tool calls succeeded
-[2026-07-13 09:35:07,724 INFO a39098368c65] alien: [op:probe_7acdde67d798] ========================================
-[2026-07-13 09:35:07,724 INFO 7acdde67d798] alien: [op:probe_7acdde67d798] ========================================
-
-========================================================================
-  ALIEN 31-MESH AGENT ASSIGNMENT
-========================================================================
-  [ 1] ContentWriter                            slots:8
-       skills: task_management
-       caps:   headline_generator, cta_optimizer, faq_generator, safety_validator
-       ───────────────────────────────────────────────────────────────────
-  [ 2] ALIEN                                      slots:8
-       skills: code_analysis
-       caps:   code_analysis, file_editing, terminal_execution, database_management
-
-  → 2 agent(s) assigned · 2 skill(s) matched
-========================================================================
-
-{"schema_version": "2.0", "task_id": "probe_7acdde67d798", "correlation_id": "7acdde67d798", "intent": "Full health check of all 37 systems", "started_at": "2026-07-13T07:35:07Z", "finished_at": "2026-07-13T07:35:07Z", "duration_seconds": 0.566, "skills_used": [{"skill_id": "task_management", "confidence": 0.2}, {"skill_id": "code_analysis", "confidence": 0.2}], "subagent_assignments": [{"agent_name": "ContentWriter", "task_id": "task_management_fae26de6", "skill_ids": ["task_management"], "status": "pending", "elapsed_seconds": 0, "retries": 0, "output_summary": ""}, {"agent_name": "ALIEN", "task_id": "code_analysis_9793bea5", "skill_ids": ["code_analysis"], "status": "pending", "elapsed_seconds": 0, "retries": 0, "output_summary": ""}, {"agent_name": "ContentWriter", "task_id": "probe_secure_7acdde67d798", "skill_ids": ["task_management"], "status": "pending", "elapsed_seconds": 0, "retries": 0, "output_summary": ""}], "tool_calls": [{"tool_name": "FileEdit", "parameters": {"path": "probe_test.md", "patch_length": 58}, "started_at": "2026-07-13T07:35:07Z", "finished_at": "2026-07-13T07:35:07Z", "duration_ms": 0.32, "success": true, "stdout": "OK: probe_test.md"}, {"tool_name": "Terminal", "parameters": {"cmd": "ls", "matched_prefix": "ls"}, "started_at": "2026-07-13T07:35:07Z", "finished_at": "2026-07-13T07:35:07Z", "duration_ms": 2.3, "success": true, "stdout": "probe_test.md\n", "exit_code": 0}, {"tool_name": "Agent", "parameters": {"sub_agent": "ContentWriter", "task_id": "probe_secure_7acdde67d798", "skill_ids": ["task_management"]}, "started_at": "2026-07-13T07:35:07Z", "finished_at": "2026-07-13T07:35:07Z", "duration_ms": 0.02, "success": true, "stdout": "Delegated probe_secure_7acdde67d798 to ContentWriter"}], "summary": {"total_tool_calls": 3, "successful_tool_calls": 3, "failed_tool_calls": 0, "total_subagent_tasks": 3, "completed_subagent_tasks": 0}}
 {
-  "context_preload": {
-    "all_loaded": false,
-    "available": true,
-    "file_status": {
-      "ECC-ALIEN-MASTER-DOCS-ESSENCE.md": {
-        "content_hash": "930c0bbb78bbb047",
-        "exists": true,
-        "readable": true,
-        "size_bytes": 17760
+  "subsystem_1_secure_tools": {
+    "subsystem": 1,
+    "name": "Secure Tool Action Wrapping",
+    "tools": {
+      "safe_file_edit": {
+        "status": "ok",
+        "path": "probe_test.md",
+        "outcome": "OK: probe_test.md"
       },
-      "ai-docs/NEXT_STEPS.md": {
-        "content_hash": "46879e18bfc90a10",
-        "exists": true,
-        "readable": true,
-        "size_bytes": 53437
+      "safe_terminal": {
+        "status": "ok",
+        "command": "ls",
+        "output_length": 14
       },
-      "ai-docs/architecture.md": {
-        "content_hash": "9c6bf604bed0bcfd",
-        "exists": true,
-        "readable": true,
-        "size_bytes": 62661
-      },
-      "ai-docs/file-map.md": {
-        "content_hash": "a33a27cdba65ffa1",
-        "exists": true,
-        "readable": true,
-        "size_bytes": 89734
-      },
-      "ai-docs/kg-default.md": {
-        "exists": false,
-        "readable": false,
-        "size_bytes": 0
-      },
-      "ai-docs/roadmap.md": {
-        "content_hash": "3b982276c5308f18",
-        "exists": true,
-        "readable": true,
-        "size_bytes": 41874
+      "safe_delegate": {
+        "status": "ok",
+        "agent": "ContentWriter",
+        "task_id": "probe_secure_50fc8f200115",
+        "outcome": "Delegated probe_secure_50fc8f200115 to ContentWriter"
       }
     },
-    "files_checked": 6,
-    "files_present": 5,
-    "files_readable": 5,
-    "task_type": "default"
+    "all_passed": true
   },
-  "mesh": "31-system",
-  "mesh_capacity": {
-    "agents_assigned_this_task": 2,
-    "max_concurrent_per_agent": 8,
-    "skills_assignable_per_agent": 8,
-    "skills_matched_this_task": 2,
-    "total_agent_capacity": 1216,
-    "total_agents_registered": 152,
-    "total_skills_available": 691,
-    "unique_agents_assigned": 2
-  },
-  "mode": "cursor_mesh_probe",
-  "prompt_chars": 35,
-  "recommended_shards": [
-    "S1:core:governance-routing",
-    "S2:core:pipeline-and-contract",
-    "S5:platform:delivery-priorities"
+  "subsystem_2_skills": [
+    {
+      "id": "task_management",
+      "score": 0.2
+    },
+    {
+      "id": "code_analysis",
+      "score": 0.2
+    }
   ],
-  "session_continuity": {
-    "persisted": true,
-    "previous_agents": [
-      {
-        "name": "ContentWriter",
-        "skill_ids": [
-          "task_management"
-        ],
-        "task_id": "task_management_f0db1653"
-      },
-      {
-        "name": "ALIEN",
-        "skill_ids": [
-          "code_analysis"
-        ],
-        "task_id": "code_analysis_0c6bbf3f"
-      }
+  "subsystem_3_assignments": [
+    "ContentWriter:task_management_fdd4d290",
+    "ALIEN:code_analysis_00610ec9"
+  ],
+  "subsystem_3_agent_details": [
+    {
+      "name": "ContentWriter",
+      "task_id": "task_management_fdd4d290",
+      "skill_ids": [
+        "task_management"
+      ],
+      "active_tasks": 0,
+      "max_concurrent": 8,
+      "available_slots": 8
+    },
+    {
+      "name": "ALIEN",
+      "task_id": "code_analysis_00610ec9",
+      "skill_ids": [
+        "code_analysis"
+      ],
+      "active_tasks": 0,
+      "max_concurrent": 8,
+      "available_slots": 8
+    }
+  ],
+  "subsystem_4_operation_logging": {
+    "available": true,
+    "tool_calls_recorded": 1,
+    "skills_recorded": 2,
+    "has_correlation_id": true,
+    "schema_version": "2.0"
+  },
+  "subsystem_5_validation_pipeline": {
+    "available": true,
+    "overall_passed": true,
+    "steps_executed": 1,
+    "step_names": [
+      "probe-check"
     ],
-    "previous_correlation_id": "0cdf81d48780",
-    "previous_prompt": "test all systems within mesh and report",
-    "previous_skills": [
-      {
-        "id": "task_management",
-        "score": 0.2
-      },
-      {
-        "id": "code_analysis",
-        "score": 0.2
-      }
-    ],
-    "previous_timestamp": "2026-07-13T07:34:38Z",
-    "recalled_correlation_ids": [
-      "769ec279e4f7",
-      "70ffb495a86e",
-      "e8b1303c59df"
-    ],
-    "recalled_sessions": 3
+    "total_elapsed_seconds": 0.003
+  },
+  "subsystem_6_prompt_templating": {
+    "available": true,
+    "intent_captured": true,
+    "constraints_count": 2,
+    "tool_count": 1,
+    "has_cot_markers": true,
+    "rendered_length": 799
+  },
+  "subsystem_7_persistent_memory": {
+    "available": true,
+    "task_history_recorded": true,
+    "task_history_round_trip": true,
+    "memory_manager_available": true,
+    "ltm_store_ok": true,
+    "ltm_retrieve_ok": true,
+    "ltm_retrieval_score": 0.642668316926352,
+    "stm_session_lifecycle": true,
+    "stm_session_id": "stm-589934cdc57a"
+  },
+  "subsystem_8_security_compliance": {
+    "available": true,
+    "email_redacted": true,
+    "phone_redacted": true,
+    "ssn_redacted": true,
+    "no_raw_pii": true,
+    "patterns_count": 6
+  },
+  "subsystem_9_seo_intelligence": {
+    "available": true,
+    "overall_score": 93,
+    "checks_run": 20,
+    "passed_checks": 16,
+    "failed_checks": 0,
+    "warnings": 4
   },
   "subsystem_10_cwv_performance": {
-    "analyzers_instantiated": true,
     "available": true,
     "budget_configured": true,
-    "max_cls": 0.1,
     "max_lcp_ms": 2500,
+    "max_cls": 0.1,
+    "max_ttfb_ms": 800,
     "max_total_js_kb": 300,
-    "max_ttfb_ms": 800
+    "analyzers_instantiated": true
   },
   "subsystem_11_ux_polish": {
     "available": true,
+    "timing_standards": 5,
     "easing_functions": 5,
     "has_fast_timing": true,
-    "has_standard_easing": true,
-    "timing_standards": 5
+    "has_standard_easing": true
   },
   "subsystem_12_cro": {
-    "actionability_score": 35,
     "available": true,
-    "clarity_score": 30,
-    "issues_found": 4,
-    "overall_score": 45,
-    "urgency_score": 70
+    "clarity_score": 65,
+    "urgency_score": 100,
+    "actionability_score": 80,
+    "overall_score": 81,
+    "issues_found": 2
   },
   "subsystem_13_eeat_content": {
     "available": true,
-    "has_author_signals": true,
-    "has_content_pruning": true,
-    "has_trust_recommendations": true,
     "schema_present": true,
+    "has_author_signals": true,
+    "has_trust_recommendations": true,
+    "has_content_pruning": true,
+    "sub_agents_count": 5,
     "sub_agents": [
-      "ExpertiseValidator",
-      "ExperienceAuditor",
-      "AuthorityMapper",
-      "TrustworthinessChecker"
-    ],
-    "sub_agents_count": 4
+      "AuthorCredentialVerifier",
+      "ContentDepthAnalyzer",
+      "MedicalAccuracyChecker",
+      "CitationValidator",
+      "TrustSignalAuditor"
+    ]
   },
   "subsystem_14_structured_data": {
     "available": true,
@@ -579,11 +157,11 @@
   },
   "subsystem_15_internal_linking": {
     "available": true,
+    "total_pages": 5,
     "equity_computed": true,
-    "link_suggestions": 0,
-    "orphaned_pages": 0,
+    "orphaned_pages": 1,
     "pillar_pages": 4,
-    "total_pages": 5
+    "link_suggestions": 0
   },
   "subsystem_16_brand_consistency": {
     "available": true,
@@ -594,85 +172,103 @@
   },
   "subsystem_17_accessibility": {
     "available": true,
-    "checked_files": 1,
-    "interactive_elements": 1,
     "passed": true,
     "violations": 0,
-    "warnings": 0
+    "warnings": 0,
+    "checked_files": 1,
+    "interactive_elements": 1
   },
   "subsystem_18_analytics_intelligence": {
     "available": true,
     "engine_instantiated": true,
-    "sub_agents_defined": 0
+    "sub_agents_defined": 5
   },
   "subsystem_19_deployment_release": {
     "available": true,
     "canary_started": true,
-    "config_error_threshold": 1.0,
     "initial_percentage": 5.0,
-    "stage": "init"
-  },
-  "subsystem_1_secure_tools": {
-    "all_passed": true,
-    "name": "Secure Tool Action Wrapping",
-    "subsystem": 1,
-    "tools": {
-      "safe_delegate": {
-        "agent": "ContentWriter",
-        "outcome": "Delegated probe_secure_7acdde67d798 to ContentWriter",
-        "status": "ok",
-        "task_id": "probe_secure_7acdde67d798"
-      },
-      "safe_file_edit": {
-        "outcome": "OK: probe_test.md",
-        "path": "probe_test.md",
-        "status": "ok"
-      },
-      "safe_terminal": {
-        "command": "ls",
-        "output_length": 14,
-        "status": "ok"
-      }
-    }
+    "stage": "init",
+    "config_error_threshold": 1.0
   },
   "subsystem_20_reputation_trust": {
     "available": true,
     "description_present": true,
-    "has_review_schema_manager": true,
-    "has_testimonial_formatter": true,
+    "sub_agents_count": 4,
     "sub_agents": [
       "TestimonialFormatter",
       "TrustBadgeStrategist",
       "SocialProofOptimizer",
       "ReviewSchemaManager"
     ],
-    "sub_agents_count": 4
+    "has_testimonial_formatter": true,
+    "has_review_schema_manager": true
   },
   "subsystem_21_final_polish": {
-    "accessibility_ready": true,
-    "all_subsystems_available": true,
     "available": true,
-    "brand_consistency_ready": true,
     "systems_coordinated": [
       11,
       16,
       17,
       20
     ],
-    "trust_signal_ready": true,
-    "ux_polish_ready": true
+    "all_subsystems_available": true,
+    "ux_polish_ready": true,
+    "brand_consistency_ready": true,
+    "accessibility_ready": true,
+    "trust_signal_ready": true
   },
   "subsystem_22_runtime_kernel": {
     "available": true,
     "kernel_state": "ready",
     "lifecycle_fsm": {
-      "is_terminal": true,
-      "terminal_state": "completed",
       "transitions": [
         "queued",
         "running",
         "completed"
-      ]
+      ],
+      "terminal_state": "completed",
+      "is_terminal": true
+    },
+    "policy": {
+      "decisions": [
+        {
+          "tool": "read_file",
+          "action": "allow",
+          "rule_id": "allow-safe-reads"
+        },
+        {
+          "tool": "write_to_file",
+          "action": "allow",
+          "rule_id": "allow-safe-writes"
+        },
+        {
+          "tool": "rm -rf /",
+          "action": "deny",
+          "rule_id": "deny-destructive"
+        },
+        {
+          "tool": "grep_search",
+          "action": "allow",
+          "rule_id": "allow-safe-reads"
+        }
+      ],
+      "denials": 1
+    },
+    "quota": {
+      "violations": 0,
+      "systems_configured": 1,
+      "agents_tracked": 2
+    },
+    "supervisor": {
+      "events": 0,
+      "strategy": "log_only"
+    },
+    "telemetry": {
+      "total_executions": 2,
+      "successful": 2,
+      "failed": 0,
+      "avg_latency_ms": 20.0,
+      "error_rate": 0.0
     },
     "modules": [
       "runtime/kernel/kernel.py",
@@ -680,114 +276,63 @@
       "runtime/kernel/supervisor.py",
       "runtime/kernel/quota.py",
       "runtime/kernel/telemetry.py"
-    ],
-    "policy": {
-      "decisions": [
-        {
-          "action": "allow",
-          "rule_id": "allow-safe-reads",
-          "tool": "read_file"
-        },
-        {
-          "action": "allow",
-          "rule_id": "allow-safe-writes",
-          "tool": "write_to_file"
-        },
-        {
-          "action": "deny",
-          "rule_id": "deny-destructive",
-          "tool": "rm -rf /"
-        },
-        {
-          "action": "allow",
-          "rule_id": "allow-safe-reads",
-          "tool": "grep_search"
-        }
-      ],
-      "denials": 1
-    },
-    "quota": {
-      "agents_tracked": 2,
-      "systems_configured": 1,
-      "violations": 0
-    },
-    "supervisor": {
-      "events": 0,
-      "strategy": "log_only"
-    },
-    "telemetry": {
-      "avg_latency_ms": 20.0,
-      "error_rate": 0.0,
-      "failed": 0,
-      "successful": 2,
-      "total_executions": 2
-    }
+    ]
   },
   "subsystem_23_mesh_health": {
-    "active_subscriptions": 0,
     "available": true,
+    "events_published": 4,
+    "events_dispatched": 4,
+    "events_failed": 0,
     "dlq_depth": 0,
+    "active_subscriptions": 0,
+    "store_position": 0,
+    "healthy": true,
     "error_rate": 0.0,
     "event_types_tracked": [
       "skill.selected",
       "agent.assigned"
-    ],
-    "events_dispatched": 4,
-    "events_failed": 0,
-    "events_published": 4,
-    "healthy": true,
-    "store_position": 0
+    ]
   },
   "subsystem_24_graph_stats": {
-    "active_entities": 5,
     "available": true,
-    "contradictions_detected": 0,
+    "total_entities": 5,
+    "active_entities": 5,
+    "total_relations": 6,
     "deprecated_entities": 0,
+    "contradictions_detected": 0,
+    "query_results": 2,
     "entity_types_present": [
       "concept",
       "system"
-    ],
-    "query_results": 2,
-    "total_entities": 5,
-    "total_relations": 6
+    ]
   },
   "subsystem_25_evolution_stats": {
-    "agents_tracked": 2,
-    "applied_actions": 0,
     "available": true,
-    "optimization_actions_generated": 0,
+    "total_signals": 8,
+    "agents_tracked": 2,
+    "total_actions": 0,
     "pending_actions": 0,
+    "applied_actions": 0,
     "top_ranked_agent": null,
     "top_ranked_score": null,
-    "total_actions": 0,
-    "total_signals": 8
+    "optimization_actions_generated": 0
   },
   "subsystem_26_router_stats": {
     "available": true,
-    "available_models": 16,
-    "bandit_arms": 16,
-    "cache_stats": {
-      "hit_rate": 0.0,
-      "hits": 0,
-      "max_size": 10000,
-      "misses": 3,
-      "size": 1
-    },
+    "version": "26.2.0",
+    "task_type": "reasoning",
     "complexity": "low",
-    "fallover_stats": {
-      "max_attempts": 20,
-      "total_fallovers": 0,
-      "wall_clock_ms": 30000
-    },
-    "fastest_strategy_ok": true,
-    "input_token_estimate": 8,
-    "medical_content": false,
+    "input_token_estimate": 10,
     "output_token_estimate": 1000,
+    "medical_content": false,
     "pii_risk": false,
     "quality_floor": 0.5,
-    "registry_models": 16,
-    "route_error": null,
     "routing_decision": {
+      "decision_id": "064044fb-696e-4be2-9c6d-0859260eea73",
+      "selected_model": "local-embeddings",
+      "selected_provider": "local",
+      "estimated_cost_usd": 0.0,
+      "estimated_latency_ms": 120,
       "alternatives": [
         "local-embeddings",
         "llama-4-maverick",
@@ -805,323 +350,264 @@
         "command-r-plus",
         "premium-llm"
       ],
-      "decision_id": "6b091067-c673-4242-a990-8df1b3a922e2",
-      "estimated_cost_usd": 0.01524,
-      "estimated_latency_ms": 4000,
       "medical_content": false,
       "pii_risk": false,
-      "requires_pii_scrubbing": true,
-      "selected_model": "claude-sonnet-4",
-      "selected_provider": "anthropic"
+      "requires_pii_scrubbing": false
     },
+    "route_error": null,
+    "fastest_strategy_ok": true,
     "smartest_strategy_ok": true,
-    "sticky_stats": {
-      "active_conversations": 1,
-      "active_sessions": 1,
-      "default_ttl_seconds": 1800.0
-    },
-    "task_type": "reasoning",
     "total_decisions": 3,
     "total_models": 16,
-    "version": "26.2.0"
+    "available_models": 16,
+    "sticky_stats": {
+      "active_sessions": 1,
+      "active_conversations": 1,
+      "default_ttl_seconds": 1800.0
+    },
+    "cache_stats": {
+      "size": 1,
+      "max_size": 10000,
+      "hits": 0,
+      "misses": 3,
+      "hit_rate": 0.0
+    },
+    "fallover_stats": {
+      "total_fallovers": 0,
+      "max_attempts": 20,
+      "wall_clock_ms": 30000
+    },
+    "bandit_arms": 16,
+    "registry_models": 16
   },
   "subsystem_27_cognition_stats": {
-    "analyze_error": null,
     "available": true,
-    "snapshot": {
-      "architecture_health": {
-        "cohesion": 0.7,
-        "complexity": 0.132,
-        "coupling": 1.0,
-        "overall": 1.0,
-        "testability": 0.8
-      },
-      "relations_added": 0,
-      "relations_removed": 0,
-      "snapshot_id": "0f88a85d-39da-4075-997c-140f32a1a3f9",
-      "symbols_added": 0,
-      "symbols_removed": 0,
-      "version": 1
-    },
-    "total_cycles": 0,
+    "total_snapshots": 1,
+    "total_symbols": 66,
     "total_files": 6,
     "total_relations": 0,
-    "total_snapshots": 1,
-    "total_symbols": 66
+    "total_cycles": 0,
+    "snapshot": {
+      "snapshot_id": "d6f9bcfd-69c1-4dfc-8f57-c7ed72555e3e",
+      "version": 1,
+      "symbols_added": 0,
+      "symbols_removed": 0,
+      "relations_added": 0,
+      "relations_removed": 0,
+      "architecture_health": {
+        "overall": 1.0,
+        "coupling": 1.0,
+        "cohesion": 0.7,
+        "complexity": 0.132,
+        "testability": 0.8
+      }
+    },
+    "analyze_error": null
   },
   "subsystem_28_workflow_stats": {
     "available": true,
+    "total_instances": 1,
+    "running_instances": 0,
     "completed_instances": 1,
     "failed_instances": 0,
+    "total_checkpoints": 2,
+    "pending_gates": 0,
     "instances": [
       {
-        "current_step_index": 2,
-        "instance_id": "74c2d4cb-e731-4212-a036-f8104314f8ac",
+        "instance_id": "7c20dc96-7bee-4b6e-a821-e4a463517075",
         "state": "completed",
+        "current_step_index": 2,
         "step_results": {
-          "close": {
-            "duration_ms": 0,
-            "success": true
-          },
           "goal-intake": {
-            "duration_ms": 0,
-            "success": true
+            "success": true,
+            "duration_ms": 0
           },
           "validate": {
-            "duration_ms": 0,
-            "success": true
+            "success": true,
+            "duration_ms": 0
+          },
+          "close": {
+            "success": true,
+            "duration_ms": 0
           }
         }
       }
-    ],
-    "pending_gates": 0,
-    "running_instances": 0,
-    "total_checkpoints": 2,
-    "total_instances": 1
+    ]
   },
   "subsystem_29_execution_intelligence": {
     "available": true,
-    "cancellation": {
-      "callback_invoked": true,
-      "cancel_reason": "probe_test",
-      "cancellations": 1,
-      "is_cancelled": true,
-      "linked_cancellation": true,
-      "task_cancelled_error_raised": true
-    },
     "hooks": {
-      "after_tool_call_invoked": 1,
-      "before_tool_call_invoked": 1,
-      "follow_up_messages_generated": 1,
       "hooks_registered": 6,
-      "prepare_next_turn_invoked": 1,
+      "before_tool_call_invoked": 1,
+      "after_tool_call_invoked": 1,
       "should_stop_invoked": 1,
-      "steering_messages_generated": 1
-    },
-    "tool_planner": {
-      "hidden": 1,
-      "hidden_tool_names": [
-        "NetworkRequest"
-      ],
-      "total_descriptors": 3,
-      "visible": 2
+      "prepare_next_turn_invoked": 1,
+      "steering_messages_generated": 1,
+      "follow_up_messages_generated": 1
     },
     "tool_repair": {
-      "over_cap_scrubbed": true,
-      "parsed_blocks": 1,
+      "tool_calls_repaired": 1,
       "repaired_message_has_tool_calls": true,
-      "tool_calls_repaired": 1
+      "parsed_blocks": 1,
+      "over_cap_scrubbed": true
+    },
+    "tool_planner": {
+      "visible": 2,
+      "hidden": 1,
+      "total_descriptors": 3,
+      "hidden_tool_names": [
+        "NetworkRequest"
+      ]
+    },
+    "cancellation": {
+      "cancellations": 1,
+      "is_cancelled": true,
+      "cancel_reason": "probe_test",
+      "callback_invoked": true,
+      "linked_cancellation": true,
+      "task_cancelled_error_raised": true
     }
   },
-  "subsystem_2_skills": [
-    {
-      "id": "task_management",
-      "score": 0.2
-    },
-    {
-      "id": "code_analysis",
-      "score": 0.2
-    }
-  ],
   "subsystem_30_context_intelligence": {
     "available": true,
     "compaction": {
-      "compacted": true,
-      "history_count": 1,
-      "modified_files_tracked": 0,
-      "read_files_tracked": 1,
       "should_compact": true,
-      "summary_chars": 736,
-      "tokens_after": 5197,
-      "tokens_before": 10056
-    },
-    "context_engine_protocol": {
-      "assembled_estimated_tokens": 66,
-      "assembled_messages": 4,
-      "bootstrapped": true,
-      "engine_compacted": true,
-      "engine_id": "default",
-      "engine_name": "Default Context Engine",
-      "engine_tokens_after": 68,
-      "engine_tokens_before": 66,
-      "imported_messages": 0,
-      "ingested_count": 4,
-      "maintain_changed": false,
-      "registry_engines": 1
+      "history_count": 1,
+      "compacted": true,
+      "tokens_before": 10057,
+      "tokens_after": 5198,
+      "read_files_tracked": 1,
+      "modified_files_tracked": 0,
+      "summary_chars": 742
     },
     "context_pruning": {
-      "items_pruned": 2,
-      "messages_after": 6,
-      "messages_before": 6,
       "pruned_count": 2,
-      "tokens_saved": 250
+      "tokens_saved": 250,
+      "items_pruned": 2,
+      "messages_before": 6,
+      "messages_after": 6
+    },
+    "context_engine_protocol": {
+      "bootstrapped": true,
+      "imported_messages": 0,
+      "ingested_count": 4,
+      "assembled_messages": 4,
+      "assembled_estimated_tokens": 66,
+      "engine_compacted": true,
+      "engine_tokens_before": 66,
+      "engine_tokens_after": 68,
+      "maintain_changed": false,
+      "registry_engines": 1,
+      "engine_id": "default",
+      "engine_name": "Default Context Engine"
     },
     "session_branching": {
-      "branched": true,
-      "child_agent_states": 1,
-      "child_session_id": "stm-dc869edffcef",
+      "parent_session_id": "stm-816ab5eef379",
+      "parent_tokens_consumed": 5000,
+      "parent_tokens_remaining": 45000,
+      "parent_agent_states": 1,
+      "child_session_id": "stm-58ae7cfd605d",
       "child_tokens_consumed": 2000,
       "child_tokens_remaining": 18000,
-      "parent_agent_states": 1,
-      "parent_session_id": "stm-bf75cb4e52a3",
-      "parent_tokens_consumed": 5000,
-      "parent_tokens_remaining": 45000
+      "child_agent_states": 1,
+      "branched": true
     }
   },
   "subsystem_31_adaptive_planning": {
     "available": true,
     "enqueued": true,
     "leased_items": 1,
-    "prompt_length": 136,
-    "steering_prompt_built": true
+    "steering_prompt_built": true,
+    "prompt_length": 138
   },
   "subsystem_32_skill_evolution": {
-    "approval_gate": true,
     "available": true,
+    "engine_instantiated": true,
+    "skills_indexed": 2,
+    "active_skills": 2,
+    "pending_review": 0,
     "curator_engine": true,
-    "implementation": "Python (Hermes)",
-    "python_module": "runtime/hermes/skill_evolution.py",
-    "skill_manage_tool": false,
-    "skills_indexed": 0,
+    "approval_gate": true,
     "wired_to_systems": [
       "S2",
       "S4",
       "S5",
       "S7",
       "S8"
-    ]
+    ],
+    "implementation": "Python (runtime.hermes.skill_evolution)"
   },
   "subsystem_33_persistent_memory_v2": {
     "available": true,
+    "engine_instantiated": true,
     "fts5_available": true,
-    "implementation": "Python (Hermes)",
     "injection_available": true,
-    "memory_agent_typescript": true,
-    "memory_limit": 2200,
-    "python_module": "runtime/hermes/persistent_memory.py",
-    "user_limit": 1375,
+    "entries": 1,
+    "total_tokens": 5,
+    "search_results": 1,
+    "snapshot_created": true,
     "wired_to_systems": [
       "S24",
       "S30",
       "S4",
       "S8",
       "S27"
-    ]
+    ],
+    "implementation": "Python (runtime.hermes.persistent_memory)"
   },
   "subsystem_34_plugin_system": {
     "available": true,
-    "implementation": "Python (Hermes)",
-    "python_module": "runtime/hermes/plugin_system.py",
+    "engine_instantiated": true,
+    "plugins_registered": 1,
+    "hooks_registered": 0,
+    "tools_registered": 1,
+    "python_implementation": true,
     "wired_to_systems": [
       "S4",
       "S8",
       "S22",
       "S23"
-    ]
+    ],
+    "implementation": "Python (runtime.hermes.plugin_system)"
   },
   "subsystem_35_mcp_integration": {
     "available": true,
-    "bidirectional": true,
-    "implementation": "Python (Hermes)",
-    "mtls_supported": true,
+    "engine_instantiated": true,
+    "servers_registered": 1,
+    "tools_registered": 1,
+    "connected": 1,
     "oauth_supported": true,
-    "python_module": "runtime/hermes/mcp_integration.py",
+    "mtls_supported": true,
     "tool_filtering": true,
+    "bidirectional": true,
     "wired_to_systems": [
       "S22",
       "S4",
       "S8",
       "S26"
-    ]
+    ],
+    "implementation": "Python (runtime.hermes.mcp_integration)"
   },
   "subsystem_36_cron_scheduler": {
     "available": true,
+    "engine_instantiated": true,
+    "jobs_scheduled": 1,
+    "webhooks": 1,
     "delivery_platforms": 7,
-    "implementation": "Python (Hermes)",
+    "skill_chains": 1,
     "natural_language_scheduling": true,
-    "python_module": "runtime/hermes/cron_scheduler.py",
-    "script_injection": true,
-    "silent_pattern": true,
-    "skill_chaining": true,
     "wired_to_systems": [
       "S28",
       "S4",
       "S8",
       "S22",
       "S23"
-    ]
+    ],
+    "implementation": "Python (runtime.hermes.cron_scheduler)"
   },
   "subsystem_37_messaging_gateway": {
     "available": true,
-    "components": {
-      "acp-adapter": {
-        "available": true,
-        "implementation": "Python (Hermes)",
-        "wired_to_systems": [
-          "S1",
-          "S4",
-          "S5",
-          "S8",
-          "S22",
-          "S23",
-          "S28"
-        ]
-      },
-      "context-compression": {
-        "available": true,
-        "implementation": "Python (Hermes)",
-        "wired_to_systems": [
-          "S1",
-          "S4",
-          "S5",
-          "S8",
-          "S22",
-          "S23",
-          "S28"
-        ]
-      },
-      "messaging-gateway": {
-        "available": true,
-        "implementation": "Python (Hermes)",
-        "wired_to_systems": [
-          "S1",
-          "S4",
-          "S5",
-          "S8",
-          "S22",
-          "S23",
-          "S28"
-        ]
-      },
-      "provider-router": {
-        "available": true,
-        "implementation": "Python (Hermes)",
-        "wired_to_systems": [
-          "S1",
-          "S4",
-          "S5",
-          "S8",
-          "S22",
-          "S23",
-          "S28"
-        ]
-      },
-      "tool-system": {
-        "available": true,
-        "implementation": "Python (Hermes)",
-        "wired_to_systems": [
-          "S1",
-          "S4",
-          "S5",
-          "S8",
-          "S22",
-          "S23",
-          "S28"
-        ]
-      }
-    },
-    "implementation": "Python (Hermes S37 - 5 components)",
-    "python_module": "runtime/hermes/messaging_gateway.py",
+    "implementation": "Python (runtime.hermes.messaging_gateway - 5 components)",
     "wired_to_systems": [
       "S1",
       "S4",
@@ -1130,131 +616,30 @@
       "S22",
       "S23",
       "S28"
-    ]
-  },
-  "subsystem_3_agent_details": [
-    {
-      "active_tasks": 0,
-      "available_slots": 8,
-      "max_concurrent": 8,
-      "name": "ContentWriter",
-      "skill_ids": [
-        "task_management"
-      ],
-      "task_id": "task_management_fae26de6"
-    },
-    {
-      "active_tasks": 0,
-      "available_slots": 8,
-      "max_concurrent": 8,
-      "name": "ALIEN",
-      "skill_ids": [
-        "code_analysis"
-      ],
-      "task_id": "code_analysis_9793bea5"
-    }
-  ],
-  "subsystem_3_assignments": [
-    "ContentWriter:task_management_fae26de6",
-    "ALIEN:code_analysis_9793bea5"
-  ],
-  "subsystem_4_operation_logging": {
-    "available": true,
-    "has_correlation_id": true,
-    "schema_version": "2.0",
-    "skills_recorded": 2,
-    "tool_calls_recorded": 1
-  },
-  "subsystem_5_validation_pipeline": {
-    "available": true,
-    "overall_passed": true,
-    "step_names": [
-      "probe-check"
     ],
-    "steps_executed": 1,
-    "total_elapsed_seconds": 0.007
-  },
-  "subsystem_6_prompt_templating": {
-    "available": true,
-    "constraints_count": 2,
-    "has_cot_markers": true,
-    "intent_captured": true,
-    "rendered_length": 797,
-    "tool_count": 1
-  },
-  "subsystem_7_persistent_memory": {
-    "all_passed": false,
-    "name": "Secure Tool Action Wrapping",
-    "subsystem": 1,
-    "tools": {
-      "safe_delegate": {
-        "error": "tuple index out of range",
-        "status": "error"
+    "components": {
+      "messaging-gateway": {
+        "available": true,
+        "adapters": 1
       },
-      "safe_file_edit": {
-        "outcome": "OK: probe_test.md",
-        "path": "probe_test.md",
-        "status": "ok"
+      "acp-adapter": {
+        "available": true,
+        "tools": [
+          "file_ops"
+        ]
       },
-      "safe_terminal": {
-        "command": "ls",
-        "output_length": 14,
-        "status": "ok"
+      "provider-router": {
+        "available": true,
+        "resolved": true
+      },
+      "context-compression": {
+        "available": true,
+        "tokens_estimated": 3
+      },
+      "subagent-delegation": {
+        "available": true,
+        "pending_tasks": 1
       }
     }
-  },
-  "subsystem_8_security_compliance": {
-    "available": true,
-    "email_redacted": true,
-    "no_raw_pii": true,
-    "patterns_count": 6,
-    "phone_redacted": true,
-    "ssn_redacted": true
-  },
-  "subsystem_9_seo_intelligence": {
-    "available": true,
-    "checks_run": 20,
-    "failed_checks": 1,
-    "overall_score": 74,
-    "warnings": 11
-  },
-  "subsystems_declared": [
-    1,
-    2,
-    3,
-    4,
-    5,
-    6,
-    7,
-    8,
-    9,
-    10,
-    11,
-    12,
-    13,
-    14,
-    15,
-    16,
-    17,
-    18,
-    19,
-    20,
-    21,
-    22,
-    23,
-    24,
-    25,
-    26,
-    27,
-    28,
-    29,
-    30,
-    31,
-    32,
-    33,
-    34,
-    35,
-    36,
-    37
-  ]
+  }
 }

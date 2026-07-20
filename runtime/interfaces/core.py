@@ -123,12 +123,23 @@ class SystemId(int, Enum):
     CONTEXT_INTELLIGENCE = 30
     ADAPTIVE_PLANNING = 31
 
+    # Crawler Capability Wave (38-41) — ported from crawl4AI.
+    # Hermes Enhancement systems (32-37) remain declared in ALIEN.py's
+    # module docstring and are intentionally NOT added to this enum to
+    # preserve the existing public surface.
+    # 38 = Infrastructure cluster: browser/HTTP fetch, dispatcher, cache.
+    # 39-41 = Cognitive cluster: deep crawl, extraction, source intelligence.
+    WEB_CRAWL_ENGINE = 38
+    DEEP_CRAWL_TRAVERSAL = 39
+    CONTENT_EXTRACTION_INTELLIGENCE = 40
+    CRAWL_SOURCE_INTELLIGENCE = 41
+
     @property
     def cluster(self) -> Cluster:
         """Return the cluster this system belongs to."""
-        if self.value in {1, 2, 3, 6, 7, 24, 26, 27, 29, 30, 31}:
+        if self.value in {1, 2, 3, 6, 7, 24, 26, 27, 29, 30, 31, 39, 40, 41}:
             return Cluster.COGNITIVE
-        if self.value in {4, 5, 8, 10, 18, 19, 22, 23, 25}:
+        if self.value in {4, 5, 8, 10, 18, 19, 22, 23, 25, 38}:
             return Cluster.INFRASTRUCTURE
         if self.value in {9, 12, 13, 14, 15, 20}:
             return Cluster.GROWTH

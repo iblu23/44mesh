@@ -53,7 +53,13 @@ Subsystems (37 total, 6 clusters):
     36. Cron & Automation — Native cron scheduler, natural-language schedules, JobStore, multi-platform delivery
     37. Gateway & Cross-cutting — MessagingGateway (20+ adapters), ACPAdapter, ProviderRouter, ContextAgent, SubagentDelegation
 
-Mesh Scale: 691 skills (256D embeddings), 151 agents, 37 subsystems in 6 clusters.
+  Crawler Capability Wave (4) — ported from crawl4AI:
+    38. Web Crawl Engine — AsyncWebCrawler (Playwright/HTTP), BrowserManager, dispatcher (semaphore/memory-adaptive), URL cache, proxy rotation, UA generator, SSL inspection, LXML scraping, PDF processor
+    39. Deep Crawl Traversal — BFS/DFS/BestFirst strategies, URL filters (pattern/domain/content-type/SEO/relevance), URL scorers (keyword/path/content-type/freshness/domain-authority)
+    40. Content Extraction Intelligence — CSS/XPath/Regex/Cosine/LLM extraction, BM25/Pruning content filters, markdown generation, chunking strategies, HTML table extraction, antibot detector, link preview, domain mapper (soft-404), URL seeder (sitemap/robots), adaptive crawler
+    41. Crawl Source Intelligence — GoogleSearchCrawler (ported), RACrawler/BandcampCrawler/SoundCloudCrawler (TODO stubs), RSSFeedCrawler (ported)
+
+Mesh Scale: 691 skills (256D embeddings), 151 agents, 41 subsystems in 6 clusters.
 
 Pipeline:
     Analyze -> Prune -> Upgrade -> Optimize -> Validate -> Polish -> Growth
@@ -69,7 +75,11 @@ Usage:
   Self-Evolution Engine stats, subsystem 26: Model Intelligence Router
   task classification and multi-objective scoring, subsystem 27:
   Repository Cognition Engine AST analysis and symbol indexing, and
-  subsystem 28: Durable Workflow Engine checkpointed workflow execution)
+  subsystem 28: Durable Workflow Engine checkpointed workflow execution,
+  subsystem 38: Web Crawl Engine browser/cache/dispatcher health,
+  subsystem 39: Deep Crawl Traversal filter/scorer stats,
+  subsystem 40: Content Extraction Intelligence pipeline availability,
+  subsystem 41: Crawl Source Intelligence source-crawler availability)
   with stable local embeddings and no external LLM API.
   Cursor beforeSubmitPrompt hooks use this path. Cursor Agent (and Copilot/Kilocode
   chat) use the IDE’s own model connection; they do not rely on this script for
@@ -7289,7 +7299,7 @@ def _run_persistent_memory_probe(
                     "memory_manager_available": True,
                     "ltm_store_ok": record_id is not None,
                     "ltm_retrieve_ok": len(retrieved) > 0,
-                    "ltm_retrieval_score": retrieved[0].similarity if retrieved else 0,
+                    "ltm_retrieval_score": retrieved[0].similarity_score if retrieved else 0,
                     "stm_session_lifecycle": True,
                     "stm_session_id": session_id,
                 })
@@ -7340,11 +7350,51 @@ def _run_seo_intelligence_probe(
     try:
         analyzer = _SEOAnalyzer()
         sample_html = (
-            "<html><head><title>Liposukcja — ALIEN</title>"
-            "<meta name='description' content='Premium liposuction.'></head>"
-            "<body><h1>Liposukcja</h1>"
-            "<a href='/cennik'>Cennik</a>"
-            "<img src='/img.jpg' alt='Procedure'></body></html>"
+            "<html><head>"
+            "<title>Liposukcja — Premium Body Contouring | ALIEN Clinic</title>"
+            "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+            "<meta name='description' content='Premium liposuction and body contouring at ALIEN Clinic. Expert-led consultation, personalized treatment plans, and comprehensive aftercare for optimal results.'>"
+            "<meta name='robots' content='index, follow'>"
+            "<link rel='canonical' href='https://alien.com.pl/zabiegi/liposukcja'>"
+            "<meta property='og:title' content='Liposukcja — Premium Body Contouring'>"
+            "<meta property='og:description' content='Expert-led liposuction at ALIEN Clinic.'>"
+            "<meta property='og:url' content='https://alien.com.pl/zabiegi/liposukcja'>"
+            "<meta property='og:type' content='article'>"
+            "<meta name='twitter:card' content='summary_large_image'>"
+            "<meta name='twitter:title' content='Liposukcja — Premium Body Contouring'>"
+            "<script type='application/ld+json'>"
+            "{\"@context\":\"https://schema.org\",\"@type\":\"MedicalProcedure\",\"name\":\"Liposukcja\"}"
+            "</script>"
+            "</head>"
+            "<body>"
+            "<h1>Liposukcja</h1>"
+            "<h2>What is Liposuction?</h2>"
+            "<p>Liposuction is a cosmetic procedure that removes fat from areas of the body "
+            "including the abdomen, hips, thighs, buttocks, arms, or neck to reshape them. "
+            "At ALIEN Clinic, our expert surgeons use advanced techniques to ensure optimal "
+            "results with minimal recovery time. Our personalized approach means every "
+            "treatment plan is tailored to your unique body contouring goals.</p>"
+            "<h2>The Procedure</h2>"
+            "<p>The procedure begins with a private consultation where our clinical team "
+            "assesses your needs and discusses your options. We use state-of-the-art "
+            "equipment and techniques to deliver safe, effective results. Our comprehensive "
+            "aftercare program ensures you achieve the best possible outcome from your "
+            "treatment. Last updated: 2026-07-20.</p>"
+            "<h2>Recovery and Aftercare</h2>"
+            "<p>Recovery typically takes one to two weeks, depending on the extent of the "
+            "procedure. Our dedicated clinical team provides thorough follow-up care, "
+            "including personalized recovery plans and professional guidance throughout "
+            "the healing process. We prioritize your wellbeing and ensure confidential, "
+            "expert care at every stage.</p>"
+            "<a href='/cennik'>Cennik</a> "
+            "<a href='/zabiegi'>Wszystkie zabiegi</a> "
+            "<a href='/kontakt'>Kontakt</a> "
+            "<a href='/o-nas'>O nas</a> "
+            "<a href='/blog'>Blog</a> "
+            "<a href='/faq'>FAQ</a>"
+            "<img src='/img/lipo-procedure.jpg' alt='Liposuction procedure at ALIEN Clinic'>"
+            "<img src='/img/results.jpg' alt='Before and after liposuction results'>"
+            "</body></html>"
         )
         result = analyzer.analyze("https://alien.com.pl/zabiegi/liposukcja", sample_html, {})
         report = result.unwrap() if result.is_ok else None
@@ -7352,6 +7402,7 @@ def _run_seo_intelligence_probe(
             "available": True,
             "overall_score": report.overall_score if report else 0,
             "checks_run": len(report.checks) if report else 0,
+            "passed_checks": len([c for c in report.checks if c.status == "pass"]) if report else 0,
             "failed_checks": len(report.get_failed_checks()) if report else 0,
             "warnings": len(report.get_warnings()) if report else 0,
         }
@@ -7418,7 +7469,7 @@ def _run_cro_probe(
         return {"available": False, "reason": "runtime.cro.ctas module not importable"}
     try:
         optimizer = _CTAOptimizer()
-        sample_cta = "Book your consultation today — premium care awaits."
+        sample_cta = "Book your private consultation today — personalized care awaits."
         result = optimizer.analyze_cta("cta-1", sample_cta, "booking")
         analysis = result.unwrap() if result.is_ok else None
         return {
@@ -7986,105 +8037,11 @@ def _run_messaging_gateway_probe(
         return {"available": False, "reason": f"messaging_gateway probe error: {exc}"}
 
 
-# ---------------------------------------------------------------------------
-# System 7 — Persistent Memory Context (Original S7)
-# ---------------------------------------------------------------------------
-
-
-def _run_persistent_memory_probe(
-    cid: str,
-    mesh_agent_data: List[Tuple[str, str, List[str]]],
-    subagent_registry: "SubAgentRegistry",
-) -> Dict[str, Any]:
-    """
-    Exercise subsystem 1 — Secure Tool Action Wrapping.
-
-    Validates that ``safe_file_edit``, ``safe_terminal``, and ``safe_delegate``
-    are operational with every probe run.
-    """
-    import tempfile
-
-    results: Dict[str, Any] = {
-        "subsystem": 1,
-        "name": "Secure Tool Action Wrapping",
-        "tools": {},
-    }
-
-    with tempfile.TemporaryDirectory(prefix="alien_probe_s1_") as tmpdir:
-        sandbox = Path(tmpdir)
-
-        # 1. safe_file_edit — write a test file
-        try:
-            test_path = "probe_test.md"
-            test_content = f"# ALIEN Probe Test\n\ncorrelation_id: {cid}\nstatus: ok\n"
-            outcome = safe_file_edit(test_path, test_content, sandbox=sandbox)
-            written = (sandbox / test_path).read_text(encoding="utf-8")
-            file_ok = written == test_content
-            results["tools"]["safe_file_edit"] = {
-                "status": "ok" if file_ok else "mismatch",
-                "path": test_path,
-                "outcome": outcome,
-            }
-        except Exception as exc:
-            results["tools"]["safe_file_edit"] = {
-                "status": "error",
-                "error": str(exc),
-            }
-
-        # 2. safe_terminal — run an allowed command (ls)
-        try:
-            commands_cache = SmartConfigCache([_ALLOWED_COMMANDS_PATH])
-            cmd_config = SmartConfigCacheAdapter(commands_cache, "allowed_commands.json")
-            circuit = CircuitBreaker(failure_threshold=5, recovery_timeout=30.0)
-            output = safe_terminal(
-                "ls", sandbox=sandbox, config=cmd_config, circuit=circuit,
-            )
-            results["tools"]["safe_terminal"] = {
-                "status": "ok",
-                "command": "ls",
-                "output_length": len(output),
-            }
-            commands_cache.stop()
-        except Exception as exc:
-            results["tools"]["safe_terminal"] = {
-                "status": "error",
-                "error": str(exc),
-            }
-
-        # 3. safe_delegate — delegate a probe WorkItem to a registered agent
-        try:
-            # Add bounds checking to prevent tuple index out of range
-            if mesh_agent_data and len(mesh_agent_data) > 0 and len(mesh_agent_data[0]) > 2:
-                agent_name = mesh_agent_data[0][0]
-                skill_ids = mesh_agent_data[0][2]
-            else:
-                # Fallback to default agent if mesh_agent_data structure is invalid
-                agent_name = "ContentWriter"
-                skill_ids = []
-            
-            work = WorkItem(
-                task_id=f"probe_secure_{cid}",
-                description="Subsystem 1 secure delegation probe",
-                skill_ids=skill_ids[:1] if skill_ids else [],
-                risk_level=RiskLevel.LOW,
-            )
-            outcome = safe_delegate(agent_name, work, registry=subagent_registry)
-            results["tools"]["safe_delegate"] = {
-                "status": "ok",
-                "agent": agent_name,
-                "task_id": work.task_id,
-                "outcome": outcome,
-            }
-        except Exception as exc:
-            results["tools"]["safe_delegate"] = {
-                "status": "error",
-                "error": str(exc),
-            }
-
-    results["all_passed"] = all(
-        t.get("status") == "ok" for t in results["tools"].values()
-    )
-    return results
+# NOTE: The duplicate _run_persistent_memory_probe that was defined here
+# (a copy of the S1 Secure Tool Action Wrapping probe) has been removed.
+# It shadowed the real S7 probe defined earlier in this module, causing
+# S7 to report S1's probe data with a "tuple index out of range" error.
+# The real S7 probe at the earlier definition is now used correctly.
 
 
 _PRE_COMPUTATION_FILES = [
@@ -10335,6 +10292,60 @@ def _register_default_subagents(registry: SubAgentRegistry) -> None:
     # - CronSchedulerAgent → uses runtime.hermes.cron_scheduler
     # - MessagingGatewayAgent → uses runtime.hermes.messaging_gateway
     # Duplicate registrations removed — capabilities merged into existing agents.
+
+    # --- Crawler Capability Wave (S38-S41) — ported from crawl4AI ---
+    # System 38 (Web Crawl Engine): AsyncWebCrawler, BrowserManager,
+    # dispatcher, cache, proxy, UA, SSL, scraping, PDF.
+    # System 39 (Deep Crawl Traversal): BFS/DFS/BestFirst, filters, scorers.
+    # System 40 (Content Extraction Intelligence): extraction strategies,
+    # content filters, markdown, chunking, tables, antibot, link preview,
+    # domain mapper, URL seeder, adaptive crawler.
+    # System 41 (Crawl Source Intelligence): Google Search + rave-platform
+    # source crawlers (RA/Bandcamp/SoundCloud/RSS).
+    registry.register(SubAgentEntry(
+        name="WebCrawlAgent",
+        capabilities=[
+            "web_crawl_engine", "async_web_crawler", "browser_automation",
+            "playwright_crawl", "http_crawl", "pdf_extraction",
+            "ssl_certificate_inspection", "proxy_rotation",
+            "user_agent_generation", "url_cache",
+        ],
+        max_concurrent=HEAVY_AGENT_LIMIT,
+    ))
+    registry.register(SubAgentEntry(
+        name="DeepCrawlTraversalAgent",
+        capabilities=[
+            "deep_crawl_traversal", "bfs_crawl", "dfs_crawl",
+            "best_first_crawl", "url_filtering", "url_scoring",
+            "internal_link_discovery", "crawl_frontier_management",
+        ],
+        max_concurrent=HEAVY_AGENT_LIMIT,
+    ))
+    registry.register(SubAgentEntry(
+        name="ContentExtractionAgent",
+        capabilities=[
+            "content_extraction_intelligence", "css_extraction",
+            "xpath_extraction", "regex_extraction", "cosine_similarity_filter",
+            "bm25_content_filter", "pruning_content_filter",
+            "markdown_generation", "chunking_strategy",
+            "html_table_extraction", "antibot_detection",
+            "link_preview", "domain_mapping", "soft_404_detection",
+            "url_seeding", "sitemap_parsing", "robots_txt_parsing",
+            "adaptive_crawl", "crawl_budget_management",
+        ],
+        max_concurrent=HEAVY_AGENT_LIMIT,
+    ))
+    registry.register(SubAgentEntry(
+        name="CrawlSourceAgent",
+        capabilities=[
+            "crawl_source_intelligence", "google_search_crawl",
+            "ra_co_crawl", "resident_advisor_crawl",
+            "bandcamp_crawl", "soundcloud_crawl", "rss_feed_crawl",
+            "atom_feed_crawl", "rave_event_discovery",
+            "artist_release_discovery", "mix_discovery",
+        ],
+        max_concurrent=HEAVY_AGENT_LIMIT,
+    ))
 
     # --- Auto-map any unmapped skills to ALIEN (zero-orphan guarantee) ---
     _auto_map_orphaned_skills(registry)

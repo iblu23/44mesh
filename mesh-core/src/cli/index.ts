@@ -1,6 +1,6 @@
 import {
   MeshFlow, FlowBuilder, FlowVisualizer, FlowSerializer,
-  type { FlowStepHandler, MeshState }
+  type FlowStepHandler, type MeshState
 } from '../index';
 import { JSONPersistenceAdapter } from '../flow/JSONPersistenceAdapter';
 import * as fs from 'fs/promises';

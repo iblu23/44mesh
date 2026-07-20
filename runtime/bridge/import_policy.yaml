@@ -1,0 +1,96 @@
+# Agency-Agents Import Policy for 37mesh integration.
+# Controls which divisions and slugs are imported into the 37mesh
+# SkillRegistry / SubAgentRegistry / skill-to-system-map.
+#
+# Edit this file to change import scope without touching code.
+# Re-run: python3 -m runtime.bridge.sync_runner --source /tmp/opencode/agency-agents-clone
+
+# Division-level policy: import | skip | subset
+divisions:
+  academic:            { action: import }
+  design:              { action: import }
+  engineering:         { action: import }
+  paid-media:          { action: import }
+  product:             { action: import }
+  project-management:  { action: import }
+  security:            { action: import }
+  spatial-computing:   { action: import }
+  support:             { action: import }
+  testing:             { action: import }
+
+  marketing:           { action: subset }
+  specialized:         { action: subset }
+  game-development:    { action: subset }
+
+  finance:             { action: skip }   # out of scope for rave platform
+  gis:                 { action: skip }   # no geospatial home in 37mesh
+  healthcare:          { action: skip }   # AGENTS.md "Removed/Superseded: Medical/clinical"
+  sales:               { action: skip }   # community-first, not B2B
+
+# Slug-level blocklist (regex, matched against the bare slug without division prefix).
+# Used by `subset` divisions to drop non-universal / off-topic agents.
+slug_blocklist_regex:
+  - "(?i)baidu|bilibili|china|cross-border|douyin|kuaishou|livestream-commerce"
+  - "(?i)private-domain|short-video-editing|tiktok|wechat|weibo|xiaohongshu|zhihu"
+  - "(?i)instagram-curator"  # China-flavored framing
+  # specialized industry-specific skip list
+  - "(?i)accounts-payable|change-management|chief-financial|corporate-training"
+  - "(?i)customer-service|customer-success|esg-sustainability|government-digital"
+  - "(?i)grant-writer|healthcare-customer|healthcare-marketing|hospitality-guest"
+  - "(?i)hr-onboarding|legal-billing|legal-client|legal-document|loan-officer"
+  - "(?i)ma-integration|medical-billing|real-estate|recruitment-specialist"
+  - "(?i)report-distribution|resume-tailor|retail-customer-returns|sales-data-extraction"
+  - "(?i)sales-outreach|specialized-civil-engineer|specialized-fedramp"
+  - "(?i)specialized-french-consulting|specialized-korean-business"
+  - "(?i)specialized-pricing-analyst|specialized-salesforce-architect"
+  - "(?i)specialized-strategy-duel|study-abroad|supply-chain-strategist"
+  # game-development engine-specific subdirs (kept as top-level slugs only)
+  - "(?i)^(unity|unreal-engine|godot|blender|roblox-studio)"
+
+# Slug allowlist for `subset` divisions: if non-empty, ONLY these slugs import.
+# Empty means "import all except blocklist". Currently we use blocklist only.
+slug_allowlist: []
+
+# Per-division skill_id prefix and target 37mesh systems.
+division_prefix:
+  academic:           aca
+  design:             dsg
+  engineering:        eng
+  game-development:   gmd
+  marketing:          mkt
+  paid-media:         pmd
+  product:            prd
+  project-management: pjm
+  security:           sec
+  spatial-computing:  xrc
+  specialized:        spe
+  support:            sup
+  testing:            tst
+
+division_systems:
+  academic:           [system-24-knowledge-graph-intelligence, system-02-dynamic-skill-registry]
+  design:             [system-16-visual-brand-consistency-engine, system-11-ux-polish-microinteraction-engine]
+  engineering:        [system-03-sub-agent-orchestration-engine, system-29-execution-intelligence]
+  game-development:   [system-29-execution-intelligence, system-02-dynamic-skill-registry]
+  marketing:          [system-09-seo-intelligence-engine, system-13-content-quality-eeat-engine]
+  paid-media:         [system-18-analytics-feedback-intelligence-layer, system-12-conversion-rate-optimization-system]
+  product:            [system-31-adaptive-planning, system-02-dynamic-skill-registry]
+  project-management: [system-31-adaptive-planning, system-28-durable-workflow-engine]
+  security:           [system-08-security-compliance-enforcement, system-02-dynamic-skill-registry]
+  spatial-computing:  [system-29-execution-intelligence, system-02-dynamic-skill-registry]
+  specialized:        [system-03-sub-agent-orchestration-engine, system-02-dynamic-skill-registry]
+  support:            [system-18-analytics-feedback-intelligence-layer, system-20-reputation-trust-signal-engine]
+  testing:            [system-05-validation-pipeline, system-17-accessibility-enforcement-engine]
+
+# Risk-level overrides. Default rules:
+#   HIGH   if division=security OR slug matches high_risk_regex
+#   MEDIUM if slug matches medium_risk_regex
+#   LOW    otherwise
+high_risk_regex:   "(?i)secrets|penetration|incident|threat|identity|data-privacy|data-privacy-officer"
+medium_risk_regex: "(?i)payment|billing|finance|legal|compliance|tax|credential|pii"
+
+# Division-agent naming (registered in SubAgentRegistry).
+# One division agent per imported division; carries all that division's
+# skill_ids as capabilities. Keeps SubAgentRegistry well under the
+# OpenCode 119-agent hard limit.
+division_agent_suffix: DivisionAgent
