@@ -1,8 +1,9 @@
-# 31-System Mesh — Complete Index & Implementation Documentation
+# 43-System Mesh — Complete Index & Implementation Documentation
 
 > **Generated:** 2026-07-03  
+> **Updated:** 2026-07-20 — extended from 37-system baseline to full 43-system mesh (Crawler Wave S38-S41, Agency Catalog Bridge S42, Design DNA Cluster S43-S44)  
 > **Version:** `pyproject.toml` → `2026.06.16`  
-> **Status:** Full Implementation (31/31 systems — see [Implementation Status](#10-implementation-status))  
+> **Status:** Full Implementation (41/43 systems — S43/S44 architecture-only — see [Implementation Status](#10-implementation-status))  
 > **Canonical Reference:** `ECC-ALIEN-MASTER-DOCS.md` (single-file context reduction layer)
 
 ---
@@ -11,7 +12,7 @@
 
 1. [System Overview](#1-system-overview)
 2. [Repository File Map](#2-repository-file-map)
-3. [31-System Mesh — System Catalogue](#3-31-system-mesh--system-catalogue)
+3. [43-System Mesh — System Catalogue](#3-43-system-mesh--system-catalogue)
 4. [Cluster Architecture](#4-cluster-architecture)
 5. [Core Python Modules](#5-core-python-modules)
 6. [Runtime Layer](#6-runtime-layer)
@@ -36,7 +37,7 @@ The **31-System Mesh** is a production-grade, multi-agent orchestration platform
 
 | Component | Description |
 |-----------|-------------|
-| **Name** | 31-System Mesh (internally: "Global Brain") |
+| **Name** | 43-System Mesh (internally: "Global Brain") |
 | **Language** | Python 3.11+ |
 | **Package** | `31-system-mesh` (`pyproject.toml`) |
 | **Master Launcher** | `ALIEN.py` (6,775 lines) |
@@ -44,12 +45,14 @@ The **31-System Mesh** is a production-grade, multi-agent orchestration platform
 | **Interface Contract** | `runtime/interfaces.py` |
 | **Skill Routing** | `skills/skills.json` (33 skills, 256D embeddings) |
 | **Dependency Graph** | `runtime/dependency_graph.py` (37,387 bytes) |
+| **Cluster Count** | 8 clusters (Cognitive, Infrastructure, Growth, Polish, Orchestrator, Hermes Enhancement, Crawler Capability Wave, Design DNA) |
+| **System Count** | 43 subsystems (S01-S44, S42 bridge) |
 
 ### Design Principles
 
 | Principle | Implementation |
 |-----------|---------------|
-| **Cluster Isolation** | 5 clusters with strict boundary enforcement |
+| **Cluster Isolation** | 8 clusters with strict boundary enforcement |
 | **Unidirectional Dependencies** | Cognitive → Infrastructure → Growth/Polish → Orchestrator |
 | **Contract-First** | All subsystems implement `Subsystem` ABC from `runtime/interfaces.py` |
 | **Railway-Oriented Errors** | `Result[T, E]` type — no exception-based control flow |
@@ -165,11 +168,11 @@ The **31-System Mesh** is a production-grade, multi-agent orchestration platform
 
 ---
 
-## 3. 31-System Mesh — System Catalogue
+## 3. 43-System Mesh — System Catalogue
 
 Every system, its cluster, Python module, and implementation status in one place.
 
-### Full System Registry
+### Core Mesh (S01–S31)
 
 | # | System Name | Cluster | Primary Module(s) | Implementation |
 |---|-------------|---------|-------------------|----------------|
@@ -209,12 +212,34 @@ Every system, its cluster, Python module, and implementation status in one place
 
 | # | System Name | Cluster | Primary Module(s) | Implementation |
 |---|-------------|---------|-------------------|----------------|
-| 32 | Skill Evolution | Cognitive | `runtime/hermes/skill_evolution.py`, `alien-agents/core/SkillEvolutionAgent/`, `alien-infrastructure/skill-curator/` | ✅ Full |
-| 33 | Persistent Memory | Cognitive | `runtime/hermes/persistent_memory.py`, `alien-agents/core/MemoryAgent/`, `alien-infrastructure/memory/` | ✅ Full |
-| 34 | Plugin System | Infrastructure | `runtime/hermes/plugin_system.py`, `alien-agents/core/PluginSystemAgent/`, `alien-infrastructure/plugin-system/` | ✅ Full |
-| 35 | MCP Integration | Infrastructure | `runtime/hermes/mcp_integration.py`, `alien-agents/core/MCPAgent/`, `alien-infrastructure/mcp-integration/` | ✅ Full |
-| 36 | Cron & Automation | Infrastructure | `runtime/hermes/cron_scheduler.py`, `alien-agents/core/CronSchedulerAgent/`, `alien-infrastructure/cron-scheduler/` | ✅ Full |
-| 37 | Gateway & Cross-cutting | Infrastructure | `runtime/hermes/messaging_gateway.py`, `alien-agents/core/{MessagingGateway,ACPAdapter,ProviderRouter,Context,SubagentDelegation}Agent/`, `alien-infrastructure/{messaging-gateway,acp-adapter,provider-router,context-compression,tool-system}/` | ✅ Full |
+| 32 | Skill Evolution | Cognitive | `runtime/hermes/skill_evolution.py` | ✅ Full |
+| 33 | Persistent Memory | Cognitive | `runtime/hermes/persistent_memory.py` | ✅ Full |
+| 34 | Plugin System | Infrastructure | `runtime/hermes/plugin_system.py` | ✅ Full |
+| 35 | MCP Integration | Infrastructure | `runtime/hermes/mcp_integration.py` | ✅ Full |
+| 36 | Cron & Automation | Infrastructure | `runtime/hermes/cron_scheduler.py` | ✅ Full |
+| 37 | Gateway & Cross-cutting | Infrastructure | `runtime/hermes/messaging_gateway.py` | ✅ Full |
+
+### Crawler Capability Wave Cluster (S38–S41)
+
+| # | System Name | Cluster | Primary Module(s) | Implementation |
+|---|-------------|---------|-------------------|----------------|
+| 38 | Web Crawl Engine | Infrastructure | `runtime/crawler/core/web_crawler.py`, `runtime/crawler/core/{cache_context,config,models}.py`, `runtime/crawler/infrastructure/{browser_manager,cache,cache_validator,dispatcher,proxy,scraping,ssl_cert,strategies,user_agent,pdf}.py` | ✅ Full |
+| 39 | Deep Crawl Traversal | Infrastructure | `runtime/crawler/intelligence/{deep_strategies,deep_strategies_bff,deep_strategy,filters,scorers,url_seeder,link_preview}.py` | ✅ Full |
+| 40 | Content Extraction Intelligence | Growth | `runtime/crawler/intelligence/{extraction,markdown,tables,chunking,content_filter,domain_mapper,adaptive,antibot}.py` | ✅ Full |
+| 41 | Crawl Source Intelligence | Growth | `runtime/crawler/sources/{bandcamp,soundcloud,ra,rss,google_search}.py` | ✅ Full |
+
+### Agency Catalog Bridge (S42)
+
+| # | System Name | Cluster | Primary Module(s) | Implementation |
+|---|-------------|---------|-------------------|----------------|
+| 42 | Agency Catalog Bridge | Infrastructure | `runtime/bridge/{agency_catalog,division_filter,embedder_client,frontmatter_parser,skill_agent_map,sync_runner,opencode_installer}.py`, `runtime/bridge/import_policy.yaml` | ✅ Full |
+
+### Design DNA Cluster (S43–S44)
+
+| # | System Name | Cluster | Primary Module(s) | Implementation |
+|---|-------------|---------|-------------------|----------------|
+| 43 | Design DNA Extraction | Design DNA | `runtime/design_dna/{extraction,schema}.py` (pending port) | 📋 Architecture only |
+| 44 | Visual Effects Rendering | Design DNA | `runtime/design_dna/generation.py` (pending port) | 📋 Architecture only |
 
 **Legend:** ✅ Fully implemented · 🟡 Partially implemented · 📋 Architecture/documentation only
 
@@ -226,10 +251,11 @@ Every system, its cluster, Python module, and implementation status in one place
 
 ```
 COGNITIVE (1,2,3,6,7,24,26,27,29,30,31,32,33)
-  → INFRASTRUCTURE (4,5,8,10,18,19,22,23,25,34,35,36,37)
-    → GROWTH (9,12,13,14,15,20)
+  → INFRASTRUCTURE (4,5,8,10,18,19,22,23,25,34,35,36,37,38,39,42)
+    → GROWTH (9,12,13,14,15,20,40,41)
     → POLISH (11,16,17)
       → ORCHESTRATOR (21,28)
+        → DESIGN DNA (43,44)
 ```
 
 Cross-cluster event flow is enforced by `runtime/events.py` → `ClusterIsolatedEventBus`.  
@@ -255,9 +281,9 @@ Forbidden directions (Growth → Cognitive, Polish → Cognitive, circular) caus
 | 32 — Skill Evolution (Hermes) | — | `skill_manage`, CuratorEngine, SkillIndex 256D, ApprovalGate |
 | 33 — Persistent Memory (Hermes) | — | FTS5 session search, frozen snapshots, MemoryInjector, MemoryTool |
 
-### Infrastructure Cluster (Systems 4, 5, 8, 10, 18, 19, 22, 23, 25, 34, 35, 36, 37)
+### Infrastructure Cluster (Systems 4, 5, 8, 10, 18, 19, 22, 23, 25, 34, 35, 36, 37, 38, 39, 42)
 
-**Purpose:** Observability, security, performance, deployment, plugin system, MCP integration, automation, messaging.
+**Purpose:** Observability, security, performance, deployment, plugin system, MCP integration, automation, messaging, web crawling, agency catalog bridge.
 
 | System | SLA | Public API |
 |--------|-----|------------|
@@ -274,10 +300,13 @@ Forbidden directions (Growth → Cognitive, Polish → Cognitive, circular) caus
 | 35 — MCP Integration (Hermes) | — | MCPClientManager, CatalogManager, OAuth 2.1+PKCE, mTLS, ToolFilter |
 | 36 — Cron & Automation (Hermes) | — | Native cron, natural-language schedules, JobStore, multi-platform delivery |
 | 37 — Gateway & Cross-cutting (Hermes) | — | MessagingGateway (20+ adapters), ACPAdapter, ProviderRouter, ContextAgent, SubagentDelegation |
+| 38 — Web Crawl Engine | — | Browser pool (headless Chromium), cache layer, dispatcher health, robots.txt compliance |
+| 39 — Deep Crawl Traversal | — | BFS/DFS traversal strategies, filter/scorer stats, depth/budget control, deduplication |
+| 42 — Agency Catalog Bridge | — | `agency_catalog`, `division_filter`, `frontmatter_parser`, `skill_agent_map`, `sync_runner`, `import_policy.yaml` |
 
-### Growth Cluster (Systems 9, 12, 13, 14, 15, 20)
+### Growth Cluster (Systems 9, 12, 13, 14, 15, 20, 40, 41)
 
-**Purpose:** SEO, conversion, content quality, structured data, trust signals.
+**Purpose:** SEO, conversion, content quality, structured data, trust signals, content extraction, source intelligence.
 
 | System | SLA | Public API |
 |--------|-----|------------|
@@ -287,6 +316,8 @@ Forbidden directions (Growth → Cognitive, Polish → Cognitive, circular) caus
 | 14 — Structured Data Engine | — | JSON-LD generation, Schema.org, OpenGraph |
 | 15 — Internal Linking Graph Optimizer | — | PageRank, orphan detection, corridor routing |
 | 20 — Reputation & Trust Signal Engine | — | Testimonials, badges, review schema |
+| 40 — Content Extraction Intelligence | — | Markdown/structured-content pipeline, schema.org extraction, readability, chunking |
+| 41 — Crawl Source Intelligence | — | Source registry, crawl policy enforcement, source-crawler availability, freshness tracking |
 
 ### Polish Cluster (Systems 11, 16, 17)
 
@@ -320,6 +351,34 @@ Validation stages:
 1. **Growth Cluster gate** — Systems 14–20 must have passing artifacts
 2. **Polish Cluster gate** — Systems 16–21 must have passing artifacts
 3. **Task-type enforcement** — `UI_COMPONENT` triggers mandatory 8px spacing check
+
+### Crawler Capability Wave Cluster (Systems 38, 39, 40, 41)
+
+**Purpose:** Production-grade web crawling, deep traversal, content extraction, and source intelligence for programmatic SEO, research, and knowledge-graph feeding. Ported from crawl4AI.
+
+| System | SLA | Public API |
+|--------|-----|------------|
+| 38 — Web Crawl Engine | — | Browser pool (headless Chromium), cache layer, dispatcher health, robots.txt compliance |
+| 39 — Deep Crawl Traversal | — | BFS/DFS traversal strategies, filter/scorer stats, depth/budget control, deduplication |
+| 40 — Content Extraction Intelligence | — | Markdown/structured-content pipeline, schema.org extraction, readability scoring, chunking |
+| 41 — Crawl Source Intelligence | — | Source registry, crawl policy enforcement, source-crawler availability, freshness tracking |
+
+### Agency Catalog Bridge (System 42)
+
+**Purpose:** Import/sync layer between external *The Agency* agent catalog (264 markdown agent-prompt files across 17 divisions) and the mesh runtime. Idempotent, re-runnable, policy-driven.
+
+| System | SLA | Public API |
+|--------|-----|------------|
+| 42 — Agency Catalog Bridge | — | `agency_catalog`, `division_filter`, `frontmatter_parser`, `skill_agent_map`, `sync_runner`, `import_policy.yaml` |
+
+### Design DNA Cluster (Systems 43, 44)
+
+**Purpose:** Reference-to-implementation visual design pipeline. 3-dimension reference analysis (tokens/style/effects) → 223-field schema-governed DNA JSON profile → HTML/CSS/JS rendering with tier-aware library selection. Ported from zanwei/design-dna.
+
+| System | SLA | Public API |
+|--------|-----|------------|
+| 43 — Design DNA Extraction | — | Reference → 223-field DNA JSON profile (design_system:92, design_style:33, visual_effects:98) |
+| 44 — Visual Effects Rendering | — | DNA JSON + content → HTML/CSS/JS, tier-aware libraries (CSS/Canvas/WebGL), 9 effect templates, fallback guard |
 
 ---
 

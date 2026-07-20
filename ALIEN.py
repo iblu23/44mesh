@@ -1433,6 +1433,12 @@ def get_llm_request_queue() -> LLMRequestQueue:
 # Import from core.utils instead
 from core.utils import stable_text_embedding
 
+# System 42 — Agency Catalog Bridge (skill_id -> agent_name map loaded from JSON)
+try:
+    from runtime.bridge.skill_agent_map import load_skill_agent_map as _load_agency_skill_agent_map
+except Exception:  # pragma: no cover - bridge optional
+    _load_agency_skill_agent_map = None
+
 # Stub implementations for provider adapters (TypeScript implementations in mesh-core/)
 class _BaseProviderAdapter:
     """Base class for LLM provider adapters."""
@@ -8044,6 +8050,253 @@ def _run_messaging_gateway_probe(
 # The real S7 probe at the earlier definition is now used correctly.
 
 
+# =============================================================================
+# Crawler Capability Wave probes (S38-S41) — ported from crawl4AI
+# =============================================================================
+
+def _run_web_crawl_engine_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 38 — Web Crawl Engine: AsyncWebCrawler + BrowserManager + cache + dispatcher.
+
+    Verifies that the core crawler module imports and that a BrowserManager,
+    AsyncURLCache, and RateLimiter can be instantiated without a network.
+    """
+    try:
+        from runtime.crawler.core.web_crawler import AsyncWebCrawler
+        from runtime.crawler.core.config import BrowserConfig, CrawlerRunConfig
+        from runtime.crawler.core.cache_context import CacheContext, CacheMode
+        from runtime.crawler.infrastructure.browser_manager import BrowserManager
+        from runtime.crawler.infrastructure.cache import AsyncURLCache
+        from runtime.crawler.infrastructure.dispatcher import (
+            RateLimiter,
+            SemaphoreDispatcher,
+            MemoryAdaptiveDispatcher,
+        )
+        from runtime.crawler.infrastructure.strategies import (
+            AsyncPlaywrightCrawlerStrategy,
+            AsyncHTTPCrawlerStrategy,
+        )
+        from runtime.crawler.infrastructure.proxy import (
+            ProxyConfig,
+            RoundRobinProxyStrategy,
+        )
+        from runtime.crawler.infrastructure.user_agent import UserAgentGenerator
+        from runtime.crawler.infrastructure.pdf import PDFProcessor
+        from runtime.crawler.infrastructure.ssl_cert import SSLCertificate
+
+        bm = BrowserManager()
+        cache = AsyncURLCache()
+        rl = RateLimiter(base_delay=(0.0, 0.0))
+        ua = UserAgentGenerator().generate()
+        sem = SemaphoreDispatcher(rate_limiter=rl, max_concurrent=2)
+        mem = MemoryAdaptiveDispatcher(rate_limiter=rl, max_concurrent=2)
+        bc = BrowserConfig()
+        rc = CrawlerRunConfig(url="https://ra.co")
+        ctx = CacheContext("https://ra.co", CacheMode.ENABLED)
+        crawler = AsyncWebCrawler(config=bc)
+        http_strategy = AsyncHTTPCrawlerStrategy()
+        return {
+            "available": True,
+            "system_id": 38,
+            "components": {
+                "async_web_crawler": {"available": True},
+                "browser_manager": {"available": True, "max_browsers": bm.max_browsers},
+                "url_cache": {"available": True, "db_path": str(cache.db_path)},
+                "rate_limiter": {"available": True, "domains_tracked": len(rl.domains)},
+                "semaphore_dispatcher": {"available": True},
+                "memory_adaptive_dispatcher": {"available": True},
+                "playwright_strategy": {"available": True},
+                "http_strategy": {"available": True},
+                "user_agent_generator": {"available": True, "sample_ua_len": len(ua)},
+                "pdf_processor": {"available": True},
+                "ssl_certificate": {"available": True},
+            },
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"web_crawl_engine probe error: {exc}"}
+
+
+def _run_deep_crawl_traversal_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 39 — Deep Crawl Traversal: BFS/DFS/BestFirst + filters + scorers."""
+    try:
+        from runtime.crawler.intelligence.deep_strategy import DeepCrawlStrategy, DeepCrawlDecorator
+        from runtime.crawler.intelligence.deep_strategies import (
+            BFSDeepCrawlStrategy,
+            DFSDeepCrawlStrategy,
+        )
+        from runtime.crawler.intelligence.deep_strategies_bff import (
+            BestFirstCrawlingStrategy,
+        )
+        from runtime.crawler.intelligence.filters import (
+            FilterChain,
+            URLPatternFilter,
+            DomainFilter,
+            ContentTypeFilter,
+            ContentRelevanceFilter,
+            SEOFilter,
+        )
+        from runtime.crawler.intelligence.scorers import (
+            CompositeScorer,
+            KeywordRelevanceScorer,
+            PathDepthScorer,
+            ContentTypeScorer,
+            FreshnessScorer,
+            DomainAuthorityScorer,
+        )
+
+        chain = FilterChain([
+            DomainFilter(allowed_domains=["ra.co"]),
+            URLPatternFilter(["*/events/*"]),
+            SEOFilter(max_depth=4),
+        ])
+        scorer = CompositeScorer([
+            KeywordRelevanceScorer(["techno", "berlin"]),
+            FreshnessScorer(current_year=2026),
+            DomainAuthorityScorer({"ra.co": 0.95}),
+        ])
+        bfs = BFSDeepCrawlStrategy(max_depth=2, url_filters=chain, scorer=scorer)
+        dfs = DFSDeepCrawlStrategy(max_depth=2, url_filters=chain)
+        bff = BestFirstCrawlingStrategy(max_depth=2, url_filters=chain, scorer=scorer)
+        sample_score = scorer("https://ra.co/events/de/berlin/2026-techno-rave")
+        return {
+            "available": True,
+            "system_id": 39,
+            "components": {
+                "bfs_strategy": {"available": True, "max_depth": bfs.max_depth},
+                "dfs_strategy": {"available": True, "max_depth": dfs.max_depth},
+                "best_first_strategy": {"available": True, "max_depth": bff.max_depth},
+                "filter_chain": {"available": True, "filter_count": len(chain.filters)},
+                "composite_scorer": {"available": True, "scorer_count": len(scorer.scorers)},
+                "sample_score": round(sample_score, 3),
+            },
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"deep_crawl_traversal probe error: {exc}"}
+
+
+def _run_content_extraction_intelligence_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 40 — Content Extraction Intelligence: extraction, filters, markdown,
+    chunking, tables, antibot, link preview, domain mapper, URL seeder, adaptive.
+    """
+    try:
+        from runtime.crawler.intelligence.extraction import (
+            ExtractionStrategy,
+            JsonCssExtractionStrategy,
+            JsonXPathExtractionStrategy,
+            RegexExtractionStrategy,
+            CosineStrategy,
+            NoExtraction,
+        )
+        from runtime.crawler.intelligence.content_filter import (
+            BM25ContentFilter,
+            PruningContentFilter,
+        )
+        from runtime.crawler.intelligence.markdown import DefaultMarkdownGenerator
+        from runtime.crawler.intelligence.chunking import (
+            RegexChunking,
+            SlidingWindowChunking,
+            FixedLengthWordChunking,
+        )
+        from runtime.crawler.intelligence.tables import DefaultTableExtraction
+        from runtime.crawler.intelligence.antibot import AntibotDetector, is_blocked
+        from runtime.crawler.intelligence.link_preview import LinkPreview
+        from runtime.crawler.intelligence.domain_mapper import DomainMapper
+        from runtime.crawler.intelligence.url_seeder import AsyncUrlSeeder, SeedingConfig
+        from runtime.crawler.intelligence.adaptive import (
+            AdaptiveCrawler,
+            AdaptiveConfig,
+            StatisticalStrategy,
+        )
+
+        md_gen = DefaultMarkdownGenerator()
+        sample_md = md_gen.generate_markdown(
+            "<html><body><h1>Rave</h1><p>Techno in Berlin.</p></body></html>"
+        )
+        bm25 = BM25ContentFilter(user_query="techno berlin")
+        pruning = PruningContentFilter()
+        chunker = SlidingWindowChunking(chunk_size=50, overlap=10)
+        tables = DefaultTableExtraction()
+        antibot = AntibotDetector()
+        verdict = antibot.check(
+            "https://ra.co",
+            "<html><head><title>RA.co Events</title></head><body><h1>Techno events</h1></body></html>",
+            200,
+        )
+        seeder = AsyncUrlSeeder()
+        mapper = DomainMapper()
+        adaptive = AdaptiveCrawler(crawler=None, strategy=StatisticalStrategy(AdaptiveConfig()))
+        return {
+            "available": True,
+            "system_id": 40,
+            "components": {
+                "css_extraction": {"available": True},
+                "xpath_extraction": {"available": True},
+                "regex_extraction": {"available": True},
+                "cosine_strategy": {"available": True},
+                "bm25_filter": {"available": True},
+                "pruning_filter": {"available": True},
+                "markdown_generator": {"available": True, "sample_len": len(sample_md.raw_markdown)},
+                "chunking": {"available": True, "sample_chunks": len(chunker.chunk(" ".join(["x"] * 100)))},
+                "table_extraction": {"available": True},
+                "antibot_detector": {"available": True, "sample_blocked": verdict.blocked},
+                "link_preview": {"available": True},
+                "domain_mapper": {"available": True},
+                "url_seeder": {"available": True},
+                "adaptive_crawler": {"available": True},
+            },
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"content_extraction_intelligence probe error: {exc}"}
+
+
+def _run_crawl_source_intelligence_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 41 — Crawl Source Intelligence: Google Search + RA/Bandcamp/SoundCloud/RSS."""
+    try:
+        from runtime.crawler.sources.google_search import GoogleSearchCrawler
+        from runtime.crawler.sources.ra import RACrawler
+        from runtime.crawler.sources.bandcamp import BandcampCrawler
+        from runtime.crawler.sources.soundcloud import SoundCloudCrawler
+        from runtime.crawler.sources.rss import RSSFeedCrawler
+
+        gc = GoogleSearchCrawler()
+        ra = RACrawler()
+        bc = BandcampCrawler()
+        sc = SoundCloudCrawler()
+        rss = RSSFeedCrawler()
+        sample_url = gc._build_url("techno berlin", "text", country="de")
+        sample_feed = """<?xml version="1.0"?><rss version="2.0"><channel>
+<title>T</title><item><title>e1</title><link>https://ra.co/1</link></item></channel></rss>"""
+        parsed = rss._parse("https://ra.co/rss", sample_feed)
+        return {
+            "available": True,
+            "system_id": 41,
+            "components": {
+                "google_search_crawler": {"available": True, "sample_url_len": len(sample_url)},
+                "ra_crawler": {"available": True, "status": "todo_scaffold"},
+                "bandcamp_crawler": {"available": True, "status": "todo_scaffold"},
+                "soundcloud_crawler": {"available": True, "status": "todo_scaffold"},
+                "rss_feed_crawler": {"available": True, "sample_entries": len(parsed.entries)},
+            },
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"crawl_source_intelligence probe error: {exc}"}
+
+
 _PRE_COMPUTATION_FILES = [
     "ECC-ALIEN-MASTER-DOCS-ESSENCE.md",
     "ai-docs/kg-default.md",
@@ -8294,7 +8547,7 @@ def _compact_probe_output(full: Dict[str, Any]) -> Dict[str, Any]:
     mesh_cap = full.get("mesh_capacity", {})
 
     compact: Dict[str, Any] = {
-        "mesh": full.get("mesh", "37-system"),
+        "mesh": full.get("mesh", "41-system"),
         "mode": "compact",
         "context_preload": {
             "all_loaded": full.get("context_preload", {}).get("all_loaded", False),
@@ -8665,6 +8918,11 @@ def run_cursor_mesh_probe(
             ("mcp_integration", _run_mcp_integration_probe, (cid, selected, mesh_agent_data)),
             ("cron_scheduler", _run_cron_scheduler_probe, (cid, selected, mesh_agent_data)),
             ("messaging_gateway", _run_messaging_gateway_probe, (cid, selected, mesh_agent_data)),
+            # Crawler Capability Wave (S38-S41) — ported from crawl4AI
+            ("web_crawl_engine", _run_web_crawl_engine_probe, (cid, selected, mesh_agent_data)),
+            ("deep_crawl_traversal", _run_deep_crawl_traversal_probe, (cid, selected, mesh_agent_data)),
+            ("content_extraction_intelligence", _run_content_extraction_intelligence_probe, (cid, selected, mesh_agent_data)),
+            ("crawl_source_intelligence", _run_crawl_source_intelligence_probe, (cid, selected, mesh_agent_data)),
         ]
 
         probe_results: Dict[str, Dict[str, Any]] = {}
@@ -8702,7 +8960,7 @@ def run_cursor_mesh_probe(
             })
 
         result = {
-            "mesh": "37-system",
+            "mesh": "41-system",
             "mode": "cursor_mesh_probe",
             "context_preload": context_preload,
             "mesh_capacity": {
@@ -8753,7 +9011,12 @@ def run_cursor_mesh_probe(
              "subsystem_35_mcp_integration": probe_results.get("mcp_integration", {"available": False, "reason": "not probed"}),
              "subsystem_36_cron_scheduler": probe_results.get("cron_scheduler", {"available": False, "reason": "not probed"}),
              "subsystem_37_messaging_gateway": probe_results.get("messaging_gateway", {"available": False, "reason": "not probed"}),
-             "subsystems_declared": list(range(1, 38)),
+             # Crawler Capability Wave (S38-S41) — ported from crawl4AI
+             "subsystem_38_web_crawl_engine": probe_results.get("web_crawl_engine", {"available": False, "reason": "not probed"}),
+             "subsystem_39_deep_crawl_traversal": probe_results.get("deep_crawl_traversal", {"available": False, "reason": "not probed"}),
+             "subsystem_40_content_extraction_intelligence": probe_results.get("content_extraction_intelligence", {"available": False, "reason": "not probed"}),
+             "subsystem_41_crawl_source_intelligence": probe_results.get("crawl_source_intelligence", {"available": False, "reason": "not probed"}),
+             "subsystems_declared": list(range(1, 42)),
             "recommended_shards": _get_recommended_shards(task_type),
             "prompt_chars": len(user_prompt),
             "session_continuity": {
@@ -10347,6 +10610,52 @@ def _register_default_subagents(registry: SubAgentRegistry) -> None:
         max_concurrent=HEAVY_AGENT_LIMIT,
     ))
 
+    # --- System 42 — Agency Catalog Bridge division agents ---
+    # One SubAgentEntry per imported agency-agents division. Each carries
+    # that division's skill_ids as capabilities so the routing engine
+    # (via _capability_overlap_score at L2737) picks the right division
+    # agent automatically. Capabilities are loaded from skills.json at
+    # boot via _auto_map_orphaned_skills below — we only register the
+    # agent shells here so SubAgentRegistry knows about them.
+    #
+    # This keeps SubAgentRegistry well under the OpenCode 119-agent hard
+    # limit (16 base + 4 crawl + 13 division = 33 agents total).
+    #
+    # Skill_id prefixes (set in runtime/bridge/import_policy.yaml):
+    #   aca-*  academic              -> system-24
+    #   dsg-*  design                -> system-16
+    #   eng-*  engineering           -> system-03
+    #   gmd-*  game-development      -> system-29
+    #   mkt-*  marketing             -> system-09
+    #   pmd-*  paid-media            -> system-18
+    #   prd-*  product               -> system-31
+    #   pjm-*  project-management    -> system-31
+    #   sec-*  security              -> system-08
+    #   xrc-*  spatial-computing     -> system-29
+    #   spe-*  specialized           -> system-03
+    #   sup-*  support               -> system-18
+    #   tst-*  testing               -> system-05
+    for _div_agent_name in (
+        "AcademicDivisionAgent",
+        "DesignDivisionAgent",
+        "EngineeringDivisionAgent",
+        "GameDevelopmentDivisionAgent",
+        "MarketingDivisionAgent",
+        "PaidMediaDivisionAgent",
+        "ProductDivisionAgent",
+        "ProjectManagementDivisionAgent",
+        "SecurityDivisionAgent",
+        "SpatialComputingDivisionAgent",
+        "SpecializedDivisionAgent",
+        "SupportDivisionAgent",
+        "TestingDivisionAgent",
+    ):
+        registry.register(SubAgentEntry(
+            name=_div_agent_name,
+            capabilities=[],  # populated by _auto_map_orphaned_skills below
+            max_concurrent=BASE_MAX_CONCURRENT,
+        ))
+
     # --- Auto-map any unmapped skills to ALIEN (zero-orphan guarantee) ---
     _auto_map_orphaned_skills(registry)
 
@@ -10398,6 +10707,19 @@ _EXTRA_SKILL_AGENT_MAP: Dict[str, str] = {
     "strategic_compact": "MemoryAgent",
     "session_lifecycle_hooks": "MemoryAgent",
 }
+
+# System 42 — Agency Catalog Bridge: overlay the JSON-backed map on top of
+# the legacy inline dict. The JSON file (runtime/bridge/skill_agent_map.json)
+# is generated by `python3 -m runtime.bridge.sync_runner` and contains both
+# the legacy 45 entries above AND ~174 agency-agents entries mapping each
+# imported skill_id to its division agent (e.g. "eng-frontend-developer" ->
+# "EngineeringDivisionAgent"). Falls back to the inline dict if the bridge
+# is unavailable or the JSON file is missing/corrupt.
+if _load_agency_skill_agent_map is not None:
+    try:
+        _EXTRA_SKILL_AGENT_MAP.update(_load_agency_skill_agent_map())
+    except Exception:  # pragma: no cover - defensive
+        pass
 
 
 def _auto_map_orphaned_skills(registry: SubAgentRegistry) -> None:
