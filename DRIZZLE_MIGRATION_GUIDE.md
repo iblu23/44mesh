@@ -551,7 +551,7 @@ The Drizzle files can remain in the codebase without affecting existing routes.
 
 Drizzle uses the same Neon serverless pool as current implementation:
 
-- **Vercel:** 3 connections max
+- **Cloudflare:** 3 connections max
 - **Local:** 10 connections max
 - Auto-reconnect on connection errors
 

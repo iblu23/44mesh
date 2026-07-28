@@ -24,8 +24,8 @@ This section documents the technical and business advantages the ALIEN platform 
 |-----------|-------------|----------------------|
 | **Shared codebase** | One Next.js app serves all tenants. No per-clinic forks or branches. | ✅ `src/app/[locale]/` with tenant context injection |
 | **Shared database** | All tenant data in one PostgreSQL instance with `tenant_id` isolation. No per-tenant DB provisioning. | ✅ `tenant_id` on 20+ tables, indexed and constrained |
-| **Shared infrastructure** | Single Vercel deployment, single R2 bucket (prefix-isolated), single Redis cache. | ✅ `storageIsolationService.ts` with `{tenantId}/{path}` prefixing |
-| **Zero-downtime updates** | Platform updates propagate to all tenants in a single deploy. No per-clinic rollout needed. | ✅ Vercel deploy + `updatePropagationService.ts` (canary stub) |
+| **Shared infrastructure** | Single Cloudflare deployment, single R2 bucket (prefix-isolated), single Redis cache. | ✅ `storageIsolationService.ts` with `{tenantId}/{path}` prefixing |
+| **Zero-downtime updates** | Platform updates propagate to all tenants in a single deploy. No per-clinic rollout needed. | ✅ Cloudflare deploy + `updatePropagationService.ts` (canary stub) |
 
 **Business impact:** Onboarding a new clinic goes from **weeks** (fork repo, configure, deploy, set up DB) to **minutes** (create tenant record, configure `tenant.config.json`, assign plan).
 
@@ -446,7 +446,7 @@ The `packages/create-clinic/` directory does not exist. The `packages/` director
    - `tenant.config.json` configured
    - Environment variables set
    - Git repo initialized
-   - Deploy script ready (`vercel deploy` or similar)
+   - Deploy script ready (`cloudflare deploy` or similar)
 
 ---
 
@@ -764,7 +764,7 @@ Active publishers: `BookingService`, `PatientService`, `ContactService` — all 
 `src/server/services/platform/updatePropagationService.ts` (31 lines) — basic canary rollout logic. Splits tenant IDs into canary and stable groups based on percentage. No actual deployment triggering. No health check monitoring. No automatic rollback.
 
 **What's needed:**
-1. Connect to Vercel deployment API to trigger per-tenant deployments
+1. Connect to Cloudflare deployment API to trigger per-tenant deployments
 2. Add health check monitoring during canary phase
 3. Automatic rollback if canary tenants report errors
 4. Gradual rollout scheduling (e.g., 5% → 25% → 50% → 100%)
@@ -1015,7 +1015,7 @@ These components are fully implemented and production-ready:
 
 ### Long-term (P3 — Scale and self-service)
 
-13. **Update propagation** — connect to Vercel API, health checks, auto-rollback. Estimated: 8-16 hours.
+13. **Update propagation** — connect to Cloudflare API, health checks, auto-rollback. Estimated: 8-16 hours.
 
 14. **Master/client repo sync** — `packages/platform-core/` extraction. Estimated: 16-32 hours.
 

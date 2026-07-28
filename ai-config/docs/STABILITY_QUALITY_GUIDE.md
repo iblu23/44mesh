@@ -59,13 +59,13 @@ ALIEN is an above-medium premium medical aesthetics clinic serving patients from
 | **API Standardization** | ✅ Complete      | 186/186 routes use withErrorHandling + logger + x-request-id, all controllers use validators                              |
 | **ISR Coverage**        | ✅ Good          | Country-markets (30min), blog/staff/content (5min), static assets (1-year immutable)                                      |
 | **CDN Cache Headers**   | ✅ Well-tuned    | Versioned assets immutable, sitemaps 5min+1hr SWR, media 1day+7day SWR, procedure pages 10min+1day SWR                    |
-| **Multi-Region Edge**   | ✅ Configured    | Vercel fra1 + cdg1 regions — low latency for EU patients, acceptable for UK/US via CDN edge                               |
+| **Multi-Region Edge**   | ✅ Configured    | Cloudflare fra1 + cdg1 regions — low latency for EU patients, acceptable for UK/US via CDN edge                               |
 
 ### What Needs Attention
 
 | Area                      | Risk Level  | Details                                                                                                                                                                                                     |
 | ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **DB Connection Pooling** | 🔴 Critical | Vercel max 3 connections/Lambda; with 50+ concurrent users this pool exhausts in seconds — total outage risk                                                                                                |
+| **DB Connection Pooling** | 🔴 Critical | Cloudflare max 3 connections/Lambda; with 50+ concurrent users this pool exhausts in seconds — total outage risk                                                                                                |
 | **Rate Limiting Scope**   | 🔴 Critical | Per-Lambda in-memory only; each cold start resets quotas — at 1,000+ daily users, bot/scraper traffic can bypass limits trivially                                                                           |
 | **Content Staleness**     | 🟡 High     | 30-min ISR delay after admin publish; patients in different timezones see inconsistent pricing/availability for up to 30 minutes                                                                            |
 | **Cold Start Latency**    | 🟡 High     | With 3 timezone bands, traffic never fully drops — but Lambda cold starts can spike to 3-5s during low-traffic troughs                                                                                      |
@@ -82,7 +82,7 @@ ALIEN is an above-medium premium medical aesthetics clinic serving patients from
 - **10 domain modules, 17+ repositories, 11 security modules** — extensive surface area
 - **94 test files** (77 unit, 10 component, 7 E2E) — ~30% API coverage, ~15% component coverage (insufficient for production confidence)
 - **2 CI workflows** (ci.yml: lint/typecheck/test/build; lighthouse.yml: 4 pages × 2 devices)
-- **Deployed to Vercel** (fra1, cdg1 regions) with Neon PostgreSQL
+- **Deployed to Cloudflare** (fra1, cdg1 regions) with Neon PostgreSQL
 - **3 locales** (pl, en, de) — tripling effective page count for ISR/SSG
 - **500+ SEO pages** (procedure-location combinations) — significant crawl and ISR regeneration volume
 - **4 currency display** (PLN, EUR, USD, GBP) — exchange rate lookups on every pricing render
@@ -93,7 +93,7 @@ ALIEN is an above-medium premium medical aesthetics clinic serving patients from
 
 ### Gap 1: Database Connection Pool Exhaustion (Blast Radius: TOTAL OUTAGE)
 
-**Current state:** Vercel pool max is 3 connections per Lambda instance. Connection timeout is 20s. Idle timeout is 10s.
+**Current state:** Cloudflare pool max is 3 connections per Lambda instance. Connection timeout is 20s. Idle timeout is 10s.
 
 **Production impact at scale:** During peak hours (10:00–14:00 CET + 18:00–22:00 CET overlay), 50–80 concurrent users trigger dozens of Lambda instances. Each instance competing for 3 DB connections. With procedure pages, booking checks, pricing lookups, and exchange rate queries all hitting the DB simultaneously, pool exhaustion is not a theoretical risk — it's a near-certainty during any traffic spike. When all connections are occupied, new requests queue for 20s before failing with 500 errors. The health endpoint `/api/health/ready` also performs a DB query, so monitoring itself fails during the outage.
 
@@ -101,15 +101,15 @@ ALIEN is an above-medium premium medical aesthetics clinic serving patients from
 
 **Root cause:** Direct connection to Neon without using Neon's connection pooler endpoint (PgBouncer). The `-pooler` hostname supports hundreds of concurrent sessions transparently.
 
-**Resolution path:** Switch `DATABASE_URL` to Neon's pooler hostname, raise pool max to 10–15 for Vercel, add a circuit breaker that fast-fails with 503 after repeated connection errors. Consider read replicas for public read-heavy endpoints if traffic exceeds 2,000 daily users.
+**Resolution path:** Switch `DATABASE_URL` to Neon's pooler hostname, raise pool max to 10–15 for Cloudflare, add a circuit breaker that fast-fails with 503 after repeated connection errors. Consider read replicas for public read-heavy endpoints if traffic exceeds 2,000 daily users.
 
 ---
 
 ### Gap 2: Non-Distributed Rate Limiting (Blast Radius: SECURITY + AVAILABILITY)
 
-**Current state:** Token bucket algorithm stores state in-memory per Lambda. When Vercel scales to multiple Lambda instances under load, each instance has an independent rate-limit store. Every cold start resets quotas.
+**Current state:** Token bucket algorithm stores state in-memory per Lambda. When Cloudflare scales to multiple Lambda instances under load, each instance has an independent rate-limit store. Every cold start resets quotas.
 
-**Production impact at scale:** At 1,000+ daily users, the platform generates enough traffic to trigger Vercel's auto-scaling to 5–15+ concurrent Lambda instances. An attacker (or aggressive scraper) can hit the same endpoint and receive the full rate-limit quota on every new Lambda. Bots scraping procedure pages for competitor intelligence, pricing scrapers targeting the pricing API, or credential-stuffing attacks against `/api/auth/login` are all effectively unthrottled.
+**Production impact at scale:** At 1,000+ daily users, the platform generates enough traffic to trigger Cloudflare's auto-scaling to 5–15+ concurrent Lambda instances. An attacker (or aggressive scraper) can hit the same endpoint and receive the full rate-limit quota on every new Lambda. Bots scraping procedure pages for competitor intelligence, pricing scrapers targeting the pricing API, or credential-stuffing attacks against `/api/auth/login` are all effectively unthrottled.
 
 **Real-world scenario:** A competitor runs a pricing scraper at 100 req/s → each Lambda sees only 5–10 requests → no rate limit triggers → DB is hammered with 100 queries/s → pool exhaustion → site goes down for real patients.
 
@@ -178,8 +178,8 @@ ALIEN is an above-medium premium medical aesthetics clinic serving patients from
 **Action items:**
 
 1. Obtain the pooler connection string from Neon dashboard (hostname ends in `-pooler`)
-2. Update Vercel environment variable `DATABASE_URL` to use the pooler hostname
-3. Modify `src/db/drizzle.ts` pool configuration: raise `max` to 15 for Vercel (the pooler handles real connection multiplexing to Neon's compute)
+2. Update Cloudflare environment variable `DATABASE_URL` to use the pooler hostname
+3. Modify `src/db/drizzle.ts` pool configuration: raise `max` to 15 for Cloudflare (the pooler handles real connection multiplexing to Neon's compute)
 4. Keep existing timeouts: `connectionTimeoutMillis: 20000`, `idleTimeoutMillis: 10000`
 5. Validate with `/api/health/ready` endpoint (performs DB query)
 
@@ -288,10 +288,10 @@ ALIEN is an above-medium premium medical aesthetics clinic serving patients from
 
 **Action items:**
 
-1. Configure Vercel cron job or external uptime monitor to ping `/api/health/ready` every 5 minutes — keeps at least 1 Lambda warm
+1. Configure Cloudflare cron job or external uptime monitor to ping `/api/health/ready` every 5 minutes — keeps at least 1 Lambda warm
 2. Ensure critical page routes have ISR caching so cold starts only affect the Lambda, not the full page render
 3. Add `Connection: keep-alive` handling in the pool to maintain warm connections across invocations
-4. Monitor cold start frequency via Vercel analytics — target <5% of requests hitting cold Lambdas
+4. Monitor cold start frequency via Cloudflare analytics — target <5% of requests hitting cold Lambdas
 
 ---
 
@@ -365,7 +365,7 @@ At 500–2,000 daily visitors across 3 timezone bands, the platform cannot rely 
 | Standard | <50ms  | <200ms | <500ms  | News, gallery, testimonials |
 | Internal | <30ms  | <100ms | <300ms  | Health, admin dashboard     |
 
-**Aggregation:** Vercel Log Drains → external dashboard (Grafana/Datadog), or enable Sentry performance monitoring for automatic endpoint dashboards. At this traffic volume, structured logs generate ~500K–2M log lines/day — ensure log drain is configured with appropriate retention.
+**Aggregation:** Cloudflare Log Drains → external dashboard (Grafana/Datadog), or enable Sentry performance monitoring for automatic endpoint dashboards. At this traffic volume, structured logs generate ~500K–2M log lines/day — ensure log drain is configured with appropriate retention.
 
 ---
 
@@ -433,7 +433,7 @@ At 500–2,000 daily visitors across 3 timezone bands, the platform cannot rely 
     - Latency degradation: p95 >2x baseline for any tier
     - New error type: first occurrence of an unseen error
     - Geographic anomaly: error rate spike in a specific region (filter by `geoRegion` tag)
-5. ✅ Sentry Crons enabled via `automaticVercelMonitors: true` in `next.config.ts`. Vercel cron jobs are automatically monitored:
+5. ✅ Sentry Crons enabled for Cloudflare cron jobs in `wrangler.toml`. Cloudflare cron jobs are automatically monitored:
     - `/api/health/ready` — every 5 minutes (Lambda warm-keeping)
     - `/api/cron/exchange-rates` — every 4 hours (exchange rate refresh from NBP)
 
@@ -446,8 +446,8 @@ At 500–2,000 daily visitors across 3 timezone bands, the platform cannot rely 
 - `sentry.edge.config.ts` — Edge Sentry init with 0.25 traces, sendDefaultPii disabled
 - `lib/withErrorHandling.ts` — `setSentryRequestTags()` + `mapCountryToRegion()` for server-side geo tagging
 - `src/app/api/cron/exchange-rates/route.ts` — New scheduled exchange rate refresh endpoint
-- `vercel.json` — Added exchange-rates cron schedule
-- `next.config.ts` — `automaticVercelMonitors: true` (already present)
+- `cloudflare.json` — Added exchange-rates cron schedule
+- `wrangler.toml` — Added exchange-rates cron schedule
 
 **Cost consideration:** At 2,000 daily users with 25% trace rate, expect ~15K–25K transactions/month. Evaluate against Sentry's team plan pricing. The alternative is structured logging with manual dashboarding, which is cheaper but slower to diagnose.
 
@@ -461,8 +461,8 @@ At 500–2,000 daily visitors across 3 timezone bands, the platform cannot rely 
 
 **Action items:**
 
-1. ✅ Both Vercel Speed Insights and Sentry Web Vitals are active:
-    - Vercel Speed Insights + Analytics via `src/app/components/VercelInsights.tsx` (consent-gated)
+1. ✅ Both Cloudflare Speed Insights and Sentry Web Vitals are active:
+    - Cloudflare Speed Insights + Analytics via `src/app/components/CloudflareInsights.tsx` (consent-gated)
     - Sentry custom measurements via `WebVitalsMonitor` with `Sentry.setMeasurement()` for each vital
 2. ✅ Geo-segmented reporting: every Web Vital metric includes `geoRegion` (EU/UK/US), `deviceType` (mobile/tablet/desktop), `connectionSpeed` (4g/3g/etc.), and `locale` — sent to Sentry context
 3. ✅ All 5 Core Web Vitals tracked: LCP, CLS, INP, FCP, TTFB (TTFB was missing, now added via `navigation` PerformanceObserver)
@@ -485,7 +485,7 @@ At 500–2,000 daily visitors across 3 timezone bands, the platform cannot rely 
 - `src/components/performance/WebVitalsMonitorLoader.tsx` — New client wrapper for `ssr: false` dynamic import (required by Server Component layout)
 - `src/app/[locale]/layout.tsx` — `WebVitalsMonitorLoader` added to locale layout (runs on all pages)
 - `src/app/[locale]/(marketing)/page.tsx` — Removed duplicate `WebVitalsMonitor` (now inherited from layout)
-- `src/app/components/VercelInsights.tsx` — Existing consent-gated Speed Insights + Analytics (unchanged)
+- `src/app/components/CloudflareInsights.tsx` — Existing consent-gated Speed Insights + Analytics (unchanged)
 
 ---
 
@@ -652,7 +652,7 @@ With 500+ SEO pages across 3 locales, 4 currency displays, and international pat
 
 **Action items:**
 
-1. Enable Vercel Speed Insights or Sentry Web Vitals for real-user Core Web Vitals collection
+1. Enable Cloudflare Speed Insights or Sentry Web Vitals for real-user Core Web Vitals collection
 2. Segment by geography (PL, DE, UK, US, other-EU), device type (mobile/desktop), and connection speed
 3. Track per-page: LCP, CLS, INP, TTFB, FCP
 4. Set geographic performance targets:
@@ -676,15 +676,15 @@ Phase 4 is the long game — continuous improvements that compound over months. 
 
 **Action:**
 
-Add `Cache-Control: s-maxage=60, stale-while-revalidate=300` headers to public read-only API routes. Vercel Edge caches responses for 60s and serves stale for up to 5 minutes while revalidating in background.
+Add `Cache-Control: s-maxage=60, stale-while-revalidate=300` headers to public read-only API routes. Cloudflare Edge caches responses for 60s and serves stale for up to 5 minutes while revalidating in background.
 
 **Affected endpoints:** `/api/procedures` (GET), `/api/news` (GET), `/api/staff` (GET), `/api/services` (GET), `/api/testimonials` (GET), `/api/gallery` (GET), `/api/locations` (GET), `/api/exchange-rates` (GET)
 
 **Excluded:** All authenticated endpoints, all mutation endpoints, `/api/auth/*`, `/api/dashboard/*`, `/api/bookings/*`
 
-**Geographic benefit:** Vercel Edge PoPs in Frankfurt, London, New York, San Francisco serve cached responses locally — US patients get <50ms API response instead of 200ms+ origin fetch.
+**Geographic benefit:** Cloudflare Edge PoPs in Frankfurt, London, New York, San Francisco serve cached responses locally — US patients get <50ms API response instead of 200ms+ origin fetch.
 
-**Validation:** Curl the endpoint twice within 60 seconds — second response should have `x-vercel-cache: HIT` header. Test from US IP to confirm edge cache hit.
+**Validation:** Curl the endpoint twice within 60 seconds — second response should have `x-cloudflare-cache: HIT` header. Test from US IP to confirm edge cache hit.
 
 ---
 
@@ -761,8 +761,8 @@ Expose pool metrics through `/api/health/ready`: `{ pool: { total, idle, waiting
 
 **Action items:**
 
-1. Evaluate adding US-East Vercel region (`iad1`) as a secondary function region for read-heavy endpoints
-2. Ensure all static assets (images, fonts, CSS) are served from Vercel's global CDN with immutable headers — already configured but verify US PoP cache hit rates
+1. Evaluate adding US-East Cloudflare region (`iad1`) as a secondary function region for read-heavy endpoints
+2. Ensure all static assets (images, fonts, CSS) are served from Cloudflare's global CDN with immutable headers — already configured but verify US PoP cache hit rates
 3. Preload critical fonts and hero images for international landing pages
 4. Consider `<link rel="dns-prefetch">` for external services (Stripe, Sentry, analytics) to reduce connection setup time for US visitors
 5. Add `Link: <resource>; rel=preload` headers for above-the-fold resources on international patient pages
@@ -780,7 +780,7 @@ Expose pool metrics through `/api/health/ready`: `{ pool: { total, idle, waiting
 **Action items:**
 
 1. Implement stale-while-revalidate pattern for exchange rates: serve stale rates (max 1 hour old) while refreshing in background
-2. Add a scheduled job (Vercel Cron) to proactively refresh rates every 30 minutes — cache is always warm
+2. Add a scheduled job (Cloudflare Cron) to proactively refresh rates every 30 minutes — cache is always warm
 3. For display purposes, rates that are <1 hour old are perfectly acceptable (medical procedures are not FX-sensitive at minute granularity)
 4. Add fallback: if rate service is down, show "(approximate)" label with last-known rate rather than hiding pricing entirely
 
@@ -925,7 +925,7 @@ Before and after each Phase 1 change — sized for actual traffic profile:
 1. **Symptom: Slow responses (>2s for EU, >3s for US)**
    → Check DB pool utilization via `/api/health/ready`
    → If pool exhausted: verify pooler hostname is active, check for long-running queries
-   → If pool healthy: check Vercel function logs for cold start spike, check if CDN cache expired simultaneously (thundering herd)
+   → If pool healthy: check Cloudflare function logs for cold start spike, check if CDN cache expired simultaneously (thundering herd)
 
 2. **Symptom: 500 errors on procedure/pricing pages**
    → Check Sentry for error pattern and stack trace
@@ -940,7 +940,7 @@ Before and after each Phase 1 change — sized for actual traffic profile:
 
 4. **Symptom: Stale pricing/content across regions**
    → Check if revalidation triggered after last admin mutation (audit log)
-   → Verify ISR cache status via `x-vercel-cache` header for affected page
+   → Verify ISR cache status via `x-cloudflare-cache` header for affected page
    → Check all 3 locale variants — revalidation may have failed for one locale only
    → Manually trigger revalidation if needed via admin endpoint
 
@@ -992,8 +992,8 @@ Before and after each Phase 1 change — sized for actual traffic profile:
 | Rate-limit consistency across Lambdas             | ❌ Not consistent     | ✅ Consistent       | Cross-instance 429 testing         |
 | Content staleness after admin publish             | ~30 minutes           | <10 seconds         | Manual verification across locales |
 | Circuit breaker false activations per day         | N/A                   | 0 under normal load | Structured logs                    |
-| Cold start rate (% of total requests)             | Unknown               | <5%                 | Vercel analytics                   |
-| CDN cache hit ratio for public reads              | Unknown               | >80%                | Vercel cache headers               |
+| Cold start rate (% of total requests)             | Unknown               | <5%                 | Cloudflare analytics                   |
+| CDN cache hit ratio for public reads              | Unknown               | >80%                | Cloudflare cache headers               |
 
 ### Quality Metrics (Target: Within 8 Weeks)
 
@@ -1038,7 +1038,7 @@ These translate technical stability into patient-facing outcomes:
 | Monthly       | Full stability review (see procedure above), adjust rate-limit thresholds, review traffic growth curve                |
 | Quarterly     | Raise test coverage thresholds by 5%, tighten bundle budgets by 5%, review accessibility threshold, capacity planning |
 | Semi-annually | Full security audit, full accessibility audit across all locales, review geographic expansion needs                   |
-| Annually      | Full performance baseline reset, infrastructure capacity review, vendor relationship review (Neon, Vercel, Upstash)   |
+| Annually      | Full performance baseline reset, infrastructure capacity review, vendor relationship review (Neon, Cloudflare, Upstash)   |
 
 ---
 
@@ -1091,8 +1091,8 @@ These translate technical stability into patient-facing outcomes:
 | Metric                 | Current Capacity    | Upgrade Trigger    | Action                                  |
 | ---------------------- | ------------------- | ------------------ | --------------------------------------- |
 | Daily unique visitors  | ~2,000 max          | >1,500 sustained   | Evaluate Neon Pro + read replicas       |
-| Concurrent sessions    | ~80 max             | >60 sustained peak | Add US-East Vercel region               |
-| Lambda cold start rate | varies              | >10%               | Add Lambda warming, evaluate Vercel Pro |
+| Concurrent sessions    | ~80 max             | >60 sustained peak | Add US-East Cloudflare region               |
+| Lambda cold start rate | varies              | >10%               | Add Lambda warming, evaluate Cloudflare Pro |
 | Redis operations/day   | ~50K (Upstash Free) | >40K sustained     | Upgrade Upstash plan                    |
 | Sentry events/month    | ~10K (Team plan)    | >8K                | Evaluate Sentry Business                |
 
@@ -1118,7 +1118,7 @@ These translate technical stability into patient-facing outcomes:
 | `src/lib/performance/PerformanceOrchestrator.ts` | Quality mode engine — Phase 4C                   |
 | `src/lib/performance/edgeDetection.ts`           | Device/network detection — Phase 4C              |
 | `src/features/medical-travel/`                    | International patient logic — Phase 4F           |
-| `vercel.json`                                    | Deployment config, regions, function limits      |
+| `cloudflare.json`                                    | Deployment config, regions, function limits      |
 | `.env.production.example`                        | Environment variable documentation               |
 | `src/app/api/health/ready/route.ts`              | Readiness check — Phase 1A validation            |
 

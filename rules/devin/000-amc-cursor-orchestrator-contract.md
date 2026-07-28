@@ -96,8 +96,8 @@ Use **Task** with `subagent_type` set from this table. Names on the left match c
 | Medical / patient copy | `alien-agent` + read `alien-medical` skill | YMYL, compliance tone |
 | Security | `alien-agent` + read `alien-security` skill | Auth, PII, threat modelling |
 | Performance / CWV | `performance-optimizer` or `alien-agent` + `alien-performance` skill | LCP, INP, bundle, caching |
-| Deployment / Vercel / CI | `deployment-expert` | Deploys, env, pipelines |
-| AI architecture (Vercel AI) | `ai-architect` | AI SDK, agents, MCP product-side |
+| Deployment / Cloudflare / CI | `deployment-expert` | Deploys, env, pipelines |
+| AI architecture (Cloudflare AI) | `ai-architect` | AI SDK, agents, MCP product-side |
 | UI → Figma pipeline | `UI-FIGMA.agent` | Figma sync, Stitch MCP |
 | Multi-step / browser validation | `generalPurpose` + read `antigravity-orchestrator` skill | Complex coordination |
 | Cursor product / IDE | `cursor-guide` | How Cursor works |
@@ -221,7 +221,7 @@ Same working contract as `.github/copilot-instructions.md` — keep aligned with
 - Reversible flags, canary, rollback triggers.
 - Block expansion on a11y, consultation/consent instrumentation, or CWV regressions.
 - Guard auth, consultation, pricing, trust surfaces.
-- MCP server orchestration for external service integration (GitHub, Supabase, Vercel, Railway) with context window budgeting.
+- MCP server orchestration for external service integration (GitHub, Supabase, Cloudflare, Railway) with context window budgeting.
 - Cross-platform package manager detection for consistent deployment pipelines across Windows, macOS, and Linux.
 
 ### 20. Reputation & trust signal engine

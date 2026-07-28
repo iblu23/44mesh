@@ -618,7 +618,7 @@ npm run dev
 
 ```bash
 # Deploy to staging environment
-vercel deploy --prod --name=alien-perf-staging
+cloudflare deploy --prod --name=alien-perf-staging
 
 # Run health checks
 npm run test:e2e:staging
@@ -635,7 +635,7 @@ npm run test:e2e:staging
 git tag -a v1.0.0-perf-opt -m "Lighthouse optimization: -45% main-thread"
 
 # 2. Deploy to production
-vercel deploy --prod
+cloudflare deploy --prod
 
 # 3. Enable 10% feature flag
 firebase functions:config:set rollout.performance_canary_pct=10

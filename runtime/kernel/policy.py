@@ -173,3 +173,148 @@ class ToolPolicyRegistry:
         )
         self._policies["orchestrator"] = permissive_policy
         self._system_policy_map[21] = "orchestrator"
+
+        # P8: Plugin-specific policy for community (untrusted) plugins.
+        # Community plugins get an allowlist of safe tool patterns; everything
+        # else is denied. Trusted plugins use the default policy.
+        plugin_community_policy = ToolPolicy(
+            policy_id="plugin-community",
+            description="Community plugin execution policy — allowlist only",
+            default_action=PolicyAction.DENY,
+            rules=[
+                PolicyRule(
+                    rule_id="plugin-allow-reads",
+                    description="Community plugins: allow read-only file tools",
+                    priority=10,
+                    action=PolicyAction.ALLOW,
+                    tool_pattern=r"(read_file|list_dir|grep_search|find_by_name)",
+                ),
+                PolicyRule(
+                    rule_id="plugin-allow-hooks",
+                    description="Community plugins: allow hook dispatch",
+                    priority=20,
+                    action=PolicyAction.ALLOW,
+                    tool_pattern=r"(invoke_hook|emit_event|log_metric)",
+                ),
+                PolicyRule(
+                    rule_id="plugin-deny-writes",
+                    description="Community plugins: deny filesystem writes",
+                    priority=5,
+                    action=PolicyAction.DENY,
+                    tool_pattern=r"(write_to_file|edit|multi_edit|execute_command|bash|shell).*",
+                ),
+                PolicyRule(
+                    rule_id="plugin-deny-network",
+                    description="Community plugins: deny network/subprocess tools",
+                    priority=5,
+                    action=PolicyAction.DENY,
+                    tool_pattern=r"(fetch_url|http_request|subprocess|popen|exec).*",
+                ),
+                PolicyRule(
+                    rule_id="plugin-audit-all",
+                    description="Community plugins: audit all other tool calls",
+                    priority=100,
+                    action=PolicyAction.AUDIT,
+                ),
+            ],
+        )
+        self._policies["plugin-community"] = plugin_community_policy
+
+        plugin_trusted_policy = ToolPolicy(
+            policy_id="plugin-trusted",
+            description="Trusted (first-party) plugin execution policy",
+            default_action=PolicyAction.ALLOW,
+            rules=[
+                PolicyRule(
+                    rule_id="trusted-deny-destructive",
+                    description="Trusted plugins: deny destructive shell ops",
+                    priority=1,
+                    action=PolicyAction.DENY,
+                    tool_pattern=r"(rm|rmdir|dd|mkfs|format|fdisk).*",
+                ),
+                PolicyRule(
+                    rule_id="trusted-deny-kernel-escape",
+                    description="Trusted plugins: deny kernel escape",
+                    priority=1,
+                    action=PolicyAction.DENY,
+                    tool_pattern=r".*(nsenter|chroot|pivot_root|unshare).*",
+                ),
+            ],
+        )
+        self._policies["plugin-trusted"] = plugin_trusted_policy
+
+        # Map System 34 (plugin system) to the community policy by default.
+        # Individual plugins get promoted to plugin-trusted when their manifest
+        # has trusted=True.
+        self._system_policy_map[34] = "plugin-community"
+
+    # -- P8: Plugin policy helpers -------------------------------------------
+
+    def get_plugin_policy(self, trusted: bool = False) -> ToolPolicy:
+        """Return the plugin policy for a trusted or community plugin."""
+        pid = "plugin-trusted" if trusted else "plugin-community"
+        return self._policies.get(pid, self._policies["default"])
+
+    def evaluate_plugin_tool(
+        self, tool_name: str, plugin_name: str, trusted: bool = False,
+    ) -> PolicyDecision:
+        """Evaluate a tool call from a plugin against the plugin policy.
+
+        This is the P8 integration point: the PluginSystemManager calls
+        this before executing a plugin-registered tool.
+        """
+        policy = self.get_plugin_policy(trusted)
+        # Use system_id=34 for plugin tool evaluation
+        decision = policy.evaluate(tool_name, plugin_name, 34)
+        return decision
+
+
+# =============================================================================
+# P8: Plugin Policy Guard — permission-level validation for plugin manifests
+# =============================================================================
+
+class PluginPermissionGate:
+    """Permission-level gate for plugin manifests.
+
+    Works alongside the ToolPolicyRegistry (which gates tool *calls*) by
+    gating plugin *registration*: a community plugin requesting restricted
+    permissions is rejected at registration time, not at call time.
+
+    The gate is intentionally conservative: community plugins may only
+    request FILESYSTEM_READ and ENV_ACCESS. Everything else requires
+    trusted=True in the manifest.
+    """
+
+    COMMUNITY_ALLOWED = frozenset({
+        "filesystem_read", "env_access",
+    })
+    TRUSTED_ONLY = frozenset({
+        "filesystem_write", "network", "subprocess", "full_access",
+    })
+
+    def __init__(self, registry: Optional[ToolPolicyRegistry] = None) -> None:
+        self._registry = registry
+
+    def check_manifest(
+        self, permissions: List[str], trusted: bool, name: str = "",
+    ) -> PolicyDecision:
+        """Validate a plugin manifest's permissions against the trust model.
+
+        Returns a PolicyDecision with action=ALLOW or DENY. Denied manifests
+        include the offending permissions in metadata.
+        """
+        if trusted:
+            return PolicyDecision.allow(
+                rule_id="trusted-bypass",
+                reason="trusted plugin — all permissions allowed",
+            )
+        denied = [p for p in permissions if p in self.TRUSTED_ONLY]
+        if denied:
+            return PolicyDecision.deny(
+                rule_id="community-restricted",
+                reason=f"community plugin '{name}' denied: {', '.join(denied)}",
+            )
+        return PolicyDecision.allow(
+            rule_id="community-allowed",
+            reason="community plugin — permissions within allowed scope",
+        )

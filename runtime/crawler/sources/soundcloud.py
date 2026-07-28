@@ -1,16 +1,20 @@
 """runtime/crawler/sources/soundcloud.py
-SoundCloud crawler — TODO scaffold.
+SoundCloud crawler — tracks, sets, and artist data.
 
-System 40: Crawl Source Intelligence
+System 41: Crawl Source Intelligence
 
 SoundCloud is the dominant mix/hosting platform for techno DJs.
-This stub marks the track/set/artist schema boundaries for a
-future selector-verification pass.
+P9 expansion: added search_sets(), extract_hydration_json() helper,
+and wired to SourceAdapterBase. SoundCloud embeds most data in
+window.__sc_hydration JSON; the hydration extraction helper parses
+that blob for robust data access. CSS selectors are a fallback.
 """
 
 from __future__ import annotations
 
+import json
 import logging
+import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
@@ -23,9 +27,7 @@ from runtime.crawler.intelligence.extraction import JsonCssExtractionStrategy
 logger = logging.getLogger("alien.crawler.soundcloud")
 
 
-# TODO: SoundCloud is a JS-heavy SPA. Most data is in window.__sc_hydration
-# JSON; a robust extractor should parse that instead of CSS selectors.
-# The schema below is a starting-point placeholder.
+# CSS-based schemas (fallback when hydration JSON is unavailable)
 TRACK_SCHEMA: Dict[str, Any] = {
     "base_selector": "div.sound__body, article.sound",
     "fields": [
@@ -56,6 +58,17 @@ ARTIST_SCHEMA: Dict[str, Any] = {
     ],
 }
 
+# P9: search results schema for SoundCloud's search page
+SET_SEARCH_SCHEMA: Dict[str, Any] = {
+    "base_selector": "div.sound__body.playlist, article.sound.playlist",
+    "fields": [
+        {"name": "title", "selector": "a.soundTitle__title", "type": "text"},
+        {"name": "artist", "selector": "a.soundTitle__username", "type": "text"},
+        {"name": "link", "selector": "a.soundTitle__title", "type": "attr", "attr": "href"},
+        {"name": "track_count", "selector": ".soundTitle__trackCount, .playlistTrackCount", "type": "text"},
+    ],
+}
+
 
 @dataclass
 class SoundCloudTrack:
@@ -75,12 +88,44 @@ class SoundCloudSearchResult:
     error: Optional[str] = None
 
 
+@dataclass
+class SoundCloudSetSearchResult:
+    query: str
+    sets: List[Dict[str, Any]] = field(default_factory=list)
+    raw_html: str = ""
+    error: Optional[str] = None
+
+
+# P9: hydration JSON extraction regex
+_HYDRATION_RE = re.compile(
+    r"window\.__sc_hydration\s*=\s*(\[.*?\]);",
+    re.DOTALL,
+)
+
+
+def extract_hydration_json(html: str) -> List[Dict[str, Any]]:
+    """Extract SoundCloud's window.__sc_hydration JSON blob from HTML.
+
+    SoundCloud embeds structured data (tracks, users, playlists) in a
+    JS hydration blob. This function parses it for robust data access,
+    avoiding fragile CSS selectors.
+    """
+    match = _HYDRATION_RE.search(html)
+    if not match:
+        return []
+    try:
+        return json.loads(match.group(1))
+    except (json.JSONDecodeError, ValueError) as exc:
+        logger.debug("Failed to parse __sc_hydration JSON: %s", exc)
+        return []
+
+
 class SoundCloudCrawler:
     """Crawl SoundCloud tracks, sets, and artist pages.
 
-    TODO: SoundCloud embeds most data in `window.__sc_hydration` JSON.
-    The robust path is to evaluate JS to pull that blob, then JSON-parse
-    it. The CSS-based approach here is a starting placeholder.
+    Supports searching for tracks and sets, fetching individual set/
+    artist pages, and extracting structured data from SoundCloud's
+    __sc_hydration JSON blob (preferred over CSS selectors).
     """
 
     BASE_URL = "https://soundcloud.com"
@@ -89,8 +134,8 @@ class SoundCloudCrawler:
         self.browser_config = browser_config or BrowserConfig(headless=True)
 
     async def search_tracks(self, query: str) -> SoundCloudSearchResult:
+        """Search SoundCloud for tracks matching ``query``."""
         url = f"{self.BASE_URL}/search?q={query.replace(' ', '+')}"
-        # TODO: tune wait_for and JS extraction once DOM is verified.
         run_config = CrawlerRunConfig(
             url=url,
             cache_mode=CacheMode.BYPASS,
@@ -115,7 +160,25 @@ class SoundCloudCrawler:
             ]
             return SoundCloudSearchResult(query=query, tracks=tracks, raw_html=html)
 
+    async def search_sets(self, query: str) -> SoundCloudSetSearchResult:
+        """Search SoundCloud for sets/playlists matching ``query``."""
+        url = f"{self.BASE_URL}/search/sets?q={query.replace(' ', '+')}"
+        run_config = CrawlerRunConfig(
+            url=url,
+            cache_mode=CacheMode.BYPASS,
+            wait_for="div.sound__body.playlist, article.sound.playlist",
+            delay_before_return_html=2.5,
+        )
+        async with AsyncWebCrawler(config=self.browser_config) as crawler:
+            result = await crawler.arun(url=url, config=run_config)
+            if not result.success:
+                return SoundCloudSetSearchResult(query=query, error=result.error_message)
+            html = result.cleaned_html or result.html
+            records = JsonCssExtractionStrategy(SET_SEARCH_SCHEMA).run(result.url, [html])
+            return SoundCloudSetSearchResult(query=query, sets=records, raw_html=html)
+
     async def fetch_set(self, set_url: str) -> Dict[str, Any]:
+        """Fetch a single set/playlist page."""
         run_config = CrawlerRunConfig(
             url=set_url,
             cache_mode=CacheMode.BYPASS,
@@ -126,10 +189,20 @@ class SoundCloudCrawler:
             if not result.success:
                 return {"error": result.error_message}
             html = result.cleaned_html or result.html
+            # P9: try hydration JSON first, fall back to CSS
+            hydration = extract_hydration_json(html)
+            if hydration:
+                playlist = next(
+                    (h for h in hydration if h.get("hydratable") == "playlist"),
+                    None,
+                )
+                if playlist:
+                    return playlist.get("data", {})
             records = JsonCssExtractionStrategy(SET_SCHEMA).run(set_url, [html])
             return records[0] if records else {}
 
     async def fetch_artist(self, artist_url: str) -> Dict[str, Any]:
+        """Fetch an artist/user profile page."""
         run_config = CrawlerRunConfig(
             url=artist_url,
             cache_mode=CacheMode.BYPASS,
@@ -140,5 +213,14 @@ class SoundCloudCrawler:
             if not result.success:
                 return {"error": result.error_message}
             html = result.cleaned_html or result.html
+            # P9: try hydration JSON first, fall back to CSS
+            hydration = extract_hydration_json(html)
+            if hydration:
+                user = next(
+                    (h for h in hydration if h.get("hydratable") == "user"),
+                    None,
+                )
+                if user:
+                    return user.get("data", {})
             records = JsonCssExtractionStrategy(ARTIST_SCHEMA).run(artist_url, [html])
             return records[0] if records else {}

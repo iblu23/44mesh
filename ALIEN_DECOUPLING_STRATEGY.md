@@ -28,7 +28,7 @@ This document provides a **complete technical audit** of remaining ALIEN depende
 | **Business** | Specialties, VAT ID `PL1234567890`, Airports (SZZ, BER), Certifications (ISAPS, IPRAS, EACS, PTLO) | `business` |
 | **Security** | `wafAllowedCountries` (21 EU countries), `allowedImageDomains` includes `artmedicalcenter.pl` | `security` |
 | **Performance** | Route budgets for Polish paths: `/zabiegi`, `/cennik`, `/kontakt`, `/konsultacja`, `/galeria` | `performance.routeBudgets` |
-| **Deployment** | `r2Bucket: "alien-uploads"`, `r2PublicUrl: "https://pub-565505291ace4bbfb86082c8367bf66c.r2.dev"`, `customDomain: "artmedicalcenter.pl"`, `vercelProjectId: "alien-vision"`, `region: "fra1"` | `deployment` |
+| **Deployment** | `r2Bucket: "alien-uploads"`, `r2PublicUrl: "https://pub-565505291ace4bbfb86082c8367bf66c.r2.dev"`, `customDomain: "artmedicalcenter.pl"`, `cloudflareProjectId: "alien-vision"`, `region: "fra1"` | `deployment` |
 | **Integrations** | Google Search Console `siteUrl: "https://artmedicalcenter.pl"` | `integrations.googleSearchConsole` |
 | **Notifications** | `contactFormRecipient`, `bookingConfirmationSender` at `@artmedicalcenter.pl` | `notifications` |
 | **Assets** | `tenantAssetsDir: "tenant-assets/alien"`, `ogImagePath: "/images/og/alien-og-default.jpg"` | `assets` |
@@ -183,12 +183,12 @@ npm run tenant:create -- --template medical-clinic-premium
 │   ├── tenant-alien/               # ALIEN-specific deployment
 │   │   ├── tenant.config.json    # ALIEN values
 │   │   ├── tenant-assets/        # ALIEN assets
-│   │   └── vercel.json           # ALIEN deployment config
+│   │   └── cloudflare.json           # ALIEN deployment config
 │   │
 │   └── tenant-[client]/          # Other client deployments
 │       ├── tenant.config.json
 │       ├── tenant-assets/
-│       └── vercel.json
+│       └── cloudflare.json
 ```
 
 ### 3.2 Deployment Architecture
@@ -204,7 +204,7 @@ npm run tenant:create -- --template medical-clinic-premium
               ▼                    ▼                    ▼
        ┌─────────────┐      ┌─────────────┐      ┌─────────────┐
        │ Tenant ALIEN  │      │ Tenant XYZ  │      │ Tenant ABC  │
-       │ (Vercel)    │      │ (Vercel)    │      │ (Vercel)    │
+       │ (Cloudflare)    │      │ (Cloudflare)    │      │ (Cloudflare)    │
        │             │      │             │      │             │
        │ tenant.config.json     tenant.config.json     tenant.config.json
        │ tenant-assets/         tenant-assets/         tenant-assets/
@@ -283,7 +283,7 @@ async function loadTenantConfig(slug: string): Promise<TenantConfig> {
 
 | Task | Description | Files | Risk |
 |------|-------------|-------|------|
-| 3.1 | Create `vercel.json` template with config-driven values | `packages/platform-config/templates/vercel.json.tmpl` | 🟢 Low |
+| 3.1 | Create `cloudflare.json` template with config-driven values | `packages/platform-config/templates/cloudflare.json.tmpl` | 🟢 Low |
 | 3.2 | Build deployment script: `npm run deploy:tenant -- --slug=client-xyz` | `scripts/deploy-tenant.ts` | 🟡 Medium |
 | 3.3 | Implement preview deployments for tenant config changes | `.github/workflows/tenant-preview.yml` | 🟡 Medium |
 | 3.4 | Add tenant-specific environment variable injection | `src/config/tenant.build.ts` | 🟢 Low |
@@ -308,7 +308,7 @@ async function loadTenantConfig(slug: string): Promise<TenantConfig> {
 |------|--------|------------|
 | **Route budget locale mismatch** | CWV budgets fail for non-PL routes | Phase 1.4: Make budgets locale-aware; fallback to generic |
 | **R2 bucket per tenant** | Storage isolation | Use `tenantId` prefix in upload path; single bucket OK |
-| **Custom domain SSL** | Deployment blocking | Automate via Vercel API; fallback to subdomain |
+| **Custom domain SSL** | Deployment blocking | Automate via Cloudflare API; fallback to subdomain |
 | **Database migration** | Data loss | Blue-green migration; rollback script in `drizzle/rollbacks/` |
 | **Template validation gaps** | Invalid tenant configs | Zod `strict()` mode; CI validation on template changes |
 
@@ -337,7 +337,7 @@ jobs:
 | Scenario | Rollback Action |
 |----------|-----------------|
 | Template validation fails in CI | Revert template PR; `platform-config` version pinned |
-| Tenant deployment fails | `vercel rollback <deployment-url>`; config unchanged |
+| Tenant deployment fails | `cloudflare rollback <deployment-url>`; config unchanged |
 | Database migration breaks | `npm run db:rollback:rehearse` → `npm run db:rollback` |
 | Cross-tenant leak detected | Immediate WAF rule; DB RLS policy audit |
 
@@ -468,7 +468,7 @@ TENANT_SLUG=berlin-aesthetic
 TENANT_CONFIG_PATH=./tenant.config.json
 NEXT_PUBLIC_TENANT_SLUG=berlin-aesthetic
 
-# Platform-level (Vercel Project Settings)
+# Platform-level (Cloudflare Project Settings)
 DATABASE_URL=postgresql://...
 R2_ACCOUNT_ID=...
 R2_ACCESS_KEY_ID=...
@@ -490,7 +490,7 @@ STRIPE_SECRET_KEY=...
 | **Cross-Tenant Isolation** | Zero leaks | Security audit + automated tests |
 | **Lighthouse Score** | ≥ 90 | CI pipeline for each tenant template |
 | **Bundle Size** | ≤ 250KB JS gzipped | Bundle analyzer per tenant |
-| **Deployment Success** | 99.9% | Vercel deployment webhooks |
+| **Deployment Success** | 99.9% | Cloudflare deployment webhooks |
 | **Template Coverage** | 4+ templates | Medical, Dental, Aesthetic, Generic |
 
 ---

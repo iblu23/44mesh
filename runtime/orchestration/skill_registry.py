@@ -109,17 +109,17 @@ class SkillEntry:
 
 INTENT_CATEGORIES: Dict[str, Set[str]] = {
     "bug_fix": {"fix", "bug", "error", "broken", "crash", "fail", "exception", "traceback"},
-    "feature": {"add", "create", "implement", "build", "new", "generate", "introduce"},
-    "design": {"design", "ui", "style", "theme", "glass", "animation", "tailwind", "css"},
-    "security": {"security", "auth", "vulnerability", "compliance", "gdpr", "pii", "secret"},
-    "content": {"content", "seo", "copy", "medical", "text", "translation", "i18n"},
+    "feature": {"add", "create", "implement", "build", "new", "generate", "introduce", "engineering", "database", "management", "backup", "restore", "dunning", "openapi", "plan", "lifecycle", "metering", "usage", "embedded", "firmware", "orgscript", "payments", "billing", "email", "strategist", "lead", "generation", "offer"},
+    "design": {"design", "ui", "style", "theme", "glass", "animation", "tailwind", "css", "ux", "polish"},
+    "security": {"security", "auth", "vulnerability", "compliance", "gdpr", "pii", "secret", "identity", "access", "incident", "responder", "rate", "limiting", "storage", "isolation"},
+    "content": {"content", "seo", "copy", "medical", "text", "translation", "i18n", "email", "strategist", "lead", "generation", "offer"},
     "performance": {"performance", "speed", "optimize", "lighthouse", "bundle", "latency", "lcp"},
     "refactor": {"refactor", "clean", "simplify", "remove", "deduplicate", "dead", "consolidate"},
-    "deployment": {"deploy", "release", "rollback", "canary", "vercel", "netlify", "ci", "cd", "pipeline"},
+    "deployment": {"deploy", "release", "rollback", "canary", "cloudflare", "netlify", "ci", "cd", "pipeline", "backup", "restore", "dunning"},
     "testing": {"test", "e2e", "unit", "integration", "playwright", "vitest", "jest", "coverage", "regression"},
     "verification": {"verify", "check", "ensure", "validate", "working", "properly", "confirm", "probe", "health"},
-    "orchestration": {"system", "mesh", "template", "templating", "prompt", "agent", "skill", "subsystem", "routing", "orchestrator"},
-    "analysis": {"understand", "read", "complex", "analyze", "investigate", "inspect", "examine", "diagnose", "trace"},
+    "orchestration": {"system", "mesh", "template", "templating", "prompt", "agent", "skill", "subsystem", "routing", "orchestrator", "alien", "task", "management", "thinking", "vault", "layer", "meta"},
+    "analysis": {"understand", "read", "complex", "analyze", "investigate", "inspect", "examine", "diagnose", "trace", "thinking", "vault", "layer"},
 }
 
 

@@ -73,7 +73,7 @@ This optimization pass focused on reducing initial JavaScript cost, enforcing cl
 **Impact:**
 
 - Eliminates local-disk upload persistence risk.
-- Aligns runtime with stateless/Vercel-style deployment model.
+- Aligns runtime with stateless/Cloudflare-style deployment model.
 - Produces globally cacheable media URLs suitable for CDN delivery.
 
 ### 4) Strict Image Optimization Standards

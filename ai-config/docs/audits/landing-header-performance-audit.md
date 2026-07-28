@@ -243,7 +243,7 @@ Acceptance gates (all must pass before the P0 items are considered shipped):
 - LCP ≤ 1.8 s, CLS ≤ 0.05, INP ≤ 200 ms (lab).
 - Header-attributed JS ≤ 60 kB gzipped (P0) → ≤ 25 kB gz (after P1).
 - `e2e/landing-header-perf.spec.ts` green.
-- Vercel Speed Insights: 7-day 75th pct INP for `/pl` ≤ 200 ms.
+- Cloudflare Web Analytics: 7-day 75th pct INP for `/pl` ≤ 200 ms.
 
 ---
 

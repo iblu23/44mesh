@@ -734,7 +734,7 @@ All ALIEN-specific values moved from source code into `tenant.config.json` and `
 
 - 📋 CLI generator — `packages/create-clinic/` — `npx create-clinic --config ./tenant.config.json`
 - 📋 Template repo structure — `templates/{default,medical,service}/`
-- 📋 Vercel deployment automation — `scripts/deploy-tenant.ts`
+- 📋 Cloudflare deployment automation — `scripts/deploy-tenant.ts`
 - 📋 Asset sync — `scripts/sync-tenant-assets.ts` — upload to R2
 - 📋 Master→client sync strategy — `.github/workflows/sync-template.yml`, `docs/MASTER_SYNC.md`
 

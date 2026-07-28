@@ -151,7 +151,7 @@
 - `scripts/seed-tenant.ts`: Create new tenant with default admin and NAP.
 - `scripts/migrate-alien-to-tenant.ts`: Migrate existing ALIEN data to `tenant_id = 'alien-default'`.
 - `scripts/clone-tenant.ts`: Clone tenant config and data to new tenant.
-- `scripts/deploy-tenant.ts`: Deploy specific tenant to Vercel.
+- `scripts/deploy-tenant.ts`: Deploy specific tenant to Cloudflare.
 - `scripts/sync-tenant-assets.ts`: Upload tenant assets to R2.
 
 ### Multi-Tenant DI Service Layer (`src/services/` — ✅ Shipped)

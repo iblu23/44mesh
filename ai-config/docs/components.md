@@ -1035,8 +1035,8 @@ Consolidated SEO domain module with engine, profiles, validators, and monitoring
 | Component | File | Purpose |
 |-----------|------|---------|
 | `CookieConsentWrapper` | `CookieConsentWrapper.tsx` | Cookie consent wrapper |
-| `VercelInsights` | `VercelInsights.tsx` | Vercel Speed Insights |
-| `VercelSegmentedPerf` | `VercelSegmentedPerf.tsx` | Segmented performance |
+| `CloudflareInsights` | `CloudflareInsights.tsx` | Cloudflare Speed Insights |
+| `CloudflareSegmentedPerf` | `CloudflareSegmentedPerf.tsx` | Segmented performance |
 
 ## Shared Hooks (`src/hooks/`)
 

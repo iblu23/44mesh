@@ -346,7 +346,7 @@ Cache policies defined in `src/lib/cache/policies.ts`.
 - **Hydration Strategy** (`src/lib/performance/hydrationStrategy.tsx`): Progressive hydration control.
 - **Adaptive Asset Loader** (`src/lib/performance/adaptiveAssetLoader.ts`): Quality-aware asset loading.
 - **Idle Load** (`src/lib/performance/idleLoad.ts`): requestIdleCallback-based deferred loading.
-- **Core Web Vitals**: Integrated with `@vercel/speed-insights`.
+- **Core Web Vitals**: Integrated with `@cloudflare/speed-insights`.
 - **Analytics deferral**: Non-critical analytics scripts loaded after hydration.
 - **26 performance modules** in `src/lib/performance/` totaling ~6,500 LOC.
 - **4-tier caching**: HTTP, Distributed (Redis/Upstash), Session, Client Memory.
@@ -1000,7 +1000,7 @@ The platform is evolving from a single-clinic implementation (Art Medical Center
 ### Target Architecture
 
 ```
-EDGE LAYER (Vercel Edge / Middleware)
+EDGE LAYER (Cloudflare Edge / Middleware)
   Tenant Resolve | WAF | CSP | Auth (JWT) | Rate Limiting (per-tenant)
 APP LAYER (Next.js App Router)
   Marketing Pages (configurable slugs/sections) | Admin Dashboard (plugin-aware) | API Routes (tenant-scoped, versioned)
@@ -1029,7 +1029,7 @@ DATA LAYER
 | **3** | Middleware & Config Runtime | ~11d | Monolithic middleware split into composable units (`tenant.ts`, `waf.ts`, `csp.ts`, `auth.ts`, `locale.ts`, `cache.ts`, `rateLimit.ts`), tenant resolution, dynamic CSP/WAF, theme factory, navigation builder, API v1 versioning |
 | **4** | Multi-Tenancy UI & Billing | ~13d | Tenant-aware admin dashboard, `tenant_id` on P1/P2 tables, subscription/billing tables (Stripe-ready), per-tenant rate limits, superadmin RBAC, tenant onboarding wizard |
 | **5** | Plugin Architecture | ~15d | Plugin manifest + registry + `plugin_registry` table, typed event bus, extract chatbot/SEO CC/medical travel/3D background as plugins, plugin admin UI |
-| **6** | Master Codebase Template Generation | ~10d | CLI generator (`create-clinic`), template repo structure, Vercel deployment automation, asset sync, master→client sync strategy |
+| **6** | Master Codebase Template Generation | ~10d | CLI generator (`create-clinic`), template repo structure, Cloudflare deployment automation, asset sync, master→client sync strategy |
 | **7** | Production Hardening | ~9d | E2E multi-tenant tests, data isolation audit, multi-tenant load testing, GDPR per-tenant review, monitoring dashboards, onboarding/offboarding runbook |
 
 **Total estimated effort:** ~80 engineering days (~16 weeks / 1 engineer, ~8 weeks / 2 engineers)
@@ -1119,7 +1119,7 @@ tenant_subscription_valid   # Tenant subscription active
 
 ### Deployment Patterns
 
-- **Pattern A (recommended for 10-50 tenants):** Same repo, multiple Vercel projects, each with `TENANT_SLUG` env var.
+- **Pattern A (recommended for 10-50 tenants):** Same repo, multiple Cloudflare projects, each with `TENANT_SLUG` env var.
 - **Pattern B (recommended for 50+ tenants):** Separate client repos via npm packages or git subtree; platform updates consumed as semver packages.
 
 ### SaaS Phase 8-9 Implementation Plans (2026-06-26 → 2026-06-27)

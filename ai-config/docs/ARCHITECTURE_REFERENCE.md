@@ -123,8 +123,8 @@
 | ---------------------------- | ------- | -------------------------------- |
 | `@sentry/nextjs`             | 10.46.0 | Error tracking & performance     |
 | `@opentelemetry/sdk-trace-base` | 2.7.0 | Distributed tracing           |
-| `@vercel/analytics`          | 2.0.1   | Vercel Web Analytics             |
-| `@vercel/speed-insights`     | 2.0.0   | Vercel Speed Insights            |
+| `@cloudflare/analytics`          | 2.0.1   | Cloudflare Web Analytics             |
+| `@cloudflare/speed-insights`     | 2.0.0   | Cloudflare Speed Insights            |
 | `web-vitals`                 | 5.2.0   | Core Web Vitals measurement      |
 | `nodemailer`                 | 8.0.1   | Email sending (SMTP)             |
 | `ws`                         | 8.19.0  | WebSocket server (SSE live updates) |
@@ -160,8 +160,8 @@ src/app/
 │   └── index.tsx                # Client providers wrapper
 ├── components/                  # App-level components
 │   ├── CookieConsentWrapper.tsx # Analytics consent
-│   ├── VercelInsights.tsx       # Vercel analytics
-│   └── VercelSegmentedPerf.tsx  # Segmented performance
+│   ├── CloudflareInsights.tsx       # Cloudflare analytics
+│   └── CloudflareSegmentedPerf.tsx  # Segmented performance
 ├── (country-markets)/           # International SEO satellite pages
 │   ├── _shared/                 # Shared layout/components
 │   ├── breast-augmentation/     # Procedure-specific landing
@@ -1299,7 +1299,7 @@ npm run assets:optimize        # Optimize assets
 npm run assets:audit           # Audit assets
 
 # Deployment
-npm run deploy                 # Vercel deploy
+npm run deploy                 # Cloudflare deploy
 ```
 
 ### TypeScript Configuration
@@ -1624,7 +1624,7 @@ export const ROUTE_PERFORMANCE_BUDGETS = {
 
 - **Sentry** (`@sentry/nextjs` 10.46.0) — Error tracking, performance monitoring, release health
 - **OpenTelemetry** — Distributed tracing via `@opentelemetry/sdk-trace-base`
-- **Vercel Analytics** — Web Analytics + Speed Insights
+- **Cloudflare Analytics** — Web Analytics + Speed Insights
 
 ### Admin Observability Dashboard
 
@@ -1717,7 +1717,7 @@ This architecture reference documents the complete technology ecosystem of the A
 10. **Deferred loading** for optimal Core Web Vitals (LCP < 1.8s, INP < 200ms)
 11. **Strict TypeScript** with 11 custom ESLint rules
 12. **Multi-agent runtime** with Python orchestrator (31-system mesh, 149 sub-agents)
-13. **Observability** via Sentry, OpenTelemetry, Vercel Analytics, RUM
+13. **Observability** via Sentry, OpenTelemetry, Cloudflare Analytics, RUM
 14. **Security-first approach** with Zod env validation, CSP, GDPR/HIPAA compliance
 
 All documentation is kept in sync with the actual implementation through the `ai-config:sync` and `ai-config:check` npm scripts.

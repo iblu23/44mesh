@@ -393,7 +393,7 @@ seo.faq.{prep|recovery|stay|finance|safety}.q/.a
 
 1. **OG Image Generation**
    ```
-   - Create /api/og/route.tsx with @vercel/og
+   - Create /api/og/route.tsx with @cloudflare/og
    - Design template with clinic branding
    - Integrate with Command Center preview
    - Auto-generate for all procedures

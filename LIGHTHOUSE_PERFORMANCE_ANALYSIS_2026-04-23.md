@@ -298,7 +298,7 @@ All optimizations maintain current visual standards:
 
 ## Monitoring Recommendations
 
-1. **Install @vercel/analytics** if not already present
+1. **Install @cloudflare/analytics** if not already present
 2. **Configure Real User Monitoring (RUM)** for Core Web Vitals
 3. **Set up Lighthouse CI** for regression prevention
 4. **Monitor TBT in production** - it's the biggest current bottleneck

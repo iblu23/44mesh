@@ -534,7 +534,7 @@ registry.register(SubAgentEntry(
 | **name** | Tenant Cache Isolation |
 | **risk_level** | low |
 | **dependencies** | `["alien_engineering"]` |
-| **keywords** | `["cache", "isolation", "redis", "vercel", "prefix", "tenant", "invalidation"]` |
+| **keywords** | `["cache", "isolation", "redis", "cloudflare", "prefix", "tenant", "invalidation"]` |
 | **description** | Prefixes all cache keys with `tenant:{tenant_id}:` to prevent cross-tenant cache collisions. Includes per-tenant cache invalidation strategies and ensures personalized APIs (bookings, patients) are never cached across tenants. Updates `src/lib/cache/policies.ts` and `src/lib/cache/invalidation.ts`. |
 
 **Implementation targets:**
@@ -566,13 +566,13 @@ registry.register(SubAgentEntry(
 | **risk_level** | low |
 | **dependencies** | `["alien_engineering"]` |
 | **keywords** | `["dns", "domain", "cname", "verification", "ssl", "tenant", "custom_domain"]` |
-| **description** | Custom domain CNAME verification, DNS record management, and automated SSL provisioning via Vercel/Cloudflare. Handles the `tenant_domains` table lifecycle: add domain → verify DNS → provision SSL → mark as primary. Includes health checks for domain resolution and SSL certificate expiry. |
+| **description** | Custom domain CNAME verification, DNS record management, and automated SSL provisioning via Cloudflare. Handles the `tenant_domains` table lifecycle: add domain → verify DNS → provision SSL → mark as primary. Includes health checks for domain resolution and SSL certificate expiry. |
 
 **Implementation targets:**
 - `src/server/services/tenant/domainVerificationService.ts`
 - `src/app/api/admin/tenants/[tenantId]/domains/route.ts` — Domain management endpoint
 - `src/server/jobs/domainHealthCheckJob.ts` — Scheduled DNS/SSL health check
-- `src/server/services/tenant/sslProvisioningService.ts` — SSL automation via Vercel API
+- `src/server/services/tenant/sslProvisioningService.ts` — SSL automation via Cloudflare API
 
 #### 4.3.5 `tenant-cdn-edge-config`
 
@@ -581,7 +581,7 @@ registry.register(SubAgentEntry(
 | **name** | Tenant CDN Edge Config |
 | **risk_level** | medium |
 | **dependencies** | `["alien_engineering"]` |
-| **keywords** | `["cdn", "edge", "cache", "cloudflare", "vercel", "tenant", "configuration"]` |
+| **keywords** | `["cdn", "edge", "cache", "cloudflare", "cloudflare", "tenant", "configuration"]` |
 | **description** | Per-tenant CDN cache rules, edge function configuration, and geographic routing. Configures cache behaviors based on tenant plan (longer TTL for static content on enterprise), edge-side includes for personalized content, and geographic routing for multi-region tenants. |
 
 **Implementation targets:**

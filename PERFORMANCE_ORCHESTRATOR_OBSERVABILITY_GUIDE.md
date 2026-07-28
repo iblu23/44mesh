@@ -107,7 +107,7 @@ Scrape on a 30-second cadence from your uptime monitor; alert if
 
 ## 3. Canonical Log Queries
 
-These queries use Vercel Log Drain / Datadog syntax. Adapt field
+These queries use Cloudflare Log Drain / Datadog syntax. Adapt field
 references for Grafana Loki / CloudWatch Insights as needed.
 
 ### 3.1 Orchestration success rate (5-min window)
@@ -239,7 +239,7 @@ Top-3 error families:
 ### 6.4 Cache hit ratio drop
 
 1. Confirm via `/api/internal/cennik-cache-stats` that the drop is real
-   (not a single Vercel cold start with fresh counters).
+   (not a single Cloudflare cold start with fresh counters).
 2. Check recent admin activity in the mutation audit log — a legitimate
    invalidation burst looks like a hit-ratio drop.
 3. Verify the `x-cache-tag` header is still present on the affected
@@ -248,7 +248,7 @@ Top-3 error families:
 ### 6.5 Web Vitals regression
 
 1. Compare p75 against the 24-hour baseline (Lighthouse CI on `main`).
-2. Check recent deployments via `vercel deployments list | head`.
+2. Check recent deployments via `cloudflare deployments list | head`.
 3. If the regression correlates with a deploy, revert or roll back via
    `npm run rollback:notify` and re-run `npm run cennik:lighthouse:staging`
    after the rollback completes.
@@ -266,7 +266,7 @@ A single Datadog / Grafana board titled **ALIEN — Performance Orchestrator
 - [ ] Per-tier status mix (stacked bar: ok/degraded/timeout/error)
 - [ ] Client-side p75 LCP / INP / CLS / TTFB (per locale, per device)
 - [ ] `/api/internal/cennik-cache-stats` probe health (uptime monitor)
-- [ ] Deployment annotation overlay (Vercel webhooks)
+- [ ] Deployment annotation overlay (Cloudflare webhooks)
 
 Once the widgets are in place, link to them from this file's §1 table
 and promote this doc out of "Phase 5" status into the steady-state

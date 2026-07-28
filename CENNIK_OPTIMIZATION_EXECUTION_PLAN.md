@@ -114,7 +114,7 @@ Tier 3: Client-Side Caching (React Query + localStorage)
 CDN Layer: Aggressive HTTP Cache-Control
   ├─ Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   ├─ Compress: Brotli + GZip
-  ├─ CDN: Vercel Edge (30+ regions)
+  ├─ CDN: Cloudflare Edge (30+ regions)
   └─ Vary: Accept-Language, Accept-Encoding
 ```
 
@@ -157,7 +157,7 @@ export async function getPriceListWithCoalescing(
 | **HTTP** (CDN)             | Cache-Control public, stale-while-revalidate | 1h, stale 1d     | On-demand revalidation tag                   |
 | **Browser** (localStorage) | JSON + timestamp                             | 1h               | On mutation, manual clear                    |
 | **React Query**            | staleTime: 10m, gcTime: 1h                   | Soft-fresh @ 10m | refetchOnWindowFocus: false (manual trigger) |
-| **Server** (Vercel ISR)    | On-demand regeneration                       | 1h               | Webhook from admin on price change           |
+| **Server** (Cloudflare ISR)    | On-demand regeneration                       | 1h               | Webhook from admin on price change           |
 
 ### 3.4 Real-Time Updates vs Polling
 
@@ -350,7 +350,7 @@ export async function GET(req: NextRequest) {
         'Cache-Control',
         'public, max-age=3600, stale-while-revalidate=86400, stale-if-error=604800'
     );
-    headers.set('CDN-Cache-Control', 'max-age=3600'); // Vercel CDN
+    headers.set('CDN-Cache-Control', 'max-age=3600'); // Cloudflare CDN
     headers.set('ETag', calculateETag(response.body));
 
     return new Response(response.body, { status: 200, headers });
@@ -368,7 +368,7 @@ export async function GET(req: NextRequest) {
 
 | Layer                  | Setting                              | Impact                                  |
 | ---------------------- | ------------------------------------ | --------------------------------------- |
-| **Vercel CDN**         | Automatic edge caching (50+ regions) | 100ms latency global (vs 500ms+ origin) |
+| **Cloudflare CDN**         | Automatic edge caching (50+ regions) | 100ms latency global (vs 500ms+ origin) |
 | **Brotli Compress**    | on, level 6                          | ~60% size reduction (vs gzip)           |
 | **Image Optimization** | next/image + WebP/AVIF               | Reduce doctor avatars 40–60%            |
 | **Code Splitting**     | Dynamic import heavy components      | Reduce main bundle 15–20%               |
@@ -599,7 +599,7 @@ export async function middleware(request: NextRequest) {
 // next.config.ts
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.vercel-insights.com;
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.cloudflare-insights.com;
   style-src 'self' 'unsafe-inline';
   img-src 'self' data: https:;
   font-src 'self' data:;
@@ -1099,8 +1099,8 @@ If cache changes cause issues:
 ```bash
 # Manual cache clear (admin action)
 # 1. Clear CDN edge caches
-curl -X POST https://api.vercel.com/v1/deployments/{deploymentId}/cache/purge \
-  -H "Authorization: Bearer $VERCEL_TOKEN"
+curl -X POST https://api.cloudflare.com/v1/deployments/{deploymentId}/cache/purge \
+  -H "Authorization: Bearer $CLOUDFLARE_TOKEN"
 
 # 2. Clear React Query cache (client-side via console)
 localStorage.clear()

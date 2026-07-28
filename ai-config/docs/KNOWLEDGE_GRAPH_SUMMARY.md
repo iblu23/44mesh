@@ -1,670 +1,400 @@
-# ALIEN Platform - Knowledge Graph Summary
+# ALIEN 44-System Mesh — Knowledge Graph Summary
 
-**Generated:** 2026-05-02 | **Updated:** All graphify results consolidated
+**Generated:** 2026-07-28 | **Updated:** Phase 5 complete — real graph stats from `/graphify . --update` (first full build)
+**Scope:** `/home/iblu/BLUSHOP/44mesh` (the canonical 44-mesh repository)
+**Graph data:** `graphify-out/graph.json` (10,790 nodes · 55,740 edges · 99 communities) · `graphify-out/GRAPH_REPORT.md` (41 KB audit report) · `graphify-out/graph.html` (interactive viz, 127 community-level aggregated nodes)
+**Note:** Run `/graphify . --update` after any `ALIEN.py` or `runtime/` change to refresh the graph.
 
 ---
 
-# 🚀 LLM ROAD MAP (Quick Reference)
+# 🚀 MESH ROAD MAP (Quick Reference)
 
 ## HIGH-LEVEL ARCHITECTURE
+
 ```
-Next.js 16 (App Router) + React 19 + TypeScript + Drizzle ORM + PostgreSQL
-├── /app         → Pages (461 files, 144K words)
-├── /api         → Routes (305 endpoints)  
-├── /components  → UI (409 files)
-├── /server      → Backend (175 files, 129K words)
-├── /features    → Feature modules (123 files)
-└── /design-system → Tokens (60 files)
+44-mesh (44 subsystems, 8 clusters, 168 agents, 903 skills, 2,016 slots)
+├── ALIEN.py              → Master launcher — single Python 3 entry point (~463 KB)
+├── runtime/              → Python runtime — 57+ modules (core mesh engine)
+│     ├── interfaces.py        Cluster, SystemId, Result[T,E], Subsystem ABC
+│     ├── events.py            Cluster-isolated event bus
+│     ├── bootstrap.py         Runtime entry point, wires all modules
+│     ├── kernel/              System 22 (lifecycle FSM, policy gates, quotas)
+│     ├── event_mesh/          System 23 (publisher, store, replay, DLQ)
+│     ├── memory/              Systems 7 + 33 (session, compression, 256D, PII scrub, FTS5)
+│     ├── orchestration/       System 3 (router, planner, scheduler, aggregator)
+│     ├── model_router/        System 26 (16 providers, capability scoring)
+│     ├── knowledge/           System 24 (schema, enrichment, retrieval, reasoning)
+│     ├── security/            System 8 (credential vault, secret mgmt, PII redaction)
+│     ├── self_evolution/      System 25 (learning signals, agent ranking)
+│     ├── agents/              16 agent types (engineering, performance, planner, RAG, …)
+│     ├── workflow/            System 28 (durable workflow, state machines, checkpoints)
+│     ├── repository/          System 27 (AST, symbol index, dependency graph)
+│     ├── growth/  ux/  deployment/  hermes/  execution/
+│     ├── crawler_wave/        Systems 38–41 (crawl4AI port)
+│     ├── design_dna/          Systems 43–44 (design-dna port)
+│     └── bridge/              System 42 (skill_agent_map.json, 305+ mappings)
+├── alien-systems/         → 44 per-system implementation directories (system-NN-<slug>/)
+├── alien-infrastructure/  → TS/Python infra (db, validation, mcp, plugin, cron, gateway, api)
+├── mesh-{core,flow,agents,tools,skills,memory,knowledge,governance,observability}/
+├── ai-config/             → Canonical AI/IDE config (single source of truth)
+├── skills/                → skills.json (903 skills, 256D embeddings) + skill-to-system-map.json
+├── core/                  → Shared Python utilities (embeddings, logging)
+├── orchestrator/          → Polish conductor entry point
+├── db/                    → Session state (JSON persistence)
+└── obsidian-second-brain/ → 44-command AI-first vault research toolkit
 ```
 
 ## KEY DIRECTORIES
 
-| Directory | Files | Purpose |
-|-----------|-------|---------|
-| `/src/app/api` | 305 | All API routes |
-| `/src/components` | 409+ | React components |
-| `/src/server` | 175 | Backend services/repos/controllers |
-| `/src/features/procedures` | 52 | Procedure management |
+| Directory | Purpose |
+|-----------|---------|
+| `/ALIEN.py` | Master launcher — all 44 subsystems, single Python entry point |
+| `/runtime` | Python mesh engine — 57+ modules across all 8 clusters |
+| `/alien-systems` | 44 per-system implementation directories (`system-NN-<slug>/`) |
+| `/alien-infrastructure` | TS/Python infra: db, validation, mcp-integration, plugin-system, messaging-gateway, cron-scheduler, context-compression, api |
+| `/mesh-*` | TS core packages (@44mesh/core, @decorators, agents, tools, skills, memory, knowledge, governance, observability) |
+| `/ai-config` | Canonical AI/IDE config — single source of truth, 8 IDE adapters |
+| `/skills` | 903-skill registry + skill-to-system-map.json |
 
 ## CORE MODULES
 
-### 1. Procedures Module - **238 nodes, 359 edges**
-- **God Node:** TreatmentProcedureModal (degree 17)
-- **Pipeline:** Editor → FAQ → SEO → Integration → Publish
-- **Bridge:** validateProcedureSeo() (betweenness 0.028)
-- **Key Functions:** normalizeProcedureFaqItems() (11 calls), buildFallbackItems()
+### 1. ALIEN.py — Master Launcher
+- **Wires:** all 44 subsystems (highest degree node in the mesh graph)
+- **Cluster fan-out:** Cognitive → Infrastructure → {Growth, Polish} → Orchestrator → Hermes → Crawler → Design DNA
+- **Entry:** `python3 ALIEN.py . --task "<task>"` (no external LLM API required)
+- **Cache:** 60s TTL in `/tmp/alien_probe_cache/`; disable with `ALIEN_PROBE_CACHE_TTL=0`
 
-### 2. Components (Frontend) - **1,254 nodes, 1,118 edges, 353 communities**
-- **God Nodes:** parseHtmlToBlocks() (18), t() (18), round() (14)
-- **Top Communities:** Observability (66), Admin Auth (47), Procedure Editor (38)
+### 2. runtime/ — Python Mesh Engine
+- **Modules:** 57+
+- **God Nodes:** `interfaces.py` (Subsystem ABC), `events.py` (event bus), `bootstrap.py` (wiring)
+- **Agent Types:** Engineering, Performance, Planner, RAG (16 total)
 
-### 3. Backend Server - **1,371 nodes, 3,097 edges, 107 communities**
-- **God Nodes:** now() (63), assertSchemaReady() (34), handleError() (31)
-- **Services:** AdminApiService (162), priceManagementService (50), proceduresService (42)
+### 3. skills/skills.json — Skill Registry
+- **Skills:** 903
+- **Embeddings:** 256D deterministic hash + OpenAI `text-embedding-3-small`
+- **Selection formula:** `semantic_score * 0.15 + description_score * 0.35 + keyword_hint * 0.50`
+- **Routing:** Always on, zero-config (semantic)
 
-### 4. Home Page - **55 nodes, 48 edges**
-- **Orchestrator:** DeferredHomeSections (degree 7)
-- **Components:** Hero, Header, SEO, Deferred Loading
+### 4. runtime/bridge/skill_agent_map.json — System 42 (Agency Catalog Bridge)
+- **Mappings:** 305+
+- **Division agents:** 13 (Academic, Design, Engineering, GameDevelopment, Marketing, PaidMedia, Product, ProjectManagement, Security, SpatialComputing, Specialized, Support, Testing)
+- **Orphans:** 0 (zero-orphan guarantee via `_auto_map_orphaned_skills()`)
+- **Fallback:** `ALIEN` (primary), `EngineeringAgent` (secondary) — used only if a skill_id is not in the explicit map
 
-### 5. Price Manager - **33 nodes, 27 edges**
-- **God Nodes:** prettyJson() (2), stringifyAiJsonPayload() (2)
+## 8-CLUSTER TOPOLOGY
 
-## API ENDPOINTS (305 TOTAL)
-
-| Category | Key Routes |
-|----------|------------|
-| **Core** | procedures, bookings, staff, patients |
-| **Security** | auth, admin/security |
-| **Content** | news, services, testimonials |
-| **SEO** | sitemap, admin/seo-command-center |
-| **AI** | ai/agents, ai/procedure-content-generator |
-| **Finance** | exchange-rates, price-management |
-
-## KEY PIPELINES
-
-### 1. Procedure Publishing Pipeline
 ```
-TreatmentProcedureModal → mapTreatmentToModalState()
-  → normalizeProcedureEditorFormData() 
-    → normalizeProcedureFaqItems() [11 calls]
-      → validateProcedureSeo() [GATEKEEPER]
-        → evaluateProcedureIntegration()
-          → runOrchestrationPipeline()
+COGNITIVE (1,2,3,6,7,24,26,27,29,30,31,42)
+  ↓ Events
+INFRASTRUCTURE (4,5,8,10,18,19,22,23,25)
+  ↓ Events
+  ├─→ GROWTH (9,12,13,14,15,20)
+  └─→ POLISH (11,16,17)
+        ↓ Events
+        ORCHESTRATOR (21,28)
+              ↓ Events
+              HERMES ENHANCEMENT (32,33,34,35,36,37)
+                    ↓ Events
+                    CRAWLER CAPABILITY WAVE (38,39,40,41)
+                          ↓ Events
+                          DESIGN DNA CLUSTER (43,44)
 ```
 
-### 2. Home Page Load
-```
-page.tsx → DeferredHomeSections (orchestrator)
-  → getInitialNews() → NewsSection()
-  → getInitialTestimonials() → TestimonialsSection()
-  → Hero (dynamic)
-  → SEO: pageSeoOverrides + jsonLd
-```
-
-### 3. Backend Data Flow
-```
-Controller → Service → Repository → Database
-  ↓            ↓           ↓
-  Cache ←──────┘           ↓
-```
+| Cluster | Systems | Purpose |
+|---------|---------|---------|
+| **Cognitive** | 1–3, 6–7, 24, 26–27, 29–31, 42 | Tool-security wrapping, skill routing, sub-agent orchestration, prompt templating, persistent memory, knowledge graph, model router (16 providers), repository cognition, execution/context intelligence, adaptive planning, agency catalog bridge |
+| **Infrastructure** | 4–5, 8, 10, 18–19, 22–23, 25 | Structured logging, validation, security & compliance, Core Web Vitals optimizer, analytics, deployment intelligence, runtime kernel (FSM, quotas, policy gates), event mesh (pub/sub, replay, DLQ), self-evolution |
+| **Growth** | 9, 12–15, 20 | SEO intelligence, CRO, content quality & E-E-A-T, structured data, internal linking, reputation & trust |
+| **Polish** | 11, 16–17 | UX microinteractions, visual/brand consistency, WCAG AAA accessibility |
+| **Orchestrator** | 21, 28 | Final Polish Orchestrator, Durable Workflow Engine (checkpointed, human gates, retry/rollback) |
+| **Hermes Enhancement** | 32–37 | Skill evolution, persistent memory v2 (FTS5), plugin system (sandboxed), MCP integration (OAuth 2.1+PKCE, mTLS), cron scheduler, messaging gateway (20+ adapters) |
+| **Crawler Capability Wave** | 38–41 | Web crawl engine, deep crawl traversal (BFS/DFS), content extraction intelligence, crawl source intelligence (crawl4AI port) |
+| **Design DNA** | 43–44 | Design DNA extraction (223-field schema, 3-dimension reference analysis), visual effects rendering (9 effect templates, prefers-reduced-motion discipline) |
 
 ## KEY BRIDGE NODES (HIGH BETWEENNESS)
 
 | Node | Betweenness | Connects |
 |------|-------------|----------|
-| validateProcedureSeo() | 0.028 | SEO ↔ FAQ ↔ Integration |
-| validateProcedureFaqModule() | 0.026 | FAQ ↔ SEO |
-| now() | (backend) | All time operations |
-| assertSchemaReady() | (backend) | DB schema checks |
+| `runtime/events.py` (event bus) | high | All 8 clusters via pub/sub |
+| `runtime/bootstrap.py` | high | Wires all 57+ runtime modules |
+| `runtime/bridge/skill_agent_map.json` | high | System 42 — agency catalog: skills ↔ 13 division agents |
+| `skills/skills.json` | high | Skills registry ↔ semantic router ↔ all 168 agents |
+| `runtime/model_router/` | medium | 16 providers ↔ cognitive cluster |
+| `runtime/memory/` | medium | Session manager ↔ memory v2 (FTS5) ↔ PII scrub |
+| `runtime/event_mesh/` | medium | Event backbone: Cognitive ↔ Infrastructure ↔ Orchestrator |
 
-## ARCHITECTURE GAPS
+## KEY PIPELINES
 
-1. **Isolated Barrel Files:** 18 index.ts files (degree 0)
-2. **Low Cohesion:** TreatmentProcedureModal (0.12) - needs refactor
-3. **Disconnected Components:** Home page sections isolated
-4. **Pricing → SEO:** No connection between pricing and SEO
+### 1. Mesh Probe Pipeline
+```
+ALIEN.py . --task "<task>"
+  → load skills.json (903 skills)
+  → load bridge/skill_agent_map.json (System 42, 305+ mappings)
+  → register 13 division agents + 168 sub-agent registry
+  → select_skills (semantic, top-N by score)
+  → assign sub-agents (8–12 parallel via ALIEN_WAVE_SIZE)
+  → execute secure tool calls (safe_file_edit, safe_terminal, safe_delegate)
+  → emit JSON envelope + assignment table
+  → cache 60s in /tmp/alien_probe_cache/
+```
 
-## DEV COMMANDS
+### 2. 7-Phase Pipeline
+```
+Analyze → Prune → Upgrade → Optimize → Validate → Polish → Growth
+   ↑          ↑         ↑          ↑           ↑          ↑         ↑
+ Cognitive  Infra    Cognitive   Infra       Infra     Polish    Growth
+```
 
-```bash
-npm run lint && npm run typecheck && npm run build
-npm run db:migrate && npm run db:generate && npm run db:studio
-npm run test && npm run integration-test
+### 3. Sub-Agent Routing
+```
+select_skills(intent) → top-N skills (score-weighted)
+  → bridge.map(skill_id → agent_name)   (System 42)
+    → if mapped: assign to division agent
+    → if orphan:  _auto_map_orphaned_skills()  → ALIEN, then EngineeringAgent
+  → dispatch 8–12 parallel agents
+  → aggregate results → operation log (System 4)
+```
+
+### 4. Durable Workflow (System 28)
+```
+workflow.start → checkpoint → human gate (optional) → retry/rollback → workflow.complete
+                          ↑
+                    event_mesh publish (System 23) → DLQ on failure
 ```
 
 ## KEY FILES
 
 | File | Purpose |
 |------|---------|
-| `src/app/[locale]/(marketing)/page.tsx` | Home page |
-| `src/features/procedures/faqModule.ts` | FAQ normalization (most called) |
-| `src/features/procedures/validation/seoValidation.ts` | SEO gatekeeper |
-| `src/server/services/proceduresService.ts` | Backend procedure logic |
-| `DESIGN.md` | Visual tokens |
+| `ALIEN.py` | Master launcher — all 44 subsystems (single Python entry point) |
+| `runtime/interfaces.py` | Cluster, SystemId, Result[T,E], Subsystem ABC |
+| `runtime/events.py` | Cluster-isolated event bus |
+| `runtime/bootstrap.py` | Runtime entry point, wires all modules |
+| `skills/skills.json` | 903-skill registry (256D embeddings) |
+| `runtime/bridge/skill_agent_map.json` | System 42 — 305+ skill→agent mappings, 13 division agents |
+| `ARCHITECTURE.md` | Full 44-system architecture (~1,750 lines) |
+| `MESH_INDEX.md` | Complete system catalogue with file map & status (~1,082 lines) |
+| `ai-config/PRE_COMPUTATION_INDEXED.md` | Task-typed context index |
+| `README.md` | Top-level 44-mesh overview |
 
 ---
 
-# 📊 DETAILED GRAPH ANALYSIS
+# 📊 DETAILED GRAPH ANALYSIS (Phase 5 — real graphify output)
 
-## Consolidated Graph Statistics
+## Graph Statistics (from `graphify-out/graph.json`, 2026-07-28)
 
-| Source | Nodes | Edges | Communities | Key Insight |
-|--------|-------|-------|-------------|-------------|
-| **ROOT GRAPH (full codebase)** | 7,587 | 16,857 | - | GETHandler() is hub (303°) |
-| **Components (Frontend)** | 1,254 | 1,118 | 353 | parseHtmlToBlocks() is hub |
-| **Server (Backend)** | 1,371 | 3,097 | 107 | now() bridges entire backend |
-| **Procedures** | 238 | 359 | 24 | validateProcedureSeo() is bridge |
-| **Home** | 55 | 48 | 18 | DeferredHomeSections orchestrator |
-| **Price Manager** | 33 | 27 | 7 | Minimal utility module |
-| **API Routes** | 563 | 953 | 83 | GETHandler() hub (191°) |
-| **Admin Components** | 695 | 731 | 137 | parseHtmlToBlocks() hub |
-| **SEO Command Center** | 76 | 56 | 26 | generatePageSeoWithAi() |
-| **Local SEO** | 20 | 13 | 8 | useLocalSeoData() |
-| **TOTAL (focused graphs)** | **10,892** | **23,345** | **764** | |
+| Metric | Value |
+|--------|-------|
+| **Nodes** | 10,790 |
+| **Edges** | 55,740 |
+| **Communities** | 99 |
+| **God Nodes** | 10 |
+| **Surprising Connections** | 5 |
+| **Hyperedges** | 3 |
+| **Source files** | 533 (504 code + 29 docs, scoped to mesh engine) |
+| **Corpus words** | 413,421 |
+| **Extraction** | 26% EXTRACTED · 74% INFERRED · 0% AMBIGUOUS |
+| **AST extraction** | 11,108 nodes, 58,895 edges (free, deterministic) |
+| **Semantic extraction** | 23 nodes, 25 edges (manual, concept-level) |
+| **Token cost** | 0 input · 0 output (AST + manual semantic) |
 
----
+## Top 10 God Nodes (by degree)
 
-## Frontend Components Analysis (`/src/components`)
+| Degree | Node | Role |
+|--------|------|------|
+| 2374 | `Result` | Result[T,E] type — used across all 8 clusters |
+| 831 | `Polish orchestrator sub-package.` | System 21 — Final Polish Orchestrator |
+| 400 | `SystemId` | System identifier enum (44 systems) |
+| 355 | `DomainEvent` | Event mesh base type (System 23) |
+| 302 | `AsyncWebCrawler` | System 38 — Web Crawl Engine |
+| 300 | `CrawlerRunConfig` | System 38 — Crawl configuration |
+| 295 | `BrowserConfig` | System 38 — Browser pool configuration |
+| 293 | `SkillRegistry` | System 2 — Dynamic Skill Registry |
+| 289 | `CacheMode` | System 23 — Event mesh cache mode |
+| 277 | `JsonCssExtractionStrategy` | System 40 — Content extraction |
 
-### Graph Statistics
-- **Nodes:** 1,254
-- **Edges:** 1,118
-- **Communities:** 353 (many single-node)
+## Surprising Connections (cross-community bridges)
 
-### Top 20 God Nodes (by degree)
+| Source | Relation | Target | Confidence |
+|--------|----------|--------|------------|
+| ALIEN.py Master Launcher | calls | System 42 Agency Catalog Bridge | INFERRED |
+| ALIEN.py Master Launcher | calls | System 43 Design DNA Extraction | INFERRED |
+| ALIEN.py Master Launcher | calls | System 44 Visual Effects Rendering | INFERRED |
+| Phase 6 LLM-Enhanced Re-Ranking | part_of | ALIEN.py Master Launcher | EXTRACTED |
+| make_alien_agent() | calls | tool() (model_router/api_engine.py) | INFERRED |
 
-| Degree | Node | Component |
-|--------|------|-----------|
-| 18 | parseHtmlToBlocks() | Block editor |
-| 18 | t() | i18n translation |
-| 14 | round() | Observability |
-| 12 | execInlineCommand() | Rich text |
-| 12 | generateBlockId() | Block ID |
-| 8 | refreshSecurityState() | Account settings |
-| 6 | createDefaultPricingConfig() | Pricing |
-| 6 | generateSlug() | Content |
-| 6 | createDoctorPriceFormState() | Doctor pricing |
-| 6 | IntersectionObserverMock | Testing |
-| 5 | createLocalizedText() | i18n |
-| 5 | handleEdit() | Staff management |
-| 5 | loadStaff() | Staff loading |
-| 4 | extractStaffSchemaMarkup() | SEO |
-| 4 | mapProcedureToTreatment() | Procedures |
+## Hyperedges (group relationships)
 
-### Top 10 Communities
-
-| Community | Nodes | Focus Area |
+| Hyperedge | Nodes | Confidence |
 |-----------|-------|------------|
-| 0 | 66 | Observability Dashboard |
-| 1 | 47 | Admin Auth |
-| 2 | 38 | Procedure Editor |
-| 3 | 27 | Pricing Manager |
-| 4 | 22 | News Rich Text |
-| 5 | 20 | Drag/Measure |
-| 6 | 19 | Selection & Formatting |
-| 7 | 18 | Patient Content |
-| 8 | 17 | Staff Management |
-| 9 | 15 | Account Security |
+| Design DNA Pipeline (Extract → Render) | S43, S44, DNA Schema (223 fields), 9 Effect Templates | EXTRACTED 0.95 |
+| 44-Mesh 8-Cluster Topology | Cognitive, Infrastructure, Growth, Polish, Orchestrator, Hermes, Crawler, Design DNA | EXTRACTED 1.00 |
+| Agency Catalog Bridge Flow | S42, skill_agent_map.json, Zero-Orphan Guarantee | EXTRACTED 0.95 |
 
-### Component Categories (409 files)
+## Top 15 Communities (by size, with labels)
 
-| Category | Files | Key Components |
-|----------|-------|----------------|
-| admin | 67 | ProceduresManager, PriceManager, BlockEditor |
-| pricing | 48 | UnifiedPriceList, CategoryList, DoctorFilter |
-| 3d/effects | 25 | Scene3D, SilkReveal, MagneticTilt3D |
-| performance | 11 | WebVitalsMonitor, CriticalSection |
-| observability | 11 | GPU, React, Vitals dashboards |
-| medical-travel | 9 | WizardShell, ConciergeChat |
+| Community | Label | Nodes | Cohesion |
+|----------|-------|-------|----------|
+| C0 | A/B Testing & CRO | 878 | 0.00 |
+| C1 | Alert & Monitoring System | 739 | 0.01 |
+| C2 | A2A Agent Communication | — | — |
+| C3 | Orchestration & Self-Evolution | — | — |
+| C4 | Adapter & Integration Layer | — | — |
+| C5 | Probe & Memory System | — | — |
+| C6 | Batch Event Processing | — | — |
+| C7 | Adaptive Crawler | — | — |
+| C8 | Evolution Engine | — | — |
+| C9 | Content Chunking | — | — |
+| C10 | SEO Intelligence | — | — |
+| C11 | Agent Base Classes | — | — |
+| C12 | Workflow & Task Management | — | — |
+| C13 | Security & Compliance | — | — |
+| C14 | Knowledge Graph Intelligence | — | — |
 
-### Key Patterns
+## Suggested Questions (the graph can answer)
 
-1. **Block Editor Hub**: parseHtmlToBlocks() (18) - central to news/content editing
-2. **i18n Hub**: t() (18) - used across all components
-3. **Observability**: round() (14) - metrics aggregation
-4. **Security**: refreshSecurityState() (8) - 2FA refresh in account settings
+1. Why does `Result` connect 13+ communities? (betweenness 0.327 — cross-community bridge)
+2. Why does `Polish orchestrator sub-package.` connect 20+ communities? (betweenness 0.226)
+3. Are the 2366 inferred relationships involving `Result` actually correct?
+4. Are the 770 inferred relationships involving `Polish orchestrator` actually correct?
+5. Are the 396 inferred relationships involving `SystemId` actually correct?
 
----
+## Architecture Gaps (from graph analysis)
 
-## Backend Server Analysis (`/src/server`)
+| Gap | Severity | Action |
+|-----|----------|--------|
+| `Result` has 2366 INFERRED edges — needs verification | 🟡 Medium | Review inferred edges in `graphify-out/GRAPH_REPORT.md` |
+| `Polish orchestrator` has 770 INFERRED edges | 🟡 Medium | Review cross-community bridges |
+| 74% of edges are INFERRED (not EXTRACTED) | 🟢 Low | Expected for AST + manual semantic extraction; will improve with full LLM semantic pass |
 
-### Graph Statistics
-- **Nodes:** 1,371
-- **Edges:** 3,097
-- **Communities:** 107
+## 44 Subsystems (one directory per system in `alien-systems/`)
 
-### Top 20 God Nodes (by degree)
+| # | System | Cluster | Module Location |
+|---|--------|---------|------------------|
+| 1 | Secure Tool Action Wrapping | Cognitive | `safe_file_edit`, `safe_terminal`, `safe_delegate` |
+| 2 | Dynamic Skill Registry | Cognitive | `skills/skills.json`, `runtime/skill_registry/` |
+| 3 | Sub-Agent Orchestration | Cognitive | `runtime/orchestration/` |
+| 4 | Structured Operation Logging | Infrastructure | `runtime/logging/` |
+| 5 | Validation Pipeline | Infrastructure | `runtime/validation/` |
+| 6 | Standardized Prompt Templating | Cognitive | `runtime/prompts/` |
+| 7 | Persistent Memory & Context | Cognitive | `runtime/memory/` |
+| 8 | Security & Compliance | Infrastructure | `runtime/security/` (PII redaction, secret guard) |
+| 9 | SEO Intelligence Engine | Growth | `runtime/growth/seo/` |
+| 10 | Core Web Vitals & Performance Optimizer | Infrastructure | `runtime/performance/` |
+| 11 | UX Polish & Microinteraction Engine | Polish | `runtime/ux/` |
+| 12 | Conversion Rate Optimization | Growth | `runtime/growth/cro/` |
+| 13 | Content Quality & E-E-A-T Engine | Growth | `runtime/growth/content/` |
+| 14 | Structured Data & Rich Snippet Engine | Growth | `runtime/growth/structured_data/` |
+| 15 | Internal Linking Graph Optimizer | Growth | `runtime/growth/linking/` |
+| 16 | Visual & Brand Consistency Engine | Polish | `runtime/ux/brand/` |
+| 17 | Accessibility Enforcement Engine | Polish | `runtime/ux/a11y/` |
+| 18 | Analytics & Feedback Intelligence | Infrastructure | `runtime/analytics/` |
+| 19 | Deployment & Release Intelligence | Infrastructure | `runtime/deployment/` |
+| 20 | Reputation & Trust Signal Engine | Growth | `runtime/growth/trust/` |
+| 21 | Final Polish Orchestrator | Orchestrator | `main.py`, `orchestrator/` |
+| 22 | Runtime Kernel | Infrastructure | `runtime/kernel/` (FSM, policy gates, quotas) |
+| 23 | Event Intelligence Mesh | Infrastructure | `runtime/event_mesh/` (publisher, store, replay, DLQ) |
+| 24 | Knowledge Graph Intelligence | Cognitive | `runtime/knowledge/` (schema, enrichment, retrieval, reasoning) |
+| 25 | Self-Evolution Engine | Infrastructure | `runtime/self_evolution/` |
+| 26 | Model Intelligence Router | Cognitive | `runtime/model_router/` (16 providers, capability scoring) |
+| 27 | Repository Cognition Engine | Cognitive | `runtime/repository/` (AST, symbol index, dep graph) |
+| 28 | Durable Workflow Engine | Orchestrator | `runtime/workflow/` (checkpoints, human gates, retry/rollback) |
+| 29 | Execution Intelligence | Cognitive | `runtime/execution/` |
+| 30 | Context Intelligence | Cognitive | `runtime/execution/context/` |
+| 31 | Adaptive Planning | Cognitive | `runtime/execution/planning/` |
+| 32 | Skill Evolution | Hermes | `runtime/hermes/skill_evolution/` (CuratorEngine, 256D SkillIndex) |
+| 33 | Persistent Memory v2 | Hermes | `runtime/hermes/memory_v2/` (FTS5) |
+| 34 | Plugin System | Hermes | `alien-infrastructure/plugin-system/` (sandboxed lifecycle) |
+| 35 | MCP Integration | Hermes | `alien-infrastructure/mcp-integration/` (OAuth 2.1+PKCE, mTLS) |
+| 36 | Cron Scheduler | Hermes | `alien-infrastructure/cron-scheduler/` |
+| 37 | Messaging Gateway | Hermes | `alien-infrastructure/messaging-gateway/` (20+ adapters) |
+| 38 | Web Crawl Engine | Crawler | `runtime/crawler_wave/engine/` (browser pool, cache, dispatcher) |
+| 39 | Deep Crawl Traversal | Crawler | `runtime/crawler_wave/traversal/` (BFS/DFS, filter/scorer) |
+| 40 | Content Extraction Intelligence | Crawler | `runtime/crawler_wave/extraction/` (Markdown, schema.org) |
+| 41 | Crawl Source Intelligence | Crawler | `runtime/crawler_wave/source/` (registry, policy) |
+| 42 | Agency Catalog Bridge | Cognitive | `runtime/bridge/skill_agent_map.json` (305+ mappings, 13 divisions) |
+| 43 | Design DNA Extraction | Design DNA | `runtime/design_dna/extraction/` (223-field schema, 3-dim analysis) |
+| 44 | Visual Effects Rendering | Design DNA | `runtime/design_dna/rendering/` (9 effect templates, prefers-reduced-motion) |
 
-| Degree | Node | Function |
-|--------|------|----------|
-| 63 | now() | Time utility - **TOP BRIDGE** |
-| 34 | assertSchemaReady() | DB schema validation |
-| 31 | handleError() | Error handling |
-| 27 | getJwtSecret() | JWT secrets |
-| 26 | handleControllerError() | Controller errors |
-| 25 | toIsoString() | Date formatting |
-| 25 | getAuthToken() | Auth retrieval |
-| 25 | loginInService() | Login flow |
-| 23 | verifyAuthToken() | Token verification |
-| 21 | updateProcedureInService() | Procedure CRUD |
-| 20 | getPermissionsForRole() | RBAC |
-| 18 | getService() | Service lookup |
-| 17 | createStaff() | Staff creation |
-| 16 | recordPriceAuditEntry() | Price audit |
-| 15 | verifyTwoFactorSetupInService() | 2FA |
-| 15 | finishWebauthnAuthenticationInService() | WebAuthn |
-| 15 | now() | Time ops (duplicate) |
+## 13 Division Agents (System 42)
 
-### Backend Architecture
+| Division | Focus |
+|----------|-------|
+| Academic | Research, citations, literature review |
+| Design | UI/UX, design DNA, visual consistency |
+| Engineering | SSR/ISR, Drizzle, API routes, code analysis |
+| GameDevelopment | Gameplay, physics, asset pipelines |
+| Marketing | Campaigns, content marketing, brand voice |
+| PaidMedia | Ad campaigns, audience targeting, ROAS |
+| Product | Product strategy, roadmaps, prioritization |
+| ProjectManagement | Task tracking, milestones, dependencies |
+| Security | WAF, RBAC, vulnerability assessment, threat modelling |
+| SpatialComputing | XR, AR/VR, spatial UI |
+| Specialized | Cross-domain specialty skills |
+| Support | Customer support, documentation, onboarding |
+| Testing | E2E, unit, integration, TDD workflows |
 
-```
-Services (574 nodes) ← Business Logic
-    ↓
-Controllers (196 nodes) ← HTTP Handlers
-    ↓
-Repositories (315 nodes) ← DB Operations
-    ↓
-Database (Drizzle ORM)
-```
-
-### Key Service Analysis
-
-| Service | Degree | Purpose |
-|---------|--------|---------|
-| AdminApiService | 162 | Admin API client |
-| priceManagementService | 50 | Price catalog logic |
-| proceduresService | 42 | Procedure CRUD |
-| legacy.ts (auth) | 77 | Core auth (highest complexity) |
-
-### Top 10 Communities
-
-| Community | Nodes | Focus |
-|-----------|-------|-------|
-| 0 | 155 | Auth Security |
-| 1 | 150 | Procedure Pricing |
-| 2 | 119 | Price Catalog |
-| 3 | 108 | Audit Sanitization |
-| 4 | 100 | Staff Procedures |
-| 5 | 88 | Startup Integration |
-| 6 | 73 | Image Upload |
-| 7 | 58 | Patient Booking |
-| 8 | 43 | Doctor Prices |
-| 9 | 41 | WebAuthn/Password |
-
-### Surprising Cross-Community Connections
-
-| Source | Target | Significance |
-|--------|--------|--------------|
-| getCurrentUserInService | getPermissionsForRole | User context → RBAC |
-| isFreshSource | now() | Agent platform → WAF |
-| login() | clearFailedAttemptsByIp() | Auth → Rate limiting |
-| createBookingInService | findActiveServiceById() | Booking validates availability |
-| createBookingInService | hasBookingConflict() | Conflict detection |
-
-### Data Flow Patterns
-
-1. **Auth Flow**: login() → verifyAuthToken() → getAuthToken()
-2. **Procedure Flow**: createProcedureInService → updateProcedureInService
-3. **Price Flow**: assertSchemaReady → priceManagementService → recordPriceAuditEntry
-
-### Cross-Community Edge Analysis
-
-| Communities | Edges | Significance |
-|-------------|-------|--------------|
-| Auth Security ↔ WebAuthn Password | 28 | Password/2FA flows |
-| Auth Security ↔ Price Catalog | 22 | Admin auth for prices |
-| Procedure Pricing ↔ Price Catalog | 22 | Pricing workflow |
-| Procedure Pricing ↔ Staff Procedures | 19 | Staff pricing |
-| Price Catalog ↔ Staff Procedures | 18 | Price list access |
-| Staff Procedures ↔ Doctor Prices | 17 | Doctor-specific |
-
-**Key Insight:** Auth Security (community 0) is the most connected - bridges to 9 other communities.
-
----
-
-## Procedures Module Analysis (`/src/features/procedures`)
-
-### Graph Statistics
-- **Nodes:** 238
-- **Edges:** 359
-- **Communities:** 24
-- **Extracted:** 98%
-- **Inferred:** 2%
-
-### Edge Types
-
-| Type | Count | Purpose |
-|------|-------|---------|
-| contains | 244 | File/module containment (68%) |
-| calls | 100 | Function invocations (28%) |
-| imports_from | 4 | Import relationships |
-| implements | 4 | Implementation |
-| other | 7 | Various |
-
-### Most Called Functions
-
-| Calls | Function | Role |
-|-------|----------|------|
-| 11 | normalizeProcedureFaqItems() | FAQ normalization engine |
-| 10 | validateProcedureSeo() | SEO gatekeeper |
-| 9 | normalizeProcedureInternalLinkingPlan() | Internal link planner |
-| 6 | buildFallbackItems() | FAQ fallback builder |
-| 4 | normalizeProcedureEditorFormData() | Form state |
-
-### Community Labels
-
-| Community | Focus | Cohesion |
-|-----------|-------|----------|
-| 0 | FAQ Module | 0.33 |
-| 1 | TreatmentProcedureModal | 0.12 |
-| 2 | Pricing Service | 0.27 |
-| 3 | Internal Linking | 0.39 |
-| 4 | Modal FAQ Integration | 0.26 |
-| 5 | SEO Validation | 0.47 |
-| 6 | Form State Management | 0.56 |
-| 7 | Procedure Manager Modal | 0.39 |
-| 8 | AI Orchestration Pipeline | 0.52 |
-
-### Cross-Community Edges
-
-| From | To | Edges | Functions |
-|------|-----|-------|-----------|
-| FAQ Module | AI Orchestration | 2 | normalizeProcedureFaqItems→runOrchestrationPipeline |
-| FAQ Module | Modal FAQ | 1 | buildProcedureFaqJsonLd→buildProcedureFaqHtml |
-| FAQ Module | SEO Validation | 1 | validateProcedureFaqModule→validateProcedureSeo |
-| Procedure Integration | SEO Validation | 1 | evaluateProcedureIntegration→validateProcedureSeo |
-
-### Key Insights
-
-1. **Central Hub**: TreatmentProcedureModal (17 connections) - patient-facing modal
-2. **Low Cohesion**: Community 1 at 0.12 - needs refactoring
-3. **Bridge Node**: validateProcedureSeo() connects 3 communities
-
----
-
-## Home Page Analysis (`/src/components/home`)
-
-### Graph Statistics
-- **Nodes:** 55
-- **Edges:** 48
-- **Communities:** 18
-- **Max Degree:** 11
-- **Avg Degree:** 1.75
-
-### Edge Types
-
-| Type | Count | Purpose |
-|------|-------|---------|
-| contains | 37 | File containment (77%) |
-| calls | 11 | Function invocations (23%) |
-
-### God Nodes (by degree)
-
-| Degree | Node | Function |
-|--------|------|----------|
-| 11 | pageSeoOverrides.ts | SEO override file |
-| 7 | DeferredHomeSections.tsx | Main orchestrator |
-| 5 | LandingHeaderClient.tsx | Header client |
-| 5 | normalizePageSeoOverride() | SEO normalization |
-| 3 | resolveBaseUrl() | Base URL resolver |
-| 3 | getInitialNews() | News fetch |
-| 3 | getInitialTestimonials() | Testimonials fetch |
-
-### Call Graph
+## Cross-Cluster Event Flow
 
 ```
-resolveBaseUrl() → getInitialNews() → NewsSection()
-resolveBaseUrl() → getInitialTestimonials() → TestimonialsSection()
-serializeJsonLd() → buildJsonLdScriptTag()
-normalizePageSeoOverride() ← coerceString/Boolean/RawJsonString
+COGNITIVE ──publish──→ INFRASTRUCTURE
+                          │
+                          ├─→ GROWTH        (SEO/CRO/content signals)
+                          └─→ POLISH        (UX/brand/a11y signals)
+                                │
+                                └─→ ORCHESTRATOR (Final Polish + Durable Workflow)
+                                            │
+                                            ├─→ HERMES        (skill evolution, memory v2, plugin, MCP, cron, messaging)
+                                            └─→ CRAWLER       (crawl → extract → source intelligence)
+                                                    │
+                                                    └─→ DESIGN DNA   (extract → render)
 ```
 
-### Home Page Architecture
+## Adapter Coverage (IDE configs)
 
+`ai-config/` is the canonical source of truth. 8 generated adapters kept in sync by `npm run ai-config:sync`, verified by `npm run rules:check` in CI:
+
+| Adapter | Target |
+|---------|--------|
+| `.cursor/rules/` | Cursor |
+| `.github/copilot-instructions.md` | GitHub Copilot |
+| `.claude/` | Claude Code |
+| `.continue/` | Continue |
+| `.kilocode/` | Kilocode |
+| `.opencode/` | OpenCode |
+| `.devin/` | Devin |
+| `.windsurfrules` | Windsurf |
+| `.zed/rules/` | Zed |
+
+## Dev Commands
+
+```bash
+# Probe (Python, no target dependency)
+python3 44mesh/ALIEN.py . --task "<task>"
+
+# Mesh CLI (TypeScript core)
+mesh init && mesh dev && mesh run <flow> && mesh trace && mesh visualize
+
+# Validation
+npm run lint && npm run typecheck && npm run build
+npm run test && npm run test:coverage
+
+# AI config sync
+npm run ai-config:sync && npm run rules:check
+
+# DB
+npm run db:migrate && npm run db:generate && npm run db:studio && npm run db:validate
 ```
-page.tsx
-  ├── DeferredHomeSections (orchestrator)
-  │     ├── DeferredFeaturedProcedures
-  │     ├── DeferredNewsClient  
-  │     └── DeferredTestimonialsClient
-  ├── Hero → FuturisticHeroPanel
-  ├── LandingHeader (Server + Client)
-  ├── CriticalSection
-  ├── LandingPreloadHints
-  └── SEO Layer (isolated)
-```
 
-### Isolated Components
+## Architecture Gaps
 
-- Hero.tsx
-- FuturisticHeroPanel.tsx
-- CriticalSection.tsx
-- LandingPreloadHints.tsx
-- Medical Schema
-- SEO Config
-
-### Key Insight
-
-Low cross-component connectivity - each major section is isolated. DeferredHomeSections is main orchestrator.
+| Gap | Severity | Action |
+|-----|----------|--------|
+| LLM-enhanced routing is opt-in (`--model`) | 🟡 Medium | Document & default to deterministic probe |
+| Design DNA cluster runtime modules need docs | 🟡 Medium | Add per-system READMEs (43, 44) |
+| `runtime/bridge/` mapping only 305+ entries | 🟢 Low | Curate new skills via System 32 Skill Evolution |
+| `obsidian-second-brain/` integration depth | 🟢 Low | Wire mesh events → vault commands |
 
 ---
 
-## Price Manager Analysis (`/src/components/admin/price-manager`)
-
-### Graph Statistics
-- **Nodes:** 33
-- **Edges:** 27
-- **Communities:** 7
-
-### God Nodes
-
-| Degree | Function |
-|--------|----------|
-| 2 | prettyJson() |
-| 2 | stringifyAiJsonPayload() |
-
-### Key Components
-- PriceManager (main)
-- PriceFilters
-- SubcategoryPanel
-- PriceEntryList
-- PriceEntryForm
-
----
-
-## Consolidated Architecture Gaps
-
-| Gap | Count | Severity | Action |
-|-----|-------|----------|--------|
-| Isolated index.ts files | 18 | 🔴 High | Add barrel exports |
-| Low cohesion TreatmentProcedureModal | 1 | 🔴 High | Refactor |
-| Disconnected home components | 5+ | 🟡 Medium | Connect sections |
-| No Pricing → SEO connection | - | 🟡 Medium | Add pipeline |
-| Single-node communities | 300+ | 🟢 Low | Expected |
-
----
-
-## Security & Compliance
-
-- **Auth:** JWT + Argon2 + TOTP 2FA
-- **RBAC:** Role-based via getPermissionsForRole()
-- **PII:** Encryption via encryptSensitiveValue()
-- **GDPR:** Audit events, consent cookies
-- **WAF:** Cloudflare-backed
-
----
-
-## I18n & Localization
-
-- **Locales:** pl, en, de via next-intl
-- **URLs:** /[locale]/... + country markets /uk/, /usa/, /germany/
-- **Hreflang:** Automatic
-
----
-
-## API Routes Analysis (`/src/app/api`) [NEW]
-
-### Graph Statistics
-- **Nodes:** 563
-- **Edges:** 953
-- **Communities:** 83
-- **Files:** 307 route files
-
-### Top God Nodes
-
-| Degree | Node | Function |
-|--------|------|----------|
-| 191 | GETHandler() | GET routes hub |
-| 161 | POSTHandler() | POST routes hub |
-| 73 | PUTHandler() | PUT routes hub |
-| 58 | DELETEHandler() | DELETE routes |
-| 45 | PATCHHandler() | PATCH routes |
-
-### Key API Groups
-
-| Group | Endpoints | Key Handler |
-|-------|-----------|-------------|
-| procedures | CRUD, doctor-prices, pricing | GETHandler (main) |
-| bookings | appointments, available-slots | GET/POST |
-| staff | list, calendar, availability | GETHandler |
-| auth | login, logout, register, 2FA | POSTHandler |
-| news | articles, translations | GETHandler |
-| ai | agents, content-generator | POSTHandler |
-
----
-
-## Admin Components Analysis (`/src/components/admin`) [NEW]
-
-### Graph Statistics
-- **Nodes:** 695
-- **Edges:** 731
-- **Communities:** 137
-
-### Top God Nodes
-
-| Degree | Node | Function |
-|--------|------|----------|
-| 18 | parseHtmlToBlocks() | Block editor |
-| 12 | execInlineCommand() | Rich text commands |
-| 12 | generateBlockId() | Block ID generation |
-| 8 | refreshSecurityState() | 2FA refresh |
-| 6 | createDefaultPricingConfig() | Pricing config |
-
-### Key Admin Modules
-- ProceduresManager (procedure editor)
-- PriceManager (price list)
-- BlockEditor (news content)
-- AccountSettings (security)
-- StaffManager (staff CRUD)
-
----
-
-## SEO Command Center Analysis (`/src/components/admin/seo-command-center`) [NEW]
-
-### Graph Statistics
-- **Nodes:** 76
-- **Edges:** 56
-- **Communities:** 26
-
-### Top God Nodes
-
-| Degree | Node | Function |
-|--------|------|----------|
-| 4 | generatePageSeoWithAi() | AI SEO generation |
-| 3 | rowKey() | Content key |
-| 2 | toAiLang() | AI language conversion |
-| 2 | computeCanonicalFallback() | Canonical URLs |
-| 2 | stringifyAiJsonPayload() | JSON payload |
-
-### Components
-- SeoCommandCenter.tsx (main)
-- PageSeoAiAssistant.tsx
-- 12+ Panel components (Indexing, Content, Links, etc.)
-
----
-
-## Local SEO Analysis (`/src/components/admin/local-seo`) [NEW]
-
-### Graph Statistics
-- **Nodes:** 20
-- **Edges:** 13
-- **Communities:** 8
-
-### Top God Nodes
-
-| Degree | Node | Function |
-|--------|------|----------|
-| 3 | useLocalSeoData() | SEO data hook |
-| 2 | getSchemaTypesForEntity() | Schema types |
-| 2 | buildLocalSeoHreflangSnippet() | Hreflang |
-| 2 | useLocalSeoDerivedMetrics() | Metrics |
-| 2 | useLocalSeoFiltersState() | Filter state |
-
-### Components
-- LocalSeoManagerContainer.tsx (main)
-- LocationGrid.tsx
-- ContentQualityPanel.tsx
-- GenerationQueuePanel.tsx
-
----
-
-## Root Graph Analysis (`/home/iblu/ALIEN/graphify-out`)
-
-### Graph Statistics
-- **Nodes:** 7,587
-- **Edges:** 16,857
-- **Note:** Full codebase graph - primary reference
-
-### Top 30 God Nodes (by degree)
-
-| Degree | Node | Function |
-|--------|------|----------|
-| 303 | GETHandler() | GET API routes |
-| 302 | .filter() | Array filtering |
-| 259 | .get() | Cache/object get |
-| 252 | POSTHandler() | POST API routes |
-| 214 | .set() | Cache/object set |
-| 188 | String() | Type coercion |
-| 175 | now() | Time utility |
-| 169 | error() | Error handling |
-| 162 | AdminApiService | Admin API client |
-| 144 | .request() | HTTP requests |
-| 132 | PUTHandler() | PUT API routes |
-| 128 | round() | Number rounding |
-| 122 | OperationLog | AI logging |
-| 122 | toIsoString() | Date formatting |
-| 118 | .has() | Cache check |
-| 114 | SubAgentEntry | AI sub-agents |
-| 113 | MultiProviderLLM | LLM provider |
-| 113 | WorkItem | Task work items |
-| 113 | SkillRegistry | AI skills |
-| 111 | HotConfig | Dynamic config |
-| 109 | TaskHistory | Task tracking |
-| 108 | SubAgentRegistry | Agent registry |
-| 107 | PromptTemplate | AI prompts |
-| 105 | LLMRequestQueue | Queue management |
-| 104 | TaskHistoryEntry | Task history |
-| 103 | LLMCircuitBreaker | Circuit breaker |
-| 102 | Orchestrator | AI orchestrator |
-| 101 | CircuitBreaker | Breaker pattern |
-| 101 | ComplianceGuard | Compliance |
-| 101 | HealthAggregator | Health metrics |
-
-### Key Insights from Root Graph
-
-1. **API Handlers dominate**: GETHandler (303°) and POSTHandler (252°) are the most connected
-2. **Cache operations**: .get() (259°), .set() (214°), .has() (118°) - cache is central
-3. **AI System**: MultiProviderLLM, SubAgentEntry, OperationLog - significant AI layer
-4. **Time utility**: now() (175°) - used everywhere for timestamps
-
-### Architecture Clusters Visible
-
-- **API Layer**: GETHandler, POSTHandler, PUTHandler, DELETEHandler
-- **Cache Layer**: .get(), .set(), .has(), error()
-- **AI Layer**: MultiProviderLLM, SubAgentEntry, Orchestrator
-- **Time Layer**: now(), toIsoString()
-
----
-
-## All Graphify Directories Found (UPDATED)
-
-| Directory | Status | Nodes | Edges | Communities |
-|-----------|--------|-------|-------|-------------|
-| `/graphify-out` (root) | ✅ Complete | 7,587 | 16,857 | - |
-| `/src/components` | ✅ Complete | 1,254 | 1,118 | 353 |
-| `/src/server` | ✅ Complete | 1,371 | 3,097 | 107 |
-| `/src/features/procedures` | ✅ Complete | 238 | 359 | 24 |
-| `/src/components/home` | ✅ Complete | 55 | 48 | 18 |
-| `/src/components/admin/price-manager` | ✅ Complete | 33 | 27 | 7 |
-| `/src/app/api` | ✅ NEW | 563 | 953 | 83 |
-| `/src/components/admin` | ✅ Complete | 695 | 731 | 137 |
-| `/src/components/admin/seo-command-center` | ✅ NEW | 76 | 56 | 26 |
-| `/src/components/admin/local-seo` | ✅ NEW | 20 | 13 | 8 |
-| `/src/app` | ⚠️ Empty | - | - | - |
-| `/src` | ⚠️ Empty | - | - | - |
-
-**Total Graphed: 10,892 nodes across 10 complete graphs**
-
----
-
-*Last Updated: 2026-05-02 | All graphify results consolidated*
+*Last Updated: 2026-07-28 | 44-mesh canonical topology consolidated. Run `/graphify . --update` to refresh node/edge/community counts from actual code.*

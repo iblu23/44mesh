@@ -761,8 +761,8 @@ Managed client-side by `ServiceWorkerManager.tsx` (330 LOC) in `src/features/cor
 
 | Service                  | Bundle Strategy                | Purpose                                 | Status    |
 | ------------------------ | ------------------------------ | --------------------------------------- | --------- |
-| `@vercel/analytics`      | Main bundle (lightweight)      | Core Web Vitals                         | ✅        |
-| `@vercel/speed-insights` | Lazy-loadable                  | Performance insights → Vercel dashboard | ✅        |
+| `@cloudflare/analytics`      | Main bundle (lightweight)      | Core Web Vitals                         | ✅        |
+| `@cloudflare/speed-insights` | Lazy-loadable                  | Performance insights → Cloudflare dashboard | ✅        |
 | `posthog-js`             | analytics-vendor chunk (async) | Full analytics, feature flags           | ✅        |
 | Google Analytics (gtag)  | Proxied via rewrites           | Analytics via first-party proxy         | ✅        |
 | Sentry                   | —                              | **Removed** — replaced by observability layer | ❌ Removed |

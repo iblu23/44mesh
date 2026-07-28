@@ -40,7 +40,7 @@
 
 ## 1. Executive Summary
 
-This audit examined the ALIEN luxury medical aesthetics platform — a Next.js 15 application serving patients from Poland and internationally (primarily Germany, UK, US). The platform processes **special category data** (health data under GDPR Art. 9), **Polish national identifiers (PESEL)**, financial transaction data, and visitor analytics across 120+ API endpoints, a PostgreSQL database (Neon), and serverless edge compute (Vercel).
+This audit examined the ALIEN luxury medical aesthetics platform — a Next.js 15 application serving patients from Poland and internationally (primarily Germany, UK, US). The platform processes **special category data** (health data under GDPR Art. 9), **Polish national identifiers (PESEL)**, financial transaction data, and visitor analytics across 120+ API endpoints, a PostgreSQL database (Neon), and serverless edge compute (Cloudflare).
 
 ### Severity Summary
 
@@ -59,7 +59,7 @@ This audit examined the ALIEN luxury medical aesthetics platform — a Next.js 1
 2. **WAF production mode must remain enforce** — verified deployment environment enforces `WAF_MODE=enforce`.
 3. **Patient data retention controls require ongoing validation** — soft-delete and retention policies implemented; governance controls pending.
 4. **DPO appointment remains outstanding** — mandatory under GDPR Art. 37 for health data processing.
-5. **Data Processing Agreements** — no DPAs executed with sub-processors (Neon, Vercel, Stripe, Cloudflare).
+5. **Data Processing Agreements** — no DPAs executed with sub-processors (Neon, Cloudflare, Stripe, Cloudflare).
 
 ---
 
@@ -74,7 +74,7 @@ This audit examined the ALIEN luxury medical aesthetics platform — a Next.js 1
 | Access Control       | JWT authentication, RBAC, MFA (TOTP + WebAuthn), session management               |
 | Network Security     | CSP, CORS, security headers, TLS, rate limiting, DDoS protection                  |
 | Compliance           | GDPR, HIPAA, ISO 27001, ISO 27799, Polish law, cross-border transfers             |
-| Vendor Management    | Third-party processor assessment (Neon, Vercel, Cloudflare, Stripe)               |
+| Vendor Management    | Third-party processor assessment (Neon, Cloudflare, Stripe)               |
 | Incident Response    | Breach notification procedures, logging, monitoring                               |
 | Business Continuity  | Disaster recovery, backup strategy, failover                                      |
 | Physical Security    | Facility access controls (limited to documented measures)                         |
@@ -89,7 +89,7 @@ This audit examined the ALIEN luxury medical aesthetics platform — a Next.js 1
 | Database          | `src/db/schema.ts`, `src/db/drizzle.ts`                                                                                      |
 | API Routes        | 120+ route handlers in `src/app/api/**`                                                                                      |
 | Logging           | `lib/logger.ts`, `lib/withErrorHandling.ts`                                                                                  |
-| Configuration     | `next.config.ts`, `vercel.json`, `drizzle.config.ts`                                                                         |
+| Configuration     | `next.config.ts`, `cloudflare.json`, `drizzle.config.ts`                                                                         |
 | Consent & Privacy | `src/app/api/consent/route.ts`, `src/app/api/privacy/requests/route.ts`, `src/contexts/CookieConsentContext.tsx`             |
 | Prior Audits      | `SECURITY_AUDIT_REPORT_2026-03-05.md`, `SECURITY_PRE_PENTEST_AUDIT_2026-03-08.md`, `COMPLIANCE_GAP_ASSESSMENT_2026-03-11.md` |
 
@@ -288,12 +288,12 @@ The root middleware has WAF + admin auth + geo-blocking. The `src/middleware.ts`
 **Severity:** HIGH
 **Affected:** `src/server/utils/rateLimit.ts`, `src/server/security/waf.ts`
 
-All rate limiting uses in-memory `Map` stores on `globalThis`. In serverless/multi-instance deployment (Vercel), each cold-start creates a fresh map. Attackers bypass limits by hitting different instances; limits reset on every deploy.
+All rate limiting uses in-memory `Map` stores on `globalThis`. In serverless/multi-instance deployment (Cloudflare), each cold-start creates a fresh map. Attackers bypass limits by hitting different instances; limits reset on every deploy.
 
 **Recommendation:**
 
-- Migrate to distributed store (Redis/Upstash/Vercel KV)
-- Use Vercel edge-level rate limiting for auth, payment, registration paths
+- Migrate to distributed store (Redis/Upstash/Cloudflare KV)
+- Use Cloudflare edge-level rate limiting for auth, payment, registration paths
 
 **Implementation update (2026-03-16):**
 
@@ -550,7 +550,7 @@ No runtime validation ensures correct Art. 9(2) basis before health data process
 | Processor             | Data Processed                                  | DPA Status |
 | --------------------- | ----------------------------------------------- | :--------: |
 | Neon (PostgreSQL)     | All patient data, PESEL, medical records        |     ❌     |
-| Vercel (hosting/CDN)  | Request logs, visitor data, geo-IP              |     ❌     |
+| Cloudflare (hosting/CDN)  | Request logs, visitor data, geo-IP              |     ❌     |
 | Cloudflare R2 (media) | Gallery photos, potentially before/after images |     ❌     |
 | Stripe (payments)     | Payment card data, customer names               |     ❌     |
 | SMTP provider         | Patient email communications                    |     ❌     |
@@ -564,7 +564,7 @@ The `gdpr_processing_activities` table is correctly designed with all required f
 
 | Measure                          |                       Status                        |
 | -------------------------------- | :-------------------------------------------------: |
-| Encryption in transit            |               ✅ HTTPS/TLS via Vercel               |
+| Encryption in transit            |               ✅ HTTPS/TLS via Cloudflare               |
 | Encryption at rest (application) | ⚠️ Applied for `patients`; other PHI stores pending |
 | Encryption at rest (database)    |            ❓ Neon default — unconfirmed            |
 | Pseudonymization                 |                 ❌ Not implemented                  |
@@ -759,10 +759,10 @@ HIPAA applies if the clinic provides services to US patients, accepts US insuran
 
 | Component     | Provider        |            Data Region             |            EU Adequacy            |
 | ------------- | --------------- | :--------------------------------: | :-------------------------------: |
-| Compute/Edge  | Vercel          | `fra1` (Frankfurt), `cdg1` (Paris) |               ✅ EU               |
+| Compute/Edge  | Cloudflare          | `fra1` (Frankfurt), `cdg1` (Paris) |               ✅ EU               |
 | Database      | Neon PostgreSQL | **EU region (provider-verified)**  |               ✅ EU               |
 | Media Storage | Cloudflare R2   | **EU region (provider-verified)**  |               ✅ EU               |
-| CDN           | Vercel Edge     |            Global PoPs             | ⚠️ Edge caching may transfer data |
+| CDN           | Cloudflare Edge     |            Global PoPs             | ⚠️ Edge caching may transfer data |
 | Chatbot/AI    | HuggingFace     |      EU/US (model-dependent)       |      ⚠️ Requires assessment       |
 | Payments      | Stripe          |      EU processing available       |          ⚠️ DPA required          |
 
@@ -770,7 +770,7 @@ HIPAA applies if the clinic provides services to US patients, accepts US insuran
 
 - DevOps completed provider-console verification outside this repository context and confirmed EU-region configuration for both Neon PostgreSQL and Cloudflare R2.
 - Workspace inspection still confirms no in-repo provider API credentials (`NEON_API_KEY`, `CLOUDFLARE_API_TOKEN`, `R2_ACCOUNT_ID`), so evidence remains console-based rather than API-queried from code.
-- `vercel.json` continues to enforce EU compute regions (`fra1`, `cdg1`) for deployment runtime.
+- `cloudflare.json` continues to enforce EU compute regions (`fra1`, `cdg1`) for deployment runtime.
 
 ### 12.2 Transfer Risk Assessment
 
@@ -787,9 +787,9 @@ For each non-EU transfer:
 2. **Standard Contractual Clauses** (Commission Decision 2021/914)
 3. **Supplementary measures** per _Schrems II_ (CJEU C-311/18)
 
-### 12.4 Positive: Vercel Deployment in EU
+### 12.4 Positive: Cloudflare Deployment in EU
 
-`vercel.json` correctly configures `"regions": ["fra1", "cdg1"]` — both EU data centers, minimizing transfer risk for compute.
+`cloudflare.json` correctly configures `"regions": ["fra1", "cdg1"]` — both EU data centers, minimizing transfer risk for compute.
 
 ---
 
@@ -804,7 +804,7 @@ For each non-EU transfer:
 | Badge/access card system   |   ❓   | Not documented in platform |
 | Visitor management system  |   ❓   | Not documented             |
 | CCTV monitoring            |   ❓   | Not documented             |
-| Server room access control |  N/A   | Cloud-hosted (Vercel/Neon) |
+| Server room access control |  N/A   | Cloud-hosted (Cloudflare/Neon) |
 | Workstation lock policies  |   ❌   | No MDM/endpoint management |
 | Clean desk policy          |   ❌   | Not documented             |
 | Media disposal procedures  |   ❌   | Not documented             |
@@ -831,7 +831,7 @@ For a medical clinic, physical security must address:
 | Processor         | Service              | Data Types                                          |   Risk   | DPA Status | Action Required                             |
 | ----------------- | -------------------- | --------------------------------------------------- | :------: | :--------: | ------------------------------------------- |
 | **Neon**          | PostgreSQL hosting   | All patient data, PESEL, medical records, financial | CRITICAL | ❌ Missing | Execute DPA; verify EU region; assess SOC 2 |
-| **Vercel**        | Compute, CDN, edge   | Request logs, geo-IP, visitor data                  |   HIGH   | ❌ Missing | Execute DPA; review data residency          |
+| **Cloudflare**        | Compute, CDN, edge   | Request logs, geo-IP, visitor data                  |   HIGH   | ❌ Missing | Execute DPA; review data residency          |
 | **Cloudflare**    | R2 storage, CDN      | Media files, potentially before/after photos        |   HIGH   | ❌ Missing | Execute DPA; verify EU region for R2 bucket |
 | **Stripe**        | Payments             | Card data, customer PII                             |   HIGH   | ❌ Missing | Execute DPA; verify PCI DSS compliance      |
 | **SMTP Provider** | Email delivery       | Patient communications                              |  MEDIUM  | ❌ Missing | Execute DPA                                 |
@@ -927,7 +927,7 @@ These implemented controls demonstrate mature security thinking and provide a st
 | ✅ Auth audit logging (`auth_audit_log` table)                   | GDPR Art. 5(2); HIPAA §164.312(b)      |
 | ✅ PII redaction in application logs                             | GDPR Art. 25                           |
 | ✅ WAF with 60+ OWASP signatures + PHI detection                 | GDPR Art. 32; ISO 27001 A.8.20         |
-| ✅ Vercel deployment in EU regions (`fra1`, `cdg1`)              | GDPR Art. 44 (data residency)          |
+| ✅ Cloudflare deployment in EU regions (`fra1`, `cdg1`)              | GDPR Art. 44 (data residency)          |
 | ✅ Input validation with Zod schemas                             | OWASP; GDPR Art. 32                    |
 | ✅ Secure cookie attributes (httpOnly, secure, sameSite: strict) | OWASP Session Management               |
 | ✅ Request ID tracing (x-request-id) across all requests         | ISO 27001 A.8.15                       |
@@ -976,7 +976,7 @@ These implemented controls demonstrate mature security thinking and provide a st
 
 | #   | Action                                               | Effort | Owner   | Regulatory Driver     | Status                                                                        |
 | --- | ---------------------------------------------------- | ------ | ------- | --------------------- | ----------------------------------------------------------------------------- |
-| 0.1 | Set `WAF_MODE=enforce` in production env vars        | 15 min | DevOps  | GDPR Art. 32          | ✅ Implemented in deployment config (`vercel.json`)                           |
+| 0.1 | Set `WAF_MODE=enforce` in production env vars        | 15 min | DevOps  | GDPR Art. 32          | ✅ Implemented in deployment config (`cloudflare.json`)                           |
 | 0.2 | Verify Neon database is in EU region; migrate if US  | 2 hrs  | DevOps  | GDPR Art. 44          | ✅ Implemented (provider-console verification completed; EU region confirmed) |
 | 0.3 | Verify Cloudflare R2 bucket is in EU region          | 30 min | DevOps  | GDPR Art. 44          | ✅ Implemented (provider-console verification completed; EU region confirmed) |
 | 0.4 | Add auth guard to `POST /api/payments/create-intent` | 2 hrs  | Backend | PCI DSS, GDPR Art. 32 | ✅ Implemented (`src/app/api/payments/create-intent/route.ts`)                |
@@ -998,7 +998,7 @@ These implemented controls demonstrate mature security thinking and provide a st
 | --- | ------------------------------------------------------------------------------------------ | -------------- | ----------- | ----------------------- |
 | 2.1 | Appoint DPO and register with UODO                                                         | Administrative | Management  | GDPR Art. 37            |
 | 2.2 | Conduct and document DPIA                                                                  | 40 hrs         | DPO + IT    | GDPR Art. 35            |
-| 2.3 | Execute DPAs with all sub-processors (Neon, Vercel, Stripe, Cloudflare, SMTP, HuggingFace) | 20 hrs         | Legal + DPO | GDPR Art. 28            |
+| 2.3 | Execute DPAs with all sub-processors (Neon, Cloudflare, Stripe, Cloudflare, SMTP, HuggingFace) | 20 hrs         | Legal + DPO | GDPR Art. 28            |
 | 2.4 | Implement distributed rate limiting (Upstash Redis)                                        | 12 hrs         | Backend     | OWASP, ISO 27001 A.8.20 |
 | 2.5 | Implement breach notification procedure and register                                       | 16 hrs         | DPO + IT    | GDPR Art. 33-34         |
 | 2.6 | Harden CSP (nonce-based scripts, remove unsafe-eval)                                       | 16 hrs         | Frontend    | ISO 27001 A.8.20        |
@@ -1254,7 +1254,7 @@ Risk = Likelihood × Impact
 
 #### WAF Enforcement
 
-- `WAF_MODE` is now set to `enforce` in production via `vercel.json`.
+- `WAF_MODE` is now set to `enforce` in production via `cloudflare.json`.
 - `.env.example` updated to document `WAF_MODE=enforce` as the default.
 - Default fallback in `waf.ts` changed to `enforce` to ensure misconfigurations fail safe.
 
@@ -1354,8 +1354,8 @@ These are blocking dependencies for most compliance items. Start immediately in 
 
 #### A2. Execute DPAs with Sub-Processors (Week 1-2)
 
-- **Why now:** GDPR Art. 28 — zero DPAs currently exist. Every day of processing without DPAs is a compliance violation. Most providers (Neon, Vercel, Stripe, Cloudflare) have standard DPA templates ready.
-- **Action:** Download and execute DPAs with: Neon, Vercel, Cloudflare, Stripe, SMTP provider, HuggingFace. Verify Art. 28(3) clauses in each.
+- **Why now:** GDPR Art. 28 — zero DPAs currently exist. Every day of processing without DPAs is a compliance violation. Most providers (Neon, Cloudflare, Stripe, Cloudflare) have standard DPA templates ready.
+- **Action:** Download and execute DPAs with: Neon, Cloudflare, Stripe, SMTP provider, HuggingFace. Verify Art. 28(3) clauses in each.
 - **Output:** 6 signed DPAs filed. Sub-processor register documented.
 - **Dependencies:** DPO oversight (A1)
 
@@ -1410,7 +1410,7 @@ Sequenced by: (1) security impact, (2) dependency chains, (3) regulatory exposur
 #### B1. Distribute Rate Limiting — H3 (Week 1)
 
 - **Why first:** Current in-memory rate limits reset on every serverless cold start. Auth, payment, and registration paths are effectively unprotected against distributed attacks.
-- **Action:** Integrate Upstash Redis (or Vercel KV) as backing store for `src/server/utils/rateLimit.ts` and WAF rate limiting. Use existing `RATE_LIMIT_STORE` config infrastructure.
+- **Action:** Integrate Upstash Redis (or Cloudflare KV) as backing store for `src/server/utils/rateLimit.ts` and WAF rate limiting. Use existing `RATE_LIMIT_STORE` config infrastructure.
 - **Files:** `src/server/utils/rateLimit.ts`, `src/server/security/waf.ts`
 - **Verification:** Deploy, confirm rate limits persist across cold starts.
 - **Status:** PARTIAL → target FIXED

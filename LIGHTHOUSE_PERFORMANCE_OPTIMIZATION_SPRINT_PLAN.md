@@ -990,7 +990,7 @@ npx lighthouse https://alien.local \
 ```bash
 # Deploy to staging first
 npm run build
-vercel deploy --prod --name=alien-perf-canary
+cloudflare deploy --prod --name=alien-perf-canary
 
 # Verify staging health checks pass
 npm run test:e2e:perf # Custom perf test suite
@@ -1111,8 +1111,8 @@ echo "Reason: $REASON"
 ENVIRONMENT=$ENVIRONMENT CANARY_TRAFFIC_PCT=0 npm run deploy:feature-flag
 
 # Step 2: Deploy previous production commit
-git show HEAD~1:vercel.json > vercel-rollback.json
-vercel deploy --prod --cwd=. | tee rollback-deploy.log
+git show HEAD~1:cloudflare.json > cloudflare-rollback.json
+cloudflare deploy --prod --cwd=. | tee rollback-deploy.log
 
 # Step 3: Verify rollback success
 echo "✓ Rollback deployed. Monitoring..."
@@ -1136,8 +1136,8 @@ curl -X POST https://slack.com/api/chat.postMessage \
 
 If automated rollback fails:
 
-1. Disable feature flag in Vercel dashboard (Project Settings → Environment Variables)
-2. Deploy previous commit: `git revert HEAD && npm run build && vercel deploy --prod`
+1. Disable feature flag in Cloudflare dashboard (Project Settings → Environment Variables)
+2. Deploy previous commit: `git revert HEAD && npm run build && cloudflare deploy --prod`
 3. Verify Core Web Vitals return to baseline within 5 minutes
 4. Post-mortem: Investigate root cause in Sentry/analytics
 

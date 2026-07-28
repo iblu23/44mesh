@@ -1,7 +1,3 @@
 {
-  "plugins": {
-    "vercel": {
-      "enabled": true
-    }
-  }
+  "_note": "Vercel plugin removed during Cloudflare migration. Cloudflare integration uses wrangler CLI directly."
 }

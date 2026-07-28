@@ -328,7 +328,7 @@ This checklist tracks the implementation of the Performance Orchestrator pattern
 npm run dev & \
   npm run cennik:e2e
 
-# Staging / Vercel preview
+# Staging / Cloudflare preview
 E2E_BASE_URL=https://staging.artmedicalcenter.com \
   npm run cennik:e2e
 
@@ -404,7 +404,7 @@ E2E_BASE_URL=https://staging.artmedicalcenter.com \
     - [x] Metric catalogue (`cennik.tier`, `cennik.cache`, `cennik.orchestration`, `cennik.web-vitals`)
     - [x] Tier identifiers + status values + cache outcome values (closed sets)
     - [x] `/api/internal/cennik-cache-stats` response contract + synthetic probe recipe
-    - [x] Canonical log queries (Datadog / Vercel Log Drain syntax) for success ratio, per-tier p95, hit ratio, timeout bursts, Core Web Vitals p75
+    - [x] Canonical log queries (Datadog / Cloudflare Log Drain syntax) for success ratio, per-tier p95, hit ratio, timeout bursts, Core Web Vitals p75
     - [x] Alerting policy with severity levels and trigger thresholds
     - [x] 5 runbooks (orchestration degraded, tier timeout/error, cache hit-ratio drop, Web Vitals regression)
     - [x] Dashboard checklist (7 widgets to ship on the ALIEN Platform board)
@@ -478,7 +478,7 @@ happen on a calendar, not a code review.
     - [x] `clear-override` — restore percent-based routing
     - [x] `rotate-salt` — re-shuffle canary cohort
     - [x] `status --url=<…> --token=<…>` — live snapshot from the stats endpoint
-    - [x] `plan-dry-run` — print the canary plan without touching Vercel
+    - [x] `plan-dry-run` — print the canary plan without touching Cloudflare
     - [x] `ROLLOUT_DRY_RUN=1` prints commands instead of executing them
 - [x] npm scripts: `cennik:rollout`, `cennik:rollout:status`, `cennik:rollout:plan`, `cennik:rollback`
 
@@ -496,7 +496,7 @@ happen on a calendar, not a code review.
     - [x] Five canary stages (0 → 5 → 25 → 50 → 100) with soak times and proceed gates
     - [x] Observability gates with exact log-query shapes (scoped by `codePath`)
     - [x] Rollback triggers with automated paging thresholds
-    - [x] Emergency recipe (`npm run cennik:rollback && vercel --prod --yes`)
+    - [x] Emergency recipe (`npm run cennik:rollback && cloudflare --prod --yes`)
     - [x] Decision-log template for stage transitions
     - [x] Post-launch cleanup checklist
 
@@ -531,7 +531,7 @@ happen on a calendar, not a code review.
 - [x] `npx tsc --noEmit --skipLibCheck` — clean
 - [x] `npx eslint` — clean on all touched files
 - [x] `ROLLOUT_DRY_RUN=1 npm run cennik:rollout plan-dry-run` — prints the canary plan successfully
-- [x] `ROLLOUT_DRY_RUN=1 npm run cennik:rollout stage 5` — prints the exact Vercel CLI calls it would issue
+- [x] `ROLLOUT_DRY_RUN=1 npm run cennik:rollout stage 5` — prints the exact wrangler calls it would issue
 
 ---
 
@@ -704,11 +704,11 @@ When all phases complete:
 All six phases are code-complete. Execution of the canary stages is
 tracked in `PERFORMANCE_ORCHESTRATOR_ROLLOUT_PLAN.md`:
 
-1. **Immediate**: Land this branch, merge to main, cut a Vercel production build.
+1. **Immediate**: Land this branch, merge to main, cut a Cloudflare production build.
    ```bash
    ROLLOUT_DRY_RUN=1 npm run cennik:rollout stage 0   # verify CLI
    npm run cennik:rollout stage 0                     # start dark-deploy
-   vercel --prod --yes
+   cloudflare --prod --yes
    ```
 2. **Next 48h**: Stage 5% canary (2h soak) → Stage 25% (4h) → Stage 50% (8h)
    using the gates in `PERFORMANCE_ORCHESTRATOR_ROLLOUT_PLAN.md §2`.

@@ -30,7 +30,7 @@ Close the application-layer security gap by combining cloud-native managed WAF w
 
 ## Cloud-Native WAF Target State
 
-Deploy one provider as primary perimeter WAF in front of Vercel:
+Deploy one provider as primary perimeter WAF in front of Cloudflare:
 
 1. Cloudflare Enterprise + Bot Management (preferred)
 2. AWS WAF + Shield Advanced + managed Bot Control
@@ -47,7 +47,7 @@ Required provider configuration:
 
 ## HIPAA-Oriented Logging & SIEM
 
-- Use Vercel Log Drains (or provider-native WAF logs) into SIEM (Splunk/Elastic/Sentinel/Datadog).
+- Use Cloudflare Log Drains (or provider-native WAF logs) into SIEM (Splunk/Elastic/Sentinel/Datadog).
 - Parse `WAF evaluation result` and `Security audit trail` events.
 - Alert on:
     - blocked SQLi/XSS/LFI attempts

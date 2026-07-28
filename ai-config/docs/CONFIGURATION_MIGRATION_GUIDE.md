@@ -26,7 +26,7 @@ Phase 8D consolidated all configuration sources into a single-source-of-truth ar
 - `src/config/featureFlags.ts` — unused feature flag system, inlined
 - `vite.config.ts` — legacy Vite config (App Router only)
 - `.env.production.example` — merged into `.env.example`
-- `.env.local.save`, `.env.vercel.production`, `.env.production.check` — secret-containing files purged
+- `.env.local.save`, `.env.cloudflare.production`, `.env.production.check` — secret-containing files purged
 
 ## How to Add a New Configuration Value
 

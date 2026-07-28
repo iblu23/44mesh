@@ -49,7 +49,7 @@ The ALIEN platform demonstrates **strong foundational security controls** in sev
 ### Top 5 Immediate Risks (Next 30 Days)
 
 1. **PHI Encryption at Rest Incomplete** — Only `patients` table partially encrypted; other PHI stores (consultations, medical notes, bookijns) remain unencrypted in database (HIPAA §164.312(a)(2)(iv), GDPR Art. 32)
-2. **Missing Business Associate Agreements (BAAs)** — No documented BAAs with Neon (DB), Vercel (hosting), Cloudflare (CDN/WAF), Stripe (payments) — HIPAA requirement, enforceable by OCR
+2. **Missing Business Associate Agreements (BAAs)** — No documented BAAs with Neon (DB), Cloudflare (hosting), Cloudflare (CDN/WAF), Stripe (payments) — HIPAA requirement, enforceable by OCR
 3. **No Data Protection Officer (DPO)** — Mandatory under GDPR Art. 37 for systematic health data processing; exposure to supervisory authority enforcement
 4. **Unpatched Authentication Bypass Vulnerabilities** — Multiple admin/content endpoints remain publicly accessible (from March 2026 audit); evidence of partial remediation but verification incomplete
 5. **No Breach Notification Procedure** — No formal 72-hour GDPR/HIPAA breach notification workflow; potential for regulatory fines (max 4% global turnover or €20M under GDPR)
@@ -69,7 +69,7 @@ The ALIEN platform demonstrates **strong foundational security controls** in sev
 
 1. **Web Application Firewall (WAF)** — `src/server/security/waf.ts` includes OWASP Top 10 rules (SQLi, XSS, LFI), PHI pattern detection, bot management, CSRF bypass detection, session hijack detection, geo-blocking, and multi-tier rate limiting (CF API, endpoint, HTTP flood, slowloris). Production enforce mode verified.
 2. **Authentication Hardened** — JWT with HMAC-SHA256, Argon2id password hashing (with bcrypt legacy fallback), TOTP MFA, WebAuthn/FIDO2 passkeys support (`src/server/services/auth/core/`)
-3. **Encryption Implemented** — AES-256-GCM application-layer encryption for sensitive values (`src/server/security/encryption.ts`); TLS 1.2+ enforced via Vercel edge
+3. **Encryption Implemented** — AES-256-GCM application-layer encryption for sensitive values (`src/server/security/encryption.ts`); TLS 1.2+ enforced via Cloudflare edge
 4. **Audit Logging** — Structured JSON logging with PII redaction (`lib/logger.ts`, `lib/sanitizeSensitiveData.ts`), request ID propagation, security event aggregation (`src/server/security/securityEventAggregator.ts`)
 5. **Password Policy** — NIST SP 800-63B compliant (14+ chars, complexity, HIBP breach check) (`src/server/security/passwordPolicy.ts`)
 6. **Security Headers** — CSP, HSTS, X-Frame-Options, Permissions-Policy configured in `next.config.ts` with CSP nonce distribution
@@ -91,9 +91,9 @@ The ALIEN platform demonstrates **strong foundational security controls** in sev
 | **Access Control**       | JWT, RBAC, MFA, session mgmt                  | `src/server/services/auth/core/`, WebAuthn, TOTP                      |
 | **Network Security**     | CSP, CORS, headers, TLS, rate limiting        | `next.config.ts`, `middleware.ts`, WAF                                |
 | **Compliance**           | GDPR, HIPAA, ISO 27001, Polish law            | Article-by-article mapping, policy gap analysis                       |
-| **Vendor Management**    | Third-party processor assessment              | Neon, Vercel, Cloudflare, Stripe, PostHog, Mixpanel                   |
+| **Vendor Management**    | Third-party processor assessment              | Neon, Cloudflare, Stripe, PostHog, Mixpanel                   |
 | **Incident Response**    | Breach procedures, logging, monitoring        | `src/server/security/securityEventAggregator.ts`, audit logs          |
-| **Business Continuity**  | Backup, DR, RTO/RPO                           | Neon backups, Vercel deployments, documentation                       |
+| **Business Continuity**  | Backup, DR, RTO/RPO                           | Neon backups, Cloudflare deployments, documentation                       |
 | **Physical Security**    | Facility & infrastructure                     | Cloud provider SOC reports (requested, not yet received)              |
 
 ### 2.2 Methodology
@@ -115,7 +115,7 @@ _Non-disruptive testing_ — No live penetration testing; all observations based
 - **Backend:** 186 API route handlers (App Router), Next.js route handlers → controllers → services → repositories (Drizzle ORM)
 - **Database:** PostgreSQL via Neon Serverless (pg 8.18.0 + Drizzle ORM 0.45.1)
 - **Auth:** JWT (HS256) + TOTP (RFC 6238) + WebAuthn (FIDO2/Passkeys)
-- **Infrastructure:** Vercel serverless edge (global CDN), Cloudflare WAF + R2 storage
+- **Infrastructure:** Cloudflare serverless edge (global CDN), Cloudflare WAF + R2 storage
 - **i18n:** next-intl 4.8.3 (Polish, English, German)
 - **Observability:** Sentry 10.46.0 + OpenTelemetry, PostHog (EU), Mixpanel
 - **3D/Interactive:** three.js 0.183.2 + @react-three/fiber 9.5.0 + @react-three/drei 10.7.7
@@ -130,7 +130,7 @@ _Non-disruptive testing_ — No live penetration testing; all observations based
 | **Authentication Secrets**         | Passwords (Argon2id hashes), backup codes (encrypted), JWT secrets | `admin_users`, JWT middleware                                                          | **SECRET**        | Bcrypt/argon2 hashing for passwords; AES for backup codes                    |
 | **Financial Data**                 | Payment intents (Stripe), booking dates                            | `patient_bookings`, payment provider                                                   | **PCI-Scope?**    | Tokenized via Stripe — verified                                              |
 | **Analytics/Behavioral**           | Visit tracking, page views, session replay                         | PostHog (EU), Mixpanel                                                                 | **Analytics-PII** | IP anonymization not verified (needs audit)                                  |
-| **Audit Logs**                     | Request logs, security events, admin actions                       | Vercel logs + structured JSON logs                                                     | **Security-Log**  | PII redaction applied in logger module                                       |
+| **Audit Logs**                     | Request logs, security events, admin actions                       | Cloudflare logs + structured JSON logs                                                     | **Security-Log**  | PII redaction applied in logger module                                       |
 
 ### 3.3 Threat Actor Profiles & Attack Vectors
 
@@ -203,9 +203,9 @@ _Non-disruptive testing_ — No live penetration testing; all observations based
 | §164.312(b) — Audit Controls                      | Record/ examine activity in systems containing PHI                   | ⚠️ Partial     | Audit logging present; PHI access audit trails incomplete             | **High**     |
 | §164.312(d) — Authentication                      | Verify identity of person/entity seeking access                      | ✅ Implemented | Argon2id, TOTP, WebAuthn verified                                     | ✅           |
 | §164.312(e)(1) — Encryption at Rest               | Technical safeguard for PHI at rest                                  | ❌ Missing     | No database-level encryption; PHI in plaintext in most tables         | **Critical** |
-| §164.312(e)(2)(ii) — Transmission Security        | Encryption for data in transit                                       | ✅ Implemented | TLS 1.2+ enforced via Vercel; HTTPS only                              | ✅           |
+| §164.312(e)(2)(ii) — Transmission Security        | Encryption for data in transit                                       | ✅ Implemented | TLS 1.2+ enforced via Cloudflare; HTTPS only                              | ✅           |
 | **Policies**                                      |                                                                      |                |                                                                       |              |
-| Business Associate Agreements (BAA)               | Required for all PHI processors                                      | ❌ Missing     | No documented BAAs with Neon, Vercel, Cloudflare                      | **Critical** |
+| Business Associate Agreements (BAA)               | Required for all PHI processors                                      | ❌ Missing     | No documented BAAs with Neon, Cloudflare                      | **Critical** |
 | Risk Analysis & Management                        | Documented risk assessment                                           | ❌ Missing     | No formal risk analysis completed                                     | **Critical** |
 | Contingency Plan                                  | Data backup, disaster recovery, emergency operations                 | ❌ Missing     | Backup procedures not documented; RTO/RPO undefined                   | **Critical** |
 
@@ -240,7 +240,7 @@ _Non-disruptive testing_ — No live penetration testing; all observations based
 | A.8.11                | Back-up                                     | ⚠️ Partial      | Neon backups assumed; no verified backup testing              | **High**     |
 | A.8.12                | Event logging                               | ⚠️ Partial      | Audit logging present; PHI logging incomplete                 | **Medium**   |
 | A.8.13                | Monitoring                                  | ❌ Missing      | No SIEM or alerting system                                    | **High**     |
-| A.8.14                | Clock synchronization                       | ✅ NTP (Vercel) | ✅                                                            |              |
+| A.8.14                | Clock synchronization                       | ✅ NTP (Cloudflare) | ✅                                                            |              |
 | A.8.15                | Software installation                       | ❌ Missing      | No approved software list                                     | **Low**      |
 | A.8.16                | Network controls                            | ⚠️ Partial      | WAF present; network segmentation unclear                     | **Medium**   |
 | A.8.17                | Secure coding                               | ❌ Missing      | No secure coding guidelines enforced                          | **Medium**   |
@@ -281,7 +281,7 @@ _Non-disruptive testing_ — No live penetration testing; all observations based
 | Trust Service Category | Status     | Notes                                               |
 | ---------------------- | ---------- | --------------------------------------------------- |
 | Security               | ⚠️ Partial | WAF, auth, logging good; missing incident response  |
-| Availability           | ⚠️ Partial | Vercel SLA 99.9%; no internal monitoring of RTO/RPO |
+| Availability           | ⚠️ Partial | Cloudflare SLA 99.9%; no internal monitoring of RTO/RPO |
 | Confidentiality        | ⚠️ Partial | PHI encryption incomplete; access logs incomplete   |
 | Processing Integrity   | ❌ Missing | No automated reconciliation for booking/inventory   |
 | Privacy                | ⚠️ Partial | GDPR partial compliance; no formal privacy program  |
@@ -300,7 +300,7 @@ _Non-disruptive testing_ — No live penetration testing; all observations based
 - **Art. 33** — 72h breach notification: No automated detection, escalation, or supervisory authority notification procedure. Polish DPA (UODO) contact unknown.
 - **Art. 35** — DPIA: No documented Data Protection Impact Assessment for high-risk processing (systematic health data profiling, international data transfers to US).
 - **Art. 37–39** — DPO: No Data Protection Officer appointed (mandatory for systematic health data processing under Recital 97). Contact not published.
-- **Art. 46/49** — Third-country transfers: No SCCs or adequacy decision covering transfers to US-based providers (PostHog, Mixpanel, potential Vercel edge logs).
+- **Art. 46/49** — Third-country transfers: No SCCs or adequacy decision covering transfers to US-based providers (PostHog, Mixpanel, potential Cloudflare edge logs).
 - **Art. 17 Erasure (Right to be Forgotten):** Soft-delete implemented (`isDeleted` flag) but no automated purge after retention period; data persists indefinitely.
 
 **High Priority Gaps:**
@@ -332,7 +332,7 @@ _Non-disruptive testing_ — No live penetration testing; all observations based
 | Integrity                           | Mechanisms to ensure PHI not altered/destroyed      | ✅ WAF + DB transactions; no data integrity checksums     | ⚠️           |
 | Transmission Security               | Encryption in transit                               | ✅ TLS 1.2+ verified                                      | ✅           |
 | **Required Agreements**             |                                                     |                                                           |              |
-| Business Associate Agreements (BAA) | All PHI processors must sign BAA                    | **Zero BAAs executed** (Neon, Vercel, Cloudflare, Stripe) | **Critical** |
+| Business Associate Agreements (BAA) | All PHI processors must sign BAA                    | **Zero BAAs executed** (Neon, Cloudflare, Stripe) | **Critical** |
 
 ### 5.3 ISO 27001:2022 Annex A Control Gaps
 
@@ -370,17 +370,17 @@ _Non-disruptive testing_ — No live penetration testing; all observations based
 | ID      | Risk Description                                                       | Framework                                           | Likelihood     | Impact             | Risk Score | Priority           | Mitigation Strategy                                                                                                                                    |
 | ------- | ---------------------------------------------------------------------- | --------------------------------------------------- | -------------- | ------------------ | ---------- | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **R01** | PHI at rest unencrypted (database-level, column-level)                 | HIPAA §164.312(e)(1), GDPR Art. 32, ISO 27001 A.8.7 | **4 Likely**   | **5 Catastrophic** | **20**     | **P1 Immediate**   | Enable Neon encryption-at-rest; implement application-level column encryption for all PHI columns; rotate keys quarterly                               |
-| **R02** | No Business Associate Agreements with sub-processors                   | HIPAA §164.502(e), GDPR Art. 28                     | **5 Certain**  | **5 Catastrophic** | **25**     | **P1 Immediate**   | Execute BAAs with Neon, Vercel, Cloudflare, Stripe, PostHog, Mixpanel within 30 days; use DPA addendums for EU-US transfers                            |
+| **R02** | No Business Associate Agreements with sub-processors                   | HIPAA §164.502(e), GDPR Art. 28                     | **5 Certain**  | **5 Catastrophic** | **25**     | **P1 Immediate**   | Execute BAAs with Neon, Cloudflare, Stripe, PostHog, Mixpanel within 30 days; use DPA addendums for EU-US transfers                            |
 | **R03** | Data Protection Officer not appointed                                  | GDPR Art. 37 (mandatory for health data)            | **4 Likely**   | **4 Major**        | **16**     | **P1 Immediate**   | Appoint qualified DPO (internal or external) within 14 days; publish contact; allocate 0.2 FTE                                                         |
 | **R04** | unauthenticated admin/content endpoints (C1–C7 from 2026-03-05 audit)  | OWASP A01, HIPAA access control, GDPR Art. 32       | **3 Possible** | **4 Major**        | **12**     | **P1 Immediate**   | Verify all `/api/news`, `/api/services`, `/api/procedures` admin endpoints enforce JWT + role checks; deploy immediate fix                             |
 | **R05** | No breach notification procedure (72h GDPR, 60d HIPAA)                 | GDPR Art. 33–34, HIPAA §164.308(a)(1)(ii)(A)        | **3 Possible** | **5 Catastrophic** | **15**     | **P1 Immediate**   | Document and implement breach detection, assessment, notification workflow; pre-draft templates for DPA/UODO/OCR; test annually                        |
 | **R06** | No Data Protection Impact Assessment (DPIA)                            | GDPR Art. 35, ISO 27799 §8.2                        | **3 Possible** | **4 Major**        | **12**     | **P2 30–60 days**  | Conduct DPIA for: health data processing, international transfers, automated profiling (none); update annually                                         |
-| **R07** | Cross-border transfers to US without SCCs                              | GDPR Art. 46–49, Schrems II                         | **5 Certain**  | **4 Major**        | **20**     | **P1 Immediate**   | Execute EU-US DPF clauses or SCCs with all US-based processors (PostHog, Mixpanel, Vercel); document transfer impact assessments                       |
+| **R07** | Cross-border transfers to US without SCCs                              | GDPR Art. 46–49, Schrems II                         | **5 Certain**  | **4 Major**        | **20**     | **P1 Immediate**   | Execute EU-US DPF clauses or SCCs with all US-based processors (PostHog, Mixpanel, Cloudflare); document transfer impact assessments                       |
 | **R08** | Incomplete PHI audit logging (read access not captured)                | HIPAA §164.312(b), ISO 27001 A.8.12                 | **3 Possible** | **4 Major**        | **12**     | **P2 30–90 days**  | Instrument all PHI access (SELECT queries on `patients`, `patient_bookings`, `patient_communications`) to log user_id, timestamp, data elements viewed |
 | **R09** | No automated data retention/purge ( GDPR Art. 17, Polish 20-year rule) | GDPR Art. 17, Polish Art. 29                        | **3 Possible** | **4 Major**        | **12**     | **P2 30–90 days**  | Implement scheduled job (cron) to purge/anonimize records past retention; log all deletions; verify with legal team                                    |
 | **R10** | No documented risk analysis (HIPAA) & risk register (ISO)              | HIPAA §164.308(a)(1)(ii)(A), ISO 27001 A.5.1.1      | **4 Likely**   | **3 Moderate**     | **12**     | **P2 30–90 days**  | Formal risk assessment workshop; create risk register; update quarterly                                                                                |
 | **R11** | No incident response plan (IRP)                                        | HIPAA §164.308(a)(6), ISO 27001 A.5.24              | **3 Possible** | **4 Major**        | **12**     | **P2 30–90 days**  | Draft IRP with playbooks (breach, ransomware, DDoS, insider); conduct tabletop exercise quarterly                                                      |
-| **R12** | No data processing agreements (GDPR Art. 28) with vendors              | GDPR Art. 28, ISO 27799 §8.3                        | **5 Certain**  | **4 Major**        | **20**     | **P1 Immediate**   | Execute DPAs with all processors (Neon DB, Vercel hosting, Cloudflare CDN/WAF, Stripe payments, PostHog/Mixpanel analytics)                            |
+| **R12** | No data processing agreements (GDPR Art. 28) with vendors              | GDPR Art. 28, ISO 27799 §8.3                        | **5 Certain**  | **4 Major**        | **20**     | **P1 Immediate**   | Execute DPAs with all processors (Neon DB, Cloudflare hosting, Cloudflare CDN/WAF, Stripe payments, PostHog/Mixpanel analytics)                            |
 | **R13** | No workforce security training (HIPAA, GDPR)                           | HIPAA §164.308(a)(5), GDPR Art. 39(1)(b)            | **3 Possible** | **3 Moderate**     | **9**      | **P3 90–180 days** | Annual HIPAA/GDPR security awareness training; track completion; phishing simulation quarterly                                                         |
 | **R14** | No backup testing / disaster recovery plan                             | HIPAA §164.308(a)(7), ISO 27001 A.8.11              | **2 Unlikely** | **5 Catastrophic** | **10**     | **P2 30–90 days**  | Document RTO/RPO; test quarterly; verify Neon backup restores; simulate ransomware scenario                                                            |
 | **R15** | No change management / peer review enforcement                         | ISO 27001 A.8.9, HIPAA                              | **3 Possible** | **3 Moderate**     | **9**      | **P3 90–180 days** | Require at least 1 peer review for all PRs; automate with branch protection; document change approvals                                                 |
@@ -584,7 +584,7 @@ export async function encryptPatientPHI(patientId: number) {
 Create database migration adding new encrypted columns (`pesel_encrypted`, `medical_history_encrypted`) and deprecate plaintext columns (keep for 90d transition, then drop).
 
 3. **Encryption Key Management** — Upgrade from single-dev-key to **envelope encryption**:
-    - Generate master key stored in Vercel environment variable (256-bit)
+    - Generate master key stored in Cloudflare environment variable (256-bit)
     - Create per-record data keys encrypted with master key (HRAC)
     - Rotate master key quarterly via automated script; re-encrypt data keys (no re-encrypt all data)
 
@@ -669,7 +669,7 @@ Document all steps taken (log for 3 years)
 
 **Severity:** Critical  
 **Regulatory:** HIPAA §164.308(b)(1) (BAAs mandatory), GDPR Art. 28 (DPAs required), ISO 27001 A.8.27  
-**Vendors Assessed:** Neon (PostgreSQL), Vercel (hosting), Cloudflare (CDN/WAF), Stripe (payments), PostHog (analytics), Mixpanel (analytics), SendGrid (email)
+**Vendors Assessed:** Neon (PostgreSQL), Cloudflare (hosting), Cloudflare (CDN/WAF), Stripe (payments), PostHog (analytics), Mixpanel (analytics), SendGrid (email)
 
 **Vulnerability:**
 No written agreements with any processor containing:
@@ -691,7 +691,7 @@ No written agreements with any processor containing:
 | Processor  | Data Type                       | Country      | PHI/PII          | Service   |
 | ---------- | ------------------------------- | ------------ | ---------------- | --------- |
 | Neon       | DB rows (patients, bookings)    | USA (cloud)  | PHI+PII          | Database  |
-| Vercel     | Request logs, env, edge compute | USA/EU       | PII (logs)       | Hosting   |
+| Cloudflare     | Request logs, env, edge compute | USA/EU       | PII (logs)       | Hosting   |
 | Cloudflare | Logs, WAF events                | UK/USA       | IP+PII           | CDN/WAF   |
 | Stripe     | Payment intents, tokens         | USA          | PCI, partial PII | Payments  |
 | PostHog    | 匿名化 analytics                | EU (Germany) | PII (cookies)    | Analytics |
@@ -699,7 +699,7 @@ No written agreements with any processor containing:
 
 2. **Execute BAAs / DPAs**:
     - **Neon** — Request HIPAA BAA + GDPR DPA (Neon supports enterprise agreements)
-    - **Vercel** — Vercel provides SOC 2 Type II; request BAA addendum
+    - **Cloudflare** — Cloudflare provides SOC 2 Type II; request BAA addendum
     - **Cloudflare** — GDPR DPA available; HIPAA BAA requires Enterprise plan
     - **Stripe** — Stripe provides HIPAA BAA (PCI DSS Level 1) + GDPR DPA
     - **PostHog (EU hosted)** — DPA available; confirm HIPAA not applicable (no PHI sent)
@@ -900,13 +900,13 @@ If `unsafe-inline` necessary for legacy third-party, switch to strict-dynamic + 
 | Priority  | Task                                                                            | Effort | Owner            | Evidence Required                                                 |
 | --------- | ------------------------------------------------------------------------------- | ------ | ---------------- | ----------------------------------------------------------------- |
 | **P1-01** | Verify `/api/news`, `/api/services`,content-mutation endpoints have auth checks | 2d     | Backend          | curl tests show 401 for all POST/PUT/DELETE unauthenticated       |
-| **P1-02** | Execute BAAs with Neon, Vercel, Cloudflare, Stripe                              | 10d    | Legal/Management | Signed PDFs stored in `/docs/compliance/baa/`                     |
+| **P1-02** | Execute BAAs with Neon, Cloudflare, Stripe                              | 10d    | Legal/Management | Signed PDFs stored in `/docs/compliance/baa/`                     |
 | **P1-03** | Appoint Data Protection Officer (DPO)                                           | 3d     | Management       | DPO name, email, registration with UODO (Polish DPA)              |
 | **P1-04** | Begin PHI column-level encryption migration                                     | 14d    | Backend/DevOps   | Encrypted columns in prod DB; decryption layer tested             |
 | **P1-05** | Draft breach notification playbook (GDPR 72h + HIPAA 60d)                       | 5d     | Security/Legal   | Documented runbook in `/docs/incident-response/`                  |
-| **P1-06** | Cross-border transfer SCCs/DPFs with US processors                              | 10d    | Legal            | Signed SCCs with Vercel, PostHog, Mixpanel (or DPF certification) |
+| **P1-06** | Cross-border transfer SCCs/DPFs with US processors                              | 10d    | Legal            | Signed SCCs with Cloudflare, PostHog, Mixpanel (or DPF certification) |
 | **P1-07** | Implement account lockout (5 attempts) + session timeout (30m idle)             | 5d     | Backend          | Login attempts logged; Redis TTL for sessions                     |
-| **P1-08** | Verify production WAF enforce mode                                              | 1d     | DevOps           | `WAF_MODE=enforce` in Vercel env; WAF block logs visible          |
+| **P1-08** | Verify production WAF enforce mode                                              | 1d     | DevOps           | `WAF_MODE=enforce` in Cloudflare env; WAF block logs visible          |
 | **P1-09** | Implement basic RoPA (records of processing)                                    | 5d     | Compliance       | Complete RoPA spreadsheet covering all 20+ data flows             |
 
 **Phase 1 Gate:** All P1 tasks complete before moving to Phase 2; weekly validation by Security Agent.
@@ -974,9 +974,9 @@ Create admin dashboard `/admin/security/metrics` showing:
 
 | Log Type                              | Retention                               | Storage                                | Immutable?                   |
 | ------------------------------------- | --------------------------------------- | -------------------------------------- | ---------------------------- |
-| **Audit logs (PHI access)**           | 6 years HIPAA / 20 years Polish medical | Vercel log drains + separate S3 bucket | **Yes** — write-once storage |
-| **Security events (WAF, rate limit)** | 1 year                                  | Vercel logs + PostHog                  | No, but append-only DB       |
-| **Application logs**                  | 90 days GDPR standard                   | Vercel log drains                      | No                           |
+| **Audit logs (PHI access)**           | 6 years HIPAA / 20 years Polish medical | Cloudflare log drains + separate S3 bucket | **Yes** — write-once storage |
+| **Security events (WAF, rate limit)** | 1 year                                  | Cloudflare logs + PostHog                  | No, but append-only DB       |
+| **Application logs**                  | 90 days GDPR standard                   | Cloudflare log drains                      | No                           |
 | **Error logs (Sentry)**               | 90 days                                 | Sentry cloud                           | No                           |
 
 ---
@@ -1091,7 +1091,7 @@ Security Event Detected
 
 ## Appendix C — Evidence Checklist for Auditors
 
-- [ ] Signed BAAs with ALL sub-processors (Neon, Vercel, Cloudflare, Stripe, PostHog, Mixpanel, SendGrid)
+- [ ] Signed BAAs with ALL sub-processors (Neon, Cloudflare, Stripe, PostHog, Mixpanel, SendGrid)
 - [ ] Data Protection Officer appointment letter + contact on website
 - [ ] Records of Processing Activities (complete RoPA with 20+ activity entries)
 - [ ] Data Protection Impact Assessment (DPIA) for health data + international transfers

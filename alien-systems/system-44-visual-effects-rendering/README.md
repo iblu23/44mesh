@@ -69,6 +69,126 @@ and only loads the libraries implied by that tier:
 | `TIER_LIBRARIES` | const | CDN script tags per tier |
 | `EFFECT_IMPLEMENTATIONS` | const | 9 effect → (css, js) template callables |
 
+## Runtime API (`runtime/design_dna/generation.py`, 410 LOC)
+
+### `DesignDNAGenerator` — stateful generator
+
+```python
+from runtime.design_dna import DesignDNAGenerator
+
+gen = DesignDNAGenerator(
+    dna=dna,                       # DNA JSON from System 43
+    content={"body": "<h1>Hi</h1>", "head": "<meta ...>"},
+    output_format="html",          # "html" (default) | "css-tokens" | "tailwind"
+)
+```
+
+| Method | Signature | Returns | Purpose |
+| ------ | --------- | ------- | ------- |
+| `build_css_custom_properties` | `()` | `str` | Map all design_system tokens to a `:root {}` block |
+| `generate` | `()` | `str` | Produce the final implementation (self-contained HTML) |
+| `quality_check` | `()` | `Dict[str, Any]` | Run the 13-point generation-guide checklist |
+
+**`generate()` output** (when `output_format="html"`): a complete
+`<!doctype html>` document — `:root` CSS custom properties, effect
+CSS/JS snippets, tier-selected CDN library tags, the fallback guard,
+and the content body.
+
+**`generate()` output** (when `output_format="css-tokens"`): just the
+`:root {}` block — useful for piping into a Tailwind config or design
+token pipeline.
+
+### `:root` custom properties emitted
+
+The generator maps these DNA tokens to CSS custom properties (only
+those present in the DNA are emitted):
+
+| DNA path | CSS var |
+| -------- | ------- |
+| `design_system.color.primary.hex` | `--color-primary` |
+| `design_system.color.secondary.hex` | `--color-secondary` |
+| `design_system.color.accent.hex` | `--color-accent` |
+| `design_system.color.surface.background` | `--surface-background` |
+| `design_system.color.surface.card` | `--surface-card` |
+| `design_system.typography.font_families.heading` | `--font-heading` |
+| `design_system.typography.font_families.body` | `--font-body` |
+| `design_system.shape.border_radius.{small,medium,large}` | `--radius-{sm,md,lg}` |
+| `design_system.elevation.levels.{low,medium,high}` | `--shadow-{low,med,high}` |
+| `design_system.motion.easing` | `--ease` |
+| `design_system.motion.duration_scale.{micro,normal,macro}` | `--duration-{micro,normal,macro}` |
+
+### Quality checklist (13 points — `quality_check()`)
+
+Each check returns `{check, passed, detail}`:
+
+1. Palette traces to DNA (`color.primary.hex` present)
+2. Font families specified (`typography.font_families.body` present)
+3. Spacing scale present
+4. Border-radius tokens present
+5. Mood matches `design_style.aesthetic.mood`
+6. Component patterns described (`components.button_style`)
+7. WCAG AA contrast strategy declared
+8. Visual-effects specification present (`overview`)
+9. Fallback strategy implemented (`overview.fallback_strategy`)
+10. `prefers-reduced-motion` respected (always true — emitted by guard)
+11. Disabled effects do not render (`enabled: false` → no CSS/JS emitted)
+12. Canvas/WebGL resize handled (all tiers)
+13. Animation loops use `requestAnimationFrame` (no `setInterval`)
+
+Return structure:
+```python
+{"total": 13, "passed": int, "failed": int, "checks": [...], "overall_pass": bool}
+```
+
+### Fallback guard (always emitted before effect JS)
+
+```javascript
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isLowEnd = navigator.hardwareConcurrency <= 2;
+// fallback_strategy: <from DNA overview.fallback_strategy>
+if (prefersReduced || isLowEnd) { /* apply fallback: static CSS, disable canvas/WebGL */ }
+```
+
+This guard runs before any effect JS, ensuring accessibility and
+low-end-device support are unconditional.
+
+### One-shot helper + generation guide
+
+```python
+from runtime.design_dna import generate_from_dna, get_generation_guide
+
+html = generate_from_dna(dna=dna, content={"body": "<h1>Hi</h1>"}, output_format="html")
+
+guide = get_generation_guide()
+# {"priority_order": [...], "technology_selection": {...}, "library_cdn_tags": {...},
+#  "effect_implementations": [...], "fallback_guard": "...", "quality_checklist": [...]}
+```
+
+The generation guide is the codified version of the upstream
+`references/generation-guide.md` — host agents consume it to understand
+priority order, technology selection, and the quality checklist before
+expanding template snippets.
+
+### Usage example
+
+```python
+from runtime.design_dna import DesignDNAGenerator
+
+gen = DesignDNAGenerator(
+    dna=dna,
+    content={"body": "<main class='dna-glass'>Welcome</main>"},
+    output_format="html",
+)
+html = gen.generate()
+qc = gen.quality_check()
+print(f"Quality: {qc['passed']}/{qc['total']} checks passed")
+# → "Quality: 13/13 checks passed"
+```
+
+See the package-level [runtime README](../../runtime/design_dna/README.md)
+for the full `:root` mapping table, effect-template details, and the
+end-to-end extraction → validation → generation pipeline.
+
 ## Provenance
 
 Ported from [`zanwei/design-dna`](https://github.com/zanwei/design-dna)

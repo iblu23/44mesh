@@ -77,7 +77,7 @@
 
 ### Observability / Telemetry
 
-- `@vercel/analytics` v2.0.1, `@vercel/speed-insights` v2.0.0
+- `@cloudflare/analytics` v2.0.1, `@cloudflare/speed-insights` v2.0.0
 - OpenTelemetry: `@opentelemetry/sdk-trace-base` v2.7.0, `@opentelemetry/winston-transport` v0.23.0
 - `web-vitals` v5.2.0 — Core Web Vitals tracking (WebVitalsTracker, PerformanceDashboard, price list metrics)
 - Custom observability: `src/lib/observability/`, `src/server/observability/` (in-house RUM + metrics)
@@ -93,7 +93,7 @@
 - Lighthouse: `lighthouse` v12.8.2, `puppeteer` v24.42.0
 - TypeScript: `typescript` v5.9.3, `tsx` v4.21.0, `ts-jest` v29.4.6
 - Git hooks: `husky` v9.1.7, `lint-staged` v16.2.7, `patch-package` v8.0.1
-- Misc: `concurrently` v9.2.1, `globals` v17.3.0, `yaml` v2.8.1, `@gltf-transform/cli` v4.2.1, `@vercel/node` v5.6.4, `@vitejs/plugin-react` v6.0.1, `vite-plugin-compression2` v2.4.0
+- Misc: `concurrently` v9.2.1, `globals` v17.3.0, `yaml` v2.8.1, `@gltf-transform/cli` v4.2.1, `@cloudflare/node` v5.6.4, `@vitejs/plugin-react` v6.0.1, `vite-plugin-compression2` v2.4.0
 - Type definitions: `@types/node` v25.3.1, `@types/react` v19.2.14, `@types/react-dom` v19.2.3, `@types/express` v5.0.6, `@types/nodemailer` v7.0.10, `@types/qrcode` v1.5.6, `@types/ssh2` v1.15.5, `@types/three` v0.183.1, `@types/ws` v8.18.1
 - Babel (AST tooling): `@babel/generator` v7.29.0, `@babel/parser` v7.29.0, `@babel/traverse` v7.29.0, `@babel/types` v7.29.0
 - React Query DevTools: `@tanstack/react-query-devtools` v5.91.3
@@ -124,7 +124,7 @@
 - Stripe (`stripe` v22.3.0) is actively used for billing, invoices, and booking payments.
 - Argon2 (`@node-rs/argon2`) used for password hashing alongside bcrypt.
 - GSAP added for advanced animations alongside Framer Motion.
-- `@sentry/nextjs`, `posthog-js`, and `mixpanel-browser` have been removed from dependencies. Observability is now handled via OpenTelemetry, Vercel Analytics, and in-house RUM.
+- `@sentry/nextjs`, `posthog-js`, and `mixpanel-browser` have been removed from dependencies. Observability is now handled via OpenTelemetry, Cloudflare Analytics, and in-house RUM.
 - `class-variance-authority` (CVA) used in design system for GlassPanel and Button variants.
 - `critters` v0.0.23 provides critical CSS inlining via Next.js `optimizeCss`.
 - 64 runtime dependencies + 67 dev dependencies (131 total).

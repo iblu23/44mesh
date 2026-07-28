@@ -1,7 +1,7 @@
-# ECC × ALIEN — Essence Reference
+# ALIEN 44-System Mesh — Essence Reference
 
-**Version:** ECC 1.9.0 + ALIEN 2026.07.03a
-**Purpose:** Compressed context reduction layer (~2.5K tokens). Load full `ECC-ALIEN-MASTER-DOCS.md` only when detailed agent/skill routing is needed.
+**Version:** 44-Mesh 2026.07.28
+**Purpose:** Compressed context reduction layer (~2.5K tokens). Load full docs (`architecture.md`, `MESH_INDEX.md`, `ARCHITECTURE.md`) only when detailed subsystem/agent/skill routing is needed.
 
 ---
 
@@ -9,37 +9,40 @@
 
 | Layer | Technology |
 |-------|-----------|
-| Frontend | Next.js 16.2.1 App Router, TypeScript 5.9.3 (strict), TailwindCSS 3.4.19 |
-| Runtime | React 19.2.4 |
-| State | @tanstack/react-query 5.90.20, zustand 5.0.11 |
-| 3D | three 0.183.2 + @react-three/fiber 9.5.0 + @react-three/drei 10.7.7 |
-| Backend | Next route handlers, `src/server` (controllers/services/repositories) |
-| Database | PostgreSQL via Neon + pg 8.18.0 + Drizzle ORM 0.45.1 |
-| i18n | next-intl 4.8.3 (locales: pl, en, de) |
-| Observe | @sentry/nextjs 10.46.0 + OpenTelemetry |
+| AI runtime | Python 3.11+ (single entry point `ALIEN.py`) |
+| Core runtime | TypeScript 5.9 (strict), Node.js |
+| Database | PostgreSQL (Neon) + Drizzle ORM / pgvector |
+| Agent protocol | A2A (Agent-to-Agent), MCP (Model Context Protocol) |
+| Embeddings | Deterministic 256D hash embeddings, OpenAI `text-embedding-3-small` |
+| Model router | 16 providers with capability scoring, cost optimization, sticky sessions |
+| Schema validation | AJV (JSON Schema — Python), TypeScript types (TS) |
+| Serialization | JSON, YAML, MsgPack, Protobuf |
+| Testing | Vitest (TS), pytest (Python) |
+| CI/CD | GitHub Actions — 11 workflows |
+| IDE adapters | Cursor, Copilot, Kilocode, Windsurf, Zed, OpenCode, Continue, Devin |
 
-❌ NEVER: Prisma, second ORM, Pages Router, legacy Vite expansion
+❌ NEVER: external LLM dependency for the probe, second mesh engine, partial subsystem registration, consumer-product coupling in mesh-core
 
 ---
 
 ## Priority Hierarchy
 
-1. Medical safety — non-negotiable
-2. Security / GDPR / HIPAA
-3. DESIGN.md visual authority
-4. ECC engineering rules (TypeScript strict, immutability, 80% coverage)
-5. ALIEN 7-Phase Pipeline
-6. ECC agent routing
-7. ALIEN brand voice
+1. Mesh integrity — all 44 subsystems `available: true` (non-negotiable)
+2. Security / compliance (PII redaction, secret guard, sandboxed plugins)
+3. 7-Phase Pipeline (Analyze → Prune → Upgrade → Optimize → Validate → Polish → Growth)
+4. Semantic skill routing (zero-config, always on)
+5. Agent capacity (8–12 parallel slots per task, dispatched in waves via `ALIEN_WAVE_SIZE`)
+6. Agency Catalog Bridge (System 42) — zero-orphan guarantee for skill_id → agent_name routing
+7. Adapter sync — `ai-config/` is canonical, generated adapters must not drift
 
-**Three non-negotiables:** Medical safety · DESIGN.md · Security/GDPR
+**Three non-negotiables:** Mesh integrity · Security/compliance · Semantic routing
 
 ---
 
-## 31-System Mesh (cluster topology)
+## 44-System Mesh (cluster topology)
 
 ```
-COGNITIVE (1,2,3,6,7,24,26,27,29,30,31)
+COGNITIVE (1,2,3,6,7,24,26,27,29,30,31,42)
   ↓ Events
 INFRASTRUCTURE (4,5,8,10,18,19,22,23,25)
   ↓ Events
@@ -47,13 +50,22 @@ INFRASTRUCTURE (4,5,8,10,18,19,22,23,25)
   └─→ POLISH (11,16,17)
         ↓ Events
         ORCHESTRATOR (21,28)
+              ↓ Events
+              HERMES ENHANCEMENT (32,33,34,35,36,37)
+                    ↓ Events
+                    CRAWLER CAPABILITY WAVE (38,39,40,41)
+                          ↓ Events
+                          DESIGN DNA CLUSTER (43,44)
 ```
 
-- **Cognitive** (1-7, 24, 26-27, 29-31): AI/ML, skill routing, agent orchestration, memory, knowledge graph, context, adaptive planning
-- **Infrastructure** (4, 5, 8, 10, 18, 19, 22, 23, 25): Logging, validation, security, performance, analytics, deployment, runtime, events, self-evolution
+- **Cognitive** (1-7, 24, 26-27, 29-31, 42): AI/ML, skill routing, agent orchestration, memory, knowledge graph, model router, repository cognition, execution/context intelligence, adaptive planning, **agency catalog bridge**
+- **Infrastructure** (4, 5, 8, 10, 18, 19, 22, 23, 25): Logging, validation, security, performance, analytics, deployment, runtime kernel, event mesh, self-evolution
 - **Growth** (9, 12-15, 20): SEO, CRO, content quality, structured data, internal linking, trust
 - **Polish** (11, 16, 17): UX microinteractions, brand consistency, accessibility
 - **Orchestrator** (21, 28): Final polish gatekeeper, durable workflow
+- **Hermes Enhancement** (32-37): Skill evolution, persistent memory v2, plugin system, MCP integration, cron scheduler, messaging gateway
+- **Crawler Capability Wave** (38-41): Web crawl engine, deep crawl traversal, content extraction intelligence, crawl source intelligence (ported from crawl4AI)
+- **Design DNA Cluster** (43-44): Design DNA extraction (223-field schema-governed profile, 3-dimension reference analysis), visual effects rendering (DNA JSON + content → HTML/CSS/JS, 9 effect templates, `prefers-reduced-motion` discipline)
 
 ---
 
@@ -63,54 +75,84 @@ Analyze → Prune → Upgrade → Optimize → Validate → Polish → Growth
 
 ---
 
-## Agent Registry (names + when-to-use only)
+## Mesh Capacity (full power)
 
-| Agent | Purpose |
-|-------|---------|
-| `alien-agent` | Full-stack principal (default) |
-| `alien-design-agent` | Glassmorphism, UI, DESIGN.md tokens |
-| `alien-medical-agent` | YMYL, compliance, patient content |
-| `alien-security-agent` | WAF, JWT, Argon2, GDPR/HIPAA, PII |
-| `alien-performance-agent` | LCP, INP, CLS, WebGL, Lighthouse, bundles |
-| `alien-seo-agent` | Schema.org, procedure-location SEO, E-E-A-T |
-| `alien-cro-agent` | Consultation funnels, luxury CTA copy |
-| `alien-i18n-agent` | next-intl, pl/en/de locale routing |
-
-**ECC agents:** planner, architect, code-reviewer, tdd-guide, e2e-runner, build-error-resolver, performance-optimizer, security-reviewer
-
----
-
-## Sub-Agent Army: 149 unique (149 registrations)
-
-Max concurrent: 8
-
-Categories: SEO(16), Perf(12), UX(20), A11y(4), CRO(4), E-E-A-T(4),
-Analytics(5), Schema(4), Linking(15), Brand(6), Trust(4),
-Deploy(4), Runtime(15), Tenant(3), Quality(5), Cross-cutting(3)
+| Metric | Value |
+|--------|-------|
+| Subsystems | 44 (across 8 clusters) |
+| Agents registered | 168 |
+| Skills available | 903 (256D embeddings) |
+| Total agent capacity | 2,016 concurrent slots |
+| Max concurrent per agent | 12 |
+| Skills assignable per agent | 12 |
+| Division agents (System 42) | 13 |
+| Skill → agent mappings (System 42) | 305+ |
+| Orphaned skill_ids | 0 (zero-orphan guarantee) |
 
 ---
 
-## Skills: 625 total (256D embeddings)
+## Agency Catalog Bridge (System 42)
 
-Risk: low=43, medium=76, high=239, unknown=1
-Routing: semantic (always on, zero-config)
-Selection: `semantic_score*0.15 + description_score*0.35 + keyword_hint*0.50`
+Loads `runtime/bridge/skill_agent_map.json` (305+ entries) at boot, registers **13 division agents**: Academic, Design, Engineering, GameDevelopment, Marketing, PaidMedia, Product, ProjectManagement, Security, SpatialComputing, Specialized, Support, Testing. Overlays legacy inline `_EXTRA_SKILL_AGENT_MAP`. `_auto_map_orphaned_skills()` ensures every `skill_id` in `skills.json` resolves to at least one agent (zero-orphan guarantee). Without System 42, imported agency skills fall back to `ALIEN` / `EngineeringAgent` catch-all.
+
+---
+
+## Skills Routing
+
+- 903 skills with 256D deterministic hash embeddings + OpenAI `text-embedding-3-small`
+- Risk profile: low / medium / high / unknown
+- Selection: `semantic_score * 0.15 + description_score * 0.35 + keyword_hint * 0.50`
+- Always on, zero-config
 
 ---
 
 ## Architecture & File Map
 
 ```
-src/app/          App Router (pages, layouts, 186+ API routes)
-src/components/   UI (admin, booking, 3d, effects, shared, pricing 40+)
-src/features/     Feature modules (auth, booking, content, procedures, seo, etc.)
-src/server/       Backend (controllers → services → repositories → validators)
-src/db/           Drizzle schema + connection
-src/lib/          Core utilities (SEO, cache, performance, security, analytics)
-src/domains/      Domain modules (seo/, content/)
-```
+ALIEN.py              Master launcher — all 44 subsystems (~463 KB, single Python entry point)
+runtime/              Python runtime — 57+ modules (core mesh engine)
+  ├── interfaces.py       Cluster, SystemId, Result[T,E], Subsystem ABC
+  ├── events.py           Cluster-isolated event bus
+  ├── bootstrap.py        Runtime entry point, wires all modules
+  ├── kernel/             System 22 (lifecycle FSM, policy gates, telemetry)
+  ├── event_mesh/         System 23 (publisher, store, replay, DLQ)
+  ├── memory/             System 7 + 33 (session, compression, 256D, PII scrub, FTS5)
+  ├── orchestration/      System 3 (router, planner, scheduler, aggregator)
+  ├── model_router/       System 26 (16 providers, capability scoring)
+  ├── knowledge/          System 24 (schema, enrichment, retrieval, reasoning)
+  ├── security/          System 8 (credential vault, secret mgmt, PII redaction)
+  ├── self_evolution/    System 25 (learning signals, agent ranking)
+  ├── agents/            16 agent types (engineering, performance, planner, RAG, …)
+  ├── workflow/          System 28 (durable workflow, state machines, checkpoints)
+  ├── repository/        System 27 (AST, symbol index, dependency graph)
+  ├── growth/  ux/  deployment/  hermes/  execution/
+  ├── crawler_wave/      Systems 38–41 (crawl4AI port)
+  ├── design_dna/        Systems 43–44 (design-dna port)
+  └── bridge/           System 42 (skill_agent_map.json, 305+ mappings)
 
-Request flow: `middleware/rateLimiting.ts → src/app (SSR) → src/app/api → src/server → src/db`
+alien-systems/          44 system implementations (one directory per system)
+  └── system-NN-<slug>/ e.g. system-01-secure-tool-action-wrapping …
+
+alien-infrastructure/   TypeScript/Python infra layer
+  ├── db/ validation/ mcp-integration/ plugin-system/
+  ├── messaging-gateway/ cron-scheduler/ context-compression/ api/
+
+mesh-core/              TS core runtime (@44mesh/core)
+mesh-flow/              Flow decorations (@decorators)
+mesh-{agents,tools,skills,memory,knowledge,governance,observability}/
+
+ai-config/              Canonical AI/IDE config (single source of truth)
+  ├── docs/  platform/  ide/  prompts/  rules/  contexts/  hooks/  generated/
+  └── PRE_COMPUTATION_INDEXED.md
+
+skills/                 Skills registry
+  ├── skills.json           903 skills, 256D embeddings
+  └── skill-to-system-map.json
+core/                   Shared Python utilities (embeddings, logging)
+orchestrator/           Polish conductor entry point
+db/                     Session state (JSON persistence)
+obsidian-second-brain/  44-command AI-first vault research toolkit
+```
 
 ---
 
@@ -118,45 +160,15 @@ Request flow: `middleware/rateLimiting.ts → src/app (SSR) → src/app/api → 
 
 | File | Purpose |
 |------|---------|
-| `src/app/layout.tsx` | Root layout — providers, fonts |
-| `src/app/[locale]/layout.tsx` | Locale layout |
-| `next.config.ts` | Build + security + Sentry |
-| `lib/logger.ts` | Logging + PII redaction |
-| `lib/withErrorHandling.ts` | API error handling wrapper |
-| `src/db/schema.ts` | Database schema (Drizzle ORM) |
-| `DESIGN.md` | Canonical visual token registry |
-| `AI_SYSTEM_PROMPT.md` | Master system prompt |
-| `.AMCrules` | 31-System governance contract |
-| `ai-docs/NEXT_STEPS.md` | Current platform priorities |
-
----
-
-## Design System (DESIGN.md is canonical)
-
-- **Palette:** brand-plum-deep `#775262`, brand-champagne `#CEA378`, surface-warm-1 `#FFFDFA`
-- **GlassPanel:** L0–L5 layering, `backdrop-blur-[24px] saturate-[1.45]`
-- **Spacing:** 4px base, 8px preferred, `rounded-[2rem]` panels
-- **Animation:** `hero-ease` `[0.22, 0.61, 0.36, 1]`, `duration-200 ease-in-out` microinteractions
-- **Reduced motion:** Always add `@media (prefers-reduced-motion: reduce) { animation: none; }`
-
----
-
-## Medical Compliance (Non-Negotiable)
-
-**NEVER:** Guaranteed outcomes, diagnostic language, specific dosage without consultation framing
-**ALWAYS:** Variability acknowledgment, consultation direction, surgeon authority signals
-
-**PII fields to scrub:** patient_name, date_of_birth, PESEL, diagnosis, prescription, insurance_id, email (unencrypted), phone, address
-
-**Compliance classes:** standard(90d), gdpr(30d), hipaa(2190d), pl_medical_records(7300d)
-
----
-
-## Brand Voice
-
-Calm, refined, professional. No hype, urgency, or slang.
-**Preferred CTAs:** "Arrange a private consultation", "Speak with our clinical team"
-**Prohibited:** "Book now", "Act fast", "Guaranteed transformation", "Free consultation"
+| `ALIEN.py` | Master launcher — all 44 subsystems, single Python entry point |
+| `runtime/bootstrap.py` | Runtime entry point — wires all modules |
+| `runtime/interfaces.py` | Cluster, SystemId, Result[T,E], Subsystem ABC |
+| `runtime/events.py` | Cluster-isolated event bus |
+| `skills/skills.json` | 903-skill registry (256D embeddings) |
+| `runtime/bridge/skill_agent_map.json` | System 42 — 305+ skill→agent mappings, 13 division agents |
+| `ARCHITECTURE.md` | Full 44-system architecture (~1,750 lines) |
+| `MESH_INDEX.md` | Complete system catalogue with file map & status (~1,082 lines) |
+| `ai-config/PRE_COMPUTATION_INDEXED.md` | Task-typed context index |
 
 ---
 
@@ -164,28 +176,32 @@ Calm, refined, professional. No hype, urgency, or slang.
 
 | Component | Location |
 |-----------|----------|
-| WAF | `src/server/security/waf.ts` |
-| Auth Core | `src/server/services/auth/core/` (JWT, sessions, passwords, WebAuthn) |
-| 2FA/TOTP | `src/server/security/totp.ts` |
-| Password Hashing | `src/server/security/passwordHasher.ts` (Argon2) |
-| PII Redaction | `lib/logger.ts` |
-| Rate Limiting | `src/middleware/rateLimiting.ts` |
-| HTML Sanitization | `src/lib/security/html.ts` |
+| Credential Vault | `runtime/security/credential_vault.py` |
+| Secret Management | `runtime/security/secret_management.py` |
+| PII Redaction | `runtime/memory/` (PII scrub in session logs) |
+| Sandboxed Plugin Lifecycle | `alien-infrastructure/plugin-system/` (System 34) |
+| MCP Authentication | `alien-infrastructure/mcp-integration/` (OAuth 2.1 + PKCE, mTLS — System 35) |
+| Rate Limiting / Quotas | `runtime/kernel/` (policy gates, resource quotas — System 22) |
+| Audit Log | `runtime/event_mesh/` (event store + replay + DLQ — System 23) |
+| Secure Tool Wrapping | `safe_file_edit`, `safe_terminal`, `safe_delegate` (System 1) |
+
+**PII fields scrubbed:** names, emails (unencrypted), phone numbers, addresses, credentials, tokens.
+
+**Compliance posture:** the mesh does not store regulated personal data; consumer-product integrations are responsible for their own GDPR/HIPAA posture.
 
 ---
 
-## Performance Targets
+## Performance Targets (mesh runtime)
 
 | Metric | Target |
 |--------|--------|
-| LCP | < 1.8s |
-| CLS | < 0.1 |
-| INP | < 200ms |
-| TTFB | < 800ms |
-| Lighthouse | ≥ 90 |
+| Probe cold | < 1.0s |
+| Probe warm | < 0.2s |
+| Full 44-probe (non-compact, parallel) | ~5–6s |
+| Cache TTL | 60s (`/tmp/alien_probe_cache/`, override `ALIEN_PROBE_CACHE_TTL=0`) |
+| Parallel agents per task | 8–12 (via `ALIEN_WAVE_SIZE`) |
 
-3D quality modes: Premium(55fps), Balanced(45fps), Efficient(30fps), Survival(degraded)
-Cache: Immutable(1yr), Public SWR(7d), Semi-Dynamic(1h), Private Short(30s+SWR)
+External LLM API call: not required for the probe. To enable LLM-enhanced routing: `python3 ALIEN.py . --task "..." --model "<provider/model>"`.
 
 ---
 
@@ -193,20 +209,31 @@ Cache: Immutable(1yr), Public SWR(7d), Semi-Dynamic(1h), Private Short(30s+SWR)
 
 | Priority | Area | Status |
 |----------|------|--------|
-| P0 | Platform reliability | ✅ Complete |
-| P1 | Security monitoring | ~45% |
-| P2 | Architecture | ✅ Complete |
-| P3 | Feature completion | ~75% |
-| P4 | Performance/quality | ~55% |
-| P5 | Accessibility/compliance | ~20% 🔴 |
+| P0 | Mesh integrity (44/44 systems online) | ✅ Complete |
+| P1 | Agency Catalog Bridge (System 42) | ✅ Complete — 13/13 divisions, 305+ mappings, 0 orphans |
+| P2 | Skill registry growth | ✅ Complete — 903 skills, 256D embeddings |
+| P3 | Sub-agent pool | ✅ Complete — 168 agents, 2,016 slots |
+| P4 | Adapter coverage (8 IDEs) | ✅ Complete |
+| P5 | Knowledge graph sync (`/graphify . --update`) | ✅ Complete |
 
 ---
 
 ## Dev Commands
 
 ```bash
-npm run typecheck && npm run lint && npm run test
-npm run db:migrate && npm run db:generate && npm run db:studio
-npm run test && npm run integration-test
-npm run ai-config:sync
+# Probe (Python, no external dependency on target)
+python3 44mesh/ALIEN.py . --task "<describe what you want analysed>"
+
+# Mesh CLI (TypeScript core)
+mesh init && mesh dev && mesh run <flow> && mesh trace && mesh visualize
+
+# Standard validation
+npm install && npm run lint && npm run typecheck && npm run build
+npm run test && npm run test:coverage
+
+# AI config sync (canonical → 8 adapters, zero drift)
+npm run ai-config:sync && npm run rules:check
+
+# DB
+npm run db:migrate && npm run db:generate && npm run db:studio && npm run db:validate
 ```

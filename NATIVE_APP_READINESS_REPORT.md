@@ -33,7 +33,7 @@
 
 ## 2. CURRENT STATE — 41-SYSTEM MESH OVERVIEW
 
-The ALIEN PROJECT is a **Next.js 16 + React 19 web application** deployed to Vercel, serving an underground rave soundsystem collective platform. It has **zero existing native infrastructure** — no Electron, no Tauri, no Capacitor, no React Native, no PWA, no service worker, no mobile/desktop build targets.
+The ALIEN PROJECT is a **Next.js 16 + React 19 web application** deployed to Cloudflare, serving an underground rave soundsystem collective platform. It has **zero existing native infrastructure** — no Electron, no Tauri, no Capacitor, no React Native, no PWA, no service worker, no mobile/desktop build targets.
 
 ### 2.1 7-Cluster Topology
 
@@ -361,7 +361,7 @@ alien-native-api/
 ```
 [Native App]
     ↓ HTTP (REST + JWT Bearer)
-[New API Gateway] ← could reuse existing Vercel API or new Express/Hono server
+[New API Gateway] ← could reuse existing Cloudflare API or new Express/Hono server
     ↓
 [Shared Services] ← Auth, AI, Agent (extracted from main project)
     ↓
@@ -392,7 +392,7 @@ alien-native-api/
 | P0 | Add REST API auth endpoints (login, register, refresh, logout) | Infrastructure (Security) |
 | P0 | Migrate session store from in-memory to Redis/Postgres | Infrastructure (Security) |
 | P0 | Add CORS policy for API endpoints | Infrastructure (Security) |
-| P0 | Remove secrets from `.env` — migrate to Vercel env vars | Infrastructure (Security) |
+| P0 | Remove secrets from `.env` — migrate to Cloudflare env vars | Infrastructure (Security) |
 | P0 | Extract shared packages (`shared-api`, `shared-i18n`, `shared-state`) | Hermes Enhancement |
 | P0 | Add pagination to collection endpoints (events, artists, mixes) | Cognitive (API) |
 
@@ -480,7 +480,7 @@ alien-native-api/
 
 | Platform | Framework | Rationale | Timeline |
 |----------|-----------|-----------|----------|
-| **Web** (existing) | Next.js 16 + Vercel | Keep as-is — primary platform | N/A |
+| **Web** (existing) | Next.js 16 + Cloudflare | Keep as-is — primary platform | N/A |
 | **Android** | Expo (React Native) | Fastest time-to-market, shares JS logic, Expo SDK 52+ | 8-12 weeks MVP |
 | **iOS** | Expo (React Native) | Same codebase as Android via Expo | 8-12 weeks MVP |
 | **macOS** | Tauri v2 | Small binary (<5 MB), native OS integration, Wayland support | 4-6 weeks MVP |

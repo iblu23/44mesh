@@ -198,7 +198,7 @@ const PremiumBackground = dynamic(
 
 **Location:** `src/app/api/chatbot/message/route.ts` (35,513 chars)
 
-**Impact:** Large route handlers can hit Vercel function size limits and increase cold start times.
+**Impact:** Large route handlers can hit Cloudflare function size limits and increase cold start times.
 
 **Recommended Optimization:**
 

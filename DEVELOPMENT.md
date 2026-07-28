@@ -884,9 +884,9 @@ Configured in `middleware.ts` and `next.config.ts`:
 
 ## Deployment
 
-### Vercel Deployment
+### Cloudflare Deployment
 
-1. **Connect repository to Vercel**
+1. **Connect repository to Cloudflare**
 2. **Configure environment variables**
 3. **Deploy automatically on push to main**
 

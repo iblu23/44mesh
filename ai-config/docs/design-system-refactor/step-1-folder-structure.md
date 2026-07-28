@@ -380,7 +380,7 @@ See `step-1-workspace-config.json` for the machine-readable version.
 
 **Summary:**
 
-- **Package manager:** Keep `npm` (enforced in CI). `pnpm-lock.yaml` exists but conflicts with `npm install --legacy-peer-deps` in Vercel. Do not switch package manager mid-project without Vercel environment coordination.
+- **Package manager:** Keep `npm` (enforced in CI). `pnpm-lock.yaml` exists but conflicts with `npm install --legacy-peer-deps` in Cloudflare. Do not switch package manager mid-project without Cloudflare environment coordination.
 - **Monorepo tooling:** Not yet warranted. Single-app architecture with internal module boundaries via `tsconfig.paths` is the correct scope boundary now. If/when the admin dashboard or design system is extracted into a separate deployable, consider `pnpm workspaces` + `Turborepo`.
 - **Versioning:** Private app uses `calver` (`2026.03.22`). Design system tokens when published internally should use `semver` with a `@alien/` scope prefix.
 - **Storybook:** v10.2.3 (already installed). Activate `@chromatic-com/storybook` for visual regression CI gate.

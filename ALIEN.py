@@ -69,8 +69,9 @@ Pipeline:
     Analyze -> Prune -> Upgrade -> Optimize -> Validate -> Polish -> Growth
 
 Usage:
-  python ALIEN.py /path/to/your/medical_saas [persist_dir]
-  python ALIEN.py /path/to/your/medical_saas [persist_dir] --task "prompt"
+  python ALIEN.py /path/to/workspace [persist_dir]
+  python ALIEN.py /path/to/workspace [persist_dir] --task "prompt"
+  python ALIEN.py /path/to/workspace [persist_dir] --task "prompt" --model "provider/model"
 
   The --task form runs a deterministic mesh probe (subsystems 2–3: skill routing
   plus sub-agent assignment, subsystem 22: Runtime Kernel lifecycle FSM, policy
@@ -90,6 +91,17 @@ Usage:
   Cursor beforeSubmitPrompt hooks use this path. Cursor Agent (and Copilot/Kilocode
   chat) use the IDE’s own model connection; they do not rely on this script for
   inference.
+
+  The optional --model "<provider/model>" flag (Phase 6, P6) enables LLM-enhanced
+  skill re-ranking on top of the deterministic probe. After the deterministic
+  semantic router selects the top-N candidate skills, a MultiProviderLLM call
+  re-ranks them for the task; the final score blends 0.4 * deterministic +
+  0.6 * llm. Supported providers: copilot (GITHUB_TOKEN/COPILOT_API_KEY),
+  junie (JUNIE_API_KEY), windsurf (WINDSURF_API_KEY/CODEIUM_API_KEY),
+  kilocode (KILOCODE_API_KEY), cursor (CURSOR_API_KEY). If no provider env key
+  is set, or the LLM call fails, the probe gracefully falls back to the pure
+  deterministic ranking and reports this in the `llm_enhanced_routing` field.
+  The zero-config default (no --model) remains fully deterministic.
 
   The default path without --task is an optional standalone LangChain demo launcher.
   It uses the multi-provider adapter stack (Copilot → Windsurf → Kilocode → Cursor)
@@ -4547,8 +4559,9 @@ _SECRET_PATTERNS: List[Tuple[str, str]] = [
     (r"\bsk-[A-Za-z0-9]{20,}\b", "[OPENAI_KEY_REDACTED]"),
     # Generic Bearer tokens
     (r"(?i)Bearer\s+[A-Za-z0-9_\-/.+=]{20,}", "[BEARER_TOKEN_REDACTED]"),
-    # Vercel tokens
-    (r"\b[A-Za-z0-9]{24}\b(?=.*vercel)", "[VERCEL_TOKEN_REDACTED]"),
+    # Cloudflare tokens (40-char hex, cf- prefixed keys)
+    (r"\b[A-Fa-f0-9]{40}\b(?=.*cloudflare)", "[CLOUDFLARE_TOKEN_REDACTED]"),
+    (r"\bcf-[A-Za-z0-9_\-]{36,}\b", "[CLOUDFLARE_TOKEN_REDACTED]"),
     # Database connection strings with passwords
     (r"(?i)(?:postgres|mysql|mongodb)://[^:]+:[^@]+@", "[DB_CONN_REDACTED]://"),
     # .env file secrets (KEY=VALUE where key suggests secret)
@@ -6044,21 +6057,40 @@ def run_alien_task(
 # ---------------------------------------------------------------------------
 
 
-def _parse_cli_args(argv: List[str]) -> Tuple[Path, Path, Optional[str]]:
-    """Parse ``ALIEN.py`` CLI into workspace path, persist dir, optional --task prompt."""
+def _parse_cli_args(argv: List[str]) -> Tuple[Path, Path, Optional[str], Optional[str]]:
+    """Parse ``ALIEN.py`` CLI into workspace path, persist dir, optional --task prompt, optional --model spec.
+
+    Phase 6 (P6) adds optional ``--model "<provider>[/<model_name>]"`` parsing.
+    The flag may appear before or after ``--task "<prompt>"``. Example::
+
+        python ALIEN.py /workspace --task "audit security" --model "copilot"
+        python ALIEN.py /workspace --model "cursor/claude-3.5-sonnet" --task "refactor"
+    """
     args = argv[1:]
     if not args:
         raise SystemExit(
-            "Usage: python ALIEN.py /path/to/workspace [persist_dir] [--task \"prompt\"]"
+            "Usage: python ALIEN.py /path/to/workspace [persist_dir] "
+            '[--task "prompt"] [--model "provider/model"]'
         )
     code_path = Path(args[0]).expanduser().resolve()
+
+    # Phase 6 — extract optional --model spec anywhere in the args (before --task resolution)
+    model_spec: Optional[str] = None
+    if "--model" in args:
+        m_idx = args.index("--model")
+        if m_idx + 1 >= len(args):
+            raise SystemExit('Missing provider/model string after --model')
+        model_spec = args[m_idx + 1]
+        # Remove the --model pair so positional parsing below is unaffected
+        args = args[:m_idx] + args[m_idx + 2:]
+
     if "--task" not in args:
         persist = (
             Path(args[1]).expanduser().resolve()
             if len(args) > 1
             else Path("db").expanduser().resolve()
         )
-        return code_path, persist, None
+        return code_path, persist, None, model_spec
 
     idx = args.index("--task")
     if idx + 1 >= len(args):
@@ -6070,7 +6102,7 @@ def _parse_cli_args(argv: List[str]) -> Tuple[Path, Path, Optional[str]]:
         if middle
         else Path("db").expanduser().resolve()
     )
-    return code_path, persist, task
+    return code_path, persist, task, model_spec
 
 
 def _run_event_mesh_probe(
@@ -6107,6 +6139,16 @@ def _run_event_mesh_probe(
             dlq=router.dlq,
         )
 
+        # P10: Obsidian second-brain bridge — subscribes to mesh events
+        # and maps them to obsidian vault commands (capture/think/research/meta)
+        obsidian_bridge = None
+        try:
+            from runtime.event_mesh.obsidian_bridge import ObsidianBridge
+            obsidian_bridge = ObsidianBridge(registry)
+            await obsidian_bridge.start()
+        except Exception:
+            pass  # bridge is optional — probe continues without it
+
         for skill_id, score in selected_skills:
             event = _DomainEvent.create(
                 event_type="skill.selected",
@@ -6132,7 +6174,7 @@ def _run_event_mesh_probe(
             await observability.record_dispatched(event, latency_ms=0)
 
         health = await observability.get_health_report()
-        return {
+        result = {
             "available": True,
             "events_published": health.total_events_published,
             "events_dispatched": health.total_events_dispatched,
@@ -6144,6 +6186,21 @@ def _run_event_mesh_probe(
             "error_rate": round(health.overall_error_rate, 4),
             "event_types_tracked": list(health.event_type_breakdown.keys()),
         }
+
+        # P10: Obsidian bridge stats
+        if obsidian_bridge:
+            bridge_stats = obsidian_bridge.get_stats()
+            result["obsidian_bridge"] = {
+                "active": bridge_stats["active"],
+                "vault_commands_dispatched": bridge_stats["total_dispatched"],
+                "flow_distribution": bridge_stats["flow_distribution"],
+                "command_distribution": bridge_stats["command_distribution"],
+                "mapped_event_types": bridge_stats["mapped_event_types"],
+                "mapped_commands": bridge_stats["mapped_commands"],
+            }
+            obsidian_bridge.stop()
+
+        return result
 
     try:
         return asyncio.run(_exercise())
@@ -6185,7 +6242,7 @@ def _run_knowledge_graph_probe(
             entity_id=f"probe-{correlation_id}-system",
             canonical_name="alien-mesh-probe",
             entity_type=_EntityType.SYSTEM,
-            display_name="ALIEN 41-System Mesh Probe",
+            display_name="ALIEN 44-System Mesh Probe",
             tags={"probe", "system24"},
             provenance=provenance,
         )
@@ -7246,7 +7303,7 @@ def _run_runtime_kernel_probe(
 
 
 # ---------------------------------------------------------------------------
-# Probe functions for systems 4-21 and 31-41 (added to achieve full 41-system
+# Probe functions for systems 4-21 and 31-44 (added to achieve full 44-system
 # probe coverage).  Each follows the same pattern as the existing probes for
 # systems 22-30: instantiate, exercise, return health dict.
 # ---------------------------------------------------------------------------
@@ -7962,28 +8019,52 @@ def _run_plugin_system_probe(
     selected: list,
     mesh_agent_data: list,
 ) -> Dict[str, Any]:
-    """System 34 (Hermes S34) — Plugin System with Discovery + Hooks.
+    """System 34 (Hermes S34) — Plugin System with Discovery + Hooks + Sandbox.
 
     Python-native engine wrapping runtime/plugins/ + runtime/hermes/plugin_system.
+
+    P8 expansion: sandboxed lifecycle (permissions, states, sandbox config),
+    policy-gated community plugins (PluginPolicyGuard), hook error isolation,
+    audit log. Community plugins restricted to FILESYSTEM_READ + ENV_ACCESS;
+    trusted plugins may request FULL_ACCESS.
 
     Wired to: S4 (validation), S8 (security), S22 (acquisition), S23 (activation)
     """
     if not _PLUGIN_SYSTEM_AVAILABLE:
         return {"available": False, "reason": "runtime.hermes.plugin_system module not importable"}
     try:
-        from runtime.hermes.plugin_system import PluginManifest
-        manager = _PluginSystemManager()
-        # Exercise core operations
-        manifest = PluginManifest(
-            name="test-plugin",
-            version="0.1.0",
-            description="Test plugin",
-            hooks=["on_tool_use"],
-            tools=["test_tool"],
+        from runtime.hermes.plugin_system import (
+            PluginManifest, PluginPermission, PluginSandbox,
         )
-        manager.register(manifest)
+        manager = _PluginSystemManager()
+
+        # 1. Trusted plugin (backward-compat: no P8 fields needed)
+        manager.register(PluginManifest(
+            name="test-plugin", version="0.1.0", description="Test",
+            hooks=["on_tool_use"], tools=["test_tool"],
+        ))
         manager.register_tool("test_tool", lambda: None)
+
+        # 2. Community plugin with safe permissions (P8: should pass)
+        manager.register(PluginManifest(
+            name="community-safe", source="community",
+            permissions=[PluginPermission.FILESYSTEM_READ],
+            sandbox=PluginSandbox(timeout_s=10, max_memory_mb=64),
+        ))
+
+        # 3. Community plugin with restricted permissions (P8: should be denied)
+        manager.register(PluginManifest(
+            name="community-bad", source="community",
+            permissions=[PluginPermission.SUBPROCESS],
+        ))
+
+        # 4. Hook error isolation test (P8)
+        manager.register_hook("on_probe", lambda **kw: "ok")
+        manager.register_hook("on_probe", lambda **kw: 1 / 0)
+        hook_results = manager.invoke_hook("on_probe")
+
         stats = manager.get_stats()
+        states = manager.get_states()
         return {
             "available": True,
             "engine_instantiated": True,
@@ -7993,6 +8074,14 @@ def _run_plugin_system_probe(
             "python_implementation": True,
             "wired_to_systems": ["S4", "S8", "S22", "S23"],
             "implementation": "Python (runtime.hermes.plugin_system)",
+            # P8 sandboxed lifecycle fields
+            "sandboxed_lifecycle": stats["sandboxed"],
+            "policy_guard": stats["policy_guard"],
+            "hook_error_isolation": stats["hook_error_isolation"],
+            "community_plugins_rejected": len(stats["errors"]),
+            "plugin_states": states,
+            "audit_entries": stats["audit_entries"],
+            "hook_isolation_verified": any(r["error"] for r in hook_results),
         }
     except Exception as exc:
         return {"available": False, "reason": f"plugin_system probe error: {exc}"}
@@ -8368,13 +8457,23 @@ def _run_crawl_source_intelligence_probe(
     selected: list,
     mesh_agent_data: list,
 ) -> Dict[str, Any]:
-    """System 41 — Crawl Source Intelligence: Google Search + RA/Bandcamp/SoundCloud/RSS."""
+    """System 41 — Crawl Source Intelligence: 5 adapters + SourceRegistry.
+
+    P9 expansion: all adapters fully implemented with SourceRegistry
+    cataloging capabilities. RA.co has search_events + list_cities;
+    Bandcamp has search_releases + fetch_tag_page; SoundCloud has
+    search_sets + hydration JSON extraction; RSS has RSS 2.0 + Atom
+    + parallel fetch; Google Search has organic SERP.
+    """
     try:
         from runtime.crawler.sources.google_search import GoogleSearchCrawler
-        from runtime.crawler.sources.ra import RACrawler
+        from runtime.crawler.sources.ra import RACrawler, SUPPORTED_CITIES
         from runtime.crawler.sources.bandcamp import BandcampCrawler
-        from runtime.crawler.sources.soundcloud import SoundCloudCrawler
+        from runtime.crawler.sources.soundcloud import (
+            SoundCloudCrawler, extract_hydration_json,
+        )
         from runtime.crawler.sources.rss import RSSFeedCrawler
+        from runtime.crawler.sources.registry import get_registry
 
         gc = GoogleSearchCrawler()
         ra = RACrawler()
@@ -8382,22 +8481,139 @@ def _run_crawl_source_intelligence_probe(
         sc = SoundCloudCrawler()
         rss = RSSFeedCrawler()
         sample_url = gc._build_url("techno berlin", "text", country="de")
+        ra_events_url = ra._build_events_url("Berlin", "de")
+        ra_cities = ra.list_cities()
         sample_feed = """<?xml version="1.0"?><rss version="2.0"><channel>
 <title>T</title><item><title>e1</title><link>https://ra.co/1</link></item></channel></rss>"""
         parsed = rss._parse("https://ra.co/rss", sample_feed)
+        # P9: hydration extraction test
+        sample_html = '<script>window.__sc_hydration = [{"hydratable":"user","data":{"username":"test"}}];</script>'
+        hydration = extract_hydration_json(sample_html)
+        # P9: registry stats
+        registry = get_registry()
+        reg_stats = registry.get_stats()
         return {
             "available": True,
             "system_id": 41,
+            "source_registry": {
+                "total_adapters": reg_stats["total_adapters"],
+                "source_types": reg_stats["source_types"],
+            },
             "components": {
-                "google_search_crawler": {"available": True, "sample_url_len": len(sample_url)},
-                "ra_crawler": {"available": True, "status": "todo_scaffold"},
-                "bandcamp_crawler": {"available": True, "status": "todo_scaffold"},
-                "soundcloud_crawler": {"available": True, "status": "todo_scaffold"},
-                "rss_feed_crawler": {"available": True, "sample_entries": len(parsed.entries)},
+                "google_search_crawler": {
+                    "available": True,
+                    "sample_url_len": len(sample_url),
+                    "capabilities": reg_stats["adapters"]["google_search"]["capabilities"],
+                },
+                "ra_crawler": {
+                    "available": True,
+                    "sample_events_url_len": len(ra_events_url),
+                    "supported_cities": len(ra_cities),
+                    "capabilities": reg_stats["adapters"]["ra"]["capabilities"],
+                },
+                "bandcamp_crawler": {
+                    "available": True,
+                    "capabilities": reg_stats["adapters"]["bandcamp"]["capabilities"],
+                },
+                "soundcloud_crawler": {
+                    "available": True,
+                    "hydration_extraction": len(hydration) > 0,
+                    "capabilities": reg_stats["adapters"]["soundcloud"]["capabilities"],
+                },
+                "rss_feed_crawler": {
+                    "available": True,
+                    "sample_entries": len(parsed.entries),
+                    "capabilities": reg_stats["adapters"]["rss"]["capabilities"],
+                },
             },
         }
     except Exception as exc:
         return {"available": False, "reason": f"crawl_source_intelligence probe error: {exc}"}
+
+
+def _run_agency_catalog_bridge_probe(
+    cid: str,
+    selected: list,
+    mesh_agent_data: list,
+) -> Dict[str, Any]:
+    """System 42 — Agency Catalog Bridge (skill_id -> agent_name map).
+
+    Verifies the JSON-backed skill→agent bridge: the loader is importable,
+    the runtime/bridge/skill_agent_map.json file is present and parseable,
+    the 13 division agents are mapped, and every imported skill_id resolves
+    to a non-empty agent name. This is the bridge that gives the mesh access
+    to the full agency catalog (academic, design, engineering, game-dev,
+    marketing, paid-media, product, project-management, security, spatial,
+    specialized, support, testing divisions).
+    """
+    try:
+        if _load_agency_skill_agent_map is None:
+            return {
+                "available": False,
+                "reason": "runtime.bridge.skill_agent_map not importable",
+                "system_id": 42,
+            }
+        skill_agent_map = _load_agency_skill_agent_map()
+        if not skill_agent_map:
+            return {
+                "available": False,
+                "reason": "skill_agent_map loader returned empty mapping",
+                "system_id": 42,
+            }
+        map_path = os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "runtime", "bridge", "skill_agent_map.json",
+        )
+        json_exists = os.path.isfile(map_path)
+        json_entries = 0
+        if json_exists:
+            try:
+                with open(map_path, "r", encoding="utf-8") as fh:
+                    data = json.load(fh)
+                json_entries = len(data.get("entries", {}))
+            except Exception:
+                json_entries = 0
+        expected_divisions = (
+            "AcademicDivisionAgent",
+            "DesignDivisionAgent",
+            "EngineeringDivisionAgent",
+            "GameDevelopmentDivisionAgent",
+            "MarketingDivisionAgent",
+            "PaidMediaDivisionAgent",
+            "ProductDivisionAgent",
+            "ProjectManagementDivisionAgent",
+            "SecurityDivisionAgent",
+            "SpatialComputingDivisionAgent",
+            "SpecializedDivisionAgent",
+            "SupportDivisionAgent",
+            "TestingDivisionAgent",
+        )
+        divisions_mapped = sum(
+            1 for agent in expected_divisions
+            if agent in skill_agent_map.values()
+        )
+        orphaned = [
+            sid for sid, agent in skill_agent_map.items()
+            if not agent
+        ]
+        return {
+            "available": True,
+            "system_id": 42,
+            "components": {
+                "skill_agent_map_loader": {"available": True},
+                "skill_agent_map_json": {
+                    "available": json_exists,
+                    "entries": json_entries,
+                },
+                "division_agents_mapped": divisions_mapped,
+                "division_agents_expected": len(expected_divisions),
+                "total_mappings_loaded": len(skill_agent_map),
+                "orphaned_skill_ids": len(orphaned),
+            },
+            "bridge_active": len(skill_agent_map) > 0 and divisions_mapped > 0,
+        }
+    except Exception as exc:
+        return {"available": False, "reason": f"agency_catalog_bridge probe error: {exc}"}
 
 
 def _run_design_dna_extraction_probe(
@@ -8683,9 +8899,13 @@ _PROBE_CACHE_DIR = Path(tempfile.gettempdir()) / "alien_probe_cache"
 _PROBE_CACHE_TTL = float(os.environ.get("ALIEN_PROBE_CACHE_TTL", "60"))
 
 
-def _probe_cache_key(user_prompt: str, workspace_path: str) -> str:
-    """Generate a stable cache key from prompt + workspace path."""
-    raw = f"{user_prompt}|{workspace_path}"
+def _probe_cache_key(user_prompt: str, workspace_path: str, model_spec: Optional[str] = None) -> str:
+    """Generate a stable cache key from prompt + workspace path + optional --model spec.
+
+    Including ``model_spec`` ensures LLM-enhanced probe results are cached
+    separately from deterministic ones (Phase 6, P6).
+    """
+    raw = f"{user_prompt}|{workspace_path}|{model_spec or ''}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:32]
 
 
@@ -8792,7 +9012,7 @@ def _compact_probe_output(full: Dict[str, Any]) -> Dict[str, Any]:
     mesh_cap = full.get("mesh_capacity", {})
 
     compact: Dict[str, Any] = {
-        "mesh": full.get("mesh", "41-system"),
+        "mesh": full.get("mesh", "44-system"),
         "mode": "compact",
         "context_preload": {
             "all_loaded": full.get("context_preload", {}).get("all_loaded", False),
@@ -8805,6 +9025,7 @@ def _compact_probe_output(full: Dict[str, Any]) -> Dict[str, Any]:
         },
         "recommended_shards": full.get("recommended_shards", []),
         "mesh_capacity": mesh_cap,
+        "llm_enhanced_routing": full.get("llm_enhanced_routing", {"enabled": False, "reranked": False}),
         "skills_matched": all_skills,
         "agents_assigned": all_assignments,
         "agent_details": agent_details,
@@ -8872,16 +9093,162 @@ def _diff_probe_output(
     return diff
 
 
+def _llm_rerank_skills(
+    task: str,
+    deterministic_selected: List[Tuple[str, float]],
+    model_spec: str,
+    skill_registry: Any,
+    cid: str,
+) -> Tuple[List[Tuple[str, float]], Dict[str, Any]]:
+    """Phase 6 (P6) — LLM-enhanced skill re-ranking on top of the deterministic router.
+
+    Parses ``model_spec`` as ``"<provider>[/<model_name>]"``, builds a
+    ``MultiProviderLLM`` scoped to that single provider, and asks it to re-rank
+    the top deterministic candidates for the task. The final score blends
+    ``0.4 * deterministic + 0.6 * llm`` and the list is re-sorted and truncated
+    to the original length.
+
+    Args:
+        task: The scrubbed user task prompt.
+        deterministic_selected: Output of ``SkillRegistry.select_skills`` —
+            ``List[(skill_id, score)]`` sorted descending.
+        model_spec: ``--model`` CLI value, e.g. ``"copilot"`` or
+            ``"cursor/claude-3.5-sonnet"``.
+        skill_registry: The ``SkillRegistry`` instance — used to look up skill
+            names/descriptions for the re-rank prompt.
+        cid: Correlation id for logging.
+
+    Returns:
+        ``(reranked_selected, routing_info)`` where ``routing_info`` is a dict
+        suitable for the probe's ``llm_enhanced_routing`` output field. On any
+        failure (bad spec, no env key, LLM error, unparseable JSON) the helper
+        returns the original ``deterministic_selected`` unchanged with
+        ``routing_info["reranked"] == False`` and an ``error``/``reason`` field
+        explaining the graceful fallback.
+    """
+    routing_info: Dict[str, Any] = {
+        "enabled": True,
+        "model_spec": model_spec,
+        "provider": None,
+        "model_name": None,
+        "reranked": False,
+        "candidate_count": len(deterministic_selected),
+    }
+
+    if "/" in model_spec:
+        provider, model_name = model_spec.split("/", 1)
+    else:
+        provider, model_name = model_spec, "gpt-4o"
+    provider = provider.strip().lower()
+    model_name = model_name.strip()
+    routing_info["provider"] = provider
+    routing_info["model_name"] = model_name
+
+    supported = {"copilot", "junie", "windsurf", "kilocode", "cursor"}
+    if provider not in supported:
+        routing_info["reason"] = (
+            f"unsupported provider '{provider}' — supported: {sorted(supported)}"
+        )
+        logger.warning("[%s] LLM re-rank skipped: %s", cid, routing_info["reason"])
+        return deterministic_selected, routing_info
+
+    if not deterministic_selected:
+        routing_info["reason"] = "no deterministic candidates to re-rank"
+        return deterministic_selected, routing_info
+
+    try:
+        llm = MultiProviderLLM(providers=[provider], model_name=model_name, temperature=0)
+    except Exception as exc:
+        routing_info["reason"] = f"MultiProviderLLM init failed: {exc}"
+        logger.warning("[%s] LLM re-rank skipped: %s", cid, routing_info["reason"])
+        return deterministic_selected, routing_info
+
+    entries = skill_registry._entries() if hasattr(skill_registry, "_entries") else {}
+    candidate_lines: List[str] = []
+    for idx, (sid, score) in enumerate(deterministic_selected, 1):
+        skill = entries.get(sid)
+        name = getattr(skill, "name", sid) if skill else sid
+        desc = (getattr(skill, "description", "") or "")[:160] if skill else ""
+        candidate_lines.append(f'{idx}. id="{sid}" name="{name}" det_score={score:.4f} desc="{desc}"')
+    candidates_block = "\n".join(candidate_lines)
+
+    prompt = (
+        "You are a skill-routing re-ranker for the ALIEN 44-system mesh. "
+        "Given a task and a list of candidate skills (with deterministic scores), "
+        "re-rank them by relevance to the task. Return ONLY a JSON array of objects "
+        'with "id" and "score" (0.0–1.0) fields, most relevant first. No prose.\n\n'
+        f"TASK: {task[:500]}\n\nCANDIDATES:\n{candidates_block}\n\n"
+        'JSON ARRAY:'
+    )
+
+    try:
+        raw_response = llm.invoke(prompt)
+    except Exception as exc:
+        routing_info["reason"] = f"LLM invoke failed (falling back to deterministic): {exc}"
+        logger.warning("[%s] LLM re-rank invoke failed: %s", cid, exc)
+        return deterministic_selected, routing_info
+
+    try:
+        parsed = json.loads(raw_response)
+    except Exception as exc:
+        routing_info["reason"] = f"LLM response not valid JSON (falling back): {exc}"
+        logger.warning("[%s] LLM re-rank JSON parse failed: %s | raw[:200]=%s", cid, exc, str(raw_response)[:200])
+        return deterministic_selected, routing_info
+
+    if not isinstance(parsed, list) or not parsed:
+        routing_info["reason"] = "LLM response was not a non-empty JSON array"
+        return deterministic_selected, routing_info
+
+    det_map = {sid: score for sid, score in deterministic_selected}
+    llm_map: Dict[str, float] = {}
+    for item in parsed:
+        if isinstance(item, dict) and "id" in item and "score" in item:
+            try:
+                llm_map[str(item["id"])] = max(0.0, min(1.0, float(item["score"])))
+            except (TypeError, ValueError):
+                continue
+
+    if not llm_map:
+        routing_info["reason"] = "LLM response contained no usable {id, score} pairs"
+        return deterministic_selected, routing_info
+
+    blended: List[Tuple[str, float]] = []
+    for sid, det_score in deterministic_selected:
+        llm_score = llm_map.get(sid)
+        if llm_score is None:
+            blended.append((sid, det_score))
+        else:
+            blended.append((sid, round(0.4 * det_score + 0.6 * llm_score, 4)))
+    blended.sort(key=lambda x: x[1], reverse=True)
+    blended = blended[: len(deterministic_selected)]
+
+    routing_info["reranked"] = True
+    routing_info["llm_scored_count"] = len(llm_map)
+    routing_info["original_top_5"] = [
+        {"id": sid, "score": score} for sid, score in deterministic_selected[:5]
+    ]
+    routing_info["reranked_top_5"] = [
+        {"id": sid, "score": score} for sid, score in blended[:5]
+    ]
+    routing_info["active_provider"] = llm._active_provider
+    logger.info(
+        "[%s] LLM re-rank OK (provider=%s, model=%s, llm_scored=%d/%d)",
+        cid, provider, model_name, len(llm_map), len(deterministic_selected),
+    )
+    return blended, routing_info
+
+
 def run_cursor_mesh_probe(
     user_prompt: str,
     workspace_path: str = "",
     compact: bool = True,
     diff_from: Optional[Dict[str, Any]] = None,
+    model_spec: Optional[str] = None,
 ) -> Dict[str, Any]:
     """
-    Deterministic 41-system mesh handshake for Cursor hooks (no LLM API).
+    Deterministic 44-system mesh handshake for Cursor hooks (no LLM API).
 
-    Exercises all 43 subsystems with stable local operations — no external
+    Exercises all 44 subsystems with stable local operations — no external
     LLM API, no network.  Systems 1-3 (secure tools, skill registry, sub-agent
     orchestration), systems 4-8 (operation logging, validation pipeline, prompt
     templating, persistent memory, security/compliance), systems 9-21 (SEO,
@@ -8889,31 +9256,46 @@ def run_cursor_mesh_probe(
     brand consistency, accessibility, analytics intelligence, deployment/release,
     reputation/trust, final polish orchestrator), systems 22-30 (runtime kernel,
     event mesh, knowledge graph, self-evolution, model router, repo cognition,
-    durable workflow, execution intelligence, context intelligence), and
-    systems 31-41 (adaptive planning / steering queue, skill evolution,
-    persistent memory v2, plugin system, MCP integration, cron scheduler,
-    messaging gateway), and systems 43-44 (design DNA extraction,
-    visual effects rendering).
+    durable workflow, execution intelligence, context intelligence), systems
+    31-41 (adaptive planning / steering queue, skill evolution, persistent
+    memory v2, plugin system, MCP integration, cron scheduler, messaging
+    gateway, web crawl engine, deep crawl traversal, content extraction
+    intelligence, crawl source intelligence), system 42 (agency catalog
+    bridge — skill_id -> agent_name map), and systems 43-44 (design DNA
+    extraction, visual effects rendering).
 
     Also verifies that pre-computation protocol files exist and are readable
     — the ``context_preload`` key in the output confirms the agent has
     verified its context foundation before starting any task work.
 
+    Phase 6 (P6) — LLM-enhanced routing: if ``model_spec`` is provided (e.g.
+    ``"copilot"`` or ``"cursor/claude-3.5-sonnet"``), the deterministic
+    semantic router output is re-ranked by a ``MultiProviderLLM`` call scoped
+    to that provider. Final score = 0.4 * deterministic + 0.6 * llm. On any
+    failure (no env key, LLM error, bad JSON) the probe gracefully falls back
+    to the pure deterministic ranking and reports this in the
+    ``llm_enhanced_routing`` field. The zero-config default (``model_spec is
+    None``) remains fully deterministic.
+
     Optimizations applied:
     - Lazy heavy imports (opt 4): _load_heavy_imports() deferred to first call
     - Probe cache (opt 2): file-based cache with 60s TTL, keyed by prompt hash
+      (includes ``model_spec`` so LLM-enhanced and deterministic results cache
+      separately)
     - Conditional pre-computation (opt 3): task-type-specific file sets
-    - Parallelized probes (opt 1): ThreadPoolExecutor for 31 subsystem probes
+    - Parallelized probes (opt 1): ThreadPoolExecutor for 44 subsystem probes
     - Compact output (Phase 1): reduce ~4K tokens to ~500 for IDE consumption
 
     Args:
         user_prompt: The user's task prompt for skill routing.
         workspace_path: Path to the workspace root.
         compact: If True (default), return pruned output for IDE context.
-            If False, return full probe output with all 43 subsystem details.
+            If False, return full probe output with all 44 subsystem details.
+        model_spec: Optional ``--model "<provider>[/<model>]"`` value for
+            LLM-enhanced re-ranking (Phase 6, P6). None = deterministic only.
     """
-    # Optimization 2 — check cache before any work
-    cache_key = _probe_cache_key(user_prompt, workspace_path)
+    # Optimization 2 — check cache before any work (keyed on prompt + workspace + model_spec)
+    cache_key = _probe_cache_key(user_prompt, workspace_path, model_spec)
     cached = _get_cached_probe(cache_key)
     if cached is not None:
         # Refresh session continuity even on cached results — the chain
@@ -8976,6 +9358,16 @@ def run_cursor_mesh_probe(
             logger.info("[%s] Loaded routing context from session store", cid)
 
         selected = skill_registry.select_skills(safe_prompt, top_k=12, context=routing_ctx)
+
+        # Phase 6 (P6) — LLM-enhanced skill re-ranking (opt-in via --model).
+        # Falls back gracefully to the deterministic `selected` on any failure.
+        if model_spec:
+            selected, llm_routing_info = _llm_rerank_skills(
+                safe_prompt, selected, model_spec, skill_registry, cid,
+            )
+        else:
+            llm_routing_info = {"enabled": False, "model_spec": None, "reranked": False}
+
         assigned = assign_sub_agents(selected, subagent_registry, skill_registry)
 
         # Proactively record skills and sub-agent assignments in the oplog
@@ -9003,7 +9395,7 @@ def run_cursor_mesh_probe(
         # ── Pre-task agent assignment banner ──────────────────────────────
         if assigned:
             print("\n" + "=" * 72)
-            print("  ALIEN 41-MESH AGENT ASSIGNMENT")
+            print("  ALIEN 44-MESH AGENT ASSIGNMENT")
             print("=" * 72)
             # Group assigned agents by their matched skills
             skill_to_agents: Dict[str, list] = {}
@@ -9169,6 +9561,8 @@ def run_cursor_mesh_probe(
             ("deep_crawl_traversal", _run_deep_crawl_traversal_probe, (cid, selected, mesh_agent_data)),
             ("content_extraction_intelligence", _run_content_extraction_intelligence_probe, (cid, selected, mesh_agent_data)),
             ("crawl_source_intelligence", _run_crawl_source_intelligence_probe, (cid, selected, mesh_agent_data)),
+            # Agency Catalog Bridge (S42) — skill_id -> agent_name bridge
+            ("agency_catalog_bridge", _run_agency_catalog_bridge_probe, (cid, selected, mesh_agent_data)),
             # Design DNA Cluster (S43-S44) -- ported from zanwei/design-dna
             ("design_dna_extraction", _run_design_dna_extraction_probe, (cid, selected, mesh_agent_data)),
             ("visual_effects_rendering", _run_visual_effects_rendering_probe, (cid, selected, mesh_agent_data)),
@@ -9209,7 +9603,7 @@ def run_cursor_mesh_probe(
             })
 
         result = {
-            "mesh": "41-system",
+            "mesh": "44-system",
             "mode": "cursor_mesh_probe",
             "context_preload": context_preload,
             "mesh_capacity": {
@@ -9222,6 +9616,11 @@ def run_cursor_mesh_probe(
                 "skills_matched_this_task": len(selected),
                 "skills_assignable_per_agent": max_concurrent_per_agent,
             },
+            # Phase 6 (P6) — LLM-enhanced routing info. `enabled: false` = pure
+            # deterministic (zero-config default). `enabled: true, reranked: true`
+            # = LLM re-rank applied; `enabled: true, reranked: false` = opt-in
+            # requested but gracefully fell back to deterministic (see `reason`).
+            "llm_enhanced_routing": llm_routing_info,
             "subsystem_1_secure_tools": secure_tool_stats,
             "subsystem_2_skills": [{"id": sid, "score": score} for sid, score in selected],
             "subsystem_3_assignments": assignment_lines,
@@ -9265,10 +9664,12 @@ def run_cursor_mesh_probe(
              "subsystem_39_deep_crawl_traversal": probe_results.get("deep_crawl_traversal", {"available": False, "reason": "not probed"}),
              "subsystem_40_content_extraction_intelligence": probe_results.get("content_extraction_intelligence", {"available": False, "reason": "not probed"}),
              "subsystem_41_crawl_source_intelligence": probe_results.get("crawl_source_intelligence", {"available": False, "reason": "not probed"}),
+             # Agency Catalog Bridge (S42) — skill_id -> agent_name bridge
+             "subsystem_42_agency_catalog_bridge": probe_results.get("agency_catalog_bridge", {"available": False, "reason": "not probed"}),
              # Design DNA Cluster (S43-S44) -- ported from zanwei/design-dna
              "subsystem_43_design_dna_extraction": probe_results.get("design_dna_extraction", {"available": False, "reason": "not probed"}),
              "subsystem_44_visual_effects_rendering": probe_results.get("visual_effects_rendering", {"available": False, "reason": "not probed"}),
-             "subsystems_declared": list(range(1, 42)) + [43, 44],
+             "subsystems_declared": list(range(1, 45)),
             "recommended_shards": _get_recommended_shards(task_type),
             "prompt_chars": len(user_prompt),
             "session_continuity": {
@@ -11127,14 +11528,14 @@ class ProcessWatchdog:
 
 
 def main() -> None:
-    code_path, persist_dir, cursor_task = _parse_cli_args(sys.argv)
+    code_path, persist_dir, cursor_task, model_spec = _parse_cli_args(sys.argv)
     if not code_path.is_dir():
-        raise SystemExit(f"Path does not exist or is not a directory: {code_path}")
+        raise SystemExit(f"Path does not exist or is a directory: {code_path}")
 
     if cursor_task is not None:
         if os.environ.get("ALIEN_QUIET_MODE") == "1":
             logger.setLevel(logging.WARNING)
-        snapshot = run_cursor_mesh_probe(cursor_task, str(code_path))
+        snapshot = run_cursor_mesh_probe(cursor_task, str(code_path), model_spec=model_spec)
         print(json.dumps(snapshot, indent=2, sort_keys=True))
         return
 

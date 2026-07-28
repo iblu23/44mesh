@@ -34,7 +34,7 @@ Each stage is driven via the CLI at
 
 ```bash
 npm run cennik:rollout stage 0
-vercel --prod --yes
+cloudflare --prod --yes
 ```
 
 - Code is live, every visitor still routed through the legacy path.
@@ -49,7 +49,7 @@ vercel --prod --yes
 
 ```bash
 npm run cennik:rollout stage 5
-vercel --prod --yes
+cloudflare --prod --yes
 ```
 
 - 5% of visitors routed through the orchestrator path.
@@ -65,7 +65,7 @@ vercel --prod --yes
 
 ```bash
 npm run cennik:rollout stage 25
-vercel --prod --yes
+cloudflare --prod --yes
 ```
 
 - Same gate set as Stage 5 plus:
@@ -79,7 +79,7 @@ vercel --prod --yes
 
 ```bash
 npm run cennik:rollout stage 50
-vercel --prod --yes
+cloudflare --prod --yes
 ```
 
 - Gate: all above metrics stable for 8h.
@@ -90,7 +90,7 @@ vercel --prod --yes
 
 ```bash
 npm run cennik:rollout stage 100
-vercel --prod --yes
+cloudflare --prod --yes
 ```
 
 - Gate: 24h of steady-state metrics.
@@ -145,7 +145,7 @@ metric:"cennik.rollout"
 ```bash
 # Fastest: force every replica back to the legacy path
 npm run cennik:rollback                     # wraps: force-off
-vercel --prod --yes                         # redeploy to apply
+cloudflare --prod --yes                         # redeploy to apply
 # Verify:
 curl -sS -H "x-internal-token: $INTERNAL_METRICS_TOKEN" \
   https://artmedicalcenter.com/api/internal/cennik-cache-stats \
@@ -160,7 +160,7 @@ the rollback is a single env var flip without waiting for log analysis.
 ```bash
 npm run cennik:rollout clear-override
 npm run cennik:rollout stage 5              # restart from canary
-vercel --prod --yes
+cloudflare --prod --yes
 ```
 
 ### 4.4 Rotate the canary cohort
@@ -169,7 +169,7 @@ vercel --prod --yes
 # Reshuffle the 5% bucket without changing the percentage.
 # Useful when the current cohort is skewed to a specific user segment.
 npm run cennik:rollout rotate-salt
-vercel --prod --yes
+cloudflare --prod --yes
 ```
 
 ---
@@ -199,7 +199,7 @@ Copy into the rollout ticket at each stage transition:
 - [ ] Delete `src/server/services/__tests__/priceListLegacyFetcher.test.ts`
 - [ ] Delete `src/server/rollout/cennikOrchestratorRollout.ts`
        and its test file; inline the happy-path decision into the page
-- [ ] Remove `ORCHESTRATOR_ROLLOUT_*` env vars from Vercel
+- [ ] Remove `ORCHESTRATOR_ROLLOUT_*` env vars from Cloudflare
 - [ ] Retire `npm run cennik:rollout*` scripts
 - [ ] Close `PERFORMANCE_ORCHESTRATOR_ROLLOUT_PLAN.md` by marking it
       historical and link to the final incident-review doc (if any)

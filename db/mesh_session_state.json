@@ -1,147 +1,90 @@
 {
-  "correlation_id": "3dc65973bc88",
-  "prompt": "genjutsu gum design cursor trail whisper bubble shadow walk theme presets grid reddit mono glow glass ephemeral",
-  "task_type": "design",
+  "correlation_id": "44e31af46c7f",
+  "prompt": "health check",
+  "task_type": "default",
   "skills_matched": [
     {
-      "id": "genjutsu_reddit_mono_typography",
-      "score": 0.2695
+      "id": "font_scale_check",
+      "score": 0.1315
     },
     {
-      "id": "genjutsu_glow_glass_effects",
-      "score": 0.2668
+      "id": "line_weight_check",
+      "score": 0.1269
     },
     {
-      "id": "genjutsu_gum_design",
-      "score": 0.2599
+      "id": "platform-tenant-health-monitoring",
+      "score": 0.0833
     },
     {
-      "id": "genjutsu_whisper_bubble",
-      "score": 0.2352
+      "id": "performance_optimization",
+      "score": 0.0815
     },
     {
-      "id": "genjutsu_theme_presets",
-      "score": 0.2313
+      "id": "analytics_feedback_intelligence",
+      "score": 0.033299999999999996
     },
     {
-      "id": "design_system",
-      "score": 0.1866
+      "id": "code_analysis",
+      "score": 0.0315
     },
     {
-      "id": "hotkey_design",
-      "score": 0.166
-    },
-    {
-      "id": "design-system",
-      "score": 0.1632
-    },
-    {
-      "id": "sound_design",
-      "score": 0.1628
-    },
-    {
-      "id": "gesture_design",
-      "score": 0.1583
-    },
-    {
-      "id": "motion_design",
-      "score": 0.157
-    },
-    {
-      "id": "experiment_design",
-      "score": 0.1542
+      "id": "task_management",
+      "score": 0.0
     }
   ],
   "agents_assigned": [
     {
-      "name": "DesignAgent",
-      "task_id": "genjutsu_reddit_mono_typography_e039df29",
+      "name": "TypographyAuditor",
+      "task_id": "font_scale_check_e9bbf29b",
       "skill_ids": [
-        "genjutsu_reddit_mono_typography"
+        "font_scale_check"
       ]
     },
     {
-      "name": "DesignAgent",
-      "task_id": "genjutsu_glow_glass_effects_e9870cd0",
+      "name": "IconStyleAuditor",
+      "task_id": "line_weight_check_4135eb9d",
       "skill_ids": [
-        "genjutsu_glow_glass_effects"
+        "line_weight_check"
       ]
     },
     {
-      "name": "DesignAgent",
-      "task_id": "genjutsu_gum_design_041e929b",
+      "name": "PlatformOperationsAgent",
+      "task_id": "platform-tenant-health-monitoring_a32976cf",
       "skill_ids": [
-        "genjutsu_gum_design"
-      ]
-    },
-    {
-      "name": "DesignDivisionAgent",
-      "task_id": "genjutsu_whisper_bubble_b8bfa7f5",
-      "skill_ids": [
-        "genjutsu_whisper_bubble"
-      ]
-    },
-    {
-      "name": "DesignAgent",
-      "task_id": "genjutsu_theme_presets_b3a7e021",
-      "skill_ids": [
-        "genjutsu_theme_presets"
+        "platform-tenant-health-monitoring"
       ]
     },
     {
       "name": "ALIEN",
-      "task_id": "design_system_e1b6fe00",
+      "task_id": "performance_optimization_f5365317",
       "skill_ids": [
-        "design_system"
+        "performance_optimization"
       ]
     },
     {
-      "name": "KeyboardShortcutArbiter",
-      "task_id": "hotkey_design_962c250c",
+      "name": "ALIEN",
+      "task_id": "analytics_feedback_intelligence_02341966",
       "skill_ids": [
-        "hotkey_design"
+        "analytics_feedback_intelligence"
       ]
     },
     {
-      "name": "DesignAgent",
-      "task_id": "design-system_342b420e",
+      "name": "ALIEN",
+      "task_id": "code_analysis_e5857ed9",
       "skill_ids": [
-        "design-system"
+        "code_analysis"
       ]
     },
     {
-      "name": "AuditoryDesignCurator",
-      "task_id": "sound_design_d5de3548",
+      "name": "ContentWriter",
+      "task_id": "task_management_9b0c5ac4",
       "skill_ids": [
-        "sound_design"
-      ]
-    },
-    {
-      "name": "GestureVocabularyArchitect",
-      "task_id": "gesture_design_54e47872",
-      "skill_ids": [
-        "gesture_design"
-      ]
-    },
-    {
-      "name": "MotionChoreographer",
-      "task_id": "motion_design_a683293b",
-      "skill_ids": [
-        "motion_design"
-      ]
-    },
-    {
-      "name": "ConversionTester",
-      "task_id": "experiment_design_fd6d5da6",
-      "skill_ids": [
-        "experiment_design"
+        "task_management"
       ]
     }
   ],
-  "context_hashes": {
-    "DESIGN.md": "7be7c3c835195b1d"
-  },
-  "previous_correlation_id": "e74f12376077",
-  "timestamp": "2026-07-20T05:48:59Z",
+  "context_hashes": {},
+  "previous_correlation_id": "abaac990526d",
+  "timestamp": "2026-07-28T13:32:02Z",
   "subsystems_healthy": 0
 }

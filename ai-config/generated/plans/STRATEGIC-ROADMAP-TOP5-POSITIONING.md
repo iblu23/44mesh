@@ -1158,7 +1158,7 @@ PWA Stack:
 ├── Next.js PWA with service workers
 ├── WebXR for AR features
 ├── TensorFlow.js for face detection
-├── Edge caching via Vercel
+├── Edge caching via Cloudflare
 ├── Push notification service
 └── Offline data sync
 ```

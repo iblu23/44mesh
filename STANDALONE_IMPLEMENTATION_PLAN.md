@@ -68,7 +68,7 @@
 | `drizzle.config.ts` | ✅ | Root |
 | `drizzle/` migrations | ✅ | 20+ migrations |
 | `.env.example` | ✅ | Root |
-| `vercel.json` | ✅ | Root |
+| `cloudflare.json` | ✅ | Root |
 | `playwright.config.ts` | ✅ | Root |
 | `vitest.config.js` | ✅ | Root |
 | `eslint.config.js` | ✅ | Root |
@@ -121,7 +121,7 @@
 - [ ] `Dockerfile` — Container image
 - [ ] `docker-compose.yml` — Local stack (PostgreSQL, Redis, App)
 - [ ] `.github/workflows/` — CI/CD pipelines
-- [ ] `vercel.json` — Vercel deployment config
+- [ ] `cloudflare.json` — Cloudflare deployment config
 
 ---
 

@@ -76,7 +76,7 @@ Five separate SEO config modules exist alongside the tenant config:
 | `.env.example` | 221 | Contains `VITE_` prefixed vars (legacy Vite), missing vars from `env.ts` |
 | `.env.production.example` | 129 | Clean Next.js format — but missing vars from `.env.example` |
 | `.env.local.save` | 55 | **Contains real secrets** — security risk |
-| `.env.vercel.production` | 74 | **Contains real secrets** — security risk |
+| `.env.cloudflare.production` | 74 | **Contains real secrets** — security risk |
 | `.env.production.check` | 29 | **Contains real secrets** — security risk |
 
 ### 1.4 Deprecated/Duplicate Fields in `tenant.config.json`
@@ -122,7 +122,7 @@ The `normalizeTenantConfig()` function in `tenantContext.ts:49-66` handles migra
 | `src/lib/seoConfig.ts` | Deprecated re-export (33 lines) | Remove after all imports migrated to `@/domains/seo` |
 | `config/runtime.json` | Overlaps tenant config | Merge into tenant config or `defaults.ts` |
 | `.env.local.save` | Contains real secrets | **Purge immediately** |
-| `.env.vercel.production` | Contains real secrets | **Purge immediately** |
+| `.env.cloudflare.production` | Contains real secrets | **Purge immediately** |
 | `.env.production.check` | Contains real secrets | **Purge immediately** |
 | `vite.config.ts` | Legacy Vite config | Remove (App Router only) |
 
@@ -296,13 +296,13 @@ Prune unused environment variables and consolidate disparate configuration loade
 
 #### 2.4 — Purge secret-containing env files
 
-**Target:** Remove `.env.local.save`, `.env.vercel.production`, `.env.production.check`
+**Target:** Remove `.env.local.save`, `.env.cloudflare.production`, `.env.production.check`
 
 - **Step 2.4.1:** Verify these files are in `.gitignore` (check if already ignored)
-- **Step 2.4.2:** If tracked in git, remove from git tracking: `git rm --cached .env.local.save .env.vercel.production .env.production.check`
+- **Step 2.4.2:** If tracked in git, remove from git tracking: `git rm --cached .env.local.save .env.cloudflare.production .env.production.check`
 - **Step 2.4.3:** Delete the files from disk
 - **Step 2.4.4:** Rotate ALL secrets found in these files (JWT_SECRET, DATABASE_URL, API keys, R2 keys, superadmin password, etc.) — they are compromised
-- **Step 2.4.5:** Add `.env.local.save`, `.env.vercel.production`, `.env.production.check` to `.gitignore` explicitly
+- **Step 2.4.5:** Add `.env.local.save`, `.env.cloudflare.production`, `.env.production.check` to `.gitignore` explicitly
 - **Step 2.4.6:** Remove `vite.config.ts` if it exists (legacy Vite config, App Router only)
 
 **Tools:** `run_command`, `edit`
@@ -318,7 +318,7 @@ Prune unused environment variables and consolidate disparate configuration loade
 - [ ] Server runtime config: single entry via `getTenantConfig()`
 - [ ] Client runtime: config via serialized props only
 - [ ] `seoBridge.ts` derives from `TenantConfig` only (no legacy `SEO_CONFIG` spread)
-- [ ] `.env.local.save`, `.env.vercel.production`, `.env.production.check` are deleted and gitignored
+- [ ] `.env.local.save`, `.env.cloudflare.production`, `.env.production.check` are deleted and gitignored
 - [ ] All compromised secrets have been rotated
 - [ ] `vite.config.ts` is removed
 - [ ] `npm run typecheck && npm run lint` passes
@@ -368,7 +368,7 @@ Implement schema validation to ensure data integrity and remove obsolete ALIEN-o
 - **Step 3.3.3:** Delete `src/lib/runtimeEnv.ts` (removed in Task 1.6)
 - **Step 3.3.4:** Delete `src/config/featureFlags.ts` (removed in Task 1.5)
 - **Step 3.3.5:** Delete `vite.config.ts` (legacy Vite)
-- **Step 3.3.6:** Delete `.env.local.save`, `.env.vercel.production`, `.env.production.check` (Task 2.4)
+- **Step 3.3.6:** Delete `.env.local.save`, `.env.cloudflare.production`, `.env.production.check` (Task 2.4)
 - **Step 3.3.7:** Delete `.env.production.example` (merged in Task 2.1)
 - **Step 3.3.8:** Audit `src/lib/seoConfig.ts` `.server.ts` variants — if the base file is deleted, the `.server.ts` variant may also be dead
 - **Step 3.3.9:** Run `npm run typecheck && npm run lint && npm run build`
@@ -402,7 +402,7 @@ Implement schema validation to ensure data integrity and remove obsolete ALIEN-o
 - [ ] `src/lib/runtimeEnv.ts` is deleted
 - [ ] `src/config/featureFlags.ts` is deleted
 - [ ] `vite.config.ts` is deleted
-- [ ] `.env.local.save`, `.env.vercel.production`, `.env.production.check` are deleted
+- [ ] `.env.local.save`, `.env.cloudflare.production`, `.env.production.check` are deleted
 - [ ] `.env.production.example` is deleted
 - [ ] Configuration integrity test exists and passes
 - [ ] `npm run typecheck && npm run lint && npm run build` passes
@@ -531,7 +531,7 @@ Update all technical documentation to reflect the new consolidated configuration
 - [ ] `src/config/featureFlags.ts` — deleted or merged
 - [ ] `vite.config.ts` — deleted
 - [ ] `.env.local.save` — deleted and gitignored
-- [ ] `.env.vercel.production` — deleted and gitignored
+- [ ] `.env.cloudflare.production` — deleted and gitignored
 - [ ] `.env.production.check` — deleted and gitignored
 - [ ] `.env.production.example` — deleted (merged into `.env.example`)
 - [ ] All compromised secrets rotated
@@ -542,7 +542,7 @@ Update all technical documentation to reflect the new consolidated configuration
 
 | ID | Risk | Severity | Likelihood | Mitigation |
 |----|------|----------|-----------|------------|
-| RISK-01 | Secret exposure from `.env.local.save` / `.env.vercel.production` / `.env.production.check` | **Critical** | Certain | Rotate all secrets immediately; purge files; add to `.gitignore` |
+| RISK-01 | Secret exposure from `.env.local.save` / `.env.cloudflare.production` / `.env.production.check` | **Critical** | Certain | Rotate all secrets immediately; purge files; add to `.gitignore` |
 | RISK-02 | Breaking 29 imports when removing `src/lib/seoConfig.ts` | High | Medium | Batch migration in groups of 5-10; typecheck after each batch |
 | RISK-03 | Build failure from Zod validation of `tenant.config.json` at build-time | Medium | Medium | Fix schema mismatches before enabling validation; use `.partial()` schema |
 | RISK-04 | Python orchestrator reads `config/runtime.json` | Medium | Low | Check `ALIEN.py` and `main.py` for `runtime.json` references before deletion |
@@ -574,7 +574,7 @@ Update all technical documentation to reflect the new consolidated configuration
 **Phase Status:** Analyze (planning complete, implementation pending)
 **Systems Engaged:** 2, 3, 5, 8, 10, 19
 **Optimizations Made:** N/A (planning phase — no code changes yet)
-**Compliance Check:** System 8 — identified critical secret exposure in `.env.local.save`, `.env.vercel.production`, `.env.production.check`; rotation required before any implementation begins
+**Compliance Check:** System 8 — identified critical secret exposure in `.env.local.save`, `.env.cloudflare.production`, `.env.production.check`; rotation required before any implementation begins
 
 **Skills Selected (Subsystem 2):**
 - `dead-code-removal` (confidence: 0.2948)

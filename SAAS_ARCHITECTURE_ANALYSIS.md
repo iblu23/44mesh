@@ -236,7 +236,7 @@ interface TenantConfig {
     r2Bucket: string;
     r2PublicUrl: string;
     customDomain?: string;
-    vercelProjectId?: string;
+    cloudflareProjectId?: string;
   };
   integrations: {
     openAi?: { apiKey?: string; model?: string };
@@ -595,7 +595,7 @@ Wrap all API route handlers and Server Actions with `withTenantContext`.
 - Update `next.config.ts` remotePatterns to derive from `tenantConfig.deployment.r2PublicUrl` rather than hardcoded domains.
 
 **Cache:**
-- Prefix Redis/Vercel cache keys with `tenant:{tenant_id}:`.
+- Prefix Redis/Cloudflare cache keys with `tenant:{tenant_id}:`.
 - Update `src/lib/cache/policies.ts` and `src/lib/cache/invalidation.ts` to include tenant in cache keys.
 - Personalized APIs (bookings, patients) should never be cached across tenants.
 
@@ -1386,7 +1386,7 @@ The roadmap follows the **7-Phase Pipeline** with tenant awareness as a cross-cu
 |------|-------|--------|-------------|
 | CLI generator | `packages/create-clinic/` or `cli/create-clinic.ts` | 3d | `npx create-clinic --config ./tenant.config.json` |
 | Template repo structure | `templates/default/`, `templates/medical/`, `templates/service/` | 2d | Reusable project templates |
-| Vercel deployment automation | `scripts/deploy-tenant.ts` | 2d | Create Vercel project, env vars, domain, deploy |
+| Cloudflare deployment automation | `scripts/deploy-tenant.ts` | 2d | Create Cloudflare project, env vars, domain, deploy |
 | Asset sync | `scripts/sync-tenant-assets.ts` | 1d | Upload tenant assets to R2 and configure public URLs |
 | Master→client sync strategy | `.github/workflows/sync-template.yml`, `docs/MASTER_SYNC.md` | 2d | Documented strategy for propagating updates |
 
@@ -1428,7 +1428,7 @@ The roadmap follows the **7-Phase Pipeline** with tenant awareness as a cross-cu
 ┌──────────────────────────────────────────────────────────────────┐
 │                     ALIEN SaaS Platform                            │
 ├──────────────────────────────────────────────────────────────────┤
-│  EDGE LAYER (Vercel Edge / Middleware)                           │
+│  EDGE LAYER (Cloudflare Edge / Middleware)                           │
 │  ┌─────────┐ ┌──────┐ ┌─────┐ ┌────────┐ ┌──────────────────┐  │
 │  │ Tenant  │ │ WAF  │ │ CSP │ │ Auth   │ │ Rate Limiting    │  │
 │  │ Resolve │ │      │ │     │ │ (JWT)  │ │ (per-tenant)     │  │
@@ -1512,7 +1512,7 @@ packages/
 1. **Master repo** contains all platform code + plugin packages
 2. Each client gets a `tenant.config.json` + `tenant-assets/` directory
 3. CI/CD reads tenant config → builds with tenant-specific env/rewrites
-4. Vercel project per tenant, same repo, different build config
+4. Cloudflare project per tenant, same repo, different build config
 5. Shared `packages/` published to private npm for clients wanting separate repos
 
 **Sync strategy for separate repos:**
@@ -1832,13 +1832,13 @@ The central requirement is to convert the ALIEN codebase from a single-client ar
 
 ### 14.1 Recommended Model: Monorepo with Tenant Config Overlays
 
-The simplest and most maintainable model is a **monorepo containing the master platform plus all tenant overlays**. Each client deployment is a branch or a separate Vercel project that builds from the same repository using a different `tenant.config.json` and `tenant-assets/{slug}/` directory.
+The simplest and most maintainable model is a **monorepo containing the master platform plus all tenant overlays**. Each client deployment is a branch or a separate Cloudflare project that builds from the same repository using a different `tenant.config.json` and `tenant-assets/{slug}/` directory.
 
 **Why this model:**
 - A single codebase reduces drift and duplicate bug fixes.
 - Tenant-specific data is isolated in configuration files, not scattered in source code.
 - Platform improvements can be merged once and deployed to all tenants after validation.
-- Vercel supports multiple projects from one repository with different build configurations.
+- Cloudflare supports multiple projects from one repository with different build configurations.
 - Git branches or tags can represent production snapshots per tenant.
 
 **Repository structure:**
@@ -1858,7 +1858,7 @@ ALIEN-PLATFORM/                          # Master repo (this repository)
 │   └── alien/                           # ALIEN-specific assets (logos, photos, fonts)
 ├── tenant.config.json                 # Default ALIEN tenant config (for local dev)
 ├── .env.example                       # Platform-wide env placeholders
-├── vercel.json
+├── cloudflare.json
 ├── docs/
 │   ├── MASTER_SYNC.md                 # How to propagate updates to client repos
 │   ├── TENANT_ONBOARDING_RUNBOOK.md
@@ -1881,7 +1881,7 @@ npx create-clinic \
   --template medical \
   --config ./clients/berlin-aesthetics/tenant.config.json \
   --output ./clients/berlin-aesthetics \
-  --deploy vercel
+  --deploy cloudflare
 ```
 
 **What the CLI does:**
@@ -1891,13 +1891,13 @@ npx create-clinic \
 4. Generates `next.config.ts` rewrites from `tenantConfig.i18n.routeSlugs`.
 5. Generates `.env` from tenant config and a master env template.
 6. Runs `npm install`, `npm run typecheck`, `npm run lint`, `npm run build`.
-7. Optionally creates a Vercel project and deploys.
+7. Optionally creates a Cloudflare project and deploys.
 
 ### 14.3 Two Deployment Patterns
 
-**Pattern A: Same Repository, Multiple Vercel Projects (recommended for 10-50 tenants)**
+**Pattern A: Same Repository, Multiple Cloudflare Projects (recommended for 10-50 tenants)**
 - The master repo contains all code and all tenant configs.
-- Each tenant has a Vercel project linked to the same repo but with a different `TENANT_SLUG` env variable.
+- Each tenant has a Cloudflare project linked to the same repo but with a different `TENANT_SLUG` env variable.
 - The build reads `tenant.config.json` and `tenant-assets/{TENANT_SLUG}/`.
 - Pros: Single source of truth, easy propagation of fixes.
 - Cons: Requires careful CI/CD to avoid deploying all tenants at once.
@@ -2043,7 +2043,7 @@ The existing ALIEN repo becomes the master platform. The first client is the cur
 1. **Phase 1** of the roadmap extracts all ALIEN-specific values into `tenant.config.json` and `tenant-assets/alien/`.
 2. **Phase 2** adds `tenant_id` and assigns all existing data to the `alien` tenant.
 3. The ALIEN production deployment continues to run from the master repo with `TENANT_SLUG=alien`.
-4. When ready, a new client (e.g., a Berlin clinic) is generated using the CLI and deployed as a separate Vercel project.
+4. When ready, a new client (e.g., a Berlin clinic) is generated using the CLI and deployed as a separate Cloudflare project.
 5. Over time, the master repo accumulates more templates and plugins, and the ALIEN deployment becomes one of many clients.
 
 ### 14.8 Key Files and Commands for the Master/Client Strategy
@@ -2054,7 +2054,7 @@ The existing ALIEN repo becomes the master platform. The first client is the cur
 | `templates/medical/` | Default medical clinic template |
 | `tenant-assets/{slug}/` | Tenant-specific public assets |
 | `tenant.config.json` | Default tenant config for local development |
-| `scripts/deploy-tenant.ts` | Deploy a specific tenant to Vercel |
+| `scripts/deploy-tenant.ts` | Deploy a specific tenant to Cloudflare |
 | `scripts/sync-tenant-assets.ts` | Upload tenant assets to R2 and update URLs |
 | `scripts/clone-tenant.ts` | Clone one tenant's config and data to a new tenant |
 | `npm run create-clinic -- --config ...` | Generate a new client repository |

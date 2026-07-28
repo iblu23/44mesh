@@ -5,9 +5,9 @@
     "generatedAt": "2026-04-07",
     "packageManager": {
         "recommended": "npm",
-        "rationale": "Vercel's installCommand in vercel.json is `npm install --legacy-peer-deps`. Switching to pnpm requires Vercel project-level configuration change and lockfile migration. Defer until design system is extracted.",
+        "rationale": "Cloudflare's build configuration uses `npx @opennextjs/cloudflare build`. Switching to pnpm requires Cloudflare project-level configuration change and lockfile migration. Defer until design system is extracted.",
         "currentLockfile": "pnpm-lock.yaml",
-        "actionRequired": "Align: either commit to npm fully (delete pnpm-lock.yaml) or migrate Vercel to pnpm. Mixed-mode is a drift risk.",
+        "actionRequired": "Align: either commit to npm fully (delete pnpm-lock.yaml) or migrate Cloudflare to pnpm. Mixed-mode is a drift risk.",
         "engines": {
             "node": ">=20.0.0",
             "npm": ">=10.0.0"

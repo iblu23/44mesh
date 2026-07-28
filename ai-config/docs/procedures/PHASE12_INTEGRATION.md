@@ -49,7 +49,7 @@ JSON Schema + example: `phase12-integration-readiness.schema.json`, `phase12-int
 
 ## Deployment and rollback
 
-- **Deploy**: standard Vercel deploy; no migration for this feature.
+- **Deploy**: standard Cloudflare deploy; no migration for this feature.
 - **Rollback**: revert deployment; integration-readiness is additive; editor falls back to SEO panel only if strip removed.
 - **DR**: Postgres backups per platform policy; procedure content is source of truth in DB.
 

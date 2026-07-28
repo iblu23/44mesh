@@ -374,7 +374,7 @@ await revalidateTag('price-list:procedure-categories');
 
 ### Metrics to Track
 
-1. **Cache Hit Ratio**: Monitor via CDN/Vercel analytics
+1. **Cache Hit Ratio**: Monitor via CDN/Cloudflare analytics
 2. **Response Times**: Track per tier via OpenTelemetry
 3. **Request Coalescing**: Count deduplicated requests
 4. **Stale Content**: Monitor SWR revalidation frequency
@@ -489,7 +489,7 @@ test('should load cennik page with cached data', async ({ page }) => {
 
 **Solution**:
 
-1. Enable Vercel edge caching (s-maxage headers)
+1. Enable Cloudflare edge caching (s-maxage headers)
 2. Parallelize all four tier fetches
 3. Use `Suspense` boundaries for skeleton rendering
 4. Verify database queries are optimized
